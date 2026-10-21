@@ -26,14 +26,16 @@ public static partial class CombatAdmission
             }
         if (input.Commands is null) return CombatAdmissionError.None;
         // This bounded lifecycle accepts stationary hulls and the captured conventional turret pipeline only.
-        if (input.Commands.Count > 128 || input.Ships.Count != 3)
+        var runtimeDrones = input.DroneCommands is not null;
+        if (input.Commands.Count > 128 || ships.Length != 3)
             return CombatAdmissionError.Capacity;
         foreach (var ship in input.Ships)
-            if (ship.Motion is not null || ship.Drone is not null || ship.DroneFit is not null)
+            if (ship.Motion is not null || !runtimeDrones && (ship.Drone is not null || ship.DroneFit is not null))
                 return CombatAdmissionError.UnsupportedMotion;
         for (var i = 0; i < modules.Count; i++)
         {
             var module = modules[i];
+            if (module.Drone >= 0) continue; // DroneOrders binds its own member-specific streams.
             if (module.Kind != ModuleKind.Turret || module.AutomaticReload)
                 return CombatAdmissionError.Value;
             var samples = new Kernel.Determinism.CompiledSampleKey[ships.Length];
@@ -63,7 +65,7 @@ public static partial class CombatAdmission
                 if (initialTarget == target) locked = true;
             if (!locked) return CombatAdmissionError.Target;
             seeds[i] = new(command.TimeUs, EvePhases.Id(EvePhase.PreDecisionReload), long.MaxValue - seeds.Length + i,
-                EveModules.Id(EveModule.Turrets), 3, new(ships.Length + module, 0), target, 0);
+                EveModules.Id(EveModule.Turrets), 3, new(input.Ships.Count + module, 0), target, 0);
         }
         return CombatAdmissionError.None;
     }

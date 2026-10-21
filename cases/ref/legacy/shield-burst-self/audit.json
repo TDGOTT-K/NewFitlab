@@ -1,0 +1,1251 @@
+{
+  "legacyCommit": "53ac75391ce1673a2fb591e676a351d10ef51c26",
+  "sdeSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "tableSha256": {
+    "types": "c601af805c940688c140d89d83de110cbd9798bf483b12bf49f1fd25f5a225cd",
+    "groups": "f5b338737417e24d96a7c43070d2c87286560a5eb936464f663f1dec31c36821",
+    "typeDogma": "1bae6094c54a062066445447a486a49765f17831b0c25aaa4438cf7285b2216e",
+    "dogmaEffects": "9602644c722932e80f320117e599598f15b268f0d428c004c28b1e13f2a5cff6",
+    "dogmaAttributes": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+    "dynamicItemAttributes": "7544afb43effdfd40e7dafd76bc729b605ae35ba41187b9491150d77109ba7b5"
+  },
+  "legacySourceSha256": {
+    "Dogma/EveFitting.cs": "e2e514aa649c1547957e8ea673a9acf9b27713d79ac77245732bae566a06ed16",
+    "Dogma/EveCommandBurst.cs": "c5c98bdb76ecdf011ca765252dced693ea3073a0096ba3825e4dbb036fe716e3",
+    "Dogma/EveStaticCommandBurstContext.cs": "0f2c144a7efce8a5d9db5e7132afda85bdd8c564a96b5423b2f072ea0188c45c",
+    "Dogma/EveCommandBurstSourceInputs.cs": "9882aab06bf52fbe1cbc5e99820c890e03acd4a2e628a48236fe32e7989cefec",
+    "CommandBursts.cs": "6e42094806c994b2f2a7b9609cca298215f17a01ddba43da92a758a60841889f"
+  },
+  "effect": {
+    "_key": 6733,
+    "disallowAutoRepeat": false,
+    "dischargeAttributeID": 6,
+    "durationAttributeID": 73,
+    "effectCategoryID": 1,
+    "electronicChance": false,
+    "guid": "",
+    "isAssistance": false,
+    "isOffensive": false,
+    "isWarpSafe": true,
+    "name": "moduleBonusWarfareLinkShield",
+    "propulsionChance": false,
+    "published": false,
+    "rangeAttributeID": 54,
+    "rangeChance": false
+  },
+  "bearers": {
+    "42529": {
+      "_key": 42529,
+      "dogmaAttributes": [
+        {
+          "attributeID": 6,
+          "value": 25.0
+        },
+        {
+          "attributeID": 9,
+          "value": 40.0
+        },
+        {
+          "attributeID": 30,
+          "value": 100.0
+        },
+        {
+          "attributeID": 50,
+          "value": 50.0
+        },
+        {
+          "attributeID": 54,
+          "value": 15000.0
+        },
+        {
+          "attributeID": 56,
+          "value": 1.0
+        },
+        {
+          "attributeID": 73,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 182,
+          "value": 3348.0
+        },
+        {
+          "attributeID": 183,
+          "value": 3350.0
+        },
+        {
+          "attributeID": 277,
+          "value": 1.0
+        },
+        {
+          "attributeID": 278,
+          "value": 1.0
+        },
+        {
+          "attributeID": 422,
+          "value": 1.0
+        },
+        {
+          "attributeID": 604,
+          "value": 1769.0
+        },
+        {
+          "attributeID": 633,
+          "value": 0.0
+        },
+        {
+          "attributeID": 763,
+          "value": 1.0
+        },
+        {
+          "attributeID": 978,
+          "value": 1.0
+        },
+        {
+          "attributeID": 1298,
+          "value": 1534.0
+        },
+        {
+          "attributeID": 1299,
+          "value": 963.0
+        },
+        {
+          "attributeID": 1300,
+          "value": 419.0
+        },
+        {
+          "attributeID": 1301,
+          "value": 540.0
+        },
+        {
+          "attributeID": 1302,
+          "value": 89808.0
+        },
+        {
+          "attributeID": 1795,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 1872,
+          "value": 941.0
+        },
+        {
+          "attributeID": 1879,
+          "value": 883.0
+        },
+        {
+          "attributeID": 1880,
+          "value": 547.0
+        },
+        {
+          "attributeID": 1881,
+          "value": 1538.0
+        },
+        {
+          "attributeID": 1882,
+          "value": 0.0
+        },
+        {
+          "attributeID": 1920,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2065,
+          "value": 659.0
+        },
+        {
+          "attributeID": 2343,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2354,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2396,
+          "value": 30.0
+        },
+        {
+          "attributeID": 2469,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2471,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2473,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2476,
+          "value": 4902.0
+        },
+        {
+          "attributeID": 2477,
+          "value": 5120.0
+        },
+        {
+          "attributeID": 2535,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 2537,
+          "value": 1.0
+        }
+      ],
+      "dogmaEffects": [
+        {
+          "effectID": 12,
+          "isDefault": false
+        },
+        {
+          "effectID": 16,
+          "isDefault": false
+        },
+        {
+          "effectID": 5264,
+          "isDefault": false
+        },
+        {
+          "effectID": 6733,
+          "isDefault": true
+        }
+      ]
+    },
+    "43555": {
+      "_key": 43555,
+      "dogmaAttributes": [
+        {
+          "attributeID": 6,
+          "value": 25.0
+        },
+        {
+          "attributeID": 9,
+          "value": 40.0
+        },
+        {
+          "attributeID": 30,
+          "value": 110.0
+        },
+        {
+          "attributeID": 50,
+          "value": 55.0
+        },
+        {
+          "attributeID": 54,
+          "value": 15000.0
+        },
+        {
+          "attributeID": 56,
+          "value": 1.0
+        },
+        {
+          "attributeID": 73,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 182,
+          "value": 3348.0
+        },
+        {
+          "attributeID": 183,
+          "value": 3350.0
+        },
+        {
+          "attributeID": 184,
+          "value": 3351.0
+        },
+        {
+          "attributeID": 277,
+          "value": 5.0
+        },
+        {
+          "attributeID": 278,
+          "value": 5.0
+        },
+        {
+          "attributeID": 279,
+          "value": 1.0
+        },
+        {
+          "attributeID": 422,
+          "value": 2.0
+        },
+        {
+          "attributeID": 604,
+          "value": 1769.0
+        },
+        {
+          "attributeID": 633,
+          "value": 5.0
+        },
+        {
+          "attributeID": 763,
+          "value": 1.0
+        },
+        {
+          "attributeID": 978,
+          "value": 1.0
+        },
+        {
+          "attributeID": 1298,
+          "value": 1534.0
+        },
+        {
+          "attributeID": 1299,
+          "value": 963.0
+        },
+        {
+          "attributeID": 1300,
+          "value": 419.0
+        },
+        {
+          "attributeID": 1301,
+          "value": 540.0
+        },
+        {
+          "attributeID": 1303,
+          "value": 89808.0
+        },
+        {
+          "attributeID": 1795,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 1872,
+          "value": 941.0
+        },
+        {
+          "attributeID": 1879,
+          "value": 883.0
+        },
+        {
+          "attributeID": 1880,
+          "value": 547.0
+        },
+        {
+          "attributeID": 1881,
+          "value": 1538.0
+        },
+        {
+          "attributeID": 1882,
+          "value": 0.0
+        },
+        {
+          "attributeID": 1920,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2065,
+          "value": 659.0
+        },
+        {
+          "attributeID": 2343,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2354,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2396,
+          "value": 30.0
+        },
+        {
+          "attributeID": 2469,
+          "value": 1.25
+        },
+        {
+          "attributeID": 2471,
+          "value": 1.25
+        },
+        {
+          "attributeID": 2473,
+          "value": 1.25
+        },
+        {
+          "attributeID": 2476,
+          "value": 4902.0
+        },
+        {
+          "attributeID": 2477,
+          "value": 5120.0
+        },
+        {
+          "attributeID": 2535,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 2537,
+          "value": 1.25
+        },
+        {
+          "attributeID": 5949,
+          "value": 25.0
+        }
+      ],
+      "dogmaEffects": [
+        {
+          "effectID": 12,
+          "isDefault": false
+        },
+        {
+          "effectID": 16,
+          "isDefault": false
+        },
+        {
+          "effectID": 5264,
+          "isDefault": false
+        },
+        {
+          "effectID": 6733,
+          "isDefault": true
+        }
+      ]
+    },
+    "88261": {
+      "_key": 88261,
+      "dogmaAttributes": [
+        {
+          "attributeID": 6,
+          "value": 25.0
+        },
+        {
+          "attributeID": 9,
+          "value": 40.0
+        },
+        {
+          "attributeID": 30,
+          "value": 100.0
+        },
+        {
+          "attributeID": 50,
+          "value": 50.0
+        },
+        {
+          "attributeID": 54,
+          "value": 18000.0
+        },
+        {
+          "attributeID": 56,
+          "value": 1.0
+        },
+        {
+          "attributeID": 73,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 182,
+          "value": 3348.0
+        },
+        {
+          "attributeID": 183,
+          "value": 3350.0
+        },
+        {
+          "attributeID": 184,
+          "value": 3351.0
+        },
+        {
+          "attributeID": 277,
+          "value": 5.0
+        },
+        {
+          "attributeID": 278,
+          "value": 5.0
+        },
+        {
+          "attributeID": 279,
+          "value": 1.0
+        },
+        {
+          "attributeID": 422,
+          "value": 1.0
+        },
+        {
+          "attributeID": 604,
+          "value": 1769.0
+        },
+        {
+          "attributeID": 633,
+          "value": 8.0
+        },
+        {
+          "attributeID": 763,
+          "value": 1.0
+        },
+        {
+          "attributeID": 978,
+          "value": 1.0
+        },
+        {
+          "attributeID": 1298,
+          "value": 1534.0
+        },
+        {
+          "attributeID": 1299,
+          "value": 963.0
+        },
+        {
+          "attributeID": 1300,
+          "value": 419.0
+        },
+        {
+          "attributeID": 1301,
+          "value": 540.0
+        },
+        {
+          "attributeID": 1302,
+          "value": 89808.0
+        },
+        {
+          "attributeID": 1795,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 1872,
+          "value": 941.0
+        },
+        {
+          "attributeID": 1879,
+          "value": 883.0
+        },
+        {
+          "attributeID": 1880,
+          "value": 547.0
+        },
+        {
+          "attributeID": 1881,
+          "value": 1538.0
+        },
+        {
+          "attributeID": 1882,
+          "value": 0.0
+        },
+        {
+          "attributeID": 1920,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2065,
+          "value": 659.0
+        },
+        {
+          "attributeID": 2343,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2354,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2396,
+          "value": 30.0
+        },
+        {
+          "attributeID": 2469,
+          "value": 1.25
+        },
+        {
+          "attributeID": 2471,
+          "value": 1.25
+        },
+        {
+          "attributeID": 2473,
+          "value": 1.25
+        },
+        {
+          "attributeID": 2476,
+          "value": 4902.0
+        },
+        {
+          "attributeID": 2477,
+          "value": 5120.0
+        },
+        {
+          "attributeID": 2535,
+          "value": 80000.0
+        },
+        {
+          "attributeID": 2537,
+          "value": 1.25
+        },
+        {
+          "attributeID": 5949,
+          "value": 25.0
+        }
+      ],
+      "dogmaEffects": [
+        {
+          "effectID": 12,
+          "isDefault": false
+        },
+        {
+          "effectID": 16,
+          "isDefault": false
+        },
+        {
+          "effectID": 5264,
+          "isDefault": false
+        },
+        {
+          "effectID": 6733,
+          "isDefault": true
+        }
+      ]
+    }
+  },
+  "charges": {
+    "42694": {
+      "_key": 42694,
+      "dogmaAttributes": [
+        {
+          "attributeID": 137,
+          "value": 316.0
+        },
+        {
+          "attributeID": 182,
+          "value": 3350.0
+        },
+        {
+          "attributeID": 183,
+          "value": 3348.0
+        },
+        {
+          "attributeID": 277,
+          "value": 1.0
+        },
+        {
+          "attributeID": 278,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2468,
+          "value": 11.0
+        },
+        {
+          "attributeID": 2470,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2472,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2536,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2596,
+          "value": -8.0
+        },
+        {
+          "attributeID": 2597,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2598,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2599,
+          "value": 0.0
+        }
+      ],
+      "dogmaEffects": [
+        {
+          "effectID": 6737,
+          "isDefault": true
+        }
+      ]
+    },
+    "42695": {
+      "_key": 42695,
+      "dogmaAttributes": [
+        {
+          "attributeID": 137,
+          "value": 316.0
+        },
+        {
+          "attributeID": 182,
+          "value": 3350.0
+        },
+        {
+          "attributeID": 183,
+          "value": 3348.0
+        },
+        {
+          "attributeID": 277,
+          "value": 1.0
+        },
+        {
+          "attributeID": 278,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2468,
+          "value": 10.0
+        },
+        {
+          "attributeID": 2470,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2472,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2536,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2596,
+          "value": -8.0
+        },
+        {
+          "attributeID": 2597,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2598,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2599,
+          "value": 0.0
+        }
+      ],
+      "dogmaEffects": [
+        {
+          "effectID": 6737,
+          "isDefault": true
+        }
+      ]
+    },
+    "42696": {
+      "_key": 42696,
+      "dogmaAttributes": [
+        {
+          "attributeID": 137,
+          "value": 1770.0
+        },
+        {
+          "attributeID": 182,
+          "value": 3350.0
+        },
+        {
+          "attributeID": 183,
+          "value": 3348.0
+        },
+        {
+          "attributeID": 277,
+          "value": 1.0
+        },
+        {
+          "attributeID": 278,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2468,
+          "value": 12.0
+        },
+        {
+          "attributeID": 2470,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2472,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2536,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2596,
+          "value": 8.0
+        },
+        {
+          "attributeID": 2597,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2598,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2599,
+          "value": 0.0
+        }
+      ],
+      "dogmaEffects": [
+        {
+          "effectID": 6737,
+          "isDefault": true
+        }
+      ]
+    }
+  },
+  "dbuffRevision": 3542233,
+  "dbuffSha256": "9fc6a93769a824962ddf1a21ab1575d04d4bd7193ec3b703b2bb20e414ce92cf",
+  "definitions": {
+    "10": {
+      "displayNameID": 518688,
+      "locationGroupModifiers": [],
+      "developerDescription": "Shield Burst: Shield Harmonizing: Shield Resistance",
+      "operationName": "PostPercent",
+      "locationModifiers": [],
+      "locationRequiredSkillModifiers": [],
+      "itemModifiers": [
+        {
+          "dogmaAttributeID": 271
+        },
+        {
+          "dogmaAttributeID": 272
+        },
+        {
+          "dogmaAttributeID": 273
+        },
+        {
+          "dogmaAttributeID": 274
+        }
+      ],
+      "aggregateMode": "Minimum",
+      "showOutputValueInUI": "ShowInverted"
+    },
+    "11": {
+      "displayNameID": 518698,
+      "locationGroupModifiers": [],
+      "developerDescription": "Shield Burst: Active Shielding: Repair Duration/Capacitor",
+      "operationName": "PostPercent",
+      "locationModifiers": [],
+      "locationRequiredSkillModifiers": [
+        {
+          "dogmaAttributeID": 6,
+          "skillID": 3416
+        },
+        {
+          "dogmaAttributeID": 6,
+          "skillID": 3422
+        },
+        {
+          "dogmaAttributeID": 6,
+          "skillID": 24571
+        },
+        {
+          "dogmaAttributeID": 73,
+          "skillID": 3416
+        },
+        {
+          "dogmaAttributeID": 73,
+          "skillID": 3422
+        },
+        {
+          "dogmaAttributeID": 73,
+          "skillID": 24571
+        }
+      ],
+      "itemModifiers": [],
+      "aggregateMode": "Minimum",
+      "showOutputValueInUI": "ShowNormal"
+    },
+    "12": {
+      "displayNameID": 518699,
+      "locationGroupModifiers": [],
+      "developerDescription": "Shield Burst: Shield Extension: Shield HP",
+      "operationName": "PostPercent",
+      "locationModifiers": [],
+      "locationRequiredSkillModifiers": [],
+      "itemModifiers": [
+        {
+          "dogmaAttributeID": 263
+        }
+      ],
+      "aggregateMode": "Maximum",
+      "showOutputValueInUI": "ShowNormal"
+    }
+  },
+  "independentEffects": {
+    "6737": {
+      "_key": 6737,
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "guid": "",
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2468,
+          "modifyingAttributeID": 2468,
+          "operation": 7
+        },
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2469,
+          "modifyingAttributeID": 2596,
+          "operation": 4
+        },
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2470,
+          "modifyingAttributeID": 2470,
+          "operation": 7
+        },
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2471,
+          "modifyingAttributeID": 2597,
+          "operation": 4
+        },
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2472,
+          "modifyingAttributeID": 2472,
+          "operation": 7
+        },
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2473,
+          "modifyingAttributeID": 2598,
+          "operation": 4
+        },
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2536,
+          "modifyingAttributeID": 2536,
+          "operation": 7
+        },
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2537,
+          "modifyingAttributeID": 2599,
+          "operation": 4
+        }
+      ],
+      "name": "chargeBonusWarfareCharge",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "6777": {
+      "_key": 6777,
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "guid": "",
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2469,
+          "modifyingAttributeID": 2572,
+          "operation": 6,
+          "skillTypeID": 3350
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2471,
+          "modifyingAttributeID": 2572,
+          "operation": 6,
+          "skillTypeID": 3350
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2473,
+          "modifyingAttributeID": 2572,
+          "operation": 6,
+          "skillTypeID": 3350
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2537,
+          "modifyingAttributeID": 2572,
+          "operation": 6,
+          "skillTypeID": 3350
+        }
+      ],
+      "name": "shieldCommandStrengthBonus",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "5573": {
+      "_key": 5573,
+      "description": {
+        "de": "Automatisch generierter Effekt",
+        "en": "Automatically generated effect",
+        "es": "Efecto generado autom\u00e1ticamente.",
+        "fr": "Effet g\u00e9n\u00e9r\u00e9 automatiquement",
+        "ja": "\u81ea\u52d5\u751f\u6210\u52b9\u679c",
+        "ko": "\uc790\ub3d9 \uc0dd\uc131 \ud6a8\uacfc",
+        "ru": "\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u044d\u0444\u0444\u0435\u043a\u0442",
+        "zh": "\u81ea\u52a8\u751f\u6210\u6548\u679c"
+      },
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2535,
+          "modifyingAttributeID": 1924,
+          "operation": 6,
+          "skillTypeID": 3350
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2469,
+          "modifyingAttributeID": 1924,
+          "operation": 6,
+          "skillTypeID": 3350
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2471,
+          "modifyingAttributeID": 1924,
+          "operation": 6,
+          "skillTypeID": 3350
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2473,
+          "modifyingAttributeID": 1924,
+          "operation": 6,
+          "skillTypeID": 3350
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2537,
+          "modifyingAttributeID": 1924,
+          "operation": 6,
+          "skillTypeID": 3350
+        }
+      ],
+      "name": "eliteBonusCommandShipSiegeCS3",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    }
+  },
+  "attributes": {
+    "6": {
+      "_key": 6,
+      "attributeCategoryID": 5,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "description": "The amount of charge used from the capacitor for a module activation.",
+      "displayName": {
+        "de": "Aktivierungskosten",
+        "en": "Activation Cost",
+        "es": "Coste de activaci\u00f3n",
+        "fr": "Co\u00fbt \u00e9nerg\u00e9tique d'activation",
+        "ja": "\u8d77\u52d5\u30b3\u30b9\u30c8",
+        "ko": "\ud65c\uc131\ud654 \ube44\uc6a9",
+        "ru": "\u041f\u043e\u0442\u0440\u0435\u0431\u043b\u0435\u043d\u0438\u0435 \u044d\u043d\u0435\u0440\u0433\u0438\u0438 (\u0437\u0430 \u0446\u0438\u043a\u043b)",
+        "zh": "\u542f\u7528\u8017\u7535\u91cf"
+      },
+      "displayWhenZero": false,
+      "highIsGood": false,
+      "iconID": 1400,
+      "name": "capacitorNeed",
+      "published": true,
+      "stackable": true,
+      "unitID": 114
+    },
+    "73": {
+      "_key": 73,
+      "attributeCategoryID": 7,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "description": "Length of activation time.",
+      "displayName": {
+        "de": "Aktivierungszeit / -dauer",
+        "en": "Activation time / duration",
+        "es": "Tiempo de activaci\u00f3n/duraci\u00f3n",
+        "fr": "D\u00e9lai / Dur\u00e9e d'activation",
+        "ja": "\u8d77\u52d5\uff08\u5f85\u6a5f\uff09\u6642\u9593",
+        "ko": "\ud65c\uc131\ud654 \uc2dc\uac04 / \uc9c0\uc18d\uc2dc\uac04",
+        "ru": "\u0412\u0440\u0435\u043c\u044f \u0446\u0438\u043a\u043b\u0430",
+        "zh": "\u4f5c\u7528\u65f6\u95f4/\u5355\u6b21\u8fd0\u8f6c\u65f6\u95f4"
+      },
+      "displayWhenZero": false,
+      "highIsGood": false,
+      "iconID": 1392,
+      "name": "duration",
+      "published": true,
+      "stackable": true,
+      "unitID": 101
+    },
+    "263": {
+      "_key": 263,
+      "attributeCategoryID": 2,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "description": "Amount of maximum shield HP on the item.",
+      "displayName": {
+        "de": "Schildkapazit\u00e4t",
+        "en": "Shield Capacity",
+        "es": "Capacidad del escudo",
+        "fr": "Capacit\u00e9 du bouclier",
+        "ja": "\u30b7\u30fc\u30eb\u30c9\u5bb9\u91cf",
+        "ko": "\uc2e4\ub4dc\ub7c9",
+        "ru": "\u0417\u0430\u043f\u0430\u0441 \u043f\u0440\u043e\u0447\u043d\u043e\u0441\u0442\u0438 \u0449\u0438\u0442\u043e\u0432",
+        "zh": "\u62a4\u76fe\u5bb9\u91cf"
+      },
+      "displayWhenZero": false,
+      "highIsGood": true,
+      "iconID": 1384,
+      "name": "shieldCapacity",
+      "published": true,
+      "stackable": true,
+      "tooltipDescription": {
+        "de": "Die HP der Schilde laden sich mit der Zeit wieder auf und k\u00f6nnen durch den Einsatz von Modulen schneller regeneriert werden",
+        "en": "Shield hitpoints recharge over time and can be recovered more quickly with the use of modules",
+        "es": "Los puntos de vida del escudo se recargan con el tiempo y se pueden recuperar m\u00e1s r\u00e1pido utilizando m\u00f3dulos.",
+        "fr": "Les PV du bouclier se rechargent avec le temps, un processus qui peut \u00eatre encore am\u00e9lior\u00e9 gr\u00e2ce \u00e0 l'utilisation de modules.",
+        "ja": "\u6642\u9593\u7d4c\u904e\u3067\u518d\u5145\u96fb\u3057\u3001\u30e2\u30b8\u30e5\u30fc\u30eb\u3092\u4f7f\u7528\u3059\u308c\u3070\u3055\u3089\u306b\u7d20\u65e9\u304f\u56de\u5fa9\u3057\u307e\u3059",
+        "ko": "\uc2e4\ub4dc \ub0b4\uad6c\ub3c4\ub294 \uc2dc\uac04\uc774 \uc9c0\ub098\uba74 \ucda9\uc804\ub418\uba70 \ubaa8\ub4c8\uc744 \uc0ac\uc6a9\ud558\uba74 \ub354 \ube68\ub9ac \ud68c\ubcf5\ub429\ub2c8\ub2e4.",
+        "ru": "\u0417\u0430\u043f\u0430\u0441 \u043f\u0440\u043e\u0447\u043d\u043e\u0441\u0442\u0438 \u0441\u0438\u043b\u043e\u0432\u043e\u0433\u043e \u043f\u043e\u043b\u044f \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u0430\u0432\u043b\u0438\u0432\u0430\u0435\u0442\u0441\u044f \u0441\u043e \u0432\u0440\u0435\u043c\u0435\u043d\u0435\u043c; \u0441 \u043f\u043e\u043c\u043e\u0449\u044c\u044e \u043c\u043e\u0434\u0443\u043b\u0435\u0439 \u0435\u0433\u043e \u043c\u043e\u0436\u043d\u043e \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c \u0431\u044b\u0441\u0442\u0440\u0435\u0435",
+        "zh": "\u62a4\u76fe\u4f1a\u968f\u65f6\u95f4\u81ea\u52a8\u6062\u590d\uff0c\u4f7f\u7528\u88c5\u5907\u8fd8\u53ef\u4ee5\u4f7f\u6062\u590d\u901f\u5ea6\u52a0\u5feb"
+      },
+      "tooltipTitle": {
+        "de": "Schildkapazit\u00e4t",
+        "en": "Shield Capacity",
+        "es": "Capacidad escudo",
+        "fr": "Capacit\u00e9 du bouclier",
+        "ja": "\u30b7\u30fc\u30eb\u30c9\u5bb9\u91cf",
+        "ko": "\uc2e4\ub4dc\ub7c9",
+        "ru": "\u0417\u0430\u043f\u0430\u0441 \u043f\u0440\u043e\u0447\u043d\u043e\u0441\u0442\u0438 \u0441\u0438\u043b\u043e\u0432\u043e\u0433\u043e \u043f\u043e\u043b\u044f",
+        "zh": "\u62a4\u76fe\u5bb9\u91cf"
+      },
+      "unitID": 113
+    },
+    "271": {
+      "_key": 271,
+      "attributeCategoryID": 2,
+      "dataType": 5,
+      "defaultValue": 1.0,
+      "description": "Multiplies EM damage taken by shield",
+      "displayName": {
+        "de": "Widerstandsf\u00e4higkeit der Schilde gegen EM-Schaden",
+        "en": "Shield EM Damage Resistance",
+        "es": "Resistencia al da\u00f1o electromagn\u00e9tico del escudo",
+        "fr": "R\u00e9sistance du bouclier aux d\u00e9g\u00e2ts EM",
+        "ja": "\u30b7\u30fc\u30eb\u30c9EM\u30c0\u30e1\u30fc\u30b8\u30ec\u30b8\u30b9\u30bf\u30f3\u30b9",
+        "ko": "\uc2e4\ub4dc EM \uc800\ud56d\ub825",
+        "ru": "\u0421\u043e\u043f\u0440\u043e\u0442\u0438\u0432\u043b\u044f\u0435\u043c\u043e\u0441\u0442\u044c \u0449\u0438\u0442\u043e\u0432 \u042d\u041c-\u0443\u0440\u043e\u043d\u0443",
+        "zh": "\u62a4\u76fe\u7535\u78c1\u4f24\u5bb3\u6297\u6027"
+      },
+      "displayWhenZero": false,
+      "highIsGood": false,
+      "iconID": 1396,
+      "maxAttributeID": 1528,
+      "name": "shieldEmDamageResonance",
+      "published": true,
+      "stackable": false,
+      "unitID": 108
+    },
+    "272": {
+      "_key": 272,
+      "attributeCategoryID": 2,
+      "dataType": 5,
+      "defaultValue": 1.0,
+      "description": "Multiplies EXPLOSIVE damage taken by Armor. ",
+      "displayName": {
+        "de": "Explosivschadensresistenz der Schilde",
+        "en": "Shield Explosive Damage Resistance",
+        "es": "Resistencia explosiva escudo",
+        "fr": "R\u00e9sistance du bouclier aux d\u00e9g\u00e2ts explosifs",
+        "ja": "\u30b7\u30fc\u30eb\u30c9\u30a8\u30af\u30b9\u30d7\u30ed\u30fc\u30b7\u30d6\u30c0\u30e1\u30fc\u30b8\u30ec\u30b8\u30b9\u30bf\u30f3\u30b9",
+        "ko": "\uc2e4\ub4dc \ud3ed\ubc1c \uc800\ud56d\ub825",
+        "ru": "\u0421\u043e\u043f\u0440\u043e\u0442\u0438\u0432\u043b\u044f\u0435\u043c\u043e\u0441\u0442\u044c \u0449\u0438\u0442\u043e\u0432 \u0444\u0443\u0433\u0430\u0441\u043d\u043e\u043c\u0443 \u0443\u0440\u043e\u043d\u0443",
+        "zh": "\u62a4\u76fe\u7206\u70b8\u4f24\u5bb3\u6297\u6027"
+      },
+      "displayWhenZero": false,
+      "highIsGood": false,
+      "iconID": 1395,
+      "maxAttributeID": 1528,
+      "name": "shieldExplosiveDamageResonance",
+      "published": true,
+      "stackable": false,
+      "unitID": 108
+    },
+    "273": {
+      "_key": 273,
+      "attributeCategoryID": 2,
+      "dataType": 5,
+      "defaultValue": 1.0,
+      "description": "Multiplies KINETIC damage taken by Armor. ",
+      "displayName": {
+        "de": "Kinetikschadensresistenz der Schilde",
+        "en": "Shield Kinetic Damage Resistance",
+        "es": "Resistencia al da\u00f1o cin\u00e9tico del escudo",
+        "fr": "R\u00e9sistance du bouclier aux d\u00e9g\u00e2ts cin\u00e9tiques",
+        "ja": "\u30b7\u30fc\u30eb\u30c9\u30ad\u30cd\u30c6\u30a3\u30c3\u30af\u30c0\u30e1\u30fc\u30b8\u30ec\u30b8\u30b9\u30bf\u30f3\u30b9",
+        "ko": "\uc2e4\ub4dc \ud0a4\ub124\ud2f1 \uc800\ud56d\ub825",
+        "ru": "\u0421\u043e\u043f\u0440\u043e\u0442\u0438\u0432\u043b\u044f\u0435\u043c\u043e\u0441\u0442\u044c \u0449\u0438\u0442\u043e\u0432 \u043a\u0438\u043d\u0435\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u043c\u0443 \u0443\u0440\u043e\u043d\u0443",
+        "zh": "\u62a4\u76fe\u52a8\u80fd\u4f24\u5bb3\u6297\u6027"
+      },
+      "displayWhenZero": false,
+      "highIsGood": false,
+      "iconID": 1393,
+      "maxAttributeID": 1528,
+      "name": "shieldKineticDamageResonance",
+      "published": true,
+      "stackable": false,
+      "unitID": 108
+    },
+    "274": {
+      "_key": 274,
+      "attributeCategoryID": 2,
+      "dataType": 5,
+      "defaultValue": 1.0,
+      "description": "Multiplies THERMAL damage taken by Shield. ",
+      "displayName": {
+        "de": "Thermalschadensresistenz der Schilde",
+        "en": "Shield Thermal Damage Resistance",
+        "es": "Resistencia al da\u00f1o t\u00e9rmico del escudo",
+        "fr": "R\u00e9sistance du bouclier aux d\u00e9g\u00e2ts thermiques",
+        "ja": "\u30b7\u30fc\u30eb\u30c9\u30b5\u30fc\u30de\u30eb\u30c0\u30e1\u30fc\u30b8\u30ec\u30b8\u30b9\u30bf\u30f3\u30b9",
+        "ko": "\uc2e4\ub4dc \uc5f4 \uc800\ud56d\ub825",
+        "ru": "\u0421\u043e\u043f\u0440\u043e\u0442\u0438\u0432\u043b\u044f\u0435\u043c\u043e\u0441\u0442\u044c \u0449\u0438\u0442\u043e\u0432 \u0442\u0435\u0440\u043c\u0438\u0447\u0435\u0441\u043a\u043e\u043c\u0443 \u0443\u0440\u043e\u043d\u0443",
+        "zh": "\u62a4\u76fe\u70ed\u80fd\u4f24\u5bb3\u6297\u6027"
+      },
+      "displayWhenZero": false,
+      "highIsGood": false,
+      "iconID": 1394,
+      "maxAttributeID": 1528,
+      "name": "shieldThermalDamageResonance",
+      "published": true,
+      "stackable": false,
+      "unitID": 108
+    }
+  },
+  "decision": "#672 /6221679073; sole applicable legacy self reception;12.1(3), medium confidence"
+}

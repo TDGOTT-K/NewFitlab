@@ -58,7 +58,7 @@
 | C12 `activate(s, t?)` | 激活模块/武器组；模块运行槽/组运行槽 | `ERR_NOT_FOUND`、`ERR_GROUPED`、`ERR_INVALID_TARGET`、`ERR_TARGET_NOT_LOCKED`、`ERR_MODULE_OFFLINE`、`ERR_MODULE_BURNED_OUT`、`ERR_NOT_ENOUGH_CAPACITOR`、`ERR_NOT_ENOUGH_RESOURCES`、适用时 `ERR_NOT_IN_RANGE` | #638 已接通单模块槽寻址，以 desiredActive 去重；需要目标时显式传入。活动目标、组和完整错误码仍随 #535。 |
 | C13 `deactivate(s)` | 周期末停止；模块/组运行槽 | `ERR_NOT_FOUND`、`ERR_GROUPED` | #632/#638 已接通已准入模块的周期末停用；缺少模块/机制及未准入组保持 `ERR_UNSUPPORTED`。 |
 | C14 `setAutoRepeat(s, bool)` | 自动重复开关；新增模块/组重复槽 | `ERR_NOT_FOUND`、`ERR_GROUPED` | #632/#638 已接通独立配置槽，激活不改此开关；未准入组保持 `ERR_UNSUPPORTED`。 |
-| C15 `setOverload(s, bool)` | 过载开关；模块/组过载槽 | `ERR_NOT_FOUND`、`ERR_GROUPED`、`ERR_MODULE_OFFLINE`、`ERR_MODULE_BURNED_OUT` | #634 接通常规炮台独立过载槽、已付费周期边界与烧毁；其他源适配及离线准入见 #719，未支持保持 `ERR_UNSUPPORTED`。 |
+| C15 `setOverload(s, bool)` | 过载开关；模块/组过载槽 | `ERR_NOT_FOUND`、`ERR_GROUPED`、`ERR_MODULE_OFFLINE`、`ERR_MODULE_BURNED_OUT` | #634/#719 支持普通炮台、导弹、盾甲维修、neut/nos/远程电容和已准入 EWAR；未支持注电源 #725、普通甲/结构容量烧毁同架 #726 保持 `ERR_UNSUPPORTED`。 |
 | C16 `reload(s, chargeType)` | 装填/换弹；模块/组弹药槽 | `ERR_NOT_FOUND`、`ERR_GROUPED`、`ERR_NOT_ENOUGH_RESOURCES`、`ERR_FULL`、不兼容时 `ERR_INVALID_ARGS`、忙时 `ERR_BUSY` | 同准入弹药的武器装填机制存在；脚本换弹和其他物品种类未接通，#607；装填应暂停运行槽而非额外 deactivate。 |
 | C17 `g.launch()` | 无人机组放出；无人机组槽 | `ERR_FULL`、`ERR_NOT_ENOUGH_RESOURCES` | #690 已接通运行期放出，不隐式攻击。 |
 | C18 `g.engage(t?)` | 无人机组攻击；无人机组槽 | `ERR_INVALID_TARGET`、`ERR_TARGET_NOT_LOCKED`、`ERR_NOT_IN_RANGE` | #690 已接通显式目标；省略目标仍未接通，不自动放出。 |
@@ -88,7 +88,7 @@ Owner 已批准的可见性规则是：实体须在“我的某一艘船”的�
 | O11 | `locks/locking/maxLockedTargets/maxConcurrentLocks/activeTarget` 分开；锁定含 startedAt/completeAt；己方可读。 | #638 提供可见 locks、带 startUs/completeUs 的 locking、真实 maxLockedTargets 和占用数；活动目标仍待 #535。 |
 | O12 | `modules[slot].state/active/target/desiredActive/deactivating/autoRepeat`；目标受可见性限制。 | #632/#638 已接通模块运行/重复观察；目标仍经 #608 过滤。 |
 | O13 | `cycle/charge/reload/blocked` 含周期、弹种/数量、装填时间和最近 `ERR_*`；模拟秒字段显式命名，`Game.time` 仍为 tick。 | Host 原始字段部分有；统一投影 #535/#608。 |
-| O14 | `modules[slot].overload/heat/damage` 与 `ship.heat` 分开；热量未实现为 `null`/不可用而非 0。 | #634 提供己方 requested/applied、损坏比例及高/中/低槽热量；模块温度保持 `null`，敌方不观测。源适配余项 #719。 |
+| O14 | `modules[slot].overload/heat/damage` 与 `ship.heat` 分开；热量未实现为 `null`/不可用而非 0。 | #634/#719 提供己方 requested/applied、损坏比例及高/中/低槽热量；不支持的源过载保持 `null`，模块温度保持 `null`，敌方不观测。余项 #725/#726。 |
 | O15 | `droneGroups/group.members/status/order/target`；己方详细，敌方仅获准可见字段。 | #690/#733 接通己方组详情与独立 returnAndOrbit；敌方组为 null/notObserved，隐藏目标仍清除。 |
 | O16 | `weaponGroups/members/state/memory`；成员可诊断但不能绕过组动作。 | 组语义未接通，#607。 |
 | O17 | 不可用字段稳定为 `null`，附 `availability`（如 `unsupported`/`notObserved`）；0 只表示真实 0，不泄露隐藏对象存在。 | 类型/投影待 #535/#608。 |

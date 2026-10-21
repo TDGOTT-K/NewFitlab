@@ -94,7 +94,12 @@ public sealed class CombatReplaySessionTests
             Assert.NotNull(Assert.Single(e.Modules).CycleStartUs));
         Assert.DoesNotContain("maxSpeed", stopped.Entities.Single(e => e.Id == "c").Cur.Keys);
         Assert.Equal(2, stopping.Events.Count(e => e.Kind == "commandApplied"));
-        Assert.All(stopped.Entities, e => Assert.Null(e.Heat.High));
+        Assert.All(stopped.Entities.Where(e => e.Id is "a" or "b"), e =>
+        {
+            Assert.Equal(0, e.Heat.High);
+            Assert.True(Assert.Single(e.Modules).CanOverload);
+        });
+        Assert.Null(stopped.Entities.Single(e => e.Id == "c").Heat.High);
         Assert.NotEmpty(session.Manifest.MissingFields);
     }
 

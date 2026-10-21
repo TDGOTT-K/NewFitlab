@@ -15,19 +15,32 @@ internal static class DroneCommandCapture
         var commands = setup.GetProperty("droneCommands").Deserialize<DroneCaptureCommand[]>(Options)!;
         var times = setup.GetProperty("observeAtUs").Deserialize<long[]>()!;
         var orbit = setup.GetProperty("schemaVersion").GetInt32() == 21
-            && setup.GetProperty("captureFamily").GetString() == "drone-return-orbit-v1";
+            && setup.TryGetProperty("captureFamily", out var family) && family.GetString() == "drone-return-orbit-v1";
+        var carrierLoss = setup.GetProperty("schemaVersion").GetInt32() == 21
+            && !orbit && setup.TryGetProperty("commands", out _);
         Validate(world, groups, commands, times, orbit);
         var wire = JsonSerializer.SerializeToNode(input, Options)!;
         PrepareInput(world, wire, setup, groups);
         var controllers = groups.Select(g => world.Ships.Single(s => s.Id == g.Ship).Team).Distinct()
             .ToDictionary(team => team, team => (IController)new RuntimeDroneController(team, world, groups, commands));
+        if (setup.TryGetProperty("commands", out var turretCommands))
+        {
+            wire["commands"] = JsonNode.Parse(turretCommands.GetRawText());
+            foreach (var ship in world.Ships.Where(s => s.Drone is null && s.Abilities.Count != 0))
+                controllers.Add(ship.Team, new TurretController(ship.Id, turretCommands));
+        }
         var simulation = new Simulation(world, controllers);
         var stats = new SortedDictionary<string, double>(StringComparer.Ordinal);
         var observations = new List<object>();
         foreach (var time in times)
         {
             simulation.RunUntil(time);
-            Observe(world, simulation, time, groups, stats);
+            Observe(world, simulation, time, groups, stats, carrierLoss);
+            if (carrierLoss)
+            {
+                observations.Add(new { timeUs = time, ships = JsonSerializer.SerializeToNode(world.Ships, Options) });
+                continue;
+            }
             if (orbit) ObserveOrbit(world, time, stats);
             observations.Add(orbit ? new
             {
@@ -134,7 +147,7 @@ internal static class DroneCommandCapture
     }
 
     private static void Observe(WorldState world, Simulation simulation, long time, DroneCaptureGroup[] groups,
-        IDictionary<string, double> stats)
+        IDictionary<string, double> stats, bool carrierLoss)
     {
         var prefix = time + "/";
         foreach (var kind in new[] { "DroneStateChanged", "CommandAccepted", "CommandRejected", "ShipDestroyed",
@@ -162,7 +175,10 @@ internal static class DroneCommandCapture
         {
             var path = prefix + "groups/" + group.Ship + "/" + group.Path + "/";
             var drones = group.Members.Select(m => world.Ships.Single(s => s.Id == group.Ship + ".drone." + m));
-            foreach (var status in new[] { "in_bay", "deployed", "returning", "destroyed" })
+            var statuses = carrierLoss
+                ? new[] { "in_bay", "deployed", "returning", "destroyed", "abandoned" }
+                : new[] { "in_bay", "deployed", "returning", "destroyed" };
+            foreach (var status in statuses)
                 stats[path + status] = drones.Count(s => s.Drone!.Status == status);
             stats[path + "engaging"] = drones.Count(s => s.DroneTask is
                 { Status: "active", Command.Kind: "EngageDrone" });

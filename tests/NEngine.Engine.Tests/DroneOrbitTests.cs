@@ -113,7 +113,7 @@ public sealed class DroneOrbitTests
             Assert.Equal(0, group.OccupiedActive); Assert.Equal(0, group.OccupiedBandwidth);
             var member = Assert.Single(group.Members);
             Assert.Equal("abandoned", member.Status); Assert.Null(member.TargetId);
-            Assert.Contains(last.Entities, e => e.Id == member.Id && e.State == "alive");
+            Assert.Contains(last.Entities, e => e.Id == member.Id && e.State == "abandoned");
             Assert.Single(frames.SelectMany(f => f.Events), e => e.Kind == "spawned");
             Assert.DoesNotContain(frames.SelectMany(f => f.Events), e => e.Kind == "despawned");
             using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();

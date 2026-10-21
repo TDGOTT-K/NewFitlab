@@ -42,11 +42,20 @@ public static class EffectCoverage
 
     public static EffectCoverageCategory Classify(StaticData data, in EffectDef effect, out string reason)
     {
+        // A bounded static receiver handler must not grant command-burst combat admission.
+        if (effect.EffectId == 6735)
+            return Verdict(EffectCoverageCategory.Runtime,
+                "partial information/Expedition self-reception only; emission and runtime receivers unsupported",
+                out reason);
         if (SpecialEffects.Handlers.ContainsKey(effect.EffectId))
             return Verdict(EffectCoverageCategory.Handler, effect.EffectId == 4928
                 ? "initial static armor resistances only; runtime adaptation is not implemented"
+                : effect.EffectId == 6734 ? SkirmishCommandBurst.CoverageReason
                 : effect.EffectId == 6753 ? TitanPhenomena.CoverageReason
                 : effect.EffectId == Panic.EffectId ? Panic.CoverageReason
+                : effect.EffectId == ShieldCommandBurst.EffectId ? ShieldCommandBurst.CoverageReason
+                : effect.EffectId == 6732 ? ArmorCommandBurst.CoverageReason
+                : effect.EffectId == MiningBurst.EffectId ? MiningBurst.CoverageReason
                 : effect.EffectId == EntosisLink.EffectId ? EntosisLink.CoverageReason
                 : effect.EffectId == InterdictionField.EffectId ? InterdictionField.CoverageReason
                 : effect.EffectId == 17
@@ -122,18 +131,6 @@ public static class EffectCoverage
             + "source amount97 remains independent; recipient/runtime behavior is unimplemented",
         6478 or 6479 or 6481 or 6482 or 6513 or 6714
             => "area electronic warfare is applied to combat targets at runtime",
-        // Pyfa Effect6732 emits already-calculated source values; legacy requires runtime receivers.
-        // Loaded-charge/skill/hull source bonuses are generic effects 6737/6776/5572, not this effect.
-        6732 => "armor command burst applies bonuses to recipients; receiver application is not implemented; "
-            + "module-local source values are calculated by charge, skill and hull modifiers",
-        6733 => "shield burst receiver application is unimplemented; "
-            + "source charge/skill/hull modifiers are generic (6737/6777/5573)",
-        6734 => "skirmish burst receiver application is unimplemented; "
-            + "source charge/skill/hull modifiers are generic (6737/6779/5574)",
-        6735 => "information burst receiver application is unimplemented; "
-            + "source charge/skill/hull modifiers are generic (6737/6778/5575)",
-        6736 => "mining burst receiver application is unimplemented; "
-            + "source charge/skill/hull modifiers are generic (6737/6780/3744)",
         7120 => "cyno jammer service changes system behavior at runtime",
         8093 or 8364 => "clone/compression service requires a runtime service job",
         _ => null,

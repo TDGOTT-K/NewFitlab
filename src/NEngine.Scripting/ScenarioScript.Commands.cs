@@ -45,6 +45,8 @@ internal sealed partial class ScenarioScript
             const module=ship.modules?.[address];
             if (!module || module.cycleUs===null) return ERR_UNSUPPORTED;
             if (action==='setOverload' && !module.canOverload) return ERR_UNSUPPORTED;
+            if ((action==='setOverload' || action==='activate') && module.state==='offline')
+              return ERR_MODULE_OFFLINE;
             const permission=controllable(ship);
             if (permission!==OK) return permission;
             const path=({H:'high',M:'med',L:'low',R:'rig'})[address[0]]+':'+(Number(address.slice(1))-1);

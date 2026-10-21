@@ -25,7 +25,7 @@ public sealed class HeatCombatCase
 
     private HeatCombatCase(JsonElement root)
     {
-        if (root.GetProperty("schemaVersion").GetInt32() != 20
+        if (root.GetProperty("schemaVersion").GetInt32() is not (20 or 21)
             || root.GetProperty("partition").GetInt32() != 0
             || root.GetProperty("ruleset").GetString() != "eve-sde-3503375-combat-slice-v1")
             throw new InvalidDataException("Unsupported heat evidence contract.");
@@ -126,6 +126,9 @@ public sealed class HeatCombatCase
                     for (var r = 0; r < 3; r++)
                         result[path + "heat/" + new[] { "high", "mid", "low" }[r]] = thermal.Rack(entity, r).At(time);
             }
+            if (input.TryGetProperty("sourceHeat", out _))
+                SourceHeatProjection.Observe(simulation, definition, data, input, time, result);
+            else
             for (var m = 0; m < definition.Modules.Length; m++)
             {
                 var entity = definition.Module(m);
@@ -141,7 +144,8 @@ public sealed class HeatCombatCase
                 result[path + "live/available"] = heat.BurnedAtUs < 0 ? 1 : 0;
                 result[path + "live/damage"] = module.Damage; result[path + "live/cycleUs"] = module.CycleUs;
                 // The native unavailable ability retains its admitted range, not an active fitted capability.
-                result[path + "live/range"] = heat.BurnedAtUs >= 0 ? module.Range : fitted.Optimal(entity);
+                result[path + "live/range"] = heat.BurnedAtUs >= 0
+                    ? definition.ModuleOf(entity).Range : fitted.Optimal(entity);
                 result[path + "live/capacitorCost"] = module.CapacitorCost;
                 var enrolled = input.GetProperty("ships").EnumerateArray()
                     .Single(s => s.GetProperty("id").GetString() == definition.Ships[module.Ship].Id)
@@ -175,21 +179,28 @@ public sealed class HeatCombatCase
         {
             var fit = Eft.Parse(data, s.GetProperty("heatEft").GetString()!, SkillProfile.AllFive).Fit!;
             var id = s.GetProperty("id").GetString()!;
-            return new ScenarioShip(id, id, id, new(FitEvalContract.Version, fit.HullTypeId,
+            return new ScenarioShip(id, s.GetProperty("team").GetString()!, id,
+                new(FitEvalContract.Version, fit.HullTypeId,
                 fit.Modules.Select(m => new FitModuleRequest(m.Rack, m.Index, m.TypeId, ModuleState.Online,
                     m.ChargeTypeId)).ToArray(), [], fit.Implants, fit.Boosters, fit.Skills));
         }).ToArray();
         var scenario = new ScenarioInput(input.GetProperty("seed").GetUInt64(),
             checked((int)(ObserveAtUs[^1] / 1_000_000)),
-            publicShips.Select(s => new ScenarioTeam(s.Id, s.Id, "#fff")).ToArray(), publicShips);
+            publicShips.Select(s => s.Team).Distinct().Select(t => new ScenarioTeam(t, t, "#fff")).ToArray(),
+            publicShips);
         var state = new ScenarioBuilder(scenario).State;
         state = state with { Ships = state.Ships.Select(s => s with
         {
             Position = ships.Single(i => i.GetProperty("id").GetString() == s.Id)
                 .GetProperty("position").Deserialize<Vec3>(CombatCase.JsonOptions),
             Locks = input.GetProperty("locks").GetProperty(s.Id).Deserialize<string[]>()!,
+            Fractions = Fractions(ships.Single(i => i.GetProperty("id").GetString() == s.Id)),
             Supplies = ships.Single(i => i.GetProperty("id").GetString() == s.Id)
-                .GetProperty("modules").EnumerateArray().ToDictionary(m =>
+                .GetProperty("modules").EnumerateArray().Where(m =>
+                    publicShips.Single(p => p.Id == s.Id).Fit.Modules.Any(mm => mm.ChargeTypeId is not null
+                        && Identity(data, ships.Single(i => i.GetProperty("id").GetString() == s.Id),
+                            mm.Rack.ToString().ToLowerInvariant() + ":" + mm.Index)
+                        == m.GetProperty("id").GetString())).ToDictionary(m =>
                     publicShips.Single(p => p.Id == s.Id).Fit.Modules.Select(mm => mm.Rack.ToString()
                         .ToLowerInvariant() + ":" + mm.Index)
                         .Single(path => Identity(data, ships.Single(i => i.GetProperty("id").GetString() == s.Id),
@@ -215,7 +226,7 @@ public sealed class HeatCombatCase
         return admitted.Value ?? throw new InvalidDataException(admitted.Location + ": " + admitted.Error);
     }
 
-    private static string Identity(StaticData data, JsonElement ship, string path)
+    internal static string Identity(StaticData data, JsonElement ship, string path)
     {
         var fit = Eft.Parse(data, ship.GetProperty("heatEft").GetString()!, SkillProfile.AllFive).Fit!;
         var module = fit.Modules.Single(m => FitInput.Path(m) == path);
@@ -232,11 +243,23 @@ public sealed class HeatCombatCase
             var index = Enumerable.Range(0, definition.Modules.Length).Single(m => definition.Modules[m].Id == id
                 && definition.Ships[definition.Modules[m].Ship].Id == ship);
             var action = c.GetProperty("kind").GetString();
+            var module = definition.Modules[index];
+            var weapon = module.Kind is ModuleKind.Turret or ModuleKind.Missile;
+            var targeted = module.Kind is not (ModuleKind.LocalRepair or ModuleKind.Injection);
             var token = action == "overload" ? c.GetProperty("overheated").GetBoolean() ? 1 : 0
-                : action == "activate" ? Enumerable.Range(0, definition.Ships.Length)
+                : action == "activate" && targeted ? Enumerable.Range(0, definition.Ships.Length)
                     .Single(s => definition.Ships[s].Id == c.GetProperty("target").GetString()) : 0;
             return new EventSeed(c.GetProperty("timeUs").GetInt64(), EvePhases.Id(EvePhase.PreDecisionReload),
-                order, EveModules.Id(action == "overload" ? EveModule.Fitted : EveModule.Turrets),
-                action == "overload" ? 94 : action == "activate" ? 3 : 5, definition.Module(index), token, -1);
+                order, EveModules.Id(action == "overload" || action == "activate" && targeted && !weapon
+                    ? EveModule.Fitted : SourceHeatProjection.Owner(module.Kind)),
+                action == "overload" ? 94 : SourceHeatProjection.Code(module.Kind, action == "activate"),
+                definition.Module(index), token, -1);
         }).ToArray();
+
+    private static InitialFractions Fractions(JsonElement ship)
+    {
+        var participant = ship.GetProperty("participant");
+        double Read(string name) => participant.GetProperty(name + "Fraction").GetDouble();
+        return new(Read("shield"), Read("armor"), Read("hull"), Read("capacitor"));
+    }
 }

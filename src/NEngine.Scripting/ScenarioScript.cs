@@ -59,7 +59,7 @@ internal sealed partial class ScenarioScript : IDisposable
           globalThis.console = Object.freeze({log, warn:log, error:log});
           Object.assign(globalThis, {OK:0, ERR_NOT_OWNER:-1, ERR_BUSY:-4, ERR_NOT_FOUND:-5, ERR_NOT_ENOUGH_RESOURCES:-6,
             ERR_INVALID_TARGET:-7, ERR_FULL:-8, ERR_NOT_IN_RANGE:-9, ERR_INVALID_ARGS:-10,
-            ERR_UNSUPPORTED:-100, ERR_TARGET_NOT_LOCKED:-102, ERR_MODULE_BURNED_OUT:-104,
+            ERR_UNSUPPORTED:-100, ERR_TARGET_NOT_LOCKED:-102, ERR_MODULE_OFFLINE:-103, ERR_MODULE_BURNED_OUT:-104,
             FIND_SHIPS:1, FIND_MY_SHIPS:2, FIND_HOSTILE_SHIPS:3,
             FIND_STRUCTURES:4});
           const resolve = (name, parent='') => {

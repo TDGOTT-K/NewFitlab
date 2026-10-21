@@ -1,0 +1,9 @@
+{
+  "id": "mining-self-43551-42830-active",
+  "source": "issue #674 explicit legacy static self reception",
+  "eft": "[Ferox, Mining self reception]\nMining Foreman Burst II, Mining Laser Optimization Charge\nMiner II /offline\nModulated Deep Core Miner II, Simple Asteroid Mining Crystal Type A II\nModulated Deep Core Miner II, Mercoxit Asteroid Mining Crystal Type A II\n'Crop' Gas Cloud Scoop /offline\nSmall Remote Shield Booster II\nMining Laser Upgrade II\nMining Laser Upgrade II\n",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  }
+}
