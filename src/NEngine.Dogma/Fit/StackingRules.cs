@@ -28,4 +28,23 @@ public static class StackingRules
         ModifierOperation.PostMultiply or ModifierOperation.PostDivide => 1,
         _ => 2,
     };
+
+    /// <summary>Contextual edge overrides; null retains the default operation-stage group.</summary>
+    /// <remarks>
+    /// #752: frozen53ac's loaded-probe trace places launcher4162 (846 -> 1371, PostPercent)
+    /// beside launcher12838 (6118 -> 1371, PostMultiply). With operands10 and1.12,
+    /// the former receives rank1, not a separate percent-stage rank0.
+    /// This is the demonstrated probe-strength consumer only: effect12839's deviation1372
+    /// and all other percent targets retain their original stage group.
+    /// Skill-owned modifiers remain ineligible under Penalized; this changes competition,
+    /// not eligibility, selectors, operand values or operation ordering.
+    /// EdgeSink records this override for compilation and explanation alike;
+    /// an explicitly supplied edge group still takes precedence.
+    /// </remarks>
+    internal static int? GroupOverride(ModifierOperation op, int effectId, int targetAttribute)
+    {
+        if (op == ModifierOperation.PostPercent && effectId == 4162 && targetAttribute == 1371)
+            return Group(ModifierOperation.PostMultiply);
+        return null;
+    }
 }
