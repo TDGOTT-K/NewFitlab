@@ -1,0 +1,2051 @@
+{
+  "legacyCommit": "53ac75391ce1673a2fb591e676a351d10ef51c26",
+  "sdeSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "tableSha256": {
+    "types": "c601af805c940688c140d89d83de110cbd9798bf483b12bf49f1fd25f5a225cd",
+    "groups": "f5b338737417e24d96a7c43070d2c87286560a5eb936464f663f1dec31c36821",
+    "typeDogma": "1bae6094c54a062066445447a486a49765f17831b0c25aaa4438cf7285b2216e",
+    "dogmaEffects": "9602644c722932e80f320117e599598f15b268f0d428c004c28b1e13f2a5cff6",
+    "dogmaAttributes": "345ad370954c713a1c9cae5272727ad9717b22ec5ae112e88a0ed03a16892170",
+    "dynamicItemAttributes": "7544afb43effdfd40e7dafd76bc729b605ae35ba41187b9491150d77109ba7b5"
+  },
+  "legacySourceSha256": {
+    "Dogma/EveFitting.cs": "e2e514aa649c1547957e8ea673a9acf9b27713d79ac77245732bae566a06ed16",
+    "Dogma/EveCommandBurst.cs": "c5c98bdb76ecdf011ca765252dced693ea3073a0096ba3825e4dbb036fe716e3",
+    "Dogma/EveStaticCommandBurstContext.cs": "0f2c144a7efce8a5d9db5e7132afda85bdd8c564a96b5423b2f072ea0188c45c",
+    "Dogma/EveCommandBurstSourceInputs.cs": "9882aab06bf52fbe1cbc5e99820c890e03acd4a2e628a48236fe32e7989cefec",
+    "CommandBursts.cs": "6e42094806c994b2f2a7b9609cca298215f17a01ddba43da92a758a60841889f"
+  },
+  "effect": {
+    "_key": 6735,
+    "disallowAutoRepeat": false,
+    "dischargeAttributeID": 6,
+    "durationAttributeID": 73,
+    "effectCategoryID": 1,
+    "electronicChance": false,
+    "guid": "",
+    "isAssistance": false,
+    "isOffensive": false,
+    "isWarpSafe": true,
+    "name": "moduleBonusWarfareLinkInfo",
+    "propulsionChance": false,
+    "published": false,
+    "rangeAttributeID": 54,
+    "rangeChance": false
+  },
+  "bearers": {
+    "42527": {
+      "_key": 42527,
+      "dogmaAttributes": [
+        {
+          "attributeID": 6,
+          "value": 25.0
+        },
+        {
+          "attributeID": 9,
+          "value": 40.0
+        },
+        {
+          "attributeID": 30,
+          "value": 100.0
+        },
+        {
+          "attributeID": 50,
+          "value": 50.0
+        },
+        {
+          "attributeID": 54,
+          "value": 15000.0
+        },
+        {
+          "attributeID": 56,
+          "value": 1.0
+        },
+        {
+          "attributeID": 73,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 182,
+          "value": 3348.0
+        },
+        {
+          "attributeID": 183,
+          "value": 20495.0
+        },
+        {
+          "attributeID": 277,
+          "value": 1.0
+        },
+        {
+          "attributeID": 278,
+          "value": 1.0
+        },
+        {
+          "attributeID": 422,
+          "value": 1.0
+        },
+        {
+          "attributeID": 604,
+          "value": 1773.0
+        },
+        {
+          "attributeID": 633,
+          "value": 0.0
+        },
+        {
+          "attributeID": 763,
+          "value": 1.0
+        },
+        {
+          "attributeID": 978,
+          "value": 1.0
+        },
+        {
+          "attributeID": 1298,
+          "value": 1534.0
+        },
+        {
+          "attributeID": 1299,
+          "value": 963.0
+        },
+        {
+          "attributeID": 1300,
+          "value": 419.0
+        },
+        {
+          "attributeID": 1301,
+          "value": 540.0
+        },
+        {
+          "attributeID": 1302,
+          "value": 89808.0
+        },
+        {
+          "attributeID": 1795,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 1872,
+          "value": 941.0
+        },
+        {
+          "attributeID": 1879,
+          "value": 883.0
+        },
+        {
+          "attributeID": 1880,
+          "value": 547.0
+        },
+        {
+          "attributeID": 1881,
+          "value": 1538.0
+        },
+        {
+          "attributeID": 1882,
+          "value": 0.0
+        },
+        {
+          "attributeID": 1920,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2065,
+          "value": 659.0
+        },
+        {
+          "attributeID": 2343,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2354,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2396,
+          "value": 30.0
+        },
+        {
+          "attributeID": 2469,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2471,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2473,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2476,
+          "value": 4902.0
+        },
+        {
+          "attributeID": 2477,
+          "value": 5120.0
+        },
+        {
+          "attributeID": 2535,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 2537,
+          "value": 1.0
+        }
+      ],
+      "dogmaEffects": [
+        {
+          "effectID": 12,
+          "isDefault": false
+        },
+        {
+          "effectID": 16,
+          "isDefault": false
+        },
+        {
+          "effectID": 5264,
+          "isDefault": false
+        },
+        {
+          "effectID": 6735,
+          "isDefault": true
+        }
+      ]
+    },
+    "43554": {
+      "_key": 43554,
+      "dogmaAttributes": [
+        {
+          "attributeID": 6,
+          "value": 25.0
+        },
+        {
+          "attributeID": 9,
+          "value": 40.0
+        },
+        {
+          "attributeID": 30,
+          "value": 110.0
+        },
+        {
+          "attributeID": 50,
+          "value": 55.0
+        },
+        {
+          "attributeID": 54,
+          "value": 15000.0
+        },
+        {
+          "attributeID": 56,
+          "value": 1.0
+        },
+        {
+          "attributeID": 73,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 182,
+          "value": 3348.0
+        },
+        {
+          "attributeID": 183,
+          "value": 20495.0
+        },
+        {
+          "attributeID": 184,
+          "value": 3352.0
+        },
+        {
+          "attributeID": 277,
+          "value": 5.0
+        },
+        {
+          "attributeID": 278,
+          "value": 5.0
+        },
+        {
+          "attributeID": 279,
+          "value": 1.0
+        },
+        {
+          "attributeID": 422,
+          "value": 2.0
+        },
+        {
+          "attributeID": 604,
+          "value": 1773.0
+        },
+        {
+          "attributeID": 633,
+          "value": 5.0
+        },
+        {
+          "attributeID": 763,
+          "value": 1.0
+        },
+        {
+          "attributeID": 978,
+          "value": 1.0
+        },
+        {
+          "attributeID": 1298,
+          "value": 1534.0
+        },
+        {
+          "attributeID": 1299,
+          "value": 963.0
+        },
+        {
+          "attributeID": 1300,
+          "value": 419.0
+        },
+        {
+          "attributeID": 1301,
+          "value": 540.0
+        },
+        {
+          "attributeID": 1302,
+          "value": 89808.0
+        },
+        {
+          "attributeID": 1795,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 1872,
+          "value": 941.0
+        },
+        {
+          "attributeID": 1879,
+          "value": 883.0
+        },
+        {
+          "attributeID": 1880,
+          "value": 547.0
+        },
+        {
+          "attributeID": 1881,
+          "value": 1538.0
+        },
+        {
+          "attributeID": 1882,
+          "value": 0.0
+        },
+        {
+          "attributeID": 1920,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2065,
+          "value": 659.0
+        },
+        {
+          "attributeID": 2343,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2354,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2396,
+          "value": 30.0
+        },
+        {
+          "attributeID": 2469,
+          "value": 1.25
+        },
+        {
+          "attributeID": 2471,
+          "value": 1.25
+        },
+        {
+          "attributeID": 2473,
+          "value": 1.25
+        },
+        {
+          "attributeID": 2476,
+          "value": 4902.0
+        },
+        {
+          "attributeID": 2477,
+          "value": 5120.0
+        },
+        {
+          "attributeID": 2535,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 2537,
+          "value": 1.25
+        },
+        {
+          "attributeID": 5949,
+          "value": 25.0
+        }
+      ],
+      "dogmaEffects": [
+        {
+          "effectID": 12,
+          "isDefault": false
+        },
+        {
+          "effectID": 16,
+          "isDefault": false
+        },
+        {
+          "effectID": 5264,
+          "isDefault": false
+        },
+        {
+          "effectID": 6735,
+          "isDefault": true
+        }
+      ]
+    },
+    "92455": {
+      "_key": 92455,
+      "dogmaAttributes": [
+        {
+          "attributeID": 6,
+          "value": 25.0
+        },
+        {
+          "attributeID": 9,
+          "value": 40.0
+        },
+        {
+          "attributeID": 30,
+          "value": 100.0
+        },
+        {
+          "attributeID": 50,
+          "value": 50.0
+        },
+        {
+          "attributeID": 54,
+          "value": 18000.0
+        },
+        {
+          "attributeID": 56,
+          "value": 1.0
+        },
+        {
+          "attributeID": 73,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 182,
+          "value": 3348.0
+        },
+        {
+          "attributeID": 183,
+          "value": 20495.0
+        },
+        {
+          "attributeID": 184,
+          "value": 3352.0
+        },
+        {
+          "attributeID": 277,
+          "value": 5.0
+        },
+        {
+          "attributeID": 278,
+          "value": 5.0
+        },
+        {
+          "attributeID": 279,
+          "value": 1.0
+        },
+        {
+          "attributeID": 422,
+          "value": 2.0
+        },
+        {
+          "attributeID": 604,
+          "value": 1773.0
+        },
+        {
+          "attributeID": 633,
+          "value": 5.0
+        },
+        {
+          "attributeID": 763,
+          "value": 1.0
+        },
+        {
+          "attributeID": 978,
+          "value": 1.0
+        },
+        {
+          "attributeID": 1298,
+          "value": 1534.0
+        },
+        {
+          "attributeID": 1299,
+          "value": 963.0
+        },
+        {
+          "attributeID": 1300,
+          "value": 419.0
+        },
+        {
+          "attributeID": 1301,
+          "value": 540.0
+        },
+        {
+          "attributeID": 1302,
+          "value": 89808.0
+        },
+        {
+          "attributeID": 1795,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 1872,
+          "value": 941.0
+        },
+        {
+          "attributeID": 1879,
+          "value": 883.0
+        },
+        {
+          "attributeID": 1880,
+          "value": 547.0
+        },
+        {
+          "attributeID": 1881,
+          "value": 1538.0
+        },
+        {
+          "attributeID": 1882,
+          "value": 0.0
+        },
+        {
+          "attributeID": 1920,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2065,
+          "value": 659.0
+        },
+        {
+          "attributeID": 2343,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2354,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2396,
+          "value": 30.0
+        },
+        {
+          "attributeID": 2469,
+          "value": 1.25
+        },
+        {
+          "attributeID": 2471,
+          "value": 1.25
+        },
+        {
+          "attributeID": 2473,
+          "value": 1.25
+        },
+        {
+          "attributeID": 2476,
+          "value": 4902.0
+        },
+        {
+          "attributeID": 2477,
+          "value": 5120.0
+        },
+        {
+          "attributeID": 2535,
+          "value": 80000.0
+        },
+        {
+          "attributeID": 2537,
+          "value": 1.25
+        },
+        {
+          "attributeID": 5949,
+          "value": 25.0
+        }
+      ],
+      "dogmaEffects": [
+        {
+          "effectID": 12,
+          "isDefault": false
+        },
+        {
+          "effectID": 16,
+          "isDefault": false
+        },
+        {
+          "effectID": 5264,
+          "isDefault": false
+        },
+        {
+          "effectID": 6735,
+          "isDefault": true
+        }
+      ]
+    },
+    "89608": {
+      "_key": 89608,
+      "dogmaAttributes": [
+        {
+          "attributeID": 6,
+          "value": 25.0
+        },
+        {
+          "attributeID": 9,
+          "value": 40.0
+        },
+        {
+          "attributeID": 30,
+          "value": 100.0
+        },
+        {
+          "attributeID": 50,
+          "value": 50.0
+        },
+        {
+          "attributeID": 54,
+          "value": 15000.0
+        },
+        {
+          "attributeID": 56,
+          "value": 1.0
+        },
+        {
+          "attributeID": 73,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 182,
+          "value": 3348.0
+        },
+        {
+          "attributeID": 183,
+          "value": 89611.0
+        },
+        {
+          "attributeID": 277,
+          "value": 1.0
+        },
+        {
+          "attributeID": 278,
+          "value": 1.0
+        },
+        {
+          "attributeID": 422,
+          "value": 1.0
+        },
+        {
+          "attributeID": 604,
+          "value": 4905.0
+        },
+        {
+          "attributeID": 633,
+          "value": 0.0
+        },
+        {
+          "attributeID": 763,
+          "value": 1.0
+        },
+        {
+          "attributeID": 978,
+          "value": 1.0
+        },
+        {
+          "attributeID": 1298,
+          "value": 1534.0
+        },
+        {
+          "attributeID": 1299,
+          "value": 963.0
+        },
+        {
+          "attributeID": 1300,
+          "value": 419.0
+        },
+        {
+          "attributeID": 1301,
+          "value": 540.0
+        },
+        {
+          "attributeID": 1302,
+          "value": 89808.0
+        },
+        {
+          "attributeID": 1795,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 1872,
+          "value": 941.0
+        },
+        {
+          "attributeID": 1879,
+          "value": 883.0
+        },
+        {
+          "attributeID": 1880,
+          "value": 547.0
+        },
+        {
+          "attributeID": 1881,
+          "value": 1538.0
+        },
+        {
+          "attributeID": 1882,
+          "value": 0.0
+        },
+        {
+          "attributeID": 1920,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2065,
+          "value": 659.0
+        },
+        {
+          "attributeID": 2343,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2354,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2396,
+          "value": 30.0
+        },
+        {
+          "attributeID": 2469,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2471,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2473,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2476,
+          "value": 4902.0
+        },
+        {
+          "attributeID": 2477,
+          "value": 5120.0
+        },
+        {
+          "attributeID": 2535,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 2537,
+          "value": 1.0
+        }
+      ],
+      "dogmaEffects": [
+        {
+          "effectID": 12,
+          "isDefault": false
+        },
+        {
+          "effectID": 16,
+          "isDefault": false
+        },
+        {
+          "effectID": 5264,
+          "isDefault": false
+        },
+        {
+          "effectID": 6735,
+          "isDefault": true
+        }
+      ]
+    },
+    "89615": {
+      "_key": 89615,
+      "dogmaAttributes": [
+        {
+          "attributeID": 6,
+          "value": 25.0
+        },
+        {
+          "attributeID": 9,
+          "value": 40.0
+        },
+        {
+          "attributeID": 30,
+          "value": 110.0
+        },
+        {
+          "attributeID": 50,
+          "value": 55.0
+        },
+        {
+          "attributeID": 54,
+          "value": 15000.0
+        },
+        {
+          "attributeID": 56,
+          "value": 1.0
+        },
+        {
+          "attributeID": 73,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 182,
+          "value": 3348.0
+        },
+        {
+          "attributeID": 183,
+          "value": 89611.0
+        },
+        {
+          "attributeID": 184,
+          "value": 89610.0
+        },
+        {
+          "attributeID": 277,
+          "value": 5.0
+        },
+        {
+          "attributeID": 278,
+          "value": 5.0
+        },
+        {
+          "attributeID": 279,
+          "value": 1.0
+        },
+        {
+          "attributeID": 422,
+          "value": 2.0
+        },
+        {
+          "attributeID": 604,
+          "value": 4905.0
+        },
+        {
+          "attributeID": 633,
+          "value": 5.0
+        },
+        {
+          "attributeID": 763,
+          "value": 1.0
+        },
+        {
+          "attributeID": 978,
+          "value": 1.0
+        },
+        {
+          "attributeID": 1298,
+          "value": 1534.0
+        },
+        {
+          "attributeID": 1299,
+          "value": 963.0
+        },
+        {
+          "attributeID": 1300,
+          "value": 419.0
+        },
+        {
+          "attributeID": 1301,
+          "value": 540.0
+        },
+        {
+          "attributeID": 1302,
+          "value": 89808.0
+        },
+        {
+          "attributeID": 1795,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 1872,
+          "value": 941.0
+        },
+        {
+          "attributeID": 1879,
+          "value": 883.0
+        },
+        {
+          "attributeID": 1880,
+          "value": 547.0
+        },
+        {
+          "attributeID": 1881,
+          "value": 1538.0
+        },
+        {
+          "attributeID": 1882,
+          "value": 0.0
+        },
+        {
+          "attributeID": 1920,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2065,
+          "value": 659.0
+        },
+        {
+          "attributeID": 2343,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2354,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2396,
+          "value": 30.0
+        },
+        {
+          "attributeID": 2469,
+          "value": 1.25
+        },
+        {
+          "attributeID": 2471,
+          "value": 1.25
+        },
+        {
+          "attributeID": 2473,
+          "value": 1.25
+        },
+        {
+          "attributeID": 2476,
+          "value": 4902.0
+        },
+        {
+          "attributeID": 2477,
+          "value": 5120.0
+        },
+        {
+          "attributeID": 2535,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 2537,
+          "value": 1.25
+        },
+        {
+          "attributeID": 5949,
+          "value": 25.0
+        }
+      ],
+      "dogmaEffects": [
+        {
+          "effectID": 12,
+          "isDefault": false
+        },
+        {
+          "effectID": 16,
+          "isDefault": false
+        },
+        {
+          "effectID": 5264,
+          "isDefault": false
+        },
+        {
+          "effectID": 6735,
+          "isDefault": true
+        }
+      ]
+    },
+    "89616": {
+      "_key": 89616,
+      "dogmaAttributes": [
+        {
+          "attributeID": 6,
+          "value": 25.0
+        },
+        {
+          "attributeID": 9,
+          "value": 40.0
+        },
+        {
+          "attributeID": 30,
+          "value": 100.0
+        },
+        {
+          "attributeID": 50,
+          "value": 50.0
+        },
+        {
+          "attributeID": 54,
+          "value": 18000.0
+        },
+        {
+          "attributeID": 56,
+          "value": 1.0
+        },
+        {
+          "attributeID": 73,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 182,
+          "value": 3348.0
+        },
+        {
+          "attributeID": 183,
+          "value": 89611.0
+        },
+        {
+          "attributeID": 184,
+          "value": 89610.0
+        },
+        {
+          "attributeID": 277,
+          "value": 5.0
+        },
+        {
+          "attributeID": 278,
+          "value": 5.0
+        },
+        {
+          "attributeID": 279,
+          "value": 1.0
+        },
+        {
+          "attributeID": 422,
+          "value": 1.0
+        },
+        {
+          "attributeID": 604,
+          "value": 4905.0
+        },
+        {
+          "attributeID": 633,
+          "value": 8.0
+        },
+        {
+          "attributeID": 763,
+          "value": 1.0
+        },
+        {
+          "attributeID": 978,
+          "value": 1.0
+        },
+        {
+          "attributeID": 1298,
+          "value": 1534.0
+        },
+        {
+          "attributeID": 1299,
+          "value": 963.0
+        },
+        {
+          "attributeID": 1300,
+          "value": 419.0
+        },
+        {
+          "attributeID": 1301,
+          "value": 540.0
+        },
+        {
+          "attributeID": 1302,
+          "value": 89808.0
+        },
+        {
+          "attributeID": 1795,
+          "value": 60000.0
+        },
+        {
+          "attributeID": 1872,
+          "value": 941.0
+        },
+        {
+          "attributeID": 1879,
+          "value": 883.0
+        },
+        {
+          "attributeID": 1880,
+          "value": 547.0
+        },
+        {
+          "attributeID": 1881,
+          "value": 1538.0
+        },
+        {
+          "attributeID": 1882,
+          "value": 0.0
+        },
+        {
+          "attributeID": 1920,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2065,
+          "value": 659.0
+        },
+        {
+          "attributeID": 2343,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2354,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2396,
+          "value": 30.0
+        },
+        {
+          "attributeID": 2469,
+          "value": 1.25
+        },
+        {
+          "attributeID": 2471,
+          "value": 1.25
+        },
+        {
+          "attributeID": 2473,
+          "value": 1.25
+        },
+        {
+          "attributeID": 2476,
+          "value": 4902.0
+        },
+        {
+          "attributeID": 2477,
+          "value": 5120.0
+        },
+        {
+          "attributeID": 2535,
+          "value": 80000.0
+        },
+        {
+          "attributeID": 2537,
+          "value": 1.25
+        },
+        {
+          "attributeID": 5949,
+          "value": 25.0
+        }
+      ],
+      "dogmaEffects": [
+        {
+          "effectID": 12,
+          "isDefault": false
+        },
+        {
+          "effectID": 16,
+          "isDefault": false
+        },
+        {
+          "effectID": 5264,
+          "isDefault": false
+        },
+        {
+          "effectID": 6735,
+          "isDefault": true
+        }
+      ]
+    }
+  },
+  "charges": {
+    "42835": {
+      "_key": 42835,
+      "dogmaAttributes": [
+        {
+          "attributeID": 137,
+          "value": 1770.0
+        },
+        {
+          "attributeID": 182,
+          "value": 20495.0
+        },
+        {
+          "attributeID": 183,
+          "value": 3348.0
+        },
+        {
+          "attributeID": 277,
+          "value": 1.0
+        },
+        {
+          "attributeID": 278,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2468,
+          "value": 16.0
+        },
+        {
+          "attributeID": 2470,
+          "value": 26.0
+        },
+        {
+          "attributeID": 2472,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2536,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2596,
+          "value": 9.0
+        },
+        {
+          "attributeID": 2597,
+          "value": 18.0
+        },
+        {
+          "attributeID": 2598,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2599,
+          "value": 0.0
+        }
+      ],
+      "dogmaEffects": [
+        {
+          "effectID": 6737,
+          "isDefault": true
+        }
+      ]
+    },
+    "42836": {
+      "_key": 42836,
+      "dogmaAttributes": [
+        {
+          "attributeID": 137,
+          "value": 1770.0
+        },
+        {
+          "attributeID": 182,
+          "value": 20495.0
+        },
+        {
+          "attributeID": 183,
+          "value": 3348.0
+        },
+        {
+          "attributeID": 277,
+          "value": 1.0
+        },
+        {
+          "attributeID": 278,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2468,
+          "value": 17.0
+        },
+        {
+          "attributeID": 2470,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2472,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2536,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2596,
+          "value": 9.0
+        },
+        {
+          "attributeID": 2597,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2598,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2599,
+          "value": 0.0
+        }
+      ],
+      "dogmaEffects": [
+        {
+          "effectID": 6737,
+          "isDefault": true
+        }
+      ]
+    },
+    "42837": {
+      "_key": 42837,
+      "dogmaAttributes": [
+        {
+          "attributeID": 137,
+          "value": 1770.0
+        },
+        {
+          "attributeID": 182,
+          "value": 20495.0
+        },
+        {
+          "attributeID": 183,
+          "value": 3348.0
+        },
+        {
+          "attributeID": 277,
+          "value": 1.0
+        },
+        {
+          "attributeID": 278,
+          "value": 1.0
+        },
+        {
+          "attributeID": 2468,
+          "value": 18.0
+        },
+        {
+          "attributeID": 2470,
+          "value": 19.0
+        },
+        {
+          "attributeID": 2472,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2536,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2596,
+          "value": 18.0
+        },
+        {
+          "attributeID": 2597,
+          "value": -9.0
+        },
+        {
+          "attributeID": 2598,
+          "value": 0.0
+        },
+        {
+          "attributeID": 2599,
+          "value": 0.0
+        }
+      ],
+      "dogmaEffects": [
+        {
+          "effectID": 6737,
+          "isDefault": true
+        }
+      ]
+    }
+  },
+  "dbuffRevision": 3542233,
+  "dbuffSha256": "9fc6a93769a824962ddf1a21ab1575d04d4bd7193ec3b703b2bb20e414ce92cf",
+  "definitions": {
+    "16": {
+      "displayNameID": 518713,
+      "locationGroupModifiers": [],
+      "developerDescription": "Information Burst: Sensor Optimization: Scan Resolution",
+      "operationName": "PostPercent",
+      "locationModifiers": [],
+      "locationRequiredSkillModifiers": [],
+      "itemModifiers": [
+        {
+          "dogmaAttributeID": 564
+        }
+      ],
+      "aggregateMode": "Maximum",
+      "showOutputValueInUI": "ShowNormal"
+    },
+    "17": {
+      "displayNameID": 518714,
+      "locationGroupModifiers": [
+        {
+          "dogmaAttributeID": 54,
+          "groupID": 201
+        },
+        {
+          "dogmaAttributeID": 54,
+          "groupID": 208
+        },
+        {
+          "dogmaAttributeID": 54,
+          "groupID": 291
+        },
+        {
+          "dogmaAttributeID": 54,
+          "groupID": 379
+        },
+        {
+          "dogmaAttributeID": 238,
+          "groupID": 201
+        },
+        {
+          "dogmaAttributeID": 239,
+          "groupID": 201
+        },
+        {
+          "dogmaAttributeID": 240,
+          "groupID": 201
+        },
+        {
+          "dogmaAttributeID": 241,
+          "groupID": 201
+        },
+        {
+          "dogmaAttributeID": 309,
+          "groupID": 208
+        },
+        {
+          "dogmaAttributeID": 349,
+          "groupID": 291
+        },
+        {
+          "dogmaAttributeID": 351,
+          "groupID": 291
+        },
+        {
+          "dogmaAttributeID": 547,
+          "groupID": 291
+        },
+        {
+          "dogmaAttributeID": 554,
+          "groupID": 379
+        },
+        {
+          "dogmaAttributeID": 566,
+          "groupID": 208
+        },
+        {
+          "dogmaAttributeID": 596,
+          "groupID": 291
+        },
+        {
+          "dogmaAttributeID": 767,
+          "groupID": 291
+        },
+        {
+          "dogmaAttributeID": 847,
+          "groupID": 291
+        },
+        {
+          "dogmaAttributeID": 848,
+          "groupID": 291
+        },
+        {
+          "dogmaAttributeID": 2044,
+          "groupID": 201
+        },
+        {
+          "dogmaAttributeID": 2044,
+          "groupID": 208
+        },
+        {
+          "dogmaAttributeID": 2044,
+          "groupID": 291
+        },
+        {
+          "dogmaAttributeID": 2044,
+          "groupID": 379
+        }
+      ],
+      "developerDescription": "Information Burst: Electronic Superiority: EWAR Range and Strength",
+      "operationName": "PostPercent",
+      "locationModifiers": [],
+      "locationRequiredSkillModifiers": [],
+      "itemModifiers": [],
+      "aggregateMode": "Maximum",
+      "showOutputValueInUI": "ShowNormal"
+    },
+    "18": {
+      "displayNameID": 518715,
+      "locationGroupModifiers": [],
+      "developerDescription": "Information Burst: Electronic Hardening: Sensor Strength",
+      "operationName": "PostPercent",
+      "locationModifiers": [],
+      "locationRequiredSkillModifiers": [],
+      "itemModifiers": [
+        {
+          "dogmaAttributeID": 208
+        },
+        {
+          "dogmaAttributeID": 209
+        },
+        {
+          "dogmaAttributeID": 210
+        },
+        {
+          "dogmaAttributeID": 211
+        }
+      ],
+      "aggregateMode": "Maximum",
+      "showOutputValueInUI": "ShowNormal"
+    },
+    "19": {
+      "displayNameID": 518900,
+      "locationGroupModifiers": [],
+      "developerDescription": "Information Burst: Electronic Hardening: RSD/RWD Resistance",
+      "operationName": "PostPercent",
+      "locationModifiers": [],
+      "locationRequiredSkillModifiers": [],
+      "itemModifiers": [
+        {
+          "dogmaAttributeID": 2112
+        },
+        {
+          "dogmaAttributeID": 2113
+        }
+      ],
+      "aggregateMode": "Minimum",
+      "showOutputValueInUI": "ShowNormal"
+    },
+    "26": {
+      "displayNameID": 519020,
+      "locationGroupModifiers": [],
+      "developerDescription": "Information Burst: Sensor Optimization: Targeting Range",
+      "operationName": "PostPercent",
+      "locationModifiers": [],
+      "locationRequiredSkillModifiers": [],
+      "itemModifiers": [
+        {
+          "dogmaAttributeID": 76
+        }
+      ],
+      "aggregateMode": "Maximum",
+      "showOutputValueInUI": "ShowNormal"
+    }
+  },
+  "independentEffects": {
+    "6737": {
+      "_key": 6737,
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "guid": "",
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2468,
+          "modifyingAttributeID": 2468,
+          "operation": 7
+        },
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2469,
+          "modifyingAttributeID": 2596,
+          "operation": 4
+        },
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2470,
+          "modifyingAttributeID": 2470,
+          "operation": 7
+        },
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2471,
+          "modifyingAttributeID": 2597,
+          "operation": 4
+        },
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2472,
+          "modifyingAttributeID": 2472,
+          "operation": 7
+        },
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2473,
+          "modifyingAttributeID": 2598,
+          "operation": 4
+        },
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2536,
+          "modifyingAttributeID": 2536,
+          "operation": 7
+        },
+        {
+          "domain": "otherID",
+          "func": "ItemModifier",
+          "modifiedAttributeID": 2537,
+          "modifyingAttributeID": 2599,
+          "operation": 4
+        }
+      ],
+      "name": "chargeBonusWarfareCharge",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "6778": {
+      "_key": 6778,
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "guid": "",
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2469,
+          "modifyingAttributeID": 2572,
+          "operation": 6,
+          "skillTypeID": 20495
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2471,
+          "modifyingAttributeID": 2572,
+          "operation": 6,
+          "skillTypeID": 20495
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2473,
+          "modifyingAttributeID": 2572,
+          "operation": 6,
+          "skillTypeID": 20495
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2537,
+          "modifyingAttributeID": 2572,
+          "operation": 6,
+          "skillTypeID": 20495
+        }
+      ],
+      "name": "informationCommandStrengthBonus",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "5575": {
+      "_key": 5575,
+      "description": {
+        "de": "Automatisch generierter Effekt",
+        "en": "Automatically generated effect",
+        "es": "Efecto generado autom\u00e1ticamente.",
+        "fr": "Effet g\u00e9n\u00e9r\u00e9 automatiquement",
+        "ja": "\u81ea\u52d5\u751f\u6210\u52b9\u679c",
+        "ko": "\uc790\ub3d9 \uc0dd\uc131 \ud6a8\uacfc",
+        "ru": "\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u044d\u0444\u0444\u0435\u043a\u0442",
+        "zh": "\u81ea\u52a8\u751f\u6210\u6548\u679c"
+      },
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 0,
+      "electronicChance": false,
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "modifierInfo": [
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2535,
+          "modifyingAttributeID": 1924,
+          "operation": 6,
+          "skillTypeID": 20495
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2469,
+          "modifyingAttributeID": 1924,
+          "operation": 6,
+          "skillTypeID": 20495
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2471,
+          "modifyingAttributeID": 1924,
+          "operation": 6,
+          "skillTypeID": 20495
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2473,
+          "modifyingAttributeID": 1924,
+          "operation": 6,
+          "skillTypeID": 20495
+        },
+        {
+          "domain": "shipID",
+          "func": "LocationRequiredSkillModifier",
+          "modifiedAttributeID": 2537,
+          "modifyingAttributeID": 1924,
+          "operation": 6,
+          "skillTypeID": 20495
+        }
+      ],
+      "name": "eliteBonusCommandShipInformationCS3",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    }
+  },
+  "attributes": {
+    "564": {
+      "_key": 564,
+      "attributeCategoryID": 6,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "description": "The resolution that the vessel can target other objects at.",
+      "displayName": {
+        "de": "Scanaufl\u00f6sung",
+        "en": "Scan Resolution",
+        "es": "Resoluci\u00f3n escaneo",
+        "fr": "R\u00e9solution du balayage",
+        "ja": "\u30b9\u30ad\u30e3\u30f3\u5206\u89e3\u80fd",
+        "ko": "\uc2a4\uce94 \uc815\ubc00\ub3c4",
+        "ru": "\u0420\u0430\u0437\u0440\u0435\u0448\u0430\u044e\u0449\u0430\u044f \u0441\u043f\u043e\u0441\u043e\u0431\u043d\u043e\u0441\u0442\u044c \u0441\u0438\u0441\u0442\u0435\u043c\u044b \u0437\u0430\u0445\u0432\u0430\u0442\u0430 \u0446\u0435\u043b\u0435\u0439",
+        "zh": "\u626b\u63cf\u5206\u8fa8\u7387"
+      },
+      "displayWhenZero": false,
+      "highIsGood": true,
+      "iconID": 74,
+      "name": "scanResolution",
+      "published": true,
+      "stackable": false,
+      "tooltipDescription": {
+        "de": "Ein h\u00f6herer Wert erh\u00f6ht die Geschwindigkeit der Zielerfassung",
+        "en": "Larger values increase target locking speed",
+        "es": "Cuanto m\u00e1s alto sea el valor, m\u00e1s r\u00e1pido se fijar\u00e1n los objetivos.",
+        "fr": "Les grandes valeurs augmentent la vitesse de verrouillage de la cible.",
+        "ja": "\u6570\u5024\u304c\u5927\u304d\u3044\u307b\u3069\u30bf\u30fc\u30b2\u30c3\u30c8\u30ed\u30c3\u30af\u901f\u5ea6\u304c\u4e0a\u304c\u308a\u307e\u3059",
+        "ko": "\uac12\uc774 \ud074\uc218\ub85d \ud0c0\uac9f \uace0\uc815 \uc18d\ub3c4\uac00 \ube68\ub77c\uc9d1\ub2c8\ub2e4.",
+        "ru": "\u0423\u0432\u0435\u043b\u0438\u0447\u0435\u043d\u0438\u0435 \u044d\u0442\u043e\u0439 \u0445\u0430\u0440\u0430\u043a\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043a\u0438 \u043f\u0440\u0438\u0432\u043e\u0434\u0438\u0442 \u043a \u0443\u0432\u0435\u043b\u0438\u0447\u0435\u043d\u0438\u044e \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u0438 \u0440\u0430\u0431\u043e\u0442\u044b \u0441\u0438\u0441\u0442\u0435\u043c\u044b \u043e\u0431\u043d\u0430\u0440\u0443\u0436\u0435\u043d\u0438\u044f \u0438 \u0441\u043e\u043f\u0440\u043e\u0432\u043e\u0436\u0434\u0435\u043d\u0438\u044f \u0446\u0435\u043b\u0435\u0439",
+        "zh": "\u8be5\u6570\u503c\u8d8a\u5927\uff0c\u9501\u5b9a\u76ee\u6807\u7684\u901f\u5ea6\u8d8a\u5feb"
+      },
+      "tooltipTitle": {
+        "de": "Scanaufl\u00f6sung",
+        "en": "Scan Resolution",
+        "es": "Resoluci\u00f3n de escaneo",
+        "fr": "R\u00e9solution du balayage",
+        "ja": "\u30b9\u30ad\u30e3\u30f3\u5206\u89e3\u80fd",
+        "ko": "\uc2a4\uce94 \uc815\ubc00\ub3c4",
+        "ru": "\u0420\u0430\u0437\u0440\u0435\u0448\u0430\u044e\u0449\u0430\u044f \u0441\u043f\u043e\u0441\u043e\u0431\u043d\u043e\u0441\u0442\u044c \u0441\u0438\u0441\u0442\u0435\u043c\u044b \u043e\u0431\u043d\u0430\u0440\u0443\u0436\u0435\u043d\u0438\u044f \u0446\u0435\u043b\u0435\u0439",
+        "zh": "\u626b\u63cf\u5206\u8fa8\u7387"
+      },
+      "unitID": 102
+    },
+    "76": {
+      "_key": 76,
+      "attributeCategoryID": 6,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "description": "Maximum range at which the scanner can lock a target.",
+      "displayName": {
+        "de": "Max. Zielaufschaltungsreichweite",
+        "en": "Maximum Targeting Range",
+        "es": "Distancia-objetivo m\u00e1xima",
+        "fr": "Port\u00e9e maximale du syst\u00e8me de ciblage",
+        "ja": "\u6700\u5927\u30bf\u30fc\u30b2\u30c3\u30c8\u7bc4\u56f2",
+        "ko": "\ucd5c\ub300 \ud0c0\uac9f\ud305 \uac70\ub9ac",
+        "ru": "\u041c\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u0430\u044f \u0434\u0430\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u0437\u0430\u0445\u0432\u0430\u0442\u0430 \u0446\u0435\u043b\u0435\u0439",
+        "zh": "\u9501\u5b9a\u8303\u56f4\u4e0a\u9650"
+      },
+      "displayWhenZero": false,
+      "highIsGood": true,
+      "iconID": 1391,
+      "maxAttributeID": 797,
+      "name": "maxTargetRange",
+      "published": true,
+      "stackable": false,
+      "tooltipDescription": {
+        "de": "Die maximale Reichweite, in der Ziele aufgeschaltet und erfasst gehalten werden k\u00f6nnen",
+        "en": "The maximum range at which it is possible to acquire and hold target locks",
+        "es": "El alcance m\u00e1ximo en el que es posible adquirir y mantener objetivos fijados.",
+        "fr": "La port\u00e9e maximale \u00e0 laquelle il est possible d'acqu\u00e9rir et de maintenir le verrouillage de cible.",
+        "ja": "\u30bf\u30fc\u30b2\u30c3\u30c8\u3092\u6355\u6349\u30fb\u30ed\u30c3\u30af\u3067\u304d\u308b\u6700\u5927\u7bc4\u56f2\u3067\u3059",
+        "ko": "\ud0c0\uac9f\uc744 \ud655\ubcf4\ud558\uace0 \uc870\uc900 \uc644\ub8cc\ud560 \uc218 \uc788\ub294 \ucd5c\ub300 \uac70\ub9ac\uc785\ub2c8\ub2e4.",
+        "ru": "\u041c\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u0430\u044f \u0434\u0430\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044f \u0431\u043e\u0440\u0442\u043e\u0432\u044b\u0445 \u0441\u0438\u0441\u0442\u0435\u043c \u043e\u0431\u043d\u0430\u0440\u0443\u0436\u0435\u043d\u0438\u044f \u0446\u0435\u043b\u0435\u0439",
+        "zh": "\u80fd\u591f\u9501\u5b9a\u76ee\u6807\u7684\u6700\u5927\u8303\u56f4"
+      },
+      "tooltipTitle": {
+        "de": "Maximale Zielerfassungsreichweite",
+        "en": "Maximum Targeting Range",
+        "es": "Distancia-objetivo m\u00e1xima",
+        "fr": "Port\u00e9e maximale du syst\u00e8me de ciblage",
+        "ja": "\u6700\u5927\u30bf\u30fc\u30b2\u30c3\u30c8\u7bc4\u56f2",
+        "ko": "\ucd5c\ub300 \ud0c0\uac9f\ud305 \uac70\ub9ac",
+        "ru": "\u041c\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u0430\u044f \u0434\u0430\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u043e\u0431\u043d\u0430\u0440\u0443\u0436\u0435\u043d\u0438\u044f \u0446\u0435\u043b\u0435\u0439",
+        "zh": "\u9501\u5b9a\u8303\u56f4\u4e0a\u9650"
+      },
+      "unitID": 1
+    },
+    "208": {
+      "_key": 208,
+      "attributeCategoryID": 6,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "description": "Radar strength.",
+      "displayName": {
+        "de": "RADAR-Sensorst\u00e4rke",
+        "en": "RADAR Sensor Strength",
+        "es": "Intensidad sensor radar",
+        "fr": "Puissance de d\u00e9tection radar",
+        "ja": "\u96fb\u6ce2\u30bb\u30f3\u30b5\u30fc\u5f37\u5ea6",
+        "ko": "\ub808\uc774\ub354 \uc13c\uc11c \uac15\ub3c4",
+        "ru": "\u042d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u0440\u0430\u0434\u0430\u0440\u043d\u043e\u0439 \u0441\u0438\u0441\u0442\u0435\u043c\u044b",
+        "zh": "\u96f7\u8fbe\u611f\u5e94\u5f3a\u5ea6"
+      },
+      "displayWhenZero": false,
+      "highIsGood": true,
+      "iconID": 2031,
+      "name": "scanRadarStrength",
+      "published": true,
+      "stackable": false,
+      "tooltipDescription": {
+        "de": "Ein h\u00f6herer Wert reduziert die Chance von ECM gest\u00f6rt zu werden und hilft der Erfassung von Sonden zu entgehen",
+        "en": "Larger values reduce the chance of being jammed by ECM and assist in avoiding detection by probes",
+        "es": "Los valores altos reducen las posibilidades de perturbaci\u00f3n por parte de las ECM y de detecci\u00f3n por parte de las sondas.",
+        "fr": "Les grandes valeurs r\u00e9duisent les chances de brouillage par les CME et permettent d'\u00e9viter la d\u00e9tection par les sondes.",
+        "ja": "\u6570\u5024\u304c\u5927\u304d\u3044\u307b\u3069ECM\u306b\u59a8\u5bb3\u3055\u308c\u306b\u304f\u304f\u306a\u308a\u3001\u30d7\u30ed\u30fc\u30d6\u306b\u63a2\u77e5\u3055\u308c\u306b\u304f\u304f\u306a\u308a\u307e\u3059",
+        "ko": "\uac12\uc774 \ud074\uc218\ub85d ECM\uc5d0 \uc7ac\ubc0d\ub420 \ud655\ub960\uc774 \uac10\uc18c\ud558\uba70 \ud504\ub85c\ube0c\uc758 \ud0d0\uc9c0\ub97c \ubcf4\ub2e4 \uc798 \ud53c\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.",
+        "ru": "\u0423\u0432\u0435\u043b\u0438\u0447\u0435\u043d\u0438\u0435 \u044d\u0442\u043e\u0439 \u0445\u0430\u0440\u0430\u043a\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043a\u0438 \u043f\u0440\u0438\u0432\u043e\u0434\u0438\u0442 \u043a \u0443\u0432\u0435\u043b\u0438\u0447\u0435\u043d\u0438\u044e \u0432\u0435\u0440\u043e\u044f\u0442\u043d\u043e\u0441\u0442\u0438 \u043f\u0440\u043e\u0434\u043e\u043b\u0436\u0435\u043d\u0438\u044f \u0440\u0430\u0431\u043e\u0442\u044b \u0441\u0438\u0441\u0442\u0435\u043c \u0441\u043e\u043f\u0440\u043e\u0432\u043e\u0436\u0434\u0435\u043d\u0438\u044f \u0446\u0435\u043b\u0435\u0439 \u043f\u043e\u0434 \u0432\u043e\u0437\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043c \u043f\u043e\u043c\u0435\u0445, \u0430 \u0442\u0430\u043a\u0436\u0435 \u043a \u0437\u0430\u0442\u0440\u0443\u0434\u043d\u0435\u043d\u0438\u044e \u043e\u043f\u0440\u0435\u0434\u0435\u043b\u0435\u043d\u0438\u044f \u0442\u043e\u0447\u043d\u044b\u0445 \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442 \u043e\u0441\u043d\u0430\u0449\u0451\u043d\u043d\u043e\u0433\u043e \u0438\u043c\u0438 \u043e\u0431\u044a\u0435\u043a\u0442\u0430 \u043f\u0440\u0438 \u043f\u043e\u043c\u043e\u0449\u0438 \u0440\u0430\u0437\u0432\u0435\u0434\u0437\u043e\u043d\u0434\u043e\u0432",
+        "zh": "\u8be5\u6570\u503c\u8d8a\u5927\uff0c\u88ab\u7535\u5b50\u5e72\u6270\u7684\u51e0\u7387\u8d8a\u4f4e\uff0c\u8fd8\u6709\u5229\u4e8e\u89c4\u907f\u654c\u65b9\u63a2\u9488\u626b\u63cf"
+      },
+      "tooltipTitle": {
+        "de": "Radar-Sensorst\u00e4rke",
+        "en": "Radar Sensor Strength",
+        "es": "Intensidad del sensor del radar",
+        "fr": "Puissance de d\u00e9tection du radar",
+        "ja": "\u96fb\u6ce2\u30bb\u30f3\u30b5\u30fc\u5f37\u5ea6",
+        "ko": "\ub808\uc774\ub354 \uc13c\uc11c \uac15\ub3c4",
+        "ru": "\u042d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u0440\u0430\u0434\u0430\u0440\u043d\u043e\u0439 \u0441\u0438\u0441\u0442\u0435\u043c\u044b",
+        "zh": "\u96f7\u8fbe\u611f\u5e94\u5f3a\u5ea6"
+      },
+      "unitID": 120
+    },
+    "209": {
+      "_key": 209,
+      "attributeCategoryID": 6,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "description": "Ladar strength.",
+      "displayName": {
+        "de": "Ladar-Sensorst\u00e4rke",
+        "en": "Ladar Sensor Strength",
+        "es": "Intensidad sensor lidar",
+        "fr": "Puissance de d\u00e9tection ladar",
+        "ja": "\u5149\u5b66\u30bb\u30f3\u30b5\u30fc\u5f37\u5ea6",
+        "ko": "\ub77c\uc774\ub2e4 \uc13c\uc11c \uac15\ub3c4",
+        "ru": "\u042d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u043b\u0430\u0434\u0430\u0440\u043d\u043e\u0439 \u0441\u0438\u0441\u0442\u0435\u043c\u044b",
+        "zh": "\u5149\u96f7\u8fbe\u611f\u5e94\u5f3a\u5ea6"
+      },
+      "displayWhenZero": false,
+      "highIsGood": true,
+      "iconID": 2030,
+      "name": "scanLadarStrength",
+      "published": true,
+      "stackable": false,
+      "tooltipDescription": {
+        "de": "Ein h\u00f6herer Wert reduziert die Chance von ECM gest\u00f6rt zu werden und hilft der Erfassung von Sonden zu entgehen",
+        "en": "Larger values reduce the chance of being jammed by ECM and assist in avoiding detection by probes",
+        "es": "Los valores altos reducen las posibilidades de perturbaci\u00f3n por parte de las ECM y de detecci\u00f3n por parte de las sondas.",
+        "fr": "Les grandes valeurs r\u00e9duisent les chances de brouillage par les CME et permettent d'\u00e9viter la d\u00e9tection par les sondes.",
+        "ja": "\u6570\u5024\u304c\u5927\u304d\u3044\u307b\u3069ECM\u306b\u59a8\u5bb3\u3055\u308c\u306b\u304f\u304f\u306a\u308a\u3001\u30d7\u30ed\u30fc\u30d6\u306b\u63a2\u77e5\u3055\u308c\u306b\u304f\u304f\u306a\u308a\u307e\u3059",
+        "ko": "\uac12\uc774 \ud074\uc218\ub85d ECM\uc5d0 \uc7ac\ubc0d\ub420 \ud655\ub960\uc774 \uac10\uc18c\ud558\uba70 \ud504\ub85c\ube0c\uc758 \ud0d0\uc9c0\ub97c \ubcf4\ub2e4 \uc798 \ud53c\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.",
+        "ru": "\u0423\u0432\u0435\u043b\u0438\u0447\u0435\u043d\u0438\u0435 \u044d\u0442\u043e\u0439 \u0445\u0430\u0440\u0430\u043a\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043a\u0438 \u043f\u0440\u0438\u0432\u043e\u0434\u0438\u0442 \u043a \u0443\u0432\u0435\u043b\u0438\u0447\u0435\u043d\u0438\u044e \u0432\u0435\u0440\u043e\u044f\u0442\u043d\u043e\u0441\u0442\u0438 \u043f\u0440\u043e\u0434\u043e\u043b\u0436\u0435\u043d\u0438\u044f \u0440\u0430\u0431\u043e\u0442\u044b \u0441\u0438\u0441\u0442\u0435\u043c \u0441\u043e\u043f\u0440\u043e\u0432\u043e\u0436\u0434\u0435\u043d\u0438\u044f \u0446\u0435\u043b\u0435\u0439 \u043f\u043e\u0434 \u0432\u043e\u0437\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043c \u043f\u043e\u043c\u0435\u0445, \u0430 \u0442\u0430\u043a\u0436\u0435 \u043a \u0437\u0430\u0442\u0440\u0443\u0434\u043d\u0435\u043d\u0438\u044e \u043e\u043f\u0440\u0435\u0434\u0435\u043b\u0435\u043d\u0438\u044f \u0442\u043e\u0447\u043d\u044b\u0445 \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442 \u043e\u0441\u043d\u0430\u0449\u0451\u043d\u043d\u043e\u0433\u043e \u0438\u043c\u0438 \u043e\u0431\u044a\u0435\u043a\u0442\u0430 \u043f\u0440\u0438 \u043f\u043e\u043c\u043e\u0449\u0438 \u0440\u0430\u0437\u0432\u0435\u0434\u0437\u043e\u043d\u0434\u043e\u0432",
+        "zh": "\u8be5\u6570\u503c\u8d8a\u5927\uff0c\u88ab\u7535\u5b50\u5e72\u6270\u7684\u51e0\u7387\u8d8a\u4f4e\uff0c\u8fd8\u6709\u5229\u4e8e\u89c4\u907f\u654c\u65b9\u63a2\u9488\u626b\u63cf"
+      },
+      "tooltipTitle": {
+        "de": "LADAR-Sensorst\u00e4rke",
+        "en": "Ladar Sensor Strength",
+        "es": "Intensidad del sensor lidar",
+        "fr": "Puissance de d\u00e9tection ladar",
+        "ja": "\u5149\u5b66\u30bb\u30f3\u30b5\u30fc\u5f37\u5ea6",
+        "ko": "\ub77c\uc774\ub2e4 \uc13c\uc11c \uac15\ub3c4",
+        "ru": "\u042d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u043b\u0430\u0434\u0430\u0440\u043d\u043e\u0439 \u0441\u0438\u0441\u0442\u0435\u043c\u044b",
+        "zh": "\u5149\u96f7\u8fbe\u611f\u5e94\u5f3a\u5ea6"
+      },
+      "unitID": 120
+    },
+    "210": {
+      "_key": 210,
+      "attributeCategoryID": 6,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "description": "Magnetometric strength.",
+      "displayName": {
+        "de": "Magnetometrische Sensorst\u00e4rke",
+        "en": "Magnetometric Sensor Strength",
+        "es": "Intensidad sensor magnetom\u00e9trico",
+        "fr": "Puissance de d\u00e9tection magn\u00e9tom\u00e9trique",
+        "ja": "\u78c1\u6c17\u30bb\u30f3\u30b5\u30fc\u5f37\u5ea6",
+        "ko": "\uc790\uae30\uc7a5 \uc13c\uc11c \uac15\ub3c4",
+        "ru": "\u042d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u043c\u0430\u0433\u043d\u0438\u0442\u043e\u043c\u0435\u0442\u0440\u0438\u0447\u0435\u0441\u043a\u043e\u0439 \u0441\u0438\u0441\u0442\u0435\u043c\u044b",
+        "zh": "\u78c1\u529b\u611f\u5e94\u5f3a\u5ea6"
+      },
+      "displayWhenZero": false,
+      "highIsGood": true,
+      "iconID": 2029,
+      "name": "scanMagnetometricStrength",
+      "published": true,
+      "stackable": false,
+      "tooltipDescription": {
+        "de": "Ein h\u00f6herer Wert reduziert die Chance von ECM gest\u00f6rt zu werden und hilft der Erfassung von Sonden zu entgehen",
+        "en": "Larger values reduce the chance of being jammed by ECM and assist in avoiding detection by probes",
+        "es": "Los valores altos reducen las posibilidades de perturbaci\u00f3n por parte de las ECM y de detecci\u00f3n por parte de las sondas.",
+        "fr": "Les grandes valeurs r\u00e9duisent les chances de brouillage par les CME et permettent d'\u00e9viter la d\u00e9tection par les sondes.",
+        "ja": "\u6570\u5024\u304c\u5927\u304d\u3044\u307b\u3069ECM\u306b\u59a8\u5bb3\u3055\u308c\u306b\u304f\u304f\u306a\u308a\u3001\u30d7\u30ed\u30fc\u30d6\u306b\u63a2\u77e5\u3055\u308c\u306b\u304f\u304f\u306a\u308a\u307e\u3059",
+        "ko": "\uac12\uc774 \ud074\uc218\ub85d ECM\uc5d0 \uc7ac\ubc0d\ub420 \ud655\ub960\uc774 \uac10\uc18c\ud558\uba70 \ud504\ub85c\ube0c\uc758 \ud0d0\uc9c0\ub97c \ubcf4\ub2e4 \uc798 \ud53c\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.",
+        "ru": "\u0423\u0432\u0435\u043b\u0438\u0447\u0435\u043d\u0438\u0435 \u044d\u0442\u043e\u0439 \u0445\u0430\u0440\u0430\u043a\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043a\u0438 \u043f\u0440\u0438\u0432\u043e\u0434\u0438\u0442 \u043a \u0443\u0432\u0435\u043b\u0438\u0447\u0435\u043d\u0438\u044e \u0432\u0435\u0440\u043e\u044f\u0442\u043d\u043e\u0441\u0442\u0438 \u043f\u0440\u043e\u0434\u043e\u043b\u0436\u0435\u043d\u0438\u044f \u0440\u0430\u0431\u043e\u0442\u044b \u0441\u0438\u0441\u0442\u0435\u043c \u0441\u043e\u043f\u0440\u043e\u0432\u043e\u0436\u0434\u0435\u043d\u0438\u044f \u0446\u0435\u043b\u0435\u0439 \u043f\u043e\u0434 \u0432\u043e\u0437\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043c \u043f\u043e\u043c\u0435\u0445, \u0430 \u0442\u0430\u043a\u0436\u0435 \u043a \u0437\u0430\u0442\u0440\u0443\u0434\u043d\u0435\u043d\u0438\u044e \u043e\u043f\u0440\u0435\u0434\u0435\u043b\u0435\u043d\u0438\u044f \u0442\u043e\u0447\u043d\u044b\u0445 \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442 \u043e\u0441\u043d\u0430\u0449\u0451\u043d\u043d\u043e\u0433\u043e \u0438\u043c\u0438 \u043e\u0431\u044a\u0435\u043a\u0442\u0430 \u043f\u0440\u0438 \u043f\u043e\u043c\u043e\u0449\u0438 \u0440\u0430\u0437\u0432\u0435\u0434\u0437\u043e\u043d\u0434\u043e\u0432",
+        "zh": "\u8be5\u6570\u503c\u8d8a\u5927\uff0c\u88ab\u7535\u5b50\u5e72\u6270\u7684\u51e0\u7387\u8d8a\u4f4e\uff0c\u8fd8\u6709\u5229\u4e8e\u89c4\u907f\u654c\u65b9\u63a2\u9488\u626b\u63cf"
+      },
+      "tooltipTitle": {
+        "de": "Magnetometrische Sensorst\u00e4rke",
+        "en": "Magnetometric Sensor Strength",
+        "es": "Intensidad del sensor magnetom\u00e9trico",
+        "fr": "Puissance de d\u00e9tection magn\u00e9tom\u00e9trique",
+        "ja": "\u78c1\u6c17\u30bb\u30f3\u30b5\u30fc\u5f37\u5ea6",
+        "ko": "\uc790\uae30\uc7a5 \uc13c\uc11c \uac15\ub3c4",
+        "ru": "\u042d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u043c\u0430\u0433\u043d\u0438\u0442\u043e\u043c\u0435\u0442\u0440\u0438\u0447\u0435\u0441\u043a\u043e\u0439 \u0441\u0438\u0441\u0442\u0435\u043c\u044b",
+        "zh": "\u78c1\u529b\u611f\u5e94\u5f3a\u5ea6"
+      },
+      "unitID": 120
+    },
+    "211": {
+      "_key": 211,
+      "attributeCategoryID": 6,
+      "dataType": 5,
+      "defaultValue": 0.0,
+      "description": "Gravimetric strength.",
+      "displayName": {
+        "de": "Gravimetrische Sensorst\u00e4rke",
+        "en": "Gravimetric Sensor Strength",
+        "es": "Intensidad sensor gravim\u00e9trico",
+        "fr": "Puissance de d\u00e9tection gravim\u00e9trique",
+        "ja": "\u91cd\u529b\u30bb\u30f3\u30b5\u30fc\u5f37\u5ea6",
+        "ko": "\uc911\ub825\uc7a5 \uc13c\uc11c \uac15\ub3c4",
+        "ru": "\u042d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u0433\u0440\u0430\u0432\u0438\u043c\u0435\u0442\u0440\u0438\u0447\u0435\u0441\u043a\u043e\u0439 \u0441\u0438\u0441\u0442\u0435\u043c\u044b",
+        "zh": "\u5f15\u529b\u611f\u5e94\u5f3a\u5ea6"
+      },
+      "displayWhenZero": false,
+      "highIsGood": true,
+      "iconID": 2028,
+      "name": "scanGravimetricStrength",
+      "published": true,
+      "stackable": false,
+      "tooltipDescription": {
+        "de": "Ein h\u00f6herer Wert reduziert die Chance von ECM gest\u00f6rt zu werden und hilft der Erfassung von Sonden zu entgehen",
+        "en": "Larger values reduce the chance of being jammed by ECM and assist in avoiding detection by probes",
+        "es": "Los valores altos reducen las posibilidades de perturbaci\u00f3n por parte de las ECM y de detecci\u00f3n por parte de las sondas.",
+        "fr": "Les grandes valeurs r\u00e9duisent les chances de brouillage par les CME et permettent d'\u00e9viter la d\u00e9tection par les sondes.",
+        "ja": "\u6570\u5024\u304c\u5927\u304d\u3044\u307b\u3069ECM\u306b\u59a8\u5bb3\u3055\u308c\u306b\u304f\u304f\u306a\u308a\u3001\u30d7\u30ed\u30fc\u30d6\u306b\u63a2\u77e5\u3055\u308c\u306b\u304f\u304f\u306a\u308a\u307e\u3059",
+        "ko": "\uac12\uc774 \ud074\uc218\ub85d ECM\uc5d0 \uc7ac\ubc0d\ub420 \ud655\ub960\uc774 \uac10\uc18c\ud558\uba70 \ud504\ub85c\ube0c\uc758 \ud0d0\uc9c0\ub97c \ubcf4\ub2e4 \uc798 \ud53c\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.",
+        "ru": "\u0423\u0432\u0435\u043b\u0438\u0447\u0435\u043d\u0438\u0435 \u044d\u0442\u043e\u0439 \u0445\u0430\u0440\u0430\u043a\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043a\u0438 \u043f\u0440\u0438\u0432\u043e\u0434\u0438\u0442 \u043a \u0443\u0432\u0435\u043b\u0438\u0447\u0435\u043d\u0438\u044e \u0432\u0435\u0440\u043e\u044f\u0442\u043d\u043e\u0441\u0442\u0438 \u043f\u0440\u043e\u0434\u043e\u043b\u0436\u0435\u043d\u0438\u044f \u0440\u0430\u0431\u043e\u0442\u044b \u0441\u0438\u0441\u0442\u0435\u043c \u0441\u043e\u043f\u0440\u043e\u0432\u043e\u0436\u0434\u0435\u043d\u0438\u044f \u0446\u0435\u043b\u0435\u0439 \u043f\u043e\u0434 \u0432\u043e\u0437\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043c \u043f\u043e\u043c\u0435\u0445, \u0430 \u0442\u0430\u043a\u0436\u0435 \u043a \u0437\u0430\u0442\u0440\u0443\u0434\u043d\u0435\u043d\u0438\u044e \u043e\u043f\u0440\u0435\u0434\u0435\u043b\u0435\u043d\u0438\u044f \u0442\u043e\u0447\u043d\u044b\u0445 \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442 \u043e\u0441\u043d\u0430\u0449\u0451\u043d\u043d\u043e\u0433\u043e \u0438\u043c\u0438 \u043e\u0431\u044a\u0435\u043a\u0442\u0430 \u043f\u0440\u0438 \u043f\u043e\u043c\u043e\u0449\u0438 \u0440\u0430\u0437\u0432\u0435\u0434\u0437\u043e\u043d\u0434\u043e\u0432",
+        "zh": "\u8be5\u6570\u503c\u8d8a\u5927\uff0c\u88ab\u7535\u5b50\u5e72\u6270\u7684\u51e0\u7387\u8d8a\u4f4e\uff0c\u8fd8\u6709\u5229\u4e8e\u89c4\u907f\u654c\u65b9\u63a2\u9488\u626b\u63cf"
+      },
+      "tooltipTitle": {
+        "de": "Gravimetrische Sensorst\u00e4rke",
+        "en": "Gravimetric Sensor Strength",
+        "es": "Intensidad del sensor gravim\u00e9trico",
+        "fr": "Puissance de d\u00e9tection gravim\u00e9trique",
+        "ja": "\u91cd\u529b\u30bb\u30f3\u30b5\u30fc\u5f37\u5ea6",
+        "ko": "\uc911\ub825\uc7a5 \uc13c\uc11c \uac15\ub3c4",
+        "ru": "\u042d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u0433\u0440\u0430\u0432\u0438\u043c\u0435\u0442\u0440\u0438\u0447\u0435\u0441\u043a\u043e\u0439 \u0441\u0438\u0441\u0442\u0435\u043c\u044b",
+        "zh": "\u5f15\u529b\u611f\u5e94\u5f3a\u5ea6"
+      },
+      "unitID": 120
+    },
+    "2112": {
+      "_key": 2112,
+      "attributeCategoryID": 36,
+      "dataType": 5,
+      "defaultValue": 1.0,
+      "description": "Resistance against Remote Sensor Dampeners.",
+      "displayName": {
+        "de": "Widerstand gegen Sensorbeeinflussung",
+        "en": "Sensor Warfare Resistance",
+        "es": "Resistencia a la guerra de sensores",
+        "fr": "R\u00e9sistance \u00e0 la guerre de d\u00e9tecteur",
+        "ja": "\u30bb\u30f3\u30b5\u30fc\u6226\u95d8\u30ec\u30b8\u30b9\u30bf\u30f3\u30b9",
+        "ko": "\uc13c\uc11c\uc804 \uc800\ud56d",
+        "ru": "\u0421\u043e\u043f\u0440\u043e\u0442\u0438\u0432\u043b\u0435\u043d\u0438\u0435 \u0432\u043e\u0437\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044e \u043f\u043e\u043c\u0435\u0445 \u043d\u0430 \u0437\u0430\u0445\u0432\u0430\u0442 \u0446\u0435\u043b\u0435\u0439",
+        "zh": "\u611f\u5e94\u6218\u6297\u6027"
+      },
+      "displayWhenZero": false,
+      "highIsGood": false,
+      "iconID": 74,
+      "name": "sensorDampenerResistance",
+      "published": true,
+      "stackable": true,
+      "unitID": 108
+    },
+    "2113": {
+      "_key": 2113,
+      "attributeCategoryID": 36,
+      "dataType": 5,
+      "defaultValue": 1.0,
+      "description": "Resistance against Remote Weapon Disruptors.",
+      "displayName": {
+        "de": "Widerstand gegen Waffenst\u00f6rung",
+        "en": "Weapon Disruption Resistance",
+        "es": "Resistencia disrupci\u00f3n armas",
+        "fr": "R\u00e9sistance de perturbation d'armement",
+        "ja": "\u5175\u5668\u59a8\u5bb3\u30ec\u30b8\u30b9\u30bf\u30f3\u30b9",
+        "ko": "\ubb34\uae30 \uad50\ub780 \uc800\ud56d",
+        "ru": "\u0421\u043e\u043f\u0440\u043e\u0442\u0438\u0432\u043b\u0435\u043d\u0438\u0435 \u0432\u043e\u0437\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044e \u043f\u043e\u043c\u0435\u0445 \u043d\u0430 \u043d\u0430\u0432\u043e\u0434\u043a\u0443 \u0432\u043e\u043e\u0440\u0443\u0436\u0435\u043d\u0438\u044f",
+        "zh": "\u6b66\u5668\u5e72\u6270\u6297\u6027"
+      },
+      "displayWhenZero": false,
+      "highIsGood": false,
+      "iconID": 1398,
+      "name": "weaponDisruptionResistance",
+      "published": true,
+      "stackable": true,
+      "tooltipDescription": {
+        "de": "Verringert die Effekte feindlicher Waffenst\u00f6rungsmodule",
+        "en": "Decreases the effects of hostile weapon disruption modules",
+        "es": "Reduce los efectos de los m\u00f3dulos de disrupci\u00f3n de armas hostiles.",
+        "fr": "R\u00e9duit les effets des modules de perturbation d'armement hostiles",
+        "ja": "\u6575\u306e\u5175\u5668\u59a8\u5bb3\u30e2\u30b8\u30e5\u30fc\u30eb\u306e\u52b9\u679c\u3092\u6e1b\u5c11\u3055\u305b\u308b",
+        "ko": "\uc801\uc758 \ubb34\uae30 \uad50\ub780 \ubaa8\ub4c8\uc758 \ud6a8\uacfc\uac00 \uac10\uc18c\ud569\ub2c8\ub2e4.",
+        "ru": "\u0421\u043d\u0438\u0436\u0430\u0435\u0442 \u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c \u0432\u0440\u0430\u0436\u0435\u0441\u043a\u0438\u0445 \u043f\u043e\u0434\u0430\u0432\u0438\u0442\u0435\u043b\u0435\u0439 \u043e\u0440\u0443\u0434\u0438\u0439",
+        "zh": "\u524a\u5f31\u654c\u5bf9\u6b66\u5668\u6270\u65ad\u88c5\u5907\u7684\u6548\u679c"
+      },
+      "tooltipTitle": {
+        "de": "Widerstand gegen Waffenst\u00f6rung",
+        "en": "Weapon Disruption Resistance",
+        "es": "Resistencia a la disrupci\u00f3n de armas",
+        "fr": "R\u00e9sistance \u00e0 la perturbation d'armement",
+        "ja": "\u5175\u5668\u59a8\u5bb3\u3078\u306e\u30ec\u30b8\u30b9\u30bf\u30f3\u30b9",
+        "ko": "\ubb34\uae30 \uad50\ub780 \uc800\ud56d",
+        "ru": "\u0421\u043e\u043f\u0440\u043e\u0442\u0438\u0432\u043b\u044f\u0435\u043c\u043e\u0441\u0442\u044c \u043f\u043e\u0434\u0430\u0432\u043b\u0435\u043d\u0438\u044e \u043e\u0440\u0443\u0434\u0438\u0439\u043d\u044b\u0445 \u0441\u0438\u0441\u0442\u0435\u043c",
+        "zh": "\u6b66\u5668\u6270\u65ad\u6297\u6027"
+      },
+      "unitID": 108
+    }
+  },
+  "decision": "#676 /6222164061; sole applicable legacy self reception;12.1(3), medium confidence",
+  "residual": "Expedition89608/89615/89616 untouched; external/multiple sources and runtime excluded"
+}

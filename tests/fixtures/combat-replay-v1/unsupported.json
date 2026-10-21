@@ -1,5 +1,29 @@
 [
   {
+    "eft": "[Vulture, information]\nInformation Command Burst I, Sensor Optimization Charge\n",
+    "path": "high:0",
+    "effect": 6735,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Vulture, information]\nInformation Command Burst II, Electronic Superiority Charge\n",
+    "path": "high:0",
+    "effect": 6735,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Vulture, information]\nPresidential Information Command Burst, Electronic Hardening Charge\n",
+    "path": "high:0",
+    "effect": 6735,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Vulture, information]\nInformation Command Burst I\n",
+    "path": "high:0",
+    "effect": 6735,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
     "eft": "[Ferox, mining field]\nMining Foreman Burst I, Mining Laser Field Enhancement Charge\n",
     "path": "high:0",
     "effect": 6736,

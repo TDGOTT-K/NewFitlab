@@ -196,7 +196,7 @@ public sealed class EffectCoverageTests
     }
 
     [Fact]
-    public void InformationBurstRetainsEverySourceWithoutClaimingWholeReceiverSupport()
+    public void InformationBurstRetainsEverySourceAndExplicitReceiverResiduals()
     {
         var effect = Shared.Data.Effect(6735);
         Assert.Equal(("moduleBonusWarfareLinkInfo", EffectCategory.Active, false, 6, 73, 54),
@@ -216,6 +216,7 @@ public sealed class EffectCoverageTests
             (entry.Category, entry.Status));
         Assert.Equal(expected, entry.TypeIds);
         Assert.Contains("addCommandBonus", entry.Reason);
+        Assert.Contains("one cold loaded active Information source", entry.Reason);
         Assert.Contains("unimplemented runtime behavior", entry.Reason);
         Assert.Contains("541#issuecomment-6150898286", entry.Reason);
         Assert.Contains("partial Expedition static self-reception", entry.Reason);

@@ -15,7 +15,7 @@ public static class CombatBenchmark
     public const int MeasurementTicks = 600;
     public const double MaximumMilliseconds = 1000;
     public const double DesignMilliseconds = 200;
-    public const string ExpectedHash = "E7DD2A7F6074F02F27C7229642833E0D29663FC6CD69DA6108794603592015E3";
+    public const string ExpectedHash = "FBE7B4F1B0F4060014341F858ABB80F83FF69F39EE4C6563560DDC81CDA0A1AC";
 
     public static int Run(string root, bool smoke = false)
     {

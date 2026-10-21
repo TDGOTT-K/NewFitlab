@@ -42,6 +42,11 @@ public static class EffectCoverage
 
     public static EffectCoverageCategory Classify(StaticData data, in EffectDef effect, out string reason)
     {
+        // A bounded static receiver handler must not grant command-burst combat admission.
+        if (effect.EffectId == 6735)
+            return Verdict(EffectCoverageCategory.Runtime,
+                "partial information/Expedition self-reception only; emission and runtime receivers unsupported",
+                out reason);
         if (SpecialEffects.Handlers.ContainsKey(effect.EffectId))
             return Verdict(EffectCoverageCategory.Handler, effect.EffectId == 4928
                 ? "initial static armor resistances only; runtime adaptation is not implemented"
@@ -126,9 +131,6 @@ public static class EffectCoverage
             + "source amount97 remains independent; recipient/runtime behavior is unimplemented",
         6478 or 6479 or 6481 or 6482 or 6513 or 6714
             => "area electronic warfare is applied to combat targets at runtime",
-        6735 => "information burst receiver application is unimplemented; "
-            + "source charge/skill/hull modifiers are generic (6737/6778/5575); "
-            + ExpeditionBurst.CoverageReason,
         7120 => "cyno jammer service changes system behavior at runtime",
         8093 or 8364 => "clone/compression service requires a runtime service job",
         _ => null,
