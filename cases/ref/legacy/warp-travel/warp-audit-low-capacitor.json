@@ -5,7 +5,9 @@
     "data": "3503375",
     "coreDllSha256": "8a723b5c2f7842bdc158d8121d767c9cd1053b4088f0de0c9dfe25fa78df2333",
     "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
-    "adapter": "tools/capture/legacy-combat/WarpTravelCapture.cs"
+    "adapter": "tools/capture/legacy-combat/WarpTravelCapture.cs",
+    "scenarioSha256": "9f759671aa1940ec19449315f33fccaee2f84d227432b409e589cc4e3b729f75",
+    "evidenceSha256": "18c9ddfcd5fd64f764ceabc71b4749e1028bf597fed2da69c02cf7d580959c6c"
   },
   "rawSha256": "434971a97e63b3836f65483b18866b44dfd51e4b2b45e0b2618255228a877a22",
   "config": {

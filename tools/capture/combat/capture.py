@@ -2,7 +2,8 @@
 
 python tools/capture/combat/capture.py [--validate]
 Builds the pinned legacy source via the existing capture utility; raw evidence is committed per scenario.
---warp-travel captures raw native audits; --retain-warp-evidence retains selected existing observations.
+--warp-travel --validate checks retained provenance; add --native --work <fresh dir> to rebuild and recapture.
+--retain-warp-evidence recovers intact original audits without changing existing observations.
 No warpTo target/offset mapping or continuous trajectory is inferred from those observations.
 Warp stages only read/write owned files; the finite task caller owns every SDK/native process.
 """
@@ -22,6 +23,9 @@ spec.loader.exec_module(legacy)
 heat_spec = importlib.util.spec_from_file_location("heat_projection", Path(__file__).with_name("heat_projection.py"))
 heat_projection = importlib.util.module_from_spec(heat_spec)
 heat_spec.loader.exec_module(heat_projection)
+warp_spec = importlib.util.spec_from_file_location("warp_provenance", Path(__file__).with_name("warp_provenance.py"))
+warp_provenance = importlib.util.module_from_spec(warp_spec)
+warp_spec.loader.exec_module(warp_provenance)
 
 
 def digest(value):
@@ -64,50 +68,6 @@ def offline_extract(work, configs):
             (directory / f"{pilot['id']}.eft").write_text(pilot["eft"], encoding="utf-8")
 
 
-def warp_audit(config, directory, core, commit, manifest, retain=None):
-    # Native pending/rejected/null values stay observations, not a travel-success gate or reference.
-    audit = {
-        "generator": {"tool": "legacy", "version": commit, "data": "3503375",
-                      "coreDllSha256": digest(core.read_bytes()),
-                      "sourceSha256": manifest["source"]["sha256"],
-                      "adapter": "tools/capture/legacy-combat/WarpTravelCapture.cs"},
-        "config": config, "request": legacy.read(directory / "request.json"),
-        "setup": legacy.read(directory / "setup.json"), "capture": legacy.read(directory / "raw.json"),
-    }
-    if retain is not None:
-        retain.mkdir(parents=True, exist_ok=True)
-        raw = legacy.read(directory / "raw.json")
-        # Retain native observations, not expected successes or recomputed travel answers.
-        legacy.save(retain / (config["id"] + ".json"), {
-            "generator": audit["generator"],
-            "rawSha256": digest((directory / "raw.json").read_bytes()), "config": config,
-            "scope": raw["scope"], "policy": raw["policy"],
-            "snapshots": [{"timeUs": frame["timeUs"], "ships": [
-                {key: ship[key] for key in ("id", "position", "velocity", "capacitor", "spatialPresence")}
-                for ship in frame["ships"]],
-                           "preparation": frame["preparation"]} for frame in raw["snapshots"]],
-            "events": [warp_event(event) for event in raw["events"]
-                       if event["kind"].startswith(("Warp", "Spatial", "Command"))],
-        })
-    else:
-        legacy.save(directory / "audit.json", audit)
-    output = f"native observations retained at {retain}" if retain else f"raw audit only at {directory}"
-    print(f"{config['id']}: {output}; no combat schema exported", flush=True)
-
-
-def warp_event(event):
-    result = {key: event[key] for key in ("sequence", "timeUs", "kind", "sourceId", "targetId",
-                                        "entityId", "reason", "causeId")}
-    if event.get("warpPayment") is not None:
-        result["payment"] = {key: event["warpPayment"][key] for key in ("paid", "afterGJ", "budget")}
-    if event.get("spatialTrip") is not None:
-        trip = event["spatialTrip"]
-        result["trip"] = {key: trip[key] for key in ("status", "departurePosition", "arrivalPosition", "arrivalUs")}
-        result["trip"]["travel"] = {key: trip["travel"][key]
-                                    for key in ("parameters", "timing", "arriveAtUs", "ruleVersion")}
-    return result
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--legacy-root", type=Path, default=legacy.LEGACY)
@@ -115,6 +75,7 @@ def main():
     parser.add_argument("--cli", type=Path, help="Reuse an unchanged pinned native CLI build")
     parser.add_argument("--output", type=Path, help="Collector export root (defaults to repo or offline work/export)")
     parser.add_argument("--validate", action="store_true")
+    parser.add_argument("--native", action="store_true", help="Warp validation: rebuild and recapture in fresh --work")
     parser.add_argument("--case", action="append", help="Capture only these scenario ids; repeatable")
     parser.add_argument("--warp-travel", action="store_true", help="Raw-only native warp audit; no reference export")
     parser.add_argument("--retain-warp-evidence", type=Path, help="Retain existing native audit observations")
@@ -132,12 +93,16 @@ def main():
     args.heat_commands |= args.source_heat
     if sum((args.warp_travel, args.drone_commands, args.heat_commands)) > 1:
         parser.error("Warp, drone and heat batches are separate opt-in entrypoints")
-    if args.warp_travel and args.validate:
-        parser.error("The pending warp audit has no committed answers to validate")
+    if args.native and (not args.warp_travel or not args.validate or args.work is None or args.offline_stage):
+        parser.error("Native warp validation requires --warp-travel --validate --work <fresh directory>")
+    if args.validate and args.retain_warp_evidence:
+        parser.error("Validation never retains or overwrites evidence")
     if args.retain_warp_evidence and args.offline_stage != "audit":
         parser.error("Retaining warp evidence requires the file-only audit stage")
     offline = args.offline_stage is not None
-    if (args.warp_travel and not offline) or (offline and (args.work is None or not args.case)):
+    retained_check = args.warp_travel and args.validate and not offline
+    if not retained_check and ((args.warp_travel and not offline)
+                              or (offline and (args.work is None or not args.case))):
         parser.error("Offline capture requires --work and explicit --case inputs")
     if args.offline_stage == "audit" and not args.warp_travel:
         parser.error("Audit stage requires warp inputs")
@@ -166,12 +131,22 @@ def main():
             config["pilots"][0]["moduleThermalDamageExperiment"]["initialModuleHitpoints"] = {"gun1": 0.1}
             if config["id"] == "combat-heat-source-missile-burnout":
                 config["pilots"][1]["x"] = 14000  # Paid packet remains in flight after source burnout.
+    if args.warp_travel and args.validate:
+        warp_provenance.require_configs(configs)
     if args.case and (set(args.case) - {c["id"] for c in configs}
                       or (offline and len(args.case) != len(set(args.case)))):
         raise ValueError("Unknown or repeated combat case")
     configs = [c for c in configs if not args.case or c["id"] in args.case]
     args.commit = legacy.FROZEN_COMMIT
     args.data = args.data or args.legacy_root / "artifacts/sde-mutation-index-002"
+    if retained_check:
+        for config in configs:
+            warp_provenance.validate(ROOT, config, legacy.read)
+            print(f"{config['id']}: retained provenance validated; no pass credit", flush=True)
+        if args.native:
+            warp_provenance.native(ROOT, args.work.resolve(), configs, args.data.resolve(),
+                                   args.legacy_root.resolve(), legacy)
+        return
     work = args.work.resolve() if offline else Path(tempfile.mkdtemp(
         prefix="c1-combat-", dir=args.legacy_root / "artifacts"))
     if args.offline_stage == "extract":
@@ -199,7 +174,11 @@ def main():
         case_id = config["id"]
         directory = work / case_id
         if args.offline_stage == "audit":
-            warp_audit(config, directory, core, commit, manifest, args.retain_warp_evidence)
+            if (args.retain_warp_evidence
+                    and args.retain_warp_evidence.resolve() != ROOT / "cases/ref/legacy/warp-travel"):
+                raise ValueError("Original warp evidence must bind the existing retained reference path")
+            warp_provenance.audit(config, directory, core, manifest, ROOT, legacy,
+                                  retain=args.retain_warp_evidence is not None, check=args.validate)
             continue  # Raw-only: never reaches combat case/reference construction below.
         if args.offline_stage == "export":
             export(config, legacy.read(directory / "request.json"), legacy.read(directory / "setup.json"),

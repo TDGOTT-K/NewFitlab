@@ -49,6 +49,20 @@ Existing schema20 cases, references, miss evidence, thresholds and tolerances ar
 
 总体设计见 `docs/ARCHITECTURE.md` 第 9 节。本页规定各类文件的格式，采集脚本和 `ne check` 都按这里读写。
 
+#724 binds the five existing warp audits through the shared `CombatProvenance` source/input boundary.
+`combat-raw/warp-audit-*.json` retains the original generator/config/request/setup and raw byte hash;
+`warp-travel/raw/*.json.gz` losslessly retains original native output bytes (including original line endings).
+The collector recovered these from the preserved #635 audits: all five original raw hashes and both DLL
+fingerprints matched the existing references. Only provenance hashes were added to those references;
+their observations, authority, medium-confidence decision and target-offset projection are unchanged.
+The checker verifies all five before comparing the counted local-endpoint case; audits add no pass credit.
+`python tools/capture/combat/capture.py --warp-travel --validate` checks retained evidence without writes.
+Add `--native --work <new-absolute-directory>` to archive/rebuild frozen53ac and execute the exact retained
+requests/setup with the current adapter and pinned SDE; `--legacy-root` / `--data` select their locations.
+Every fresh raw output must match the retained full native output, not just selected snapshots/events.
+Original fingerprints stay frozen; only path-dependent rebuilt DLL bytes may differ, as for C1 validation.
+Existing work directories are rejected. Neither route rewrites answers or infers new warp mechanics.
+
 ## 静态配装案例 `cases/fits/<id>.json`
 
 ```json
