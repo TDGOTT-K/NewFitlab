@@ -1186,6 +1186,11 @@ R1(1) 按[用户批准的边界](https://github.com/TDGOTT-K/NewFitlab/issues/35
 其余来源/fixture 必须有非空 ID，fixture ID 必须匹配文件名，重复、未知和缺失身份均失败。
 `DerivedCases` 将无磁盘 fixture 的单个 counted warp 入口绑定到 `warp-audit-local-endpoint`；
 五份 audit 来源另记辅助，不冒充五个 fixture 或额外通过。导航的独立公开覆盖仍保留原实验。
+`GeneratedSourceCases` 则将十四个有磁盘 fixture 的 `--source-burnout` 配置逐一绑定到其已编写来源；
+只免除不存在的独立 JSON 来源行，不免除任何一个 fixture 的存在、身份或唯一性检查。
+`source_heat_scenarios.json` 实有十七行：十四个支持的来源、一个未支持的注电输入及两个被动邻件输入。
+十四个派生烧毁配置加十四个原来源及两个被动输入，合计三十个 passing fixture，而非三十个已编写来源行。
+注电输入只列入 `UnsupportedSources`，无 fixture、无参考和通过数，不计入原 R1 的十三个排除。
 
 | 独立案例 ID | 记账及具体覆盖 |
 |---|---|
@@ -1206,6 +1211,51 @@ R1(1) 按[用户批准的边界](https://github.com/TDGOTT-K/NewFitlab/issues/35
 | `combat-warp-native-local-endpoint` | 独立：`WarpCases` 对 [#724 保留并绑定的原生来源](../tools/capture/combat/warp_travel_scenarios.json) `warp-audit-local-endpoint` 全部九帧位置/速度/电容、离开/到达时刻与支付作原容差比对，计一次通过；[Public_travel_matches_native_snapshots_and_events_with_explicit_one_second_origin](../tests/NEngine.Engine.Tests/WarpTravelTests.cs) 保留原 All 5 裸 Rifter、500000 m 端点、零 offset，显式将原生 0 s 命令和全部观测平移至公开 1 s 后比对并 export/verify。此项为忠实独立公开覆盖，不增加原 R1 数字。 |
 | `combat-cycle-end` | 独立：自含来源的旧命令配置，无单独来源 ID/schema；[CycleControlTests](../tests/NEngine.Engine.Tests/CycleControlTests.cs) 对实际原生 paid armor delivery 比对，保留原生立即清除 active 与缺少独立 auto-repeat 控制的精确参考缺口，不宣称全状态原生等价，不增加 `ne check` 或原 R1 通过数。 |
 | `combat-parallel-locks` | 独立：自含来源的旧命令配置，无单独来源 ID/schema；[Parallel_acquisition_limits_cancellation_and_completion_match_unchanged_reference](../tests/NEngine.Engine.Tests/ParallelLockTests.cs) 对原生并行获取/限制/取消/完成进行公开比较及 export/verify，不增加 `ne check` 或原 R1 通过数。 |
+
+以下 #719 schema21 三十项均仅为离线原生数值及 Simulation snapshot/事件恢复覆盖，
+由 [SourceThermalTests](../tests/NEngine.Engine.Tests/SourceThermalTests.cs) 逐项原容差比对，
+各有自己的 `CombatCases` fixture 和一次 `ne check` 通过，不增加原 R1 的公开通过数。
+公开 setup 不能忠实表达原生模块初始 0.1 HP 和随机身份；不以默认耐久、另一个随机样本或公共 smoke 替代。
+所有派生烧毁配置还逐位检查实际烧毁前后 snapshot/事件恢复及零 tick 分配，并非仅由支持标志推断。
+导弹来源只比较 #147 裁决后适用的支付/热/来源字段，保留不兼容原生目标 HP 原值但不将其计作数值通过；
+维修量仍遵守 #93 的叠加惩罚，未采用已知错误的冻结豁免。#727 no-stop 负证据仍在 diagnostics，不冒充通过。
+
+| 独立案例 ID | 记账及具体覆盖 |
+|---|---|
+| `combat-heat-source-missile` | 独立：仅离线/Simulation；导弹来源实时成本、周期、射程、适用来源字段及付费热切换。 |
+| `combat-heat-source-local-armor` | 独立：仅离线/Simulation；本地装甲维修实时量、成本、周期及付费完成时点。 |
+| `combat-heat-source-local-shield` | 独立：仅离线/Simulation；本地护盾实时量、成本、周期及显式 paid-stop 后回充，非 #727 长尾通过。 |
+| `combat-heat-source-remote-armor` | 独立：仅离线/Simulation；远程装甲实时来源/接收者参数、射程及付费周期结束交付。 |
+| `combat-heat-source-remote-shield` | 独立：仅离线/Simulation；远程护盾实时来源/接收者参数、射程及付费即时交付。 |
+| `combat-heat-source-neut` | 独立：仅离线/Simulation；中和器实时量、成本、周期、射程及目标电容。 |
+| `combat-heat-source-nos` | 独立：仅离线/Simulation；吸电器实时量、成本、周期、射程及双方电容。 |
+| `combat-heat-source-transfer` | 独立：仅离线/Simulation；远程电容实时量、成本、周期、射程及实际交付。 |
+| `combat-heat-source-ecm` | 独立：仅离线/Simulation；ECM 来源强度、成本、周期、射程及原生接收者观测。 |
+| `combat-heat-source-damp` | 独立：仅离线/Simulation；阻尼来源实时属性与接收者锁距/扫描能力消费者。 |
+| `combat-heat-source-disrupt` | 独立：仅离线/Simulation；干扰来源实时属性与接收炮台 tracking/optimal/falloff 消费者。 |
+| `combat-heat-source-warp` | 独立：仅离线/Simulation；扰断来源实时属性及接收者 warpStatus 消费者。 |
+| `combat-heat-source-web` | 独立：仅离线/Simulation；网子来源实时属性及接收者速度消费者。 |
+| `combat-heat-source-painter` | 独立：仅离线/Simulation；标记来源实时属性及接收者签名消费者。 |
+| `combat-heat-source-missile-burnout` | 独立：仅离线/Simulation；由 missile 来源派生，实际烧毁、后续 activate/overload 拒绝；付费飞行包另有规则回归。 |
+| `combat-heat-source-local-armor-burnout` | 独立：仅离线/Simulation；由 local-armor 来源派生，实际烧毁、待交付维修取消与后续请求拒绝。 |
+| `combat-heat-source-local-shield-burnout` | 独立：仅离线/Simulation；由 local-shield 来源派生，实际烧毁、来源清理与后续请求拒绝。 |
+| `combat-heat-source-remote-armor-burnout` | 独立：仅离线/Simulation；由 remote-armor 来源派生，实际烧毁、待交付维修取消与后续请求拒绝。 |
+| `combat-heat-source-remote-shield-burnout` | 独立：仅离线/Simulation；由 remote-shield 来源派生，实际烧毁、来源清理与后续请求拒绝。 |
+| `combat-heat-source-neut-burnout` | 独立：仅离线/Simulation；由 neut 来源派生，实际烧毁、来源清理与后续请求拒绝。 |
+| `combat-heat-source-nos-burnout` | 独立：仅离线/Simulation；由 nos 来源派生，实际烧毁、来源清理与后续请求拒绝。 |
+| `combat-heat-source-transfer-burnout` | 独立：仅离线/Simulation；由 transfer 来源派生，实际烧毁、来源清理与后续请求拒绝。 |
+| `combat-heat-source-ecm-burnout` | 独立：仅离线/Simulation；由 ecm 来源派生，实际烧毁、目标效果清理与后续请求拒绝。 |
+| `combat-heat-source-damp-burnout` | 独立：仅离线/Simulation；由 damp 来源派生，实际烧毁、接收者消费者恢复与后续请求拒绝。 |
+| `combat-heat-source-disrupt-burnout` | 独立：仅离线/Simulation；由 disrupt 来源派生，实际烧毁、接收炮台消费者恢复与后续请求拒绝。 |
+| `combat-heat-source-warp-burnout` | 独立：仅离线/Simulation；由 warp 来源派生，实际烧毁、扰断效果清理与后续请求拒绝。 |
+| `combat-heat-source-web-burnout` | 独立：仅离线/Simulation；由 web 来源派生，实际烧毁、接收者速度恢复与后续请求拒绝。 |
+| `combat-heat-source-painter-burnout` | 独立：仅离线/Simulation；由 painter 来源派生，实际烧毁、接收者签名恢复与后续请求拒绝。 |
+| `combat-heat-passive-absolute` | 独立：仅离线/Simulation；初始 0.35 资源，实际 extender/抗性/电池/双回充邻件烧毁，保留绝对资源锚并验证后续伤害/回充及恢复。 |
+| `combat-heat-passive-clamp` | 独立：仅离线/Simulation；满资源对照，相同邻件实际烧毁，仅向减少后的容量裁剪再锚定，验证后续伤害/回充及恢复。 |
+
+| 未支持来源 ID | 零通过数的输入边界 |
+|---|---|
+| `combat-heat-source-injector` | 未支持：已编写输入，但 unchanged native assembler 拒绝过载来源准入；有界余项 #725，无 fixture/参考，不给 `ne check` 或原 R1 通过/排除信用。 |
 
 以下五个来源 ID 均由 `CombatProvenance.ValidateWarpAudits` 复用已有配置、原始压缩观测及绑定，
 不重采数值；[WarpProvenanceTests](../tests/NEngine.Engine.Tests/WarpProvenanceTests.cs) 守住来源与单个 counted 入口。
