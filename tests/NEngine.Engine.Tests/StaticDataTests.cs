@@ -18,13 +18,15 @@ public sealed class StaticDataTests
             [new(Rack.High, 0, 28758, ModuleState.Online, 30488)], [], [], [], SkillProfile.AllFive));
         var launcher = fit.Items.Single(item => item.TypeId == 28758).Index;
         var probe = fit.Items.Single(item => item.TypeId == 30488).Index;
-        Assert.Equal(1, Assert.Single(fit.Edges, edge => edge.EffectId == 4162
+        Assert.Equal(2, Assert.Single(fit.Edges, edge => edge.EffectId == 12838
             && edge.SourceItem == launcher && edge.Target == new ItemAttribute(probe, 1371)).PenaltyGroup);
         var state = new AttributeState(fit.Program!);
         Assert.Equal(10, state.Get(fit.Slots[new(launcher, 846)]));
         state.SetBase(fit.Slots[new(launcher, 6118)], multiplier);
         state.Settle();
         Assert.Equal(expected, state.Get(fit.Slots[new(probe, 1371)]), 12);
+        Assert.Null(StackingRules.GroupOverride(ModifierOperation.PostPercent, 4162, 1371));
+        Assert.Null(StackingRules.GroupOverride(ModifierOperation.PostPercent, 5399, 1371));
         Assert.Null(StackingRules.GroupOverride(ModifierOperation.PostPercent, 12839, 1372));
     }
 
