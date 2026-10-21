@@ -220,7 +220,7 @@ public sealed class RuntimeDroneTests
         finally { await session.CloseAsync(); }
     }
 
-    private static ScenarioInput PublicInput(CombatCase c)
+    internal static ScenarioInput PublicInput(CombatCase c)
     {
         using var source = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root,
             "tools/capture/combat/drone_scenarios.json")));
