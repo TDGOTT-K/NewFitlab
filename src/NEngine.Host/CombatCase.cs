@@ -38,8 +38,13 @@ public sealed record CombatCase(int SchemaVersion, string Id, string Group, stri
         var result = JsonSerializer.Deserialize<CombatCase>(File.ReadAllText(path), JsonOptions)
             ?? throw new InvalidDataException("Missing combat scenario.");
         if (result.SchemaVersion is not
+<<<<<<< HEAD
             (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16
                 or 17 or 18 or 19 or 21)
+=======
+            (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17
+                or 18 or 19 or 21)
+>>>>>>> 1b2fa5fd (fix(combat): distinguish carrier loss from drone destruction)
             || result.Ruleset != "eve-sde-3503375-combat-slice-v1"
             || result.Partition != 0 || result.Id != Path.GetFileNameWithoutExtension(path)
             || result.ObserveAtUs.Length == 0 || result.ObserveAtUs[0] != 0
@@ -47,8 +52,11 @@ public sealed record CombatCase(int SchemaVersion, string Id, string Group, stri
             || (result.SchemaVersion != 18 && result.Input.NavigationCommands is not null)
             || (result.SchemaVersion == 18 && !NavigationCombatCase.Valid(result))
             || (result.SchemaVersion is 19 or 21 && !RuntimeDroneCombatCase.Valid(result))
+<<<<<<< HEAD
             || (result.SchemaVersion == 21) != (result.CaptureFamily == "drone-return-orbit-v1")
             || (result.SchemaVersion != 21 && result.CaptureFamily is not null)
+=======
+>>>>>>> 1b2fa5fd (fix(combat): distinguish carrier loss from drone destruction)
             || (result.SchemaVersion is not (19 or 21) && (result.Input.DroneGroups is not null
                 || result.Input.DroneCommands is not null
                 || result.Input.Ships.Any(s => s.Drone?.InitialStatus != null)))
@@ -61,7 +69,7 @@ public sealed record CombatCase(int SchemaVersion, string Id, string Group, stri
             || (result.SchemaVersion == 5 && (result.Input.Commands is null
                 || result.Input.Ships.Length != 3 || result.Input.Ships.Any(s => s.MotionEft is not null
                     || s.Drone is not null || s.Modules.Any(m => m.Kind != ModuleKind.Turret))))
-            || (result.SchemaVersion != 5 && result.Input.Commands is not null)
+            || (result.SchemaVersion is not (5 or 21) && result.Input.Commands is not null)
             || (result.SchemaVersion != 6 && result.Input.Ships.Any(s => s.NeutralizerEft is not null
                 || s.Modules.Any(m => m.Kind == ModuleKind.Neutralizer)))
             || (result.SchemaVersion is not (6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17)

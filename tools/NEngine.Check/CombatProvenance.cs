@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Encodings.Web;
+using System.IO.Compression;
 
 namespace NEngine.Check;
 
@@ -11,8 +12,12 @@ internal static partial class CombatProvenance
         string? evidenceFile = null)
     {
         using var scenario = JsonDocument.Parse(File.ReadAllText(file));
+<<<<<<< HEAD
         using var evidence = JsonDocument.Parse(File.ReadAllText(evidenceFile ??
             Path.Combine(root, "cases", "ref", "legacy", "combat-raw", id + ".json")));
+=======
+        using var evidence = ReadEvidence(root, id);
+>>>>>>> 1b2fa5fd (fix(combat): distinguish carrier loss from drone destruction)
         var generator = reference.GetProperty("generator");
         var raw = evidence.RootElement;
         ValidateBinding(root, id, generator, scenario.RootElement, raw, "tools/capture/legacy-combat/Program.cs");
@@ -37,6 +42,23 @@ internal static partial class CombatProvenance
         if (Hash(scenario.RootElement.GetProperty("input")) != Hash(raw.GetProperty("capture").GetProperty("input"))
             || Hash(reference.GetProperty("stats")) != Hash(raw.GetProperty("capture").GetProperty("stats")))
             throw new InvalidDataException("Combat capture provenance differs: " + id);
+        if (scenario.RootElement.GetProperty("schemaVersion").GetInt32() == 21)
+        {
+            using var configs = JsonDocument.Parse(File.ReadAllText(Path.Combine(root,
+                "tools/capture/combat/carrier_loss_scenarios.json")));
+            var config = configs.RootElement.EnumerateArray().Single(c => c.GetProperty("id").GetString() == id);
+            if (Hash(config) != Hash(raw.GetProperty("sourceConfig")))
+                throw new InvalidDataException("Carrier-loss source config differs: " + id);
+        }
+    }
+
+    internal static JsonDocument ReadEvidence(string root, string id)
+    {
+        var path = Path.Combine(root, "cases/ref/legacy/combat-raw", id + ".json");
+        if (File.Exists(path)) return JsonDocument.Parse(File.ReadAllText(path));
+        using var file = File.OpenRead(path + ".gz");
+        using var stream = new GZipStream(file, CompressionMode.Decompress);
+        return JsonDocument.Parse(stream);
     }
 
     private static void ValidateBinding(string root, string id, JsonElement generator,

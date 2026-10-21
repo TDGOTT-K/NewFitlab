@@ -102,7 +102,15 @@ public enum EveReason
     DroneTaskChanged,
     WarpTooShort,
     ModuleBurnedOut,
+<<<<<<< HEAD
     ModuleOffline,
+=======
+    CarrierDestroyed,
+    CarrierLostInBay,
+    DroneControlReset,
+    DroneUncontrolled,
+    DroneDamage,
+>>>>>>> 1b2fa5fd (fix(combat): distinguish carrier loss from drone destruction)
 }
 
 /// <summary>Cold-path text for outputs and differential projections. Never compare these strings in rules.</summary>
@@ -156,7 +164,15 @@ public static class EveReasonText
         EveReason.DroneTaskChanged => "DRONE_TASK_CHANGED",
         EveReason.WarpTooShort => "WARP_LOCAL_DISTANCE_TOO_SHORT",
         EveReason.ModuleBurnedOut => "MODULE_BURNED_OUT",
+<<<<<<< HEAD
         EveReason.ModuleOffline => "MODULE_OFFLINE",
+=======
+        EveReason.CarrierDestroyed => "CARRIER_DESTROYED",
+        EveReason.CarrierLostInBay => "CARRIER_LOST_IN_BAY",
+        EveReason.DroneControlReset => "DRONE_CONTROL_RESET",
+        EveReason.DroneUncontrolled => "DRONE_UNCONTROLLED",
+        EveReason.DroneDamage => "DAMAGE",
+>>>>>>> 1b2fa5fd (fix(combat): distinguish carrier loss from drone destruction)
         _ => throw new System.ArgumentOutOfRangeException(nameof(reason)),
     };
 }

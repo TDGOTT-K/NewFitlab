@@ -747,6 +747,7 @@ Schema 19 的五个 `combat-drone-runtime-*` 案例由
 它是原生成员命令的观察聚合，不证明原生原子组语义；不含 #636 returnAndOrbit。
 来源、SDE、DLL、输入与 raw 指纹沿用既有 provenance 校验，旧 schema 和参考不变。
 
+<<<<<<< HEAD
 #636 的四个 `combat-drone-orbit-*` 案例由 `capture.py --drone-orbit --work <fresh directory>`
 实际调用同一 unchanged 冻结运行期，`--cli` 可复用既有冻结构建；不修改 schema19 或旧参考。
 它们独立使用 `schemaVersion:21,captureFamily:"drone-return-orbit-v1"`，必须按 family 分派，
@@ -761,6 +762,32 @@ journey1074、bay788、replacement828、owner-loss509项覆盖全程和带宽/�
 精确数值仅离线比对，公开 abandoned 生命周期控制另列，不宣称原生弹道等价。
 四例均逐位检查 snapshot/restore；公开 export/verify 是确定性回归，不是独立参考。
 C20/O15 脚本接线由有界 #535 后续 #733 跟踪；未接通前仍 ERR_UNSUPPORTED。
+=======
+Schema 21 的三个 `combat-drone-carrier-{deployed,returning,acquiring}` 控制由
+`python tools/capture/combat/capture.py --carrier-loss` 调用 unchanged53ac 运行期实际捕获。
+原 All 5 Tristan 的 Hobgoblin II 与 Warrior II 最初均在舱；1 s 放出前者，后者始终在舱。
+存活目标 eta 位于 6000 m，敌方 Rifter 三门 200mm AutoCannon II/EMP S 位于 500 m；
+三门炮最初停用，8 s 显式激活并实际击毁仅有 0.001 hullFraction 的载舰。
+deployed/returning 在 2 s engage，后者另于 7 s returnToBay；acquiring 在 8 s engage 后同边界失去载舰。
+796/799/559 项原生数值保留 HP、运动/任务/攻击/锁定、舱资源、事件计数和逐成员命令结果。
+状态数值 0/1/2/3/4 分别为 in_bay/deployed/returning/destroyed/abandoned。
+完整原生事件、ShipState 快照、request/setup 及逐项 sourceConfig 无损压缩存于
+`cases/ref/legacy/combat-raw/<id>.json.gz`；确定性 gzip（mtime=0），语义哈希不受压缩影响。
+参考生成器绑定 scenario/evidence、冻结提交/SDE/Core DLL SHA256，校验另约束原始源配置。
+原始捕获为 legacy artifacts/c1-combat-gg7coh6h；导出源自已保留 raw，不用新引擎自回放生成答案。
+`--validate` 重采核对不覆盖已有参考；file-only `--offline-stage export --work ... --case ...`
+仅从该目录已存在 request/setup/raw/Core DLL 重新导出到其 export/ 子目录，不执行冻结引擎。
+按未改 ARCHITECTURE12.1(3) / #691 自动判定，以唯一适用且非已知错误的冻结实现为中置信度参考。
+载舰损失：在舱成员 HP 清零、destroyed；空间幸存成员 abandoned，清任务/锁/期望速度后减速漂移，
+不瞬停、不 destroyed despawn、不释放或复用身份；registeredVolume 仍保留，带宽/活动占用清零。
+公开 replay 保留原 EFT/All5、分数、位置、枪弹/目标、全套命令及最初全在舱状态；
+abandoned 子实体继续可见（遵循既有可见性），历史 owner/parent 不变；只新增 droneState 状态事实。
+公开槽位 `high:0` / 成员 `alpha/drone:0/0` 不等于原生随机身份 `eft-2` / `alpha.drone.eft-2-0`；
+公开协议无原生随机别名入口，故这些公开测试只验证物理输入与生命周期/回放后果，
+不冒充原实验的全原生数值忠实回放或额外参考；原生逐项数值比对使用未改身份的离线输入。
+没有新服务器认证、独立成员受伤或夺回捕获；组计数仅聚合原生成员，不证明原子组语义。
+#636 returnAndOrbit、#690 脚本接线、热机制、停靠和签名均不扩展。旧参考、负证据和容差不变。
+>>>>>>> 1b2fa5fd (fix(combat): distinguish carrier loss from drone destruction)
 
 - `cases/DEVIATIONS.md`：一行一条，`| 机制或属性 | 采用 | 依据 |`。
 - `cases/tolerance.json`：`{ "default": 1e-9, "overrides": { "<统计量或属性ID>": { "rel": 1e-6, "why": "..." } } }`。

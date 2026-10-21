@@ -15,7 +15,7 @@ internal sealed partial class DroneModule
         var owner = definition.Ship(drone.Owner);
         var row = rows.Read(entity);
         var body = space.Read(entity);
-        if (row.Status is DroneStatus.Deployed or DroneStatus.Returning)
+        if (row.Status is DroneStatus.Deployed or DroneStatus.Returning or DroneStatus.Abandoned)
             body = DroneMotion.Sample(row.Motion, drone.Parameters, context.TimeUs);
         var order = item.Data.Code == 3 ? DroneOrder.ReturnToBay : (DroneOrder)item.Data.Code;
         var target = order == DroneOrder.Engage && item.Data.Token >= 0
@@ -89,6 +89,7 @@ internal sealed partial class DroneModule
         DroneOrder order, EntityId target, SpaceRow body)
     {
         if (row.Status == DroneStatus.Destroyed) return EveReason.DroneDestroyed;
+        if (row.Status == DroneStatus.Abandoned) return EveReason.DroneUncontrolled;
         if (!defense.InSpace(definition.Ship(drone.Owner))) return EveReason.SourceUnavailable;
         if (order == DroneOrder.Launch)
         {
@@ -132,10 +133,10 @@ internal sealed partial class DroneModule
     }
 
     private void Lifecycle(EntityId entity, DroneDefinition drone, DroneStatus status, SpaceRow body,
-        ModuleContext context)
+        ModuleContext context, EveReason reason = EveReason.None)
     {
         var cause = context.Emit((int)EveEvent.DroneStateChanged, definition.Ship(drone.Owner), entity,
-            EntityId.None, (int)status);
+            EntityId.None, (int)status, reason: (int)reason);
         if (definition.ReplayProjection)
             ProjectionFacts.Position(context, definition.Ship(drone.Owner), entity, EntityId.None,
                 cause, body.Position, 2);
@@ -145,6 +146,7 @@ internal sealed partial class DroneModule
     {
         ref readonly var drone = ref definition.Drones[definition.DroneOrdinal(entity)];
         var row = rows.Read(entity);
+        if (row.Status == DroneStatus.Destroyed) return;
         if (entity == dead || definition.Ship(drone.Owner) == dead)
         {
             if (definition.Ship(drone.Owner) == dead && row.Task == 3)
@@ -154,10 +156,29 @@ internal sealed partial class DroneModule
             }
             // Leaving space is not death: carried in-bay identities/resources survive the trip.
             if (!destroyed) return;
-            row = EndTask(entity, row, context) with { Status = DroneStatus.Destroyed,
-                MotionEpoch = checked(row.MotionEpoch + 1) };
+            var carried = entity != dead && row.Status == DroneStatus.InBay;
+            // Defense settles the whole damage batch before notifications: an already killed member
+            // must not briefly become abandoned merely because its owner's notification arrives first.
+            var memberKilled = entity == dead || defense.Hitpoints(entity, context.TimeUs).Hull == 0;
+            var status = memberKilled || carried ? DroneStatus.Destroyed : DroneStatus.Abandoned;
+            var reason = memberKilled ? EveReason.DroneDamage : carried
+                ? EveReason.CarrierLostInBay
+                : EveReason.CarrierDestroyed;
+            var body = space.Read(entity);
+            if (row.Status is DroneStatus.Deployed or DroneStatus.Returning or DroneStatus.Abandoned)
+                body = drone.Parameters.RuntimeOrders ? DroneMotion.Sample(row.Motion, drone.Parameters, context.TimeUs)
+                    : Motion.Advance(body, row.DesiredVelocity, 1, drone.Parameters.Inertia, drone.Parameters.Mass,
+                        (context.TimeUs - row.AnchorUs) / 1_000_000d);
+            if (status == DroneStatus.Destroyed) body = body with { Velocity = Vec3.Zero };
+            row = EndTask(entity, row, context, EveReason.DroneControlReset) with { Status = status, Task = 0,
+                AnchorUs = context.TimeUs, MotionEpoch = checked(row.MotionEpoch + 1) };
+            if (drone.Parameters.RuntimeOrders) row = DroneMotion.Reconcile(row, body, context.TimeUs, reset: true);
             rows.Write(entity, row);
-            Lifecycle(entity, drone, row.Status, space.Read(entity), context);
+            kinematics.SetKinematics(entity, body);
+            if (carried) damage.DestroyCarriedDrone(entity);
+            if (status == DroneStatus.Abandoned && drone.Parameters.RuntimeOrders)
+                ScheduleRuntimeTick(entity, row.MotionEpoch, context);
+            Lifecycle(entity, drone, row.Status, body, context, reason);
         }
         else if (row.Target >= 0 && definition.Ship(row.Target) == dead)
         {

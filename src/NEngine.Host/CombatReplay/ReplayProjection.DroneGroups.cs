@@ -31,8 +31,12 @@ internal sealed partial class ReplayProjection
                 : status == "deployed" && group.All(d => api.Read(runtime.Definition.Drone(d)).Task == 0)
                     ? "launch" : null;
             if (target is not null) status = "engaging";
+<<<<<<< HEAD
             var occupied = group.Where(d => api.Read(runtime.Definition.Drone(d)).Status
                 is DroneStatus.Deployed or DroneStatus.Returning).ToArray();
+=======
+            var occupied = group.Where(d => api.OccupiesResources(runtime.Definition.Drone(d))).ToArray();
+>>>>>>> 1b2fa5fd (fix(combat): distinguish carrier loss from drone destruction)
             var p = runtime.Definition.Drones[group.First()].Parameters;
             result.Add(new(group.Key, status, order, target, Array.AsReadOnly(members), occupied.Length,
                 occupied.Sum(d => runtime.Definition.Drones[d].Parameters.Bandwidth), p.ActiveLimit, p.BandwidthLimit));

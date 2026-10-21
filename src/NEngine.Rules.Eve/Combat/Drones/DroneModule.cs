@@ -92,22 +92,15 @@ internal sealed partial class DroneModule(CombatDefinition definition) : ISimula
             ref readonly var drone = ref definition.Drones[i];
             var entity = definition.Drone(i);
             var row = rows.Read(entity);
-            if (drone.Parameters.RuntimeOrders)
+            if (drone.Parameters.RuntimeOrders || entity == command.Data.Target
+                || definition.Ship(drone.Owner) == command.Data.Target)
             {
                 RuntimeUnavailable(entity, command.Data.Target, context, command.Data.Code == Destruction.Command);
                 continue;
             }
-            if (row.Status == DroneStatus.InBay) continue;
+            if (row.Status is DroneStatus.InBay or DroneStatus.Destroyed or DroneStatus.Abandoned) continue;
             var dead = command.Data.Target;
-            if (entity == dead || definition.Ship(drone.Owner) == dead)
-            {
-                rows.Write(entity, row with { Status = DroneStatus.InBay, DesiredVelocity = Vec3.Zero });
-                var removed = context.Emit((int)EveEvent.DroneStateChanged, definition.Ship(drone.Owner), entity,
-                    EntityId.None, (int)DroneStatus.InBay, reason: (int)EveReason.TargetDestroyed);
-                ProjectionFacts.Position(context, definition.Ship(drone.Owner), entity, EntityId.None,
-                    removed, space.Read(entity).Position, 2);
-            }
-            else if (definition.Ship(drone.Target) == dead)
+            if (definition.Ship(drone.Target) == dead)
             {
                 rows.Write(entity, row with { Status = DroneStatus.Returning });
                 context.Emit((int)EveEvent.DroneStateChanged, definition.Ship(drone.Owner), entity,
@@ -122,6 +115,7 @@ internal sealed partial class DroneModule(CombatDefinition definition) : ISimula
         ref readonly var drone = ref definition.Drones[definition.DroneOrdinal(entity)];
         var p = drone.Parameters;
         var row = rows.Read(entity);
+        if (row.Status == DroneStatus.Destroyed) return;
         var owner = space.Read(definition.Ship(drone.Owner));
         var body = space.Read(entity);
         var now = context.TimeUs;
@@ -157,7 +151,7 @@ internal sealed partial class DroneModule(CombatDefinition definition) : ISimula
                 ProjectionFacts.Position(context, definition.Ship(drone.Owner), entity, EntityId.None,
                     recalled, body.Position, 2);
         }
-        if (row.Status != DroneStatus.InBay)
+        if (row.Status is DroneStatus.Deployed or DroneStatus.Returning)
         {
             var target = row.Status == DroneStatus.Returning ? owner : space.Read(definition.Ship(drone.Target));
             ref readonly var weapon = ref definition.Modules[drone.Weapon];
@@ -188,7 +182,7 @@ internal sealed partial class DroneModule(CombatDefinition definition) : ISimula
         ref readonly var weapon = ref definition.Modules[drone.Weapon];
         var row = rows.Read(entity);
         var target = definition.Ship(drone.Target);
-        if (definition.ReplayProjection && (row.Status != DroneStatus.Deployed || !defense.InSpace(target))) return;
+        if (row.Status != DroneStatus.Deployed || definition.ReplayProjection && !defense.InSpace(target)) return;
         var body = space.Read(entity);
         var victim = space.Read(target);
         var ordinal = row.Activations + 1;

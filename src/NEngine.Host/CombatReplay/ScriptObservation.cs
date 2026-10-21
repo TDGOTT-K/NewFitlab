@@ -31,7 +31,7 @@ internal sealed partial class ScriptObservation(ReplayProjection projection, Rep
     {
         var hulls = world.Visible(owner).ToHashSet(StringComparer.Ordinal);
         var visible = frame.Entities.Where(e => projection.Info(e.Id).Kind == "ship" ? hulls.Contains(e.Id)
-            : e.State == "alive" && world.CanSee(owner, Point(e.Pos))).ToArray();
+            : e.State is "alive" or "abandoned" && world.CanSee(owner, Point(e.Pos))).ToArray();
         var ids = visible.Select(e => e.Id).ToHashSet(StringComparer.Ordinal);
         var own = visible.Where(e => projection.Info(e.Id) is { Kind: "ship" } i && i.Team == owner).ToArray();
         string? Target(string? id) => id is not null && ids.Contains(id) ? id : null;

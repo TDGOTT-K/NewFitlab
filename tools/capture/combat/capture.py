@@ -9,6 +9,7 @@ Warp stages only read/write owned files; the finite task caller owns every SDK/n
 """
 import argparse
 import hashlib
+import gzip
 import importlib.util
 import json
 import os
@@ -34,7 +35,7 @@ def digest(value):
 
 def write(path, value, validate, compact=False):
     if validate:
-        previous = legacy.read(path)
+        previous = json.loads(gzip.decompress(path.read_bytes())) if path.suffix == ".gz" else legacy.read(path)
         if "generator" in value:
             # Legacy embeds build-path information: fresh builds have different DLL bytes.
             # Keep the original binary fingerprint; require the same pinned source and captured answers.
@@ -46,7 +47,10 @@ def write(path, value, validate, compact=False):
         # New schema21 retains every raw value without millions of indentation-only diff lines.
         path.write_text(json.dumps(value, separators=(",", ":")) + "\n", encoding="utf-8")
     else:
-        legacy.save(path, value)
+        if path.suffix == ".gz":
+            path.write_bytes(gzip.compress(json.dumps(value, ensure_ascii=False).encode(), mtime=0))
+        else:
+            legacy.save(path, value)
 
 
 def offline_extract(work, configs):
@@ -81,8 +85,13 @@ def main():
     parser.add_argument("--retain-warp-evidence", type=Path, help="Retain existing native audit observations")
     parser.add_argument("--drone-commands", action="store_true",
                         help="Opt in to the schema-19 runtime drone evidence batch")
+<<<<<<< HEAD
     parser.add_argument("--drone-orbit", action="store_true",
                         help="Capture the separate schema-21 native ReturnDrone evidence family")
+=======
+    parser.add_argument("--carrier-loss", action="store_true",
+                        help="Opt in to schema-21 carrier destruction controls (unchanged runtime)")
+>>>>>>> 1b2fa5fd (fix(combat): distinguish carrier loss from drone destruction)
     parser.add_argument("--heat-commands", action="store_true",
                         help="Opt in to schema-20 paid runtime heat command evidence")
     parser.add_argument("--source-heat", action="store_true", help="New non-turret/passive-neighbour inputs only")
@@ -91,9 +100,13 @@ def main():
                         help="File-only stage; no child process or implicit restore")
     parser.add_argument("--work", type=Path, help="Fresh owned U containing archives, native receipts and outputs")
     args = parser.parse_args()
+<<<<<<< HEAD
     args.source_heat |= args.source_burnout
     args.heat_commands |= args.source_heat
     if sum((args.warp_travel, args.drone_commands, args.drone_orbit, args.heat_commands)) > 1:
+=======
+    if sum((args.warp_travel, args.drone_commands, args.heat_commands, args.carrier_loss)) > 1:
+>>>>>>> 1b2fa5fd (fix(combat): distinguish carrier loss from drone destruction)
         parser.error("Warp, drone and heat batches are separate opt-in entrypoints")
     if args.native and (not args.warp_travel or not args.validate or args.work is None or args.offline_stage):
         parser.error("Native warp validation requires --warp-travel --validate --work <fresh directory>")
@@ -103,16 +116,27 @@ def main():
         parser.error("Retaining warp evidence requires the file-only audit stage")
     offline = args.offline_stage is not None
     retained_check = args.warp_travel and args.validate and not offline
+<<<<<<< HEAD
     if not retained_check and ((args.warp_travel or args.heat_commands
                                or args.drone_orbit and args.offline_stage == "export") != offline
+=======
+    if not retained_check and ((args.warp_travel or args.heat_commands or args.carrier_loss and offline) != offline
+>>>>>>> 1b2fa5fd (fix(combat): distinguish carrier loss from drone destruction)
                               or (offline and (args.work is None or not args.case))):
         parser.error("Offline capture requires --work and explicit --case inputs")
     if args.offline_stage == "audit" and not args.warp_travel:
         parser.error("Audit stage requires warp inputs")
+<<<<<<< HEAD
     if args.offline_stage == "export" and not (args.heat_commands or args.drone_orbit):
         parser.error("Export stage requires heat or drone orbit inputs")
     config_name = "warp_travel_scenarios.json" if args.warp_travel else \
         "drone_orbit_scenarios.json" if args.drone_orbit else \
+=======
+    if args.offline_stage == "export" and not (args.heat_commands or args.carrier_loss):
+        parser.error("Export stage requires heat or carrier-loss inputs")
+    config_name = "warp_travel_scenarios.json" if args.warp_travel else \
+        "carrier_loss_scenarios.json" if args.carrier_loss else \
+>>>>>>> 1b2fa5fd (fix(combat): distinguish carrier loss from drone destruction)
         "drone_scenarios.json" if args.drone_commands else \
         "source_heat_scenarios.json" if args.source_heat else \
         "heat_scenarios.json" if args.heat_commands else "scenarios.json"
@@ -244,14 +268,25 @@ def main():
         if args.warp_travel:
             setup.update(warpTravelAudit=True, commands=config["commands"])
         version = config.get("schemaVersion", 1)
+<<<<<<< HEAD
         if version == 19 or config.get("captureFamily") == "drone-return-orbit-v1":
+=======
+        if version in (19, 21):
+>>>>>>> 1b2fa5fd (fix(combat): distinguish carrier loss from drone destruction)
             setup["schemaVersion"] = version
             if "captureFamily" in config:
                 setup["captureFamily"] = config["captureFamily"]
             setup["droneFits"] = {p["id"]: p["eft"] for p in config["pilots"] if "droneExperiment" in p}
             setup["droneGroups"] = config["droneGroups"]
             setup["droneCommands"] = config["droneCommands"]
+<<<<<<< HEAD
         if version == 20 or "sourceHeat" in config:
+=======
+        if version == 21:
+            setup["commands"] = config["commands"]
+            setup["inactiveAbilities"] = config["inactiveAbilities"]
+        if version == 20:
+>>>>>>> 1b2fa5fd (fix(combat): distinguish carrier loss from drone destruction)
             setup["schemaVersion"] = version
             setup["heatFits"] = {p["id"]: p["eft"] for p in config["pilots"]}
             setup["heatCommands"] = config["heatCommands"]
@@ -345,8 +380,13 @@ def export(config, request, setup, directory, core, commit, manifest, args, outp
     # Semantic JSON hash is stable across indentation and platform newline differences.
     case_hash = digest(json.dumps(case, sort_keys=True, separators=(",", ":")).encode())
     evidence = {"request": request, "setup": setup, "capture": captured}
+<<<<<<< HEAD
     if "captureFamily" in config:
         evidence["config"] = config
+=======
+    if version == 21:
+        evidence["sourceConfig"] = config
+>>>>>>> 1b2fa5fd (fix(combat): distinguish carrier loss from drone destruction)
     evidence_hash = digest(json.dumps(evidence, sort_keys=True, separators=(",", ":")).encode())
     reference = {"case": case_id, "generator": {"tool": "legacy", "version": commit, "data": "3503375",
                  "coreDllSha256": digest(core.read_bytes()), "sourceSha256": manifest["source"]["sha256"],
@@ -362,8 +402,13 @@ def export(config, request, setup, directory, core, commit, manifest, args, outp
         (output / f"cases/combat/{subdirectory}").mkdir(parents=True, exist_ok=True)
     write(target / f"cases/combat/{subdirectory}{case_id}.json", case, args.validate)
     write(target / f"cases/ref/legacy/{case_id}.json", reference, args.validate)
+<<<<<<< HEAD
     write(target / f"cases/ref/legacy/combat-raw/{case_id}.json", evidence, args.validate,
           compact=version == 21 and heat)
+=======
+    suffix = ".json.gz" if version == 21 else ".json"
+    write(target / f"cases/ref/legacy/combat-raw/{case_id}{suffix}", evidence, args.validate)
+>>>>>>> 1b2fa5fd (fix(combat): distinguish carrier loss from drone destruction)
     print(f"{case_id}: {len(captured['stats'])} legacy observations; DLL {digest(core.read_bytes())}", flush=True)
 
 
