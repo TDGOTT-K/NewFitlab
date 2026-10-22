@@ -104,6 +104,32 @@ public sealed class CombatReplaySessionTests
     }
 
     [Fact]
+    public void Indexed_module_projection_keeps_fit_order_and_live_state_in_recorded_frames()
+    {
+        var fit = Fit("[Rifter, indexed modules]\n\nStasis Webifier II\nStasis Webifier II\n");
+        var input = Webs() with
+        {
+            Ships = [new("a", "red", "A", fit), Webs().Ships[2]],
+            Setup = "setup.place('c',[5000,0,0],[0,0,0]);setup.lock('a','c');"
+                + "setup.setModuleState('a','med:0','active');setup.setModuleTarget('a','med:0','c');"
+                + "setup.setModuleState('a','med:1','active');setup.setModuleTarget('a','med:1','c');",
+        };
+        var session = CombatReplaySession.Open(Shared.Data, input);
+
+        var active = session.Step("active", 0).Frames.Single().Entities.Single(e => e.Id == "a");
+        Assert.Equal(new[] { "med:0", "med:1" }, active.Modules.Select(m => m.Path));
+        Assert.All(active.Modules, module => Assert.Equal("c", module.TargetId));
+
+        session.Apply("deactivate", 1, "red", [new("a", "deactivate", "med:0")]);
+        var later = session.Step("later", 2).Frames.Single().Entities.Single(e => e.Id == "a");
+        Assert.Equal("active", active.Modules[0].State);
+        Assert.Equal("active", later.Modules[0].State);
+        Assert.True(later.Modules[0].Deactivating);
+        Assert.Equal("active", later.Modules[1].State);
+        Assert.All(later.Modules, module => Assert.Equal("c", module.TargetId));
+    }
+
+    [Fact]
     public void OpId_retries_revision_mismatch_and_cache_eviction_do_not_repeat_changes()
     {
         var session = CombatReplaySession.Open(Shared.Data, Webs());

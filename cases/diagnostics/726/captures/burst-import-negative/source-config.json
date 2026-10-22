@@ -1,0 +1,143 @@
+[
+  {
+    "id": "combat-heat-low-capacity-burst-boundary",
+    "seed": 17,
+    "observeAtUs": [
+      0,
+      1000000,
+      2000000,
+      4000000,
+      8000000,
+      16000000,
+      32000000,
+      64000000,
+      120000000,
+      121000000,
+      160000000,
+      170000000,
+      171000000,
+      172000000,
+      180000000
+    ],
+    "locks": {
+      "owner": [
+        "target"
+      ],
+      "target": [
+        "owner"
+      ],
+      "boundary": []
+    },
+    "sourceHeat": {
+      "owner": [
+        "ship/265",
+        "ship/9",
+        "module.gun1/84",
+        "module.gun1/73"
+      ]
+    },
+    "heatCommands": [
+      {
+        "timeUs": 1000000,
+        "ship": "owner",
+        "module": "gun1",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 2000000,
+        "ship": "owner",
+        "module": "gun1",
+        "kind": "activate",
+        "target": "owner"
+      },
+      {
+        "timeUs": 120000000,
+        "ship": "target",
+        "module": "attack",
+        "kind": "activate",
+        "target": "owner"
+      },
+      {
+        "timeUs": 160000000,
+        "ship": "owner",
+        "module": "gun1",
+        "kind": "deactivate"
+      },
+      {
+        "timeUs": 170000000,
+        "ship": "owner",
+        "module": "gun1",
+        "kind": "activate",
+        "target": "owner"
+      },
+      {
+        "timeUs": 171000000,
+        "ship": "owner",
+        "module": "gun1",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 172000000,
+        "ship": "owner",
+        "module": "gun1",
+        "kind": "overload",
+        "overheated": false
+      }
+    ],
+    "pilots": [
+      {
+        "id": "owner",
+        "x": 0,
+        "shield": 0,
+        "armor": 0.9,
+        "hull": 0.9,
+        "eft": "[Maelstrom, low capacity boundary]\nSmall Armor Repairer II\n1600mm Steel Plates II\nReinforced Bulkheads II\n",
+        "moduleIds": {
+          "eft-2": "gun1",
+          "eft-3": "plate",
+          "eft-4": "bulkhead"
+        },
+        "onlineOnly": [
+          "plate",
+          "bulkhead"
+        ],
+        "moduleOverloadExperiment": [
+          "gun1"
+        ],
+        "moduleThermalDamageExperiment": {
+          "policy": "experimental-cycle-end-online-recipients-v1",
+          "initialModuleHitpoints": {
+            "plate": 0.1,
+            "bulkhead": 0.1
+          }
+        }
+      },
+      {
+        "id": "target",
+        "x": 1000,
+        "shield": 1,
+        "armor": 1,
+        "eft": "[Rifter, postburn damage]\n\n\n125mm Gatling AutoCannon I, EMP S\n",
+        "moduleIds": {
+          "eft-4": "attack"
+        }
+      },
+      {
+        "id": "boundary",
+        "x": 50000,
+        "shield": 1,
+        "armor": 1,
+        "eft": "[Drake, idle capacity registry]\n\n\nArmored Command Burst I, Armor Reinforcement Charge\n",
+        "moduleIds": {
+          "eft-4": "burst"
+        },
+        "onlineOnly": [
+          "burst"
+        ],
+        "commandBurstExperiment": "native-command-burst-capacity-preserve-absolute-clamp-experiment-v1"
+      }
+    ]
+  }
+]

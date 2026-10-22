@@ -31,6 +31,10 @@ public sealed class ScenarioRunSpanTests
                 Scripts: teams.ToDictionary(t => t.Id, _ => bundle)));
             try
             {
+                var snapshot = Read<object>(session.Observe("a"), "observation");
+                var text = (string)typeof(ReplayJson).GetMethod("Text", BindingFlags.Static | BindingFlags.NonPublic)!
+                    .MakeGenericMethod(snapshot.GetType()).Invoke(null, [snapshot])!;
+                Assert.Equal(System.Text.Encoding.UTF8.GetString(ReplayJson.Bytes(snapshot)), text);
                 var step = session.Step("spans", 0, budgetMs: 30000);
                 Assert.Empty(Assert.Single(step.Records).Commands);
                 using var records = System.Text.Json.JsonDocument.Parse(ReplayJson.Bytes(step.Records[0].Scripts));
@@ -45,6 +49,17 @@ public sealed class ScenarioRunSpanTests
                 Assert.NotNull(raw);
                 Assert.True(Read<long>(raw, "SnapshotAllocatedBytes") > 0);
                 Assert.True(Read<long>(raw, "ProcessCpuAfterSnapshot") >= Read<long>(raw, "ProcessCpuBefore"));
+                var cpuEdges = new[] { "RunEnteredAt", "SnapshotCpuBeforeReadStartedAt",
+                    "SnapshotCpuBeforeReadEndedAt", "SnapshotCpuAfterReadStartedAt", "SnapshotCpuAfterReadEndedAt",
+                    "SnapshotDoneAt" }.Select(n => Read<long>(raw, n)).ToArray();
+                Assert.Equal(cpuEdges.Order(), cpuEdges);
+                if (OperatingSystem.IsWindows())
+                {
+                    var before = Read<ScriptThreadCpu>(raw, "SnapshotThreadCpuBefore");
+                    var after = Read<ScriptThreadCpu>(raw, "SnapshotThreadCpuAfter");
+                    Assert.NotEqual(0U, before.OsThreadId); Assert.Equal(before.OsThreadId, after.OsThreadId);
+                    Assert.True(after.KernelTicks >= before.KernelTicks && after.UserTicks >= before.UserTicks);
+                }
                 var phases = new[] { "RunEnteredAt", "SnapshotDoneAt", "ParallelEnteredAt",
                     "ParallelJoinedAt", "ResultsDoneAt" }.Select(n => Read<long>(raw, n)).ToArray();
                 Assert.Equal(phases.Order(), phases);
@@ -92,11 +107,13 @@ public sealed class ScenarioRunSpanTests
         var start = new BenchmarkClockAnchor(10, utc, 12);
         var end = new BenchmarkClockAnchor(990, utc.AddSeconds(1), 992);
         var traces = Enumerable.Range(505, 5).Select(t => new ScenarioTickTrace(t,
-            t == 507 ? 1001 : 1, 0, new(1, 0), 999, []) { Run = new(0) }).ToArray();
+            t == 507 ? 1001 : 1, 0, new(1, 0), 999, []) { Run = new(0), WallWindow = (10, 900) }).ToArray();
         using var output = new StringWriter();
         Assert.Equal("", output.ToString());
         ScenarioTickDiagnostics.WriteRunContext(output, "burst", traces, 10, 42, 10000000, start, end);
         var text = output.ToString();
+        Assert.Contains("status=CAPTURED wall_started_at=10 wall_ended_at=900", text);
+        Assert.Contains("post_measure_observed_at=999", text);
         Assert.Contains("edge=start pid=42 timestamp_frequency=10000000 mono_before=10", text);
         Assert.Contains("utc=2026-10-18T16:00:00.0000000Z mono_after=12", text);
         Assert.Contains("edge=end pid=42 timestamp_frequency=10000000 mono_before=990", text);
@@ -134,6 +151,36 @@ public sealed class ScenarioRunSpanTests
         Assert.Contains("owner=0 owner_id=z managed_thread_id=7", owner);
         Assert.Contains("runtime_call_status=NOTCAPTURED", owner);
         Assert.DoesNotContain("runtime_call_entered_at=0", owner);
+    }
+
+    [Fact]
+    public void SnapshotCpuFormatterRetainsRawBracketsIdentityAndUnsupportedNotZero()
+    {
+        var run = new ScriptRunDiagnostics(0) { SnapshotCpuBeforeReadStartedAt = 10,
+            SnapshotCpuBeforeReadEndedAt = 12, SnapshotCpuAfterReadStartedAt = 90, SnapshotCpuAfterReadEndedAt = 93,
+            SnapshotThreadCpuBefore = new(7, 100, 200), SnapshotThreadCpuAfter = new(7, 100, 356) };
+        var line = BenchmarkDiagnostics.RunLines("burst", 225, run, [], 42, 10000000).Single();
+        Assert.Contains("tick=225 pid=42 timestamp_frequency=10000000", line);
+        Assert.Contains("snapshot_cpu_before_read_started_at=10 snapshot_cpu_before_read_ended_at=12 " +
+            "snapshot_cpu_after_read_started_at=90 snapshot_cpu_after_read_ended_at=93", line);
+        Assert.Contains("snapshot_thread_cpu_status=CAPTURED snapshot_os_thread_before=7 snapshot_os_thread_after=7 " +
+            "snapshot_kernel_before_ticks=100 snapshot_kernel_after_ticks=100 snapshot_user_before_ticks=200 " +
+            "snapshot_user_after_ticks=356 snapshot_thread_cpu_ticks_per_second=10000000 snapshot_same_os_thread=True",
+            line);
+        run.SnapshotThreadCpuAfter = new(8, 100, 356);
+        Assert.Contains("snapshot_same_os_thread=False",
+            BenchmarkDiagnostics.RunLines("burst", 225, run, [], 42, 10000000).Single());
+        run = new ScriptRunDiagnostics(0) { SnapshotThreadCpuBefore = null, SnapshotCpuAfterReadEndedAt = 93 };
+        line = BenchmarkDiagnostics.RunLines("burst", 225, run, [], 42, 10000000).Single();
+        Assert.Contains("snapshot_thread_cpu_status=UNSUPPORTED", line);
+        Assert.DoesNotContain("snapshot_kernel_before_ticks=", line);
+        run.SnapshotCpuAfterReadEndedAt = 0;
+        Assert.Contains("snapshot_thread_cpu_status=NOTCAPTURED",
+            BenchmarkDiagnostics.RunLines("burst", 225, run, [], 42, 10000000).Single());
+        Assert.Contains("thread_cpu_can_quantize_to_zero=True", BenchmarkDiagnostics.SpanLimits);
+        Assert.Contains("snapshot_cpu_scope_is_setup_and_snapshot_not_pure_serialization=True",
+            BenchmarkDiagnostics.SpanLimits);
+        Assert.Contains("cpu_deltas_do_not_identify_gc_deschedule_or_wait=True", BenchmarkDiagnostics.SpanLimits);
     }
 
     [Fact]

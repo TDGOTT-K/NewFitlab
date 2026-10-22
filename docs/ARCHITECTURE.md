@@ -338,6 +338,15 @@ CPU 与安全：
 `ceil(106.8269 * 1.5 / 10) * 10 = 170 ms`，含 50% 预定余量及取整，冻结后另做独立新进程验证。
 这是首次编译延迟门槛，不包含 static-load 的独立 1 s 门槛，也不改变稳态 10 ms 或战斗门槛。
 
+`ne ci/test/bench/script-bench/check` 在任何构建、测试或诊断写入前检查工作区、测试结果、系统临时目录
+所处分区的可用空间：每卷至少 1 GiB；启用流式诊断的卷另加 2 GiB（合计 3 GiB），同卷角色不重复累加。
+2 GiB 是针对 #653 中 1.3 GB 诊断批次的预检余量，不是诊断大小上限或空间预留，不能保证并发写入时不耗尽。
+CI 在各项目构建前、测试前后与基准阶段边界复查；命令失败时报告当时容量但保留原失败退出码。
+低容量或无法检查时明确失败，打印阶段、目标绝对路径、可用和要求字节数；预检拒绝时不启动诊断采集。
+可显式设置 `NENGINE_DIAGNOSTICS_DIR` 将完整诊断放在另一卷；测试结果用 `-Results`，临时目录用系统配置选择。
+不自动清理任何数据，不截断/轮转完整流式 trace，不因容量或计时失败重试样本；TRX 解析仍是必过门槛，
+空或损坏文件报告其路径、大小与当前容量，不能因 VSTest 控制台显示通过而接受。
+
 ### 8.1 UI 静态配装协议 `fit-eval-v1`
 
 Host 的机器可读 JSON Schema 位于 `src/NEngine.Host/Fitting/fit-eval-v1.schema.json`，
@@ -521,14 +530,17 @@ distance 为非负有限米数，经 `ReplayCommand.range` 记录。出发时取
 旧 `ship.warp` 和模块 `reload` 仍返回 ERR_UNSUPPORTED。
 `setOverload(address,bool)` 接通普通炮台、导弹、本地/远程盾甲维修、neut/nos/注电/远程电容与已准入 EWAR，
 使用独立持续过载槽；#719 已捕获的非注电源族覆盖实际支付、热损伤、烧毁与接收端清理，不仅是资格标记。
-#725/#761 的注电来源资格与拟合过载周期采用[既有 Pyfa/SDE 判定](https://github.com/TDGOTT-K/NewFitlab/issues/725#issuecomment-6333093467)，
+#725/#761 的 default effect 48 注电来源资格与拟合过载周期采用[既有 Pyfa/SDE 判定](https://github.com/TDGOTT-K/NewFitlab/issues/725#issuecomment-6333093467)，
 复用 #634/#719 已接受的付费周期热生命周期；这不是注电专属冻结事件时序认证。
-受支持离线源（含注电）返回 ERR_MODULE_OFFLINE=-103；含烧毁会改变普通装甲/结构容量模块的
-同架热源仍返回 ERR_UNSUPPORTED（#726）；不自创这两层 HP 过渡。
+受支持离线源（含注电）返回 ERR_MODULE_OFFLINE=-103。
+#726 已接通低架邻居烧毁后的普通装甲/结构容量与 HP 消费者，不再以此拒绝同架热源。
+装甲采用原生 preserve-absolute-clamp；普通结构按独立自动判定保留绝对损伤：旧容量 C、剩余 H、新容量 N
+得到 N-(C-H)，耗尽则进入正常毁灭清理。后续伤害、维修与快照使用新状态。
+原生普通结构消费者仍有参考缺口；推导值/自编回归不是 native capture，依据见 `cases/DEVIATIONS.md` #726。
 requested `overload` 与付费周期实际 `overloadApplied` 分开，后者在周期末采用最新意图；空闲时立即采用。
 己方 `heat.high/mid/low` 为架热比例，模块 `damaged` 为损坏比例、`hitpoints/capacity` 为耐久点数，
 `burnedOut` 为烧毁状态。在线高/中/低槽模块（含未激活邻居）可受热损伤；烧毁清除 online/active/overload
-guards 并停止该模块。后续 activate/setOverload（含注电）返回 ERR_MODULE_BURNED_OUT=-104；迟到失败经己方事件投影。
+guards 并停止该模块。后续 activate 及 setOverload 开/关（含注电）返回 ERR_MODULE_BURNED_OUT=-104；迟到失败经己方事件投影。
 盾量/共振/回充及电容容量/回充由共享已结算程序驱动实际消费者；容量或回充变化先按旧曲线
 求当前绝对量，仅超出新容量时裁剪，再以新曲线重锚（原生 preserve-absolute-clamp-v1，12.1(3) 中）。
 付费维修在交付前保留其过载 guard；远程交付仍读取当前来源量与接收者2116，#93 的量叠加惩罚不变。
@@ -1278,7 +1290,8 @@ R1(1) 按[用户批准的边界](https://github.com/TDGOTT-K/NewFitlab/issues/35
 
 #725 的注电运行期余项已由 #761 合入：来源资格采用上述 Pyfa/SDE 判定，热生命周期复用已接受的共享实现。
 这不改变冻结 assembler 的拒绝证据；`tests/fixtures/injector-heat-lifecycle.json` 是编写的生命周期回归输入，
-不是原生捕获、参考或额外通过信用，亦不证明冻结 assembler 接受过注电热捕获。#726 同架容量限制仍独立保留。
+不是原生捕获、参考或额外通过信用，亦不证明冻结 assembler 接受过注电热捕获。
+#726 已接通容量过渡并移除同架限制；普通结构原生消费者仍有参考缺口，8373.75 是推导值，不给原生捕获信用。
 
 以下五个来源 ID 均由 `CombatProvenance.ValidateWarpAudits` 复用已有配置、原始压缩观测及绑定，
 不重采数值；[WarpProvenanceTests](../tests/NEngine.Engine.Tests/WarpProvenanceTests.cs) 守住来源与单个 counted 入口。

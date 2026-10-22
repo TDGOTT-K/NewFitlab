@@ -10,6 +10,58 @@ public sealed partial class ScenarioScriptTests
         [new("arena", new(-10000, -10000, -10000), new(edge, 10000, 10000)),
          new("other", new(edge, -10000, -10000), new(20000, 10000, 10000))];
     private static JsonNode Snapshot(CombatReplaySession session) => Node(session.Observe("red"))["observation"]!;
+
+    [Fact]
+    public async Task Direct_observation_writer_matches_canonical_bytes_for_each_owner()
+    {
+        var source = Input();
+        var input = source with { Ships = source.Ships.Select(ship => ship with
+            { Name = ship.Id == "a" ? "雪 Alpha 🚀" : "Beta" }).ToArray() };
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        try
+        {
+            var writer = typeof(CombatReplaySession).Assembly.GetType(
+                "NEngine.Host.CombatReplay.ScriptObservationJson")!;
+            var write = writer.GetMethod("Text", System.Reflection.BindingFlags.Static
+                | System.Reflection.BindingFlags.NonPublic)!;
+            foreach (var owner in new[] { "red", "blue" })
+            {
+                var observed = session.Observe(owner);
+                var snapshot = observed.GetType().GetProperty("observation")!.GetValue(observed)!;
+                using var canonical = System.Text.Json.JsonDocument.Parse(ReplayJson.Bytes(snapshot));
+                Assert.Equal(canonical.RootElement.GetRawText(), write.Invoke(null, [snapshot]));
+            }
+        }
+        finally { await session.CloseAsync(); }
+    }
+
+    [Fact]
+    public void Direct_observation_writer_preserves_null_empty_and_large_integer_values()
+    {
+        var snapshotType = typeof(CombatReplaySession).Assembly.GetType(
+            "NEngine.Host.CombatReplay.ScriptSnapshot")!;
+        var writer = snapshotType.Assembly.GetType("NEngine.Host.CombatReplay.ScriptObservationJson")!;
+        var write = writer.GetMethod("Text", System.Reflection.BindingFlags.Static
+            | System.Reflection.BindingFlags.NonPublic)!;
+        IReadOnlyDictionary<string, object?> ship = new Dictionary<string, object?>
+        {
+            ["unicode"] = "雪 🚀 " + (char)34 + (char)10,
+            ["empty"] = Array.Empty<string>(),
+            ["nested"] = new System.Collections.ObjectModel.ReadOnlyDictionary<string, object?>(
+                new Dictionary<string, object?>
+                {
+                    ["z"] = ulong.MaxValue,
+                    ["a"] = new object?[] { 9_007_199_254_740_993L, 0.125, null },
+                }),
+            ["nullable"] = null,
+        };
+        var ships = Array.AsReadOnly(new[] { ship });
+        var snapshot = Activator.CreateInstance(snapshotType, [31, "owner-α", ships, Array.Empty<object>(), null])!;
+        using var canonical = System.Text.Json.JsonDocument.Parse(ReplayJson.Bytes(snapshot));
+
+        Assert.Equal(canonical.RootElement.GetRawText(), write.Invoke(null, [snapshot]));
+    }
+
     private static JsonNode Ship(JsonNode snapshot, string id) => snapshot["ships"]!.AsArray()
         .Single(s => s!["id"]!.GetValue<string>() == id)!;
     private static JsonNode RunSnapshot(JsonNode snapshot, string body)
