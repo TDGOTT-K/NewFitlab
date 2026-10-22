@@ -11,6 +11,7 @@ public static partial class StaticEffectCoverage
     // Source inspection is not capture; projected recipient behavior remains runtime and unsupported.
     private static EffectCoverageStatus RuntimeResidualCoverage(int effectId, string detail, out string reason)
     {
+        if (effectId == 6513) return AreaEcmStaticCoverage(out reason);
         if (effectId is not (6478 or 6479))
         {
             reason = "no static attribute implementation established for this runtime exclusion; " + detail;
