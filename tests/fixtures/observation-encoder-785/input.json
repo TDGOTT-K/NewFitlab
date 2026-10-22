@@ -1,0 +1,27 @@
+{
+  "seed": 17,
+  "durationSeconds": 1,
+  "teams": [
+    {"id": "red", "name": "Red", "color": "#c44"},
+    {"id": "blue", "name": "Blue", "color": "#44c"}
+  ],
+  "ships": [
+    {
+      "id": "a", "team": "red", "name": "雪 Alpha 🚀\n",
+      "fit": {
+        "schemaVersion": "fit-eval-v1", "hullTypeId": 587,
+        "modules": [{"rack": "high", "index": 0, "typeId": 2889, "state": "online", "chargeTypeId": 185}],
+        "drones": [], "implants": [], "boosters": [], "skills": {"defaultLevel": 5, "levels": {}}
+      }
+    },
+    {
+      "id": "b", "team": "blue", "name": "Beta \"blue\"",
+      "fit": {
+        "schemaVersion": "fit-eval-v1", "hullTypeId": 587,
+        "modules": [], "drones": [], "implants": [], "boosters": [],
+        "skills": {"defaultLevel": 5, "levels": {}}
+      }
+    }
+  ],
+  "setup": "setup.place('b',[5000,0,0],[0,0,0]);setup.lock('a','b');"
+}
