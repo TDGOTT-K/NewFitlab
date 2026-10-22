@@ -42,10 +42,13 @@ public sealed class ThermalCombatTests
     }
 
     [Theory]
-    [InlineData(2000000), InlineData(3349999), InlineData(3350000), InlineData(3350001)]
-    public void Burnout_snapshot_events_and_timers_replay_bitwise_without_tick_allocation(long checkpoint)
+    [InlineData(2000000, false), InlineData(3349999, false), InlineData(3350000, false)]
+    [InlineData(3350001, false), InlineData(11599999, true), InlineData(11600000, true)]
+    public void Burnout_snapshot_events_and_timers_replay_bitwise_without_tick_allocation(long checkpoint,
+        bool injector)
     {
-        var c = HeatCombatCase.Read(File("self-burnout"));
+        var c = injector ? HeatCombatCase.Read(Path.Combine(Root, "tests/fixtures/injector-heat-lifecycle.json"))
+            : HeatCombatCase.Read(File("self-burnout"));
         var admitted = c.Compile(Shared.Data);
         Simulation Start()
         {

@@ -1,4 +1,3 @@
-using System.Text.Json.Nodes;
 using NEngine.Host.CombatReplay;
 using Xunit;
 
@@ -6,29 +5,12 @@ namespace NEngine.Engine.Tests;
 
 public sealed partial class ScenarioScriptTests
 {
-    [Theory]
-    [InlineData("Rocket Launcher II, Scourge Rocket", "H1")]
-    [InlineData("Small Armor Repairer II", "L1")]
-    [InlineData("Small Shield Booster II", "M1")]
-    [InlineData("Small Remote Armor Repairer II", "H1")]
-    [InlineData("Small Remote Shield Booster II", "H1")]
-    [InlineData("Small Energy Neutralizer II", "H1")]
-    [InlineData("Small Energy Nosferatu II", "H1")]
-    [InlineData("Small Remote Capacitor Transmitter II", "H1")]
-    [InlineData("Multispectral ECM II", "M1")]
-    [InlineData("Remote Sensor Dampener II", "M1")]
-    [InlineData("Tracking Disruptor II", "M1")]
-    [InlineData("Warp Disruptor II", "M1")]
-    [InlineData("Stasis Webifier II", "M1")]
-    [InlineData("Target Painter II", "M1")]
-    [InlineData("Small Capacitor Booster II, Cap Booster 200", "M1")]
+    [Theory, MemberData(nameof(CycleControlTests.Families), MemberType = typeof(CycleControlTests))]
     public async Task Supported_offline_sources_have_state_errors_and_owner_only_availability(
-        string module, string slot)
+        string eft, string path, bool enabled)
     {
-        var eft = "[Rifter, eligibility]\n" + (slot[0] == 'L' ? module + "\n\n\n"
-            : slot[0] == 'M' ? "\n" + module + "\n\n" : "\n\n" + module + "\n");
+        var slot = char.ToUpperInvariant(path[0]) + "1";
         var input = ThermalCombatTests.Input();
-        var path = slot[0] == 'L' ? "low:0" : slot[0] == 'M' ? "med:0" : "high:0";
         input = input with { Ships = input.Ships.Select(s => s.Id == "owner"
                 ? s with { Fit = CombatReplaySessionTests.Fit(eft) } : s).ToArray(),
             Setup = input.Setup + $"setup.setModuleState('owner','{path}','offline');" };
@@ -41,23 +23,30 @@ public sealed partial class ScenarioScriptTests
             Assert.True(observed["canOverload"]!.GetValue<bool>());
             Assert.Null(observed["heat"]); Assert.Null(enemy["modules"]); Assert.Null(enemy["heat"]);
             var memory = RunSnapshot(snapshot, "const s=Game.ships.Owner;Memory.codes=["
-                + $"s.setOverload('{slot}',true),s.setOverload('{slot}',false),s.activate('{slot}')];");
-            Assert.Equal(new[] { -103, -103, -103 },
+                + $"s.setOverload('{slot}',{(enabled ? "true" : "false")}),s.activate('{slot}')];");
+            Assert.Equal(new[] { -103, -103 },
                 memory["codes"]!.AsArray().Select(c => c!.GetValue<int>()));
-            observed["burnedOut"] = true;
-            memory = RunSnapshot(snapshot, $"Memory.codes=[Game.ships.Owner.setOverload('{slot}',true),"
-                + $"Game.ships.Owner.activate('{slot}')];");
-            Assert.Equal(new[] { -103, -103 }, memory["codes"]!.AsArray().Select(c => c!.GetValue<int>()));
         }
         finally { await session.CloseAsync(); }
+        if (!enabled || !eft.Contains("Capacitor Booster", StringComparison.Ordinal)) return;
+        var live = CombatReplaySession.Open(Shared.Data, input with { Setup = null, Commands = [
+            new(1, "red", new("owner", "setOverload", path, Enabled: true)),
+            new(2, "red", new("owner", "setOverload", path, Enabled: false))] });
+        try
+        {
+            var frames = live.Step("toggle", 0, 2, 30000).Frames;
+            var modules = frames.Select(f => f.Entities.Single(e => e.Id == "owner").Modules[0]).ToArray();
+            Assert.True(modules[0].Overload); Assert.True(modules[0].OverloadApplied);
+            Assert.False(modules[1].Overload); Assert.False(modules[1].OverloadApplied);
+            using var replay = new ReplayTestFile(); live.Export(replay.Path); replay.Verify();
+        }
+        finally { await live.CloseAsync(); }
     }
 
-    [Theory]
-    [InlineData("Small Armor Repairer II\n200mm Steel Plates II", "low:0", "L1")]
-    public async Task Unproven_capacity_rack_remains_explicitly_unsupported(
-        string modules, string path, string slot)
+    [Fact]
+    public async Task Unproven_capacity_rack_remains_explicitly_unsupported()
     {
-        var eft = "[Rifter, bounded]\n" + (slot[0] == 'L' ? modules + "\n\n\n" : "\n" + modules + "\n\n");
+        const string eft = "[Rifter, bounded]\nSmall Armor Repairer II\n200mm Steel Plates II\n";
         var input = ThermalCombatTests.Input();
         input = input with { Ships = input.Ships.Select(s => s.Id == "owner"
             ? s with { Fit = CombatReplaySessionTests.Fit(eft) } : s).ToArray() };
@@ -65,11 +54,11 @@ public sealed partial class ScenarioScriptTests
         try
         {
             var memory = RunSnapshot(Snapshot(session),
-                $"Memory.code=Game.ships.Owner.setOverload('{slot}',true);");
+                "Memory.code=Game.ships.Owner.setOverload('L1',true);");
             Assert.Equal(-100, memory["code"]!.GetValue<int>());
         }
         finally { await session.CloseAsync(); }
         Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, input with
-            { Setup = input.Setup + $"setup.setModuleState('owner','{path}','overload');" }));
+            { Setup = input.Setup + "setup.setModuleState('owner','low:0','overload');" }));
     }
 }

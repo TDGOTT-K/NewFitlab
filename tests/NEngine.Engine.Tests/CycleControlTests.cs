@@ -99,11 +99,6 @@ public sealed class CycleControlTests
         var scripted = CombatReplaySession.Open(Shared.Data, input with { Scripts =
             Script("module.exports.loop=()=>{const s=Game.ships.A;" + action + ";};") });
         scripted.Step("same", 0, session.Tick, 30000);
-        var path = Path.Combine(Environment.GetEnvironmentVariable("NENGINE_DIAGNOSTICS_DIR") ?? Path.GetTempPath(),
-            $"cycle-{Guid.NewGuid():N}");
-        File.WriteAllBytes(path + ".json", ReplayJson.Bytes(new { eft, slot, repeat,
-            manual = session.Frames(0, 1), scripted = scripted.Frames(0, 1) }));
-        session.Export(path + "-manual.nfreplay.jsonl.gz"); scripted.Export(path + "-script.nfreplay.jsonl.gz");
         Assert.Equal(frames.Select(f => f.Hash), scripted.Frames(0, scripted.Tick).Frames.Select(f => f.Hash));
         Assert.Single(scripted.Frames(1, scripted.Tick).Records.SelectMany(r => r!.Commands));
         Assert.Equal(session.Frames(1, 1).Records[0]!.Commands[0].Command with { TimeUs = null },

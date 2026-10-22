@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 21,
+  "id": "injector-heat-lifecycle",
+  "group": "725 authored lifecycle regression; not captured reference evidence",
+  "ruleset": "eve-sde-3503375-combat-slice-v1",
+  "partition": 0,
+  "input": {
+    "seed": 4065,
+    "heatCommands": [
+      {"timeUs": 1000000, "ship": "owner", "module": "gun1", "kind": "overload", "overheated": true},
+      {"timeUs": 2000000, "ship": "owner", "module": "gun1", "kind": "activate"},
+      {"timeUs": 60000000, "ship": "owner", "module": "gun1", "kind": "activate"},
+      {"timeUs": 61000000, "ship": "owner", "module": "gun1", "kind": "overload", "overheated": true},
+      {"timeUs": 62000000, "ship": "owner", "module": "gun1", "kind": "overload", "overheated": false}
+    ],
+    "ships": [{
+      "id": "owner", "team": "red", "position": {"x": 0, "y": 0, "z": 0},
+      "heatEft": "[Rifter, authored injector regression]\n\nSmall Capacitor Booster II, Cap Booster 100\n",
+      "participant": {
+        "fit": {"items": [{"id": "gun1", "typeId": 3568, "slotIndex": 0}]},
+        "shieldFraction": 1, "armorFraction": 1, "hullFraction": 1, "capacitorFraction": 0,
+        "moduleOverloadExperiment": ["gun1"],
+        "moduleThermalDamageExperiment": {"initialModuleHitpoints": {"gun1": 0.1}}
+      },
+      "modules": [{"id": "gun1", "ammo": 3}],
+      "capabilities": {
+        "maxSpeed": null, "lockRange": null, "scanResolutionMm": null,
+        "signatureRadiusMeters": null, "warpStatus": null, "nativeGraphTraces": {}
+      }
+    }],
+    "sourceHeat": {},
+    "locks": {"owner": []}
+  },
+  "observeAtUs": [0, 1000000, 2000000, 11599999, 11600000, 60000000, 61000000, 62000000, 64000000]
+}
