@@ -1,4 +1,5 @@
 using NEngine.Dogma.Fit;
+using System.Diagnostics;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Damp;
@@ -21,78 +22,129 @@ internal sealed partial class ReplayProjection
 {
     private readonly Dictionary<string, string?> blocked = new(StringComparer.Ordinal);
 
+    private readonly record struct ModuleProjectionSlot(string Path, NEngine.Dogma.Fit.ModuleState InitialModuleState,
+        string InitialState, string? InitialTarget, int? ChargeTypeId, int? InitialCharges, EntityId Entity,
+        bool HasEntity, int ThermalIndex, ThermalMember? Thermal, bool CanOverload, string BlockedKey);
+
+    // Reporting only: read once outside Step from admitted runtime and initialized projection metadata.
+    internal (int Slots, int RuntimeModules, int MatchedSlots, int DroneWeapons) ModuleProjectionCounts
+    {
+        get
+        {
+            var drones = 0;
+            foreach (var module in runtime.Definition.Modules)
+                if (module.IsDroneWeapon) drones++;
+            return (moduleSlots.Sum(slots => slots.Length), runtime.Definition.Modules.Length,
+                moduleSlots.Sum(slots => slots.Count(slot => slot.HasEntity)), drones);
+        }
+    }
+
+    private ModuleProjectionSlot[][] BuildModuleSlots()
+    {
+        var definition = runtime.Definition;
+        var entityByPath = new Dictionary<string, EntityId>[definition.Ships.Length];
+        for (var s = 0; s < entityByPath.Length; s++)
+            entityByPath[s] = new(StringComparer.Ordinal);
+        for (var m = 0; m < definition.Modules.Length; m++)
+        {
+            var module = definition.Modules[m];
+            if (!module.IsDroneWeapon) entityByPath[module.Ship][module.Id] = definition.Module(m);
+        }
+        var initialByShip = setup.InitialState.Ships.ToDictionary(s => s.Id, StringComparer.Ordinal);
+        var result = new ModuleProjectionSlot[definition.Ships.Length][];
+        for (var s = 0; s < result.Length; s++)
+        {
+            var ship = definition.Ships[s];
+            var initial = initialByShip[ship.Id];
+            var initialByPath = initial.Modules.ToDictionary(m => m.Path, StringComparer.Ordinal);
+            var thermalInput = ship.Fitted?.Thermal;
+            var thermalByPath = new Dictionary<string, int>(StringComparer.Ordinal);
+            if (thermalInput is not null)
+                for (var t = 0; t < thermalInput.Members.Length; t++)
+                    thermalByPath[thermalInput.Members[t].Path] = t;
+            var fit = setup.Fits[ship.Id];
+            var slots = new List<ModuleProjectionSlot>();
+            foreach (var item in fit.Items)
+            {
+                if (item.Kind != ItemKind.Module) continue;
+                var path = item.Path!;
+                var hasEntity = entityByPath[s].TryGetValue(path, out var entity);
+                var thermalIndex = thermalByPath.GetValueOrDefault(path, -1);
+                var member = thermalIndex < 0 ? null : thermalInput!.Members[thermalIndex];
+                var charges = initial.Supplies.TryGetValue(path, out var supply) ? supply.Loaded : (int?)null;
+                var chargeTypeId = item.Other >= 0 ? fit.Items[item.Other].TypeId : (int?)null;
+                slots.Add(new(path, item.State, item.State.ToString().ToLowerInvariant(), initialByPath[path].TargetId,
+                    chargeTypeId, charges, entity, hasEntity, thermalIndex, member,
+                    hasEntity && thermal.CanOverload(entity), ship.Id + "/" + path));
+            }
+            result[s] = slots.ToArray();
+        }
+        return result;
+    }
+
     private IReadOnlyList<ReplayModule> Modules(int ship)
     {
-        var id = runtime.Definition.Ships[ship].Id;
-        var result = new List<ReplayModule>();
-        foreach (var item in setup.Fits[id].Items)
+        var shipEntity = runtime.Definition.Ship(ship);
+        var slots = moduleSlots[ship];
+        var result = new List<ReplayModule>(slots.Length);
+        var measure = MeasureModules;
+        var startedAt = measure is null ? 0 : Stopwatch.GetTimestamp();
+        var allocatedBefore = measure is null ? 0 : GC.GetAllocatedBytesForCurrentThread();
+        foreach (var slot in slots)
         {
-            if (item.Kind != ItemKind.Module) continue;
-            var state = item.State.ToString().ToLowerInvariant();
-            int? charges = null;
+            var state = slot.InitialState;
+            var charges = slot.InitialCharges;
             long? start = null, cycle = null;
-            var initial = setup.InitialState.Ships.Single(s => s.Id == id);
-            string? target = initial.Modules.Single(m => m.Path == item.Path).TargetId;
+            var target = slot.InitialTarget;
             ReplayReload? reload = null;
             var desired = false;
             var repeat = true;
             var cycling = false;
             var deactivating = false;
-            ThermalRow? thermal = null;
-            ThermalMember? member = null;
-            var canOverload = false;
-            var shipEntity = runtime.Definition.Ship(ship);
-            var thermalInput = runtime.Definition.Ships[ship].Fitted?.Thermal;
-            if (thermalInput is not null)
-                for (var t = 0; t < thermalInput.Members.Length; t++)
-                    if (thermalInput.Members[t].Path == item.Path)
-                    {
-                        member = thermalInput.Members[t];
-                        thermal = Api<ThermalApi>(EveModule.Fitted).Read(shipEntity, t);
-                    }
-            var charge = item.Other >= 0 ? setup.Fits[id].Items[item.Other].TypeId : (int?)null;
-            if (initial.Supplies.TryGetValue(item.Path!, out var supply)) charges = supply.Loaded;
-            for (var m = 0; m < runtime.Definition.Modules.Length; m++)
+            var moduleThermal = slot.ThermalIndex < 0 ? (ThermalRow?)null
+                : thermal.Read(shipEntity, slot.ThermalIndex);
+            var canOverload = slot.CanOverload;
+            if (slot.HasEntity)
             {
-                var module = Api<NEngine.Rules.Eve.Combat.Fitted.FittedApi>(EveModule.Fitted)
-                    .Resolve(runtime.Definition.Module(m));
-                if (module.Ship != ship || ModulePath(module) != item.Path || module.IsDroneWeapon) continue;
-                var entity = runtime.Definition.Module(m);
-                canOverload = Api<ThermalApi>(EveModule.Fitted).CanOverload(entity);
-                var row = ModuleState(module, entity);
+                var module = fitted.Resolve(slot.Entity);
+                var row = ModuleState(module, slot.Entity);
                 var control = Api<NEngine.Rules.Eve.Combat.Cycles.CycleControlApi>(
-                    ControlOwner(module.Kind)).Read(entity);
+                    ControlOwner(module.Kind)).Read(slot.Entity);
                 desired = control.DesiredActive;
                 repeat = control.AutoRepeat;
                 cycling = row.Active && control.EndUs > runtime.World.TimeUs;
                 deactivating = cycling && (!desired || !repeat);
-                var appliedOverload = canOverload ? thermal?.Applied == true
-                    : item.State == NEngine.Dogma.Fit.ModuleState.Overload;
+                var appliedOverload = canOverload ? moduleThermal?.Applied == true
+                    : slot.InitialModuleState == NEngine.Dogma.Fit.ModuleState.Overload;
                 state = row.Active ? appliedOverload ? "overload" : "active"
-                    : item.State == NEngine.Dogma.Fit.ModuleState.Offline ? "offline" : "online";
+                    : slot.InitialModuleState == NEngine.Dogma.Fit.ModuleState.Offline ? "offline" : "online";
                 cycle = module.CycleUs;
                 start = cycling ? control.StartUs : null;
                 target = row.Active && row.Target >= 0 ? runtime.Definition.Ships[row.Target].Id : null;
                 if (module.Kind is ModuleKind.Turret or ModuleKind.Missile)
                 {
-                    var weapon = Api<TurretApi>(EveModule.Turrets).Read(entity);
+                    var weapon = Api<TurretApi>(EveModule.Turrets).Read(slot.Entity);
                     charges = weapon.Ammo;
                     if (weapon.ReloadDueUs >= 0)
                         reload = new(weapon.ReloadDueUs - module.ReloadDurationUs, weapon.ReloadDueUs,
                             module.ReloadChargeTypeId);
                 }
                 else if (module.Kind == ModuleKind.Injection)
-                    charges = Api<InjectionApi>(EveModule.Injection).Read(entity).Ammo;
+                    charges = Api<InjectionApi>(EveModule.Injection).Read(slot.Entity).Ammo;
             }
-            if (thermal?.BurnedAtUs >= 0) state = "burnedOut";
-            result.Add(new(item.Path!, state, target, start, cycle, charge, charges, reload, null,
-                thermal is { } tr ? 1 - tr.Hitpoints / member!.Capacity : null,
-                blocked.GetValueOrDefault(id + "/" + item.Path), desired, repeat, cycling, deactivating,
-                canOverload ? thermal?.Requested : null, canOverload ? thermal?.Applied : null,
-                thermal is { } burn ? burn.BurnedAtUs >= 0 : null,
-                thermal?.Hitpoints, member?.Capacity, canOverload));
+            if (moduleThermal?.BurnedAtUs >= 0) state = "burnedOut";
+            result.Add(new(slot.Path, state, target, start, cycle, slot.ChargeTypeId, charges, reload, null,
+                moduleThermal is { } tr ? 1 - tr.Hitpoints / slot.Thermal!.Capacity : null,
+                blocked.GetValueOrDefault(slot.BlockedKey), desired, repeat, cycling, deactivating,
+                canOverload ? moduleThermal?.Requested : null, canOverload ? moduleThermal?.Applied : null,
+                moduleThermal is { } burn ? burn.BurnedAtUs >= 0 : null,
+                moduleThermal?.Hitpoints, slot.Thermal?.Capacity, canOverload));
         }
-        return result.AsReadOnly();
+        var projected = result.AsReadOnly();
+        if (measure is not null)
+            measure(Stopwatch.GetElapsedTime(startedAt).TotalMilliseconds,
+                GC.GetAllocatedBytesForCurrentThread() - allocatedBefore, slots.Length);
+        return projected;
     }
 
     private static EveModule ControlOwner(ModuleKind kind) => kind switch

@@ -31,7 +31,16 @@ public static class ReplayJson
     }
 
     public static string Hash<T>(T value) => "sha256:" + Convert.ToHexStringLower(SHA256.HashData(Bytes(value)));
-    public static long Size<T>(T value) => Bytes(value).LongLength + 1; // JSONL newline
+    public static long Size<T>(T value)
+    {
+        var output = new CountingJsonOutput();
+        using (var writer = new Utf8JsonWriter(output))
+        {
+            Write(writer, JsonSerializer.SerializeToElement(value, OutputJson));
+            writer.Flush();
+        }
+        return output.Count + 1; // JSONL newline
+    }
 
     private static void Write<T>(Stream stream, T value)
     {
