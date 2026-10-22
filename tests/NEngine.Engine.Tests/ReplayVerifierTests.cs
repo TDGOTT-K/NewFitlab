@@ -207,6 +207,8 @@ public sealed class ReplayVerifierTests
             ReplayJson.Bytes(JsonNode.Parse("{\"y\":0.0000001,\"x\":1}")));
         Assert.Equal(ReplayJson.Bytes(JsonNode.Parse("1e17")), ReplayJson.Bytes(JsonNode.Parse("100000000000000000")));
         Assert.Equal("18446744073709551615", System.Text.Encoding.UTF8.GetString(ReplayJson.Bytes(ulong.MaxValue)));
+        var command = new RecordedCommand(7, "red", "manual", 3, new ReplayCommand("ship", "activate"));
+        Assert.Equal(ReplayJson.Bytes(command).LongLength + 1, ReplayJson.Size(command));
         using var largeSeed = Export(Guns() with { Seed = ulong.MaxValue });
         Assert.Equal(ulong.MaxValue, largeSeed.Read()[0]["manifest"]!["seed"]!.GetValue<ulong>());
         Assert.True(ReplayVerifier.Verify(Shared.Data, largeSeed.Path).Valid);
@@ -218,6 +220,7 @@ public sealed class ReplayVerifierTests
     {
         var value = JsonNode.Parse(json);
         if (value is JsonObject obj) obj["padding"] = new string('界', 4096);
+        Assert.Equal(ReplayJson.Bytes(value).LongLength + 1, ReplayJson.Size(value));
         var text = (string)typeof(ReplayJson).GetMethod("Text", BindingFlags.Static | BindingFlags.NonPublic)!
             .MakeGenericMethod(typeof(JsonNode)).Invoke(null, [value])!;
         Assert.Equal(Encoding.UTF8.GetString(ReplayJson.Bytes(value)), text);

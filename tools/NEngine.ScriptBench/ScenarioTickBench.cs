@@ -47,10 +47,13 @@ internal static class ScenarioTickBench
             {
                 var start = Stopwatch.GetTimestamp();
                 var step = session.Step("tick-" + tick, session.Revision, budgetMs: 30000);
-                var elapsed = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+                // Replace the implicit endpoint read; do not add a sample inside the existing wall window.
+                var endedAt = Stopwatch.GetTimestamp();
+                var elapsed = Stopwatch.GetElapsedTime(start, endedAt).TotalMilliseconds;
                 var frame = step.Frames.Single();
                 traces?.Add(new(tick, elapsed, kernelMs, scriptTiming, Stopwatch.GetTimestamp(),
-                    session.ScriptMeasurements) { Run = session.ScriptRunMeasurements });
+                    session.ScriptMeasurements) { Run = session.ScriptRunMeasurements,
+                        WallWindow = (start, endedAt) });
                 // Even recharge ticks must meet the wall-clock gate; they cannot hide a stall.
                 if (tick > ScenarioTickFleet.WarmupTicks)
                 {
