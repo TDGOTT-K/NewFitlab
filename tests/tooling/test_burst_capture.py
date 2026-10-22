@@ -6,7 +6,7 @@ import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/capture"))
@@ -82,15 +82,11 @@ class BurstBatchTests(unittest.TestCase):
                 self.assertEqual(failure_bytes, (first / "failures.json").read_bytes())
                 original_reference = (root / "cases/ref/legacy/good.json").read_bytes()
                 receipt_directory = root / "cases/ref/legacy/synthetic-receipt"
-
-                def reject_receipt(*_):
-                    raise AssertionError("synthetic receipt failure")
-
+                reject_receipt = Mock(side_effect=AssertionError("synthetic receipt failure"))
                 with self.assertRaisesRegex(AssertionError, "synthetic receipt failure"):
                     burst.capture_batch(args, cases, receipt_directory, evidence, reject_receipt)
                 self.assertFalse(receipt_directory.exists())
-                self.assertEqual(original_reference,
-                                 (root / "cases/ref/legacy/good.json").read_bytes())
+                self.assertEqual(original_reference, (root / "cases/ref/legacy/good.json").read_bytes())
                 (cli.parent / "NEngine.Core.dll").write_bytes(b"different synthetic build")
                 with self.assertRaisesRegex(ValueError, "CACHE_GENERATOR"):
                     burst.capture_batch(args, cases, directory, evidence, make, reuse_capture=first)
@@ -116,10 +112,8 @@ class BurstBatchTests(unittest.TestCase):
             spec = importlib.util.spec_from_file_location(family, ROOT / f"tools/capture/{family}_burst_self.py")
             wrapper = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(wrapper)
-            pattern = "*.json" if family == "expedition" else "*-self-*.json"
+            pattern = "expedition-receiver-*.json" if family == "expedition" else "*-self-*.json"
             for path in (ROOT / f"cases/ref/legacy/{family}-burst-self").glob(pattern):
-                if path.name == "audit.json":
-                    continue
                 retained = read(path)
                 case = retained["input"]
                 raw = Path("synthetic")
@@ -136,6 +130,17 @@ class BurstBatchTests(unittest.TestCase):
                     else:
                         observed = wrapper.receipt(case, raw)
                 self.assertEqual(retained, observed)
+                if family == "expedition" and case["id"].endswith("-active"):
+                    with tempfile.TemporaryDirectory() as temporary:
+                        staged = Path(temporary)
+                        save(staged / path.name, read(ROOT / "cases/ref/legacy" / path.name))
+                        wrapper.validate_pairs([case], staged, [observed])
+                        online = read(path.with_name(path.name.replace("-active", "-online")))
+                        with self.assertRaises(FileNotFoundError):
+                            wrapper.validate_pairs([case, online["input"]], staged, [observed, online])
+                        save(staged / (online["input"]["id"] + ".json"),
+                             read(ROOT / "cases/ref/legacy" / (online["input"]["id"] + ".json")))
+                        wrapper.validate_pairs([case, online["input"]], staged, [observed, online])
                 self.assertEqual(path.read_bytes(),
                                  (json.dumps(observed, indent=2, allow_nan=False) + "\n").encode("utf-8"))
                 for trace in observed["analysis"]["attributes"].values():

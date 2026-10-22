@@ -58,7 +58,9 @@ def capture_batch(args, cases, directory, evidence, make_receipt, validate=None,
         path = ROOT / f"cases/fits/{case['id']}.json"
         if path.exists():
             assert read(path) == case, "Existing input differs; do not silently replace it"
-        else:
+    for case in cases:
+        path = ROOT / f"cases/fits/{case['id']}.json"
+        if not path.exists():
             save(path, case)
     output = Path(tempfile.mkdtemp(prefix=directory.name + "-references-", dir=args.work_root))
     options = ["--legacy-root", str(args.legacy_root), "--work-root", str(args.work_root),

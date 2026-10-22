@@ -158,6 +158,7 @@ def restore_loaded():
 
 def validate_pairs(cases, reference_root=None, receipts=None):
     reference_root = reference_root or (ROOT / "cases/ref/legacy")
+    requested = {case["id"] for case in cases}
     retained = {r["input"]["id"]: r for r in receipts} if receipts else None
     for case in cases:
         cid = case["id"]
@@ -169,7 +170,10 @@ def validate_pairs(cases, reference_root=None, receipts=None):
         if not projection:
             continue
         assert len(projection["sources"]) == 1
-        online = read(reference_root / f"{cid.removesuffix('-active')}-online.json")
+        online_id = cid.removesuffix('-active') + "-online"
+        # Unrequested pair controls remain frozen; requested controls must be staged.
+        pair_root = reference_root if online_id in requested else ROOT / "cases/ref/legacy"
+        online = read(pair_root / f"{online_id}.json")
         assert online["items"]["high:0"] == reference["items"]["high:0"]
         assert online["items"]["med:2"] == reference["items"]["med:2"]
         expected = {2464: [("high:1", 6118)], 2468: [("med:0", 1909), ("med:1", 1909)],
