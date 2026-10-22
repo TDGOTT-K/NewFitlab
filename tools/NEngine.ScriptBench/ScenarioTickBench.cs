@@ -145,18 +145,6 @@ internal static class ScenarioTickBench
         }
         pass &= wall.Count == ScenarioTickFleet.SampleTicks && shots > 0 && repairs > 0
             && timeoutCount == ScenarioTickFleet.SampleTicks * 10;
-        Print(name, "tick", wall);
-        Print(name, "script", script);
-        Print(name, "kernel", kernel);
-        Print(name, "all_tick", allWall);
-        Print(name, "all_script", allScript);
-        if (instrumentProjection)
-        {
-            Print(name, "projection", projectionWall);
-            Print(name, "projection_alloc_bytes", projectionAlloc);
-            Print(name, "modules", moduleWall);
-            Print(name, "modules_alloc_bytes", moduleAlloc);
-        }
         Console.WriteLine($"scenario={name} module_work definition_modules={definitionModules} " +
             $"projection_slots={projectionSlots} matched_slots={projectionSlots} " +
             $"baseline_scan_resolves_per_tick={definitionModules * projectionSlots} " +
@@ -171,6 +159,19 @@ internal static class ScenarioTickBench
                     $"modules_alloc_bytes={moduleAlloc[sample]}";
             Console.WriteLine(line);
         }
+        // Emit chronological pairs before summaries; summary sorting also leaves these inputs intact.
+        Print(name, "tick", wall);
+        Print(name, "script", script);
+        Print(name, "kernel", kernel);
+        Print(name, "all_tick", allWall);
+        Print(name, "all_script", allScript);
+        if (instrumentProjection)
+        {
+            Print(name, "projection", projectionWall);
+            Print(name, "projection_alloc_bytes", projectionAlloc);
+            Print(name, "modules", moduleWall);
+            Print(name, "modules_alloc_bytes", moduleAlloc);
+        }
         Console.WriteLine($"scenario={name} ships=100 owners=10 base_min_used_ms={baseMin:F6} " +
             $"burst_min_used_ms={(burst ? burstMin.ToString("F6") : "not_applicable")} " +
             $"watchdog_timeouts={timeoutCount} window_turret_shots={shots} window_repairs={repairs} " +
@@ -180,20 +181,8 @@ internal static class ScenarioTickBench
     }
 
     private static void Print(string name, string phase, List<double> samples)
-    {
-        samples.Sort();
-        var p95 = (int)Math.Ceiling(samples.Count * 0.95) - 1;
-        Console.WriteLine($"scenario={name} phase={phase} n={samples.Count} " +
-            $"median_ms={samples[samples.Count / 2]:F6} p95_ms={samples[p95]:F6} " +
-            $"max_ms={samples[^1]:F6}");
-    }
+        => ScenarioTickSummary.Write(Console.Out, name, phase, samples, "ms", "F6");
 
     private static void Print(string name, string phase, List<long> samples)
-    {
-        samples.Sort();
-        var p95 = (int)Math.Ceiling(samples.Count * 0.95) - 1;
-        Console.WriteLine($"scenario={name} phase={phase} n={samples.Count} " +
-            $"median_bytes={samples[samples.Count / 2]} p95_bytes={samples[p95]} " +
-            $"max_bytes={samples[^1]}");
-    }
+        => ScenarioTickSummary.Write(Console.Out, name, phase, samples, "bytes", "0");
 }
