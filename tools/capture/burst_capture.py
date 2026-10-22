@@ -48,7 +48,8 @@ def receipt(case, raw, *, selections=None, analysis=None, generator=None):
             "analysis": observed}
 
 
-def capture_batch(args, cases, directory, evidence, make_receipt, validate=None, reuse_capture=None):
+def capture_batch(args, cases, directory, evidence, make_receipt, validate=None, reuse_capture=None,
+                  defense_mode=False, validate_batch=None):
     """Publish only an exact, fully successful staged batch; leave all failed outputs in place."""
     reuse_capture = reuse_capture or getattr(args, "reuse_capture", None)
     requested = sorted(c["id"] for c in cases)
@@ -57,11 +58,15 @@ def capture_batch(args, cases, directory, evidence, make_receipt, validate=None,
         path = ROOT / f"cases/fits/{case['id']}.json"
         if path.exists():
             assert read(path) == case, "Existing input differs; do not silently replace it"
-        else:
+    for case in cases:
+        path = ROOT / f"cases/fits/{case['id']}.json"
+        if not path.exists():
             save(path, case)
     output = Path(tempfile.mkdtemp(prefix=directory.name + "-references-", dir=args.work_root))
     options = ["--legacy-root", str(args.legacy_root), "--work-root", str(args.work_root),
                "--assume-self-reception", "--commit", COMMIT, "--output", str(output)]
+    if defense_mode:
+        options.append("--defense-mode")
     options += [a for cid in requested for a in ("--case", cid)]
     if args.cli:
         options += ["--cli", str(args.cli)]
@@ -84,6 +89,10 @@ def capture_batch(args, cases, directory, evidence, make_receipt, validate=None,
         if validate:
             validate(case, observed)
         receipts.append(observed)
+    assert [r["input"] for r in receipts] == cases
+    if validate_batch:
+        validate_batch(cases, output, receipts)
+    # Complete validation before publishing any reference or audit.
     for case, observed in zip(cases, receipts):
         cid = case["id"]
         shutil.copyfile(output / f"{cid}.json", ROOT / f"cases/ref/legacy/{cid}.json")
