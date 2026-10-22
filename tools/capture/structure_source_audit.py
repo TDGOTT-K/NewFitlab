@@ -52,14 +52,16 @@ class NativeStructureAudit:
         profiles = {"all0": Character.getAll0, "all5": Character.getAll5}
         self.characters = {s: profiles[s]() for s in skills}
 
-    def control(self, tid, script, state, skills):
+    def control(self, tid, script, state, skills, *, rig=None, security=None):
         import eos.db
-        from eos.const import FittingModuleState
+        from eos.const import FittingModuleState, FitSystemSecurity
         from eos.saveddata.citadel import Citadel
         from eos.saveddata.fit import Fit
         from eos.saveddata.module import Module
 
         fit = Fit(Citadel(eos.db.getItem(35833)), self.fit_name)  # Fortizar
+        if security is not None:
+            fit.systemSecurity = getattr(FitSystemSecurity, security)
         fit.character = self.characters[skills]
         module = Module(eos.db.getItem(tid))
         module.state = {"online": FittingModuleState.ONLINE, "active": FittingModuleState.ACTIVE}[state]
@@ -70,6 +72,11 @@ class NativeStructureAudit:
         assert not fit.ignoreRestrictions and module.fits(fit) and module.isValidState(module.state)
         fit.modules.append(module)
         module.owner = fit  # Native service/port/eft.py binds ownership after appending.
+        if rig is not None:
+            fitted_rig = Module(eos.db.getItem(rig))
+            assert fitted_rig.fits(fit)
+            fit.modules.append(fitted_rig)
+            fitted_rig.owner = fit
         assert module in fit.modules and module.owner is fit
         assert module.item.effects[self.effect_name].handler is self.effect.handler
         calls = []
