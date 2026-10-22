@@ -23,6 +23,19 @@ public sealed class SourceThermalTests
         return document.RootElement.GetProperty("schemaVersion").GetInt32() == 21;
     }
 
+    [Fact]
+    public void Injector_burnout_rejects_postburn_activation_and_both_overload_intents_without_reference_credit()
+    {
+        var control = HeatCombatCase.Read(Path.Combine(Root, "tests/fixtures/injector-heat-lifecycle.json"));
+        var actual = control.Run(Shared.Data);
+        Assert.Equal(actual, control.Run(Shared.Data, restore: true));
+        Assert.Equal(0, actual["11600000/members/owner/gun1/hitpoints"]);
+        Assert.Equal(11600000, actual["11600000/members/owner/gun1/burnedAtUs"]);
+        Assert.Equal(1, actual["64000000/modules/owner/gun1/activations"]);
+        foreach (var (time, action) in new[] { (60000000, "activate"), (61000000, "overload"), (62000000, "overload") })
+            Assert.Equal(-104, actual[$"64000000/commands/heat/owner/gun1/{time}/{action}/code"]);
+    }
+
     [Theory, MemberData(nameof(Controls))]
     public void Source_consumers_match_applicable_unchanged_native_observations_and_restore(string file)
         => CompareSourceControl(file, Root);
