@@ -221,7 +221,7 @@ public sealed partial class CombatReplaySession
                 runtime.World.AdvanceTo(tick * CombatRuleSet.TickUs);
                 var kernelMs = MeasureTick is null ? 0 : Stopwatch.GetElapsedTime(kernelStart).TotalMilliseconds;
                 var outcomes = runtime.DrainCommands();
-                var frame = projection.Frame(tick, runtime.Kernel.DrainEvents(), commands, outcomes.Rejections);
+                var frame = ProjectFrame(tick, runtime.Kernel.DrainEvents(), commands, outcomes.Rejections);
                 var replaced = replacements.Select(r => new ScriptReplacement(r.Owner, r.BundleHash)).ToArray();
                 var record = new TickRecord(tick, Array.AsReadOnly(commands.ToArray()), scripted.Records, replaced);
                 lock (gate)
