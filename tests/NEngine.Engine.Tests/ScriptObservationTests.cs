@@ -11,6 +11,13 @@ public sealed partial class ScenarioScriptTests
          new("other", new(edge, -10000, -10000), new(20000, 10000, 10000))];
     private static JsonNode Snapshot(CombatReplaySession session) => Node(session.Observe("red"))["observation"]!;
 
+    private static string CanonicalObservationText(object snapshot)
+    {
+        var text = typeof(ReplayJson).GetMethod("Text", System.Reflection.BindingFlags.Static
+            | System.Reflection.BindingFlags.NonPublic)!.MakeGenericMethod(snapshot.GetType());
+        return (string)text.Invoke(null, [snapshot])!;
+    }
+
     [Fact]
     public async Task Direct_observation_writer_matches_canonical_bytes_for_each_owner()
     {
@@ -28,8 +35,9 @@ public sealed partial class ScenarioScriptTests
             {
                 var observed = session.Observe(owner);
                 var snapshot = observed.GetType().GetProperty("observation")!.GetValue(observed)!;
-                using var canonical = System.Text.Json.JsonDocument.Parse(ReplayJson.Bytes(snapshot));
-                Assert.Equal(canonical.RootElement.GetRawText(), write.Invoke(null, [snapshot]));
+                var canonical = CanonicalObservationText(snapshot);
+                var direct = (string)write.Invoke(null, [snapshot])!;
+                Assert.Equal(Encoding.UTF8.GetBytes(canonical), Encoding.UTF8.GetBytes(direct));
             }
         }
         finally { await session.CloseAsync(); }
@@ -57,9 +65,9 @@ public sealed partial class ScenarioScriptTests
         };
         var ships = Array.AsReadOnly(new[] { ship });
         var snapshot = Activator.CreateInstance(snapshotType, [31, "owner-α", ships, Array.Empty<object>(), null])!;
-        using var canonical = System.Text.Json.JsonDocument.Parse(ReplayJson.Bytes(snapshot));
-
-        Assert.Equal(canonical.RootElement.GetRawText(), write.Invoke(null, [snapshot]));
+        var canonical = CanonicalObservationText(snapshot);
+        var direct = (string)write.Invoke(null, [snapshot])!;
+        Assert.Equal(Encoding.UTF8.GetBytes(canonical), Encoding.UTF8.GetBytes(direct));
     }
 
     private static JsonNode Ship(JsonNode snapshot, string id) => snapshot["ships"]!.AsArray()
