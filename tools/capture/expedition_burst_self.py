@@ -10,11 +10,10 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 import tarfile
-import tempfile
 
-from warp_disrupt_actions import COMMIT, LEGACY, ROOT, collector, read, save
+from burst_capture import capture_batch, receipt as shared_receipt
+from warp_disrupt_actions import COMMIT, LEGACY, ROOT, read, save
 
 DIRECTORY = ROOT / "cases/ref/legacy/expedition-burst-self"
 BEARERS = (89608, 89615, 89616)
@@ -129,28 +128,7 @@ def preserve_negative(args):
 
 
 def receipt(case, raw):
-    analysis = read(raw / "sde-fit.json")
-    assert analysis["staticCoverageComplete"] and not analysis["errors"]
-    assert read(raw / "metrics.json")["areaEffectMode"] == "assume_self_reception"
-    traces = analysis["attributes"]
-    selected = {k for k in traces if (k.startswith("ship/") or k.startswith("module."))
-                and int(k.rsplit("/", 1)[1]) in ATTRIBUTES}
-    pending = list(selected)
-    while pending:
-        for key in traces[pending.pop()]["dependencies"]:
-            if key not in selected:
-                selected.add(key)
-                pending.append(key)
-    observed = {k: analysis[k] for k in ("staticCoverageComplete", "errors", "warnings", "coverage")}
-    observed["attributes"] = {k: traces[k] for k in sorted(selected)}
-    if "staticCommandBursts" in analysis:
-        projection = analysis["staticCommandBursts"]
-        observed["staticCommandBursts"] = {**projection, "sources": [
-            {**s, "input": {k: v for k, v in s["input"].items() if k not in ("inputs", "request")}}
-            for s in projection["sources"]]}
-    return {"input": case, "request": read(raw / "fit-all5.json"), "context": read(raw / "metrics.json"),
-            "rawAnalysisSha256": hashlib.sha256((raw / "sde-fit.json").read_bytes()).hexdigest(),
-            "analysis": observed}
+    return shared_receipt(case, raw, selections={"ship/": ATTRIBUTES, "module.": ATTRIBUTES})
 
 
 def restore_loaded():
@@ -178,17 +156,20 @@ def restore_loaded():
     print("Restored unchanged full loaded controls:", len(manifest["controls"]), flush=True)
 
 
-def validate_pairs(cases):
+def validate_pairs(cases, reference_root=None, receipts=None):
+    reference_root = reference_root or (ROOT / "cases/ref/legacy")
+    retained = {r["input"]["id"]: r for r in receipts} if receipts else None
     for case in cases:
         cid = case["id"]
-        reference = read(ROOT / f"cases/ref/legacy/{cid}.json")
+        reference = read(reference_root / f"{cid}.json")
         assert reference["generator"]["areaEffectMode"] == "assume_self_reception"
-        projection = read(DIRECTORY / f"{cid}.json")["analysis"].get("staticCommandBursts")
+        observed = retained[cid] if retained else read(DIRECTORY / f"{cid}.json")
+        projection = observed["analysis"].get("staticCommandBursts")
         assert bool(projection) == cid.endswith("-active")
         if not projection:
             continue
         assert len(projection["sources"]) == 1
-        online = read(ROOT / f"cases/ref/legacy/{cid.removesuffix('-active')}-online.json")
+        online = read(reference_root / f"{cid.removesuffix('-active')}-online.json")
         assert online["items"]["high:0"] == reference["items"]["high:0"]
         assert online["items"]["med:2"] == reference["items"]["med:2"]
         expected = {2464: [("high:1", 6118)], 2468: [("med:0", 1909), ("med:1", 1909)],
@@ -232,7 +213,6 @@ def main():
     if args.capture:
         assert args.work_root
         args.work_root.mkdir(parents=True, exist_ok=True)
-        save(DIRECTORY / "audit.json", evidence)
         for prior in args.retain_failure:
             failed = read(prior / "capture.json")
             failures = []
@@ -242,22 +222,10 @@ def main():
                     "request": read(raw / "fit-all5.json"), "context": read(raw / "metrics.json")})
             save(ROOT / f"cases/diagnostics/6735/expedition-{prior.name}.json",
                  {"generator": failed["generator"], "failures": failures})
-        for case in cases:
-            save(ROOT / f"cases/fits/{case['id']}.json", case)
-        output = Path(tempfile.mkdtemp(prefix="expedition-references-", dir=args.work_root))
-        legacy = collector("legacy")
-        sys.argv = ["capture.py", "--legacy-root", str(args.legacy_root), "--work-root", str(args.work_root),
-                    "--assume-self-reception", "--defense-mode", "--cli", str(args.cli), "--commit", COMMIT,
-                    "--output", str(output)] + [a for c in cases for a in ("--case", c["id"])]
-        if args.reuse_capture:
-            sys.argv += ["--reuse-capture", str(args.reuse_capture)]
-        before = set(args.work_root.glob("s2-legacy-*"))
-        legacy.main()
-        args.raw, = set(args.work_root.glob("s2-legacy-*")) - before
-        assert read(args.raw / "capture.json")["successes"] == sorted(c["id"] for c in cases)
-        for case in cases:
-            shutil.copyfile(output / f"{case['id']}.json", ROOT / f"cases/ref/legacy/{case['id']}.json")
-            save(DIRECTORY / f"{case['id']}.json", receipt(case, args.raw / case["id"]))
+        args.raw = capture_batch(args, cases, DIRECTORY, evidence,
+            lambda case, raw, generator: shared_receipt(case, raw,
+                selections={"ship/": ATTRIBUTES, "module.": ATTRIBUTES}), defense_mode=True,
+            validate_batch=lambda batch, output, receipts: validate_pairs(batch, output, receipts))
     assert read(DIRECTORY / "audit.json") == evidence
     for case in cases:
         assert read(ROOT / f"cases/fits/{case['id']}.json") == case
