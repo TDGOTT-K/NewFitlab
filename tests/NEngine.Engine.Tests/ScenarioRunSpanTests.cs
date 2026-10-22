@@ -31,6 +31,10 @@ public sealed class ScenarioRunSpanTests
                 Scripts: teams.ToDictionary(t => t.Id, _ => bundle)));
             try
             {
+                var snapshot = Read<object>(session.Observe("a"), "observation");
+                var text = (string)typeof(ReplayJson).GetMethod("Text", BindingFlags.Static | BindingFlags.NonPublic)!
+                    .MakeGenericMethod(snapshot.GetType()).Invoke(null, [snapshot])!;
+                Assert.Equal(System.Text.Encoding.UTF8.GetString(ReplayJson.Bytes(snapshot)), text);
                 var step = session.Step("spans", 0, budgetMs: 30000);
                 Assert.Empty(Assert.Single(step.Records).Commands);
                 using var records = System.Text.Json.JsonDocument.Parse(ReplayJson.Bytes(step.Records[0].Scripts));
@@ -103,11 +107,13 @@ public sealed class ScenarioRunSpanTests
         var start = new BenchmarkClockAnchor(10, utc, 12);
         var end = new BenchmarkClockAnchor(990, utc.AddSeconds(1), 992);
         var traces = Enumerable.Range(505, 5).Select(t => new ScenarioTickTrace(t,
-            t == 507 ? 1001 : 1, 0, new(1, 0), 999, []) { Run = new(0) }).ToArray();
+            t == 507 ? 1001 : 1, 0, new(1, 0), 999, []) { Run = new(0), WallWindow = (10, 900) }).ToArray();
         using var output = new StringWriter();
         Assert.Equal("", output.ToString());
         ScenarioTickDiagnostics.WriteRunContext(output, "burst", traces, 10, 42, 10000000, start, end);
         var text = output.ToString();
+        Assert.Contains("status=CAPTURED wall_started_at=10 wall_ended_at=900", text);
+        Assert.Contains("post_measure_observed_at=999", text);
         Assert.Contains("edge=start pid=42 timestamp_frequency=10000000 mono_before=10", text);
         Assert.Contains("utc=2026-10-18T16:00:00.0000000Z mono_after=12", text);
         Assert.Contains("edge=end pid=42 timestamp_frequency=10000000 mono_before=990", text);

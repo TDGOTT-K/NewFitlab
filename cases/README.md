@@ -42,7 +42,11 @@ recharge neighbours; postburn damage/recharge distinguish absolute-retain/clamp 
 The source matrix includes missiles, local/remote shield/armor repair, neut/nos/remote capacitor and six EWAR
 families. Injector overload reuses the shared paid-cycle heat lifecycle under #725's bounded
 Pyfa/SDE eligibility decision; no injector-specific frozen heat reference is claimed. Ordinary
-armor/hull-capacity rack transitions remain gated under #726. The original #727 no-stop local-shield request/reference/raw remain historical
+armor/hull-capacity rack transitions are implemented under the separate #726 decision: armor clamps absolute
+remaining HP; ordinary hull preserves absolute damage and destroys on depletion. Retained native armor controls,
+stale ordinary-hull output and original negatives are byte-preserved in `cases/diagnostics/726` from bb6bee4a.
+The ordinary native hull consumer remains a reference gap; derived8373.75 and authored regressions are not captures
+or additional reference/pass credit. The original #727 no-stop local-shield request/reference/raw remain historical
 negative evidence under `diagnostics/719/no-stop`, byte-for-byte unchanged. After normal main integration
 of #753, `SourceThermalTests` compares that full source control and snapshot restoration in place, with
 unchanged provenance/tolerances and no additional corpus/pass/public-replay credit. The paid-stop/recharge

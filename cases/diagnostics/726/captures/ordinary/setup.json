@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 21,
+  "locks": {
+    "owner": [
+      "target"
+    ],
+    "target": [
+      "owner"
+    ]
+  },
+  "observeAtUs": [
+    0,
+    1000000,
+    2000000,
+    4000000,
+    8000000,
+    16000000,
+    32000000,
+    64000000,
+    120000000,
+    121000000,
+    160000000,
+    170000000,
+    171000000,
+    172000000,
+    180000000
+  ],
+  "heatFits": {
+    "owner": "[Maelstrom, low capacity boundary]\nSmall Armor Repairer II\n1600mm Steel Plates II\nReinforced Bulkheads II\n",
+    "target": "[Rifter, postburn damage]\n\n\n125mm Gatling AutoCannon I, EMP S\n"
+  },
+  "sourceHeat": {
+    "owner": [
+      "ship/265",
+      "ship/9",
+      "module.gun1/84",
+      "module.gun1/73"
+    ]
+  },
+  "heatCommands": [
+    {
+      "timeUs": 1000000,
+      "ship": "owner",
+      "module": "gun1",
+      "kind": "overload",
+      "overheated": true
+    },
+    {
+      "timeUs": 2000000,
+      "ship": "owner",
+      "module": "gun1",
+      "kind": "activate",
+      "target": "owner"
+    },
+    {
+      "timeUs": 120000000,
+      "ship": "target",
+      "module": "attack",
+      "kind": "activate",
+      "target": "owner"
+    },
+    {
+      "timeUs": 160000000,
+      "ship": "owner",
+      "module": "gun1",
+      "kind": "deactivate"
+    },
+    {
+      "timeUs": 170000000,
+      "ship": "owner",
+      "module": "gun1",
+      "kind": "activate",
+      "target": "owner"
+    },
+    {
+      "timeUs": 171000000,
+      "ship": "owner",
+      "module": "gun1",
+      "kind": "overload",
+      "overheated": true
+    },
+    {
+      "timeUs": 172000000,
+      "ship": "owner",
+      "module": "gun1",
+      "kind": "overload",
+      "overheated": false
+    }
+  ],
+  "requiredBurnouts": []
+}
