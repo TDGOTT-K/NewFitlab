@@ -107,6 +107,7 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection proj
             diagnostic.SnapshotAllocatedBytes = GC.GetAllocatedBytesForCurrentThread()
                 - diagnostic.SnapshotAllocatedBefore;
             diagnostic.ProcessCpuAfterSnapshot = ScriptRunDiagnostics.ProcessCpuTicks();
+            diagnostic.CaptureSnapshotCpuAfter();
             diagnostic.SnapshotDoneAt = System.Diagnostics.Stopwatch.GetTimestamp();
         }
         var results = new ScriptTick[ordered.Length];

@@ -15,6 +15,14 @@ internal sealed class ScriptRunDiagnostics(int ownerCount)
 {
     internal long RunEnteredAt { get; init; } = Stopwatch.GetTimestamp();
     internal int ManagedThreadId { get; init; } = Environment.CurrentManagedThreadId;
+    // Setup + snapshot, not pure serialization. These observations remain inside the original Run gate.
+    // CPU reads have QPC brackets; neither their window nor their resolution equals the wall span.
+    internal long SnapshotCpuBeforeReadStartedAt { get; init; } = Stopwatch.GetTimestamp();
+    internal ScriptThreadCpu? SnapshotThreadCpuBefore { get; init; } = ScriptThreadCpu.Capture();
+    internal long SnapshotCpuBeforeReadEndedAt { get; init; } = Stopwatch.GetTimestamp();
+    internal long SnapshotCpuAfterReadStartedAt { get; set; }
+    internal ScriptThreadCpu? SnapshotThreadCpuAfter { get; set; }
+    internal long SnapshotCpuAfterReadEndedAt { get; set; }
     // Synchronous Run setup + serialization, including diagnostic setup; not total/live/retained heap.
     internal long SnapshotAllocatedBefore { get; } = GC.GetAllocatedBytesForCurrentThread();
     // Cumulative whole-process CPU; the counter reads are nested within, not identical to, the wall span.
@@ -26,6 +34,13 @@ internal sealed class ScriptRunDiagnostics(int ownerCount)
     internal long ParallelJoinedAt { get; set; }
     internal long ResultsDoneAt { get; set; }
     internal OwnerDelegateSpan[] Owners { get; } = new OwnerDelegateSpan[ownerCount];
+
+    internal void CaptureSnapshotCpuAfter()
+    {
+        SnapshotCpuAfterReadStartedAt = Stopwatch.GetTimestamp();
+        SnapshotThreadCpuAfter = ScriptThreadCpu.Capture();
+        SnapshotCpuAfterReadEndedAt = Stopwatch.GetTimestamp();
+    }
 
     internal static long ProcessCpuTicks()
     {
@@ -54,7 +69,10 @@ internal static class BenchmarkDiagnostics
         "snapshot_allocations_are_current_thread_only=True cpu_is_process_total_not_thread_or_wait=True " +
         "counter_windows_are_not_identical_to_wall_span=True " +
         "thread_cpu_is_not_process_cpu_or_wait=True thread_allocations_exclude_native_v8=True " +
-        "thread_cpu_units_do_not_imply_resolution=True";
+        "thread_cpu_units_do_not_imply_resolution=True thread_cpu_can_quantize_to_zero=True " +
+        "snapshot_cpu_scope_is_setup_and_snapshot_not_pure_serialization=True " +
+        "snapshot_thread_cpu_excludes_other_threads=True snapshot_cpu_read_brackets_are_not_exact_wall_window=True " +
+        "cpu_deltas_do_not_identify_gc_deschedule_or_wait=True";
     internal static bool Enabled => Environment.GetEnvironmentVariable("NENGINE_BENCHMARK_DIAGNOSTICS") == "1";
 
     internal static void Tick(string gate, string scenario, int tick, double wallMs, double kernelMs,
@@ -114,7 +132,7 @@ internal static class BenchmarkDiagnostics
             $"results_done_at={run.ResultsDoneAt} snapshot_thread_allocated_bytes={run.SnapshotAllocatedBytes} " +
             $"process_cpu_before_ticks={run.ProcessCpuBefore} " +
             $"process_cpu_after_snapshot_ticks={run.ProcessCpuAfterSnapshot} " +
-            $"process_cpu_ticks_per_second={TimeSpan.TicksPerSecond}";
+            $"process_cpu_ticks_per_second={TimeSpan.TicksPerSecond} " + SnapshotCpuBoundary(run);
         for (var i = 0; i < run.Owners.Length; i++)
         {
             var owner = run.Owners[i];
@@ -157,9 +175,27 @@ internal static class BenchmarkDiagnostics
     private static string CounterBoundary(string prefix, ScriptWorkCounters counters)
     {
         var allocated = $"{prefix}_thread_allocated_bytes={counters.AllocatedBytes} ";
-        if (counters.CpuBefore is not { } before || counters.CpuAfter is not { } after)
-            return allocated + $"{prefix}_thread_cpu_status=UNSUPPORTED";
-        return allocated + $"{prefix}_thread_cpu_status=CAPTURED " +
+        return allocated + ThreadCpuBoundary(prefix, counters.CpuBefore, counters.CpuAfter);
+    }
+
+    private static string SnapshotCpuBoundary(ScriptRunDiagnostics run)
+    {
+        if (run.SnapshotCpuAfterReadEndedAt == 0) return "snapshot_thread_cpu_status=NOTCAPTURED";
+        var brackets = $"snapshot_cpu_before_read_started_at={run.SnapshotCpuBeforeReadStartedAt} " +
+            $"snapshot_cpu_before_read_ended_at={run.SnapshotCpuBeforeReadEndedAt} " +
+            $"snapshot_cpu_after_read_started_at={run.SnapshotCpuAfterReadStartedAt} " +
+            $"snapshot_cpu_after_read_ended_at={run.SnapshotCpuAfterReadEndedAt} ";
+        var identity = run.SnapshotThreadCpuBefore is { } before && run.SnapshotThreadCpuAfter is { } after
+            ? $" snapshot_same_os_thread={before.OsThreadId == after.OsThreadId}" : "";
+        return brackets + ThreadCpuBoundary("snapshot", run.SnapshotThreadCpuBefore, run.SnapshotThreadCpuAfter)
+            + identity;
+    }
+
+    private static string ThreadCpuBoundary(string prefix, ScriptThreadCpu? cpuBefore, ScriptThreadCpu? cpuAfter)
+    {
+        if (cpuBefore is not { } before || cpuAfter is not { } after)
+            return $"{prefix}_thread_cpu_status=UNSUPPORTED";
+        return $"{prefix}_thread_cpu_status=CAPTURED " +
             $"{prefix}_os_thread_before={before.OsThreadId} {prefix}_os_thread_after={after.OsThreadId} " +
             $"{prefix}_kernel_before_ticks={before.KernelTicks} {prefix}_kernel_after_ticks={after.KernelTicks} " +
             $"{prefix}_user_before_ticks={before.UserTicks} {prefix}_user_after_ticks={after.UserTicks} " +
