@@ -21,9 +21,9 @@ public sealed partial class ScenarioScriptTests
     [InlineData("Warp Disruptor II", "M1")]
     [InlineData("Stasis Webifier II", "M1")]
     [InlineData("Target Painter II", "M1")]
-    [InlineData("Small Capacitor Booster II, Cap Booster 200", "M1", false)]
+    [InlineData("Small Capacitor Booster II, Cap Booster 200", "M1")]
     public async Task Supported_offline_sources_have_state_errors_and_owner_only_availability(
-        string module, string slot, bool supported = true)
+        string module, string slot)
     {
         var eft = "[Rifter, eligibility]\n" + (slot[0] == 'L' ? module + "\n\n\n"
             : slot[0] == 'M' ? "\n" + module + "\n\n" : "\n\n" + module + "\n");
@@ -38,24 +38,23 @@ public sealed partial class ScenarioScriptTests
             var snapshot = Snapshot(session);
             var own = Ship(snapshot, "owner"); var enemy = Ship(snapshot, "target");
             var observed = own["modules"]![slot]!;
-            Assert.Equal(supported, observed["canOverload"]!.GetValue<bool>());
+            Assert.True(observed["canOverload"]!.GetValue<bool>());
             Assert.Null(observed["heat"]); Assert.Null(enemy["modules"]); Assert.Null(enemy["heat"]);
             var memory = RunSnapshot(snapshot, "const s=Game.ships.Owner;Memory.codes=["
                 + $"s.setOverload('{slot}',true),s.setOverload('{slot}',false),s.activate('{slot}')];");
-            Assert.Equal(new[] { supported ? -103 : -100, supported ? -103 : -100, -103 },
+            Assert.Equal(new[] { -103, -103, -103 },
                 memory["codes"]!.AsArray().Select(c => c!.GetValue<int>()));
-            if (!supported) Assert.Null(observed["overload"]);
             observed["burnedOut"] = true;
-            memory = RunSnapshot(snapshot, $"Memory.code=Game.ships.Owner.setOverload('{slot}',true);");
-            Assert.Equal(supported ? -103 : -100, memory["code"]!.GetValue<int>());
+            memory = RunSnapshot(snapshot, $"Memory.codes=[Game.ships.Owner.setOverload('{slot}',true),"
+                + $"Game.ships.Owner.activate('{slot}')];");
+            Assert.Equal(new[] { -103, -103 }, memory["codes"]!.AsArray().Select(c => c!.GetValue<int>()));
         }
         finally { await session.CloseAsync(); }
     }
 
     [Theory]
-    [InlineData("Small Capacitor Booster II, Cap Booster 200", "med:0", "M1")]
     [InlineData("Small Armor Repairer II\n200mm Steel Plates II", "low:0", "L1")]
-    public async Task Unproven_source_or_capacity_rack_remains_explicitly_unsupported(
+    public async Task Unproven_capacity_rack_remains_explicitly_unsupported(
         string modules, string path, string slot)
     {
         var eft = "[Rifter, bounded]\n" + (slot[0] == 'L' ? modules + "\n\n\n" : "\n" + modules + "\n\n");
