@@ -14,6 +14,7 @@ if (args.Length == 1 && args[0] == "--native-probe")
     return 0;
 }
 if (args.Length == 1 && args[0] == "--limits-probe") return EngineBench.Probe() ? 0 : 1;
+if (args.Length == 1 && args[0] == "--scenario-tick-only") return ScenarioTickBench.Run();
 if (args.Length > 3 || (args.Length > 0 && args[0] is not ("--calibration" or "--reference")))
 {
     Console.Error.WriteLine("Usage: ScriptBench [--calibration [referenceMs [otherUsedMs]] | --reference referenceMs]");

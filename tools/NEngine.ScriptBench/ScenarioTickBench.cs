@@ -27,11 +27,22 @@ internal static class ScenarioTickBench
     private static bool Load(StaticData data, CombatRuleSet rules, bool burst)
     {
         var name = burst ? "scenario_tick_9x20_plus_100" : "scenario_tick_10x20";
-        var session = CombatReplaySession.Open(data, ScenarioTickFleet.Input(data, burst), rules);
+        var input = ScenarioTickFleet.Input(data, burst);
+        var session = CombatReplaySession.Open(data, input, rules);
+        var instrumentProjection = Environment.GetEnvironmentVariable("NENGINE_PROJECTION_MEASURE") == "1";
+        var work = session.ModuleProjectionCounts;
         var wall = new List<double>();
         var script = new List<double>();
         var kernel = new List<double>();
+        var allWall = new List<double>();
+        var allScript = new List<double>();
+        var projectionWall = new List<double>();
+        var projectionAlloc = new List<long>();
+        var moduleWall = new List<double>();
+        var moduleAlloc = new List<long>();
         double scriptMs = 0, kernelMs = 0, baseMin = double.PositiveInfinity, burstMin = double.PositiveInfinity;
+        double projectionMs = 0, moduleMs = 0;
+        long projectionBytes = 0, moduleBytes = 0;
         ScriptPhaseTiming scriptTiming = default;
         var timeoutCount = 0;
         long shots = 0, repairs = 0;
@@ -40,11 +51,18 @@ internal static class ScenarioTickBench
         var traces = BenchmarkDiagnostics.Enabled
             ? new List<ScenarioTickTrace>() : null;
         session.MeasureTick = (s, k) => { scriptTiming = s; scriptMs = s.TotalMs; kernelMs = k; };
+        if (instrumentProjection)
+        {
+            session.MeasureProjection = (ms, bytes) => { projectionMs = ms; projectionBytes = bytes; };
+            session.MeasureModules = (ms, bytes, _) => { moduleMs += ms; moduleBytes += bytes; };
+        }
         var startAnchor = traces is null ? default : BenchmarkClockAnchor.Capture();
         try
         {
             for (var tick = 1; tick <= session.OriginalInput.GetProperty("durationSeconds").GetInt32(); tick++)
             {
+                moduleMs = 0;
+                moduleBytes = 0;
                 var start = Stopwatch.GetTimestamp();
                 var step = session.Step("tick-" + tick, session.Revision, budgetMs: 30000);
                 // Replace the implicit endpoint read; do not add a sample inside the existing wall window.
@@ -57,12 +75,21 @@ internal static class ScenarioTickBench
                 // Even recharge ticks must meet the wall-clock gate; they cannot hide a stall.
                 if (tick > ScenarioTickFleet.WarmupTicks)
                 {
+                    allWall.Add(elapsed);
+                    allScript.Add(scriptMs);
                     allTickMax = Math.Max(allTickMax, elapsed);
                     allScriptMax = Math.Max(allScriptMax, scriptMs);
                     pass &= elapsed <= ScenarioTickDiagnostics.TickGateMs
                         && scriptMs <= ScenarioTickDiagnostics.ScriptGateMs;
                     shots += frame.Events.Count(e => e.Kind == "turretShot");
                     repairs += frame.Events.Count(e => e.Kind == "repair");
+                    if (instrumentProjection)
+                    {
+                        projectionWall.Add(projectionMs);
+                        projectionAlloc.Add(projectionBytes);
+                        moduleWall.Add(moduleMs);
+                        moduleAlloc.Add(moduleBytes);
+                    }
                 }
                 var measured = tick > ScenarioTickFleet.WarmupTicks && (!burst
                     || (tick - 1 - ScenarioTickFleet.WarmupTicks) % ScenarioTickFleet.BurstInterval == 0);
@@ -117,9 +144,33 @@ internal static class ScenarioTickBench
         }
         pass &= wall.Count == ScenarioTickFleet.SampleTicks && shots > 0 && repairs > 0
             && timeoutCount == ScenarioTickFleet.SampleTicks * 10;
+        Console.WriteLine($"scenario={name} module_work definition_modules={work.RuntimeModules} " +
+            $"projection_slots={work.Slots} matched_slots={work.MatchedSlots} " +
+            $"baseline_scan_resolves_per_tick={work.RuntimeModules * work.Slots} " +
+            $"indexed_resolves_per_tick={work.MatchedSlots} drone_weapons={work.DroneWeapons}");
+        for (var sample = 0; sample < allWall.Count; sample++)
+        {
+            var line = $"scenario={name} raw_tick={sample + ScenarioTickFleet.WarmupTicks + 1} " +
+                $"wall_ms={allWall[sample]:F6} script_ms={allScript[sample]:F6}";
+            if (instrumentProjection)
+                line += $" projection_ms={projectionWall[sample]:F6} " +
+                    $"projection_alloc_bytes={projectionAlloc[sample]} modules_ms={moduleWall[sample]:F6} " +
+                    $"modules_alloc_bytes={moduleAlloc[sample]}";
+            Console.WriteLine(line);
+        }
+        // Emit chronological pairs before summaries; summary sorting also leaves these inputs intact.
         Print(name, "tick", wall);
         Print(name, "script", script);
         Print(name, "kernel", kernel);
+        Print(name, "all_tick", allWall);
+        Print(name, "all_script", allScript);
+        if (instrumentProjection)
+        {
+            Print(name, "projection", projectionWall);
+            Print(name, "projection_alloc_bytes", projectionAlloc);
+            Print(name, "modules", moduleWall);
+            Print(name, "modules_alloc_bytes", moduleAlloc);
+        }
         Console.WriteLine($"scenario={name} ships=100 owners=10 base_min_used_ms={baseMin:F6} " +
             $"burst_min_used_ms={(burst ? burstMin.ToString("F6") : "not_applicable")} " +
             $"watchdog_timeouts={timeoutCount} window_turret_shots={shots} window_repairs={repairs} " +
@@ -129,10 +180,8 @@ internal static class ScenarioTickBench
     }
 
     private static void Print(string name, string phase, List<double> samples)
-    {
-        samples.Sort();
-        Console.WriteLine($"scenario={name} phase={phase} n={samples.Count} " +
-            $"median_ms={samples[samples.Count / 2]:F6} p95_ms={samples[(int)(samples.Count * 0.95)]:F6} " +
-            $"max_ms={samples[^1]:F6}");
-    }
+        => ScenarioTickSummary.Write(Console.Out, name, phase, samples, "ms", "F6");
+
+    private static void Print(string name, string phase, List<long> samples)
+        => ScenarioTickSummary.Write(Console.Out, name, phase, samples, "bytes", "0");
 }
