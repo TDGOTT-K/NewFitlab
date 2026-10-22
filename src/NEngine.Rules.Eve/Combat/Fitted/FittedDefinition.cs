@@ -19,4 +19,5 @@ public sealed record FittedDefinition(AttributeProgram Program, int SpeedSlot, i
     internal bool[]? InitialGuards { get; init; }
     public ThermalDefinition? Thermal { get; internal init; }
     internal LiveSourceSlots? Hull { get; init; }
+    internal bool DefenseCapacityChanges { get; init; }
 }
