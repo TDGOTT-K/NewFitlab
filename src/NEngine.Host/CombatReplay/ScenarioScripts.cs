@@ -100,8 +100,7 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection proj
         var records = new List<object>();
         var commands = new Dictionary<string, IReadOnlyList<ReplayCommand>>(StringComparer.Ordinal);
         var ordered = owners.OrderBy(pair => pair.Key, StringComparer.Ordinal).ToArray();
-        var snapshots = ordered.Select(pair =>
-            Encoding.UTF8.GetString(ReplayJson.Bytes(Observation(pair.Key)))).ToArray();
+        var snapshots = ordered.Select(pair => ReplayJson.Text(Observation(pair.Key))).ToArray();
         if (diagnostic is not null)
         {
             diagnostic.SnapshotAllocatedBytes = GC.GetAllocatedBytesForCurrentThread()
