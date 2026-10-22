@@ -75,6 +75,22 @@ public sealed class ScenarioTickDiagnosticsTests
         Assert.Contains("script_run_ms=400.000000 script_publish_ms=400.000001", text);
     }
     [Fact]
+    public void OuterWallPairIsRetainedSeparatelyFromDelayedObservation()
+    {
+        var trace = Sample(137, 1131.0447, 270.4687) with { End = 30000000, WallWindow = (1234, 11311681) };
+        var pair = trace.WallWindow!.Value;
+        Assert.Equal(trace.Wall, (pair.EndedAt - pair.StartedAt) * 1000.0 / 10000000);
+        var line = ScenarioTickDiagnostics.WallWindowLine("burst", trace, 42, 10000000);
+        Assert.Contains("tick=137 pid=42 timestamp_frequency=10000000 status=CAPTURED " +
+            "wall_started_at=1234 wall_ended_at=11311681 wall_ms=1131.044700 post_measure_observed_at=30000000", line);
+        Assert.Contains("delayed_end_is_after_elapsed_and_frame_selection=True", line);
+        Assert.Contains("wall_window_is_step_call_not_inner_phase_or_cpu=True", line);
+        line = ScenarioTickDiagnostics.WallWindowLine("burst", trace with { WallWindow = null }, 42, 10000000);
+        Assert.Contains("status=NOTCAPTURED post_measure_observed_at=30000000", line);
+        Assert.DoesNotContain("wall_started_at=", line);
+    }
+
+    [Fact]
     public void OtherGatesKeepTheirExistingPhaseFormat()
     {
         Assert.Equal("diagnostic=phase gate=fit scenario=steady-state tick=12 " +
