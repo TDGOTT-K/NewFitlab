@@ -13,14 +13,43 @@ internal sealed partial class ScenarioScript : IDisposable
         runtime.Prepare($"__scenario.install({bundleJson}, {seed});");
     }
 
-    internal ScriptTick Tick(string observationJson)
+    internal ScriptTick Tick(string observationJson, bool captureDiagnostics = false)
     {
         var quota = Math.Min(100, 20 + Bucket);
+        var prepareCpuBefore = captureDiagnostics ? ScriptThreadCpu.Capture() : null;
+        var prepareAllocatedBefore = captureDiagnostics ? GC.GetAllocatedBytesForCurrentThread() : 0;
+        var quoteEntered = captureDiagnostics ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
+        var quoted = Quote(Memory);
+        var quoteReturned = captureDiagnostics ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
+        var formatEntered = captureDiagnostics ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
         var prepare = FormattableString.Invariant(
-            $"__scenario.begin({observationJson}, {Quote(Memory)}, {quota}, {Bucket});");
+            $"__scenario.begin({observationJson}, {quoted}, {quota}, {Bucket});");
+        var formatReturned = captureDiagnostics ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
+        var prepareAllocated = captureDiagnostics
+            ? GC.GetAllocatedBytesForCurrentThread() - prepareAllocatedBefore : 0;
+        var prepareCpuAfter = captureDiagnostics ? ScriptThreadCpu.Capture() : null;
+        var thread = captureDiagnostics ? Environment.CurrentManagedThreadId : 0;
+        var executionCpuBefore = captureDiagnostics ? ScriptThreadCpu.Capture() : null;
+        var executionAllocatedBefore = captureDiagnostics ? GC.GetAllocatedBytesForCurrentThread() : 0;
+        var entered = captureDiagnostics ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
         var result = runtime.Tick(quota, prepare);
+        var returned = captureDiagnostics ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
+        var executionAllocated = captureDiagnostics
+            ? GC.GetAllocatedBytesForCurrentThread() - executionAllocatedBefore : 0;
+        var executionCpuAfter = captureDiagnostics ? ScriptThreadCpu.Capture() : null;
         Bucket = Math.Clamp(Bucket + 20 - result.UsedMs, 0, 10000);
-        return result;
+        return captureDiagnostics ? result with
+        {
+            RuntimeCall = new(entered, returned, thread)
+            {
+                Prepare = new(quoteEntered, quoteReturned, formatEntered, formatReturned,
+                    Memory.Length, observationJson.Length, quoted.Length, prepare.Length)
+                {
+                    Counters = new(prepareAllocated, prepareCpuBefore, prepareCpuAfter)
+                },
+                Counters = new(executionAllocated, executionCpuBefore, executionCpuAfter)
+            }
+        } : result;
     }
 
     internal void Commit(string memory) => Memory = memory;

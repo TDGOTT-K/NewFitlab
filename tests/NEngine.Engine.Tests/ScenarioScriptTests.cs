@@ -244,7 +244,8 @@ public sealed partial class ScenarioScriptTests
         {
             // Accumulate a burst allowance before testing multi-megabyte submission, independently of CPU speed.
             var result = session.Step("first", 0, 6);
-            Assert.Single(result.Records.Last().Commands);
+            Assert.True(result.Records.Last().Commands.Count == 1,
+                JsonSerializer.Serialize(result.Records.Last().Scripts));
             Assert.Equal(memory, Node(session.Observe("red"))["memory"]!.GetValue<string>());
             using var file = new ReplayTestFile(); session.Export(file.Path);
             Assert.True(ReplayVerifier.Verify(Shared.Data, file.Path).Valid);

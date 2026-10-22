@@ -59,32 +59,45 @@ internal sealed class ScriptOwner : IDisposable
         string? serialized = null;
         string? error = null;
         var resourceLimited = false;
+        string? exceptionType = null;
+        bool? exceptionFatal = null;
+        long? exceptionAt = null;
+        var phase = "prepare";
         bool timedOut;
         try
         {
             if (prepare is not null) _engine.Execute(prepare);
             if (!_initialized)
             {
+                phase = "module";
                 _engine.Execute(_module);
                 _initialized = true;
             }
+            phase = "invoke";
             _engine.Execute(_invoke);
+            phase = "serialize";
             serialized = (string)_engine.Evaluate(_serialize);
         }
         catch (ScriptInterruptedException exception)
         {
+            exceptionAt = Stopwatch.GetTimestamp();
+            exceptionType = exception.GetType().FullName;
             resourceLimited = true;
             error = exception.Message;
         }
         catch (ScriptEngineException exception)
         {
+            exceptionAt = Stopwatch.GetTimestamp();
+            exceptionType = exception.GetType().FullName;
+            exceptionFatal = exception.IsFatal;
             // Adapters implement ordinary exception/Memory policy; resource limits discard the entire result.
             resourceLimited = exception.IsFatal ||
                 exception.Message == "RangeError: Maximum call stack size exceeded";
             error = exception.Message;
         }
         finally { timedOut = _watchdog.End(); }
-        var wall = Stopwatch.GetElapsedTime(_started).TotalMilliseconds;
+        var ended = Stopwatch.GetTimestamp();
+        var wall = Stopwatch.GetElapsedTime(_started, ended).TotalMilliseconds;
         var limited = timedOut || resourceLimited;
         return new ScriptTick(wall, limited ? tickLimitMs : wall * _parameters.Speed,
             limited, limited ? null : serialized, error)
@@ -92,7 +105,10 @@ internal sealed class ScriptOwner : IDisposable
             WatchdogExpired = timedOut,
             WatchdogLimitMs = tickLimitMs / _parameters.Speed,
             WatchdogInterruptMs = _watchdog.InterruptedAt == 0 ? null
-                : (_watchdog.InterruptedAt - _started) * 1000.0 / Stopwatch.Frequency
+                : (_watchdog.InterruptedAt - _started) * 1000.0 / Stopwatch.Frequency,
+            Execution = new(_started, ended, _watchdog.DeadlineAt, _watchdog.CheckedAt, _watchdog.InterruptedAt,
+                _parameters.Speed, resourceLimited, exceptionType, exceptionFatal, exceptionAt,
+                exceptionType is null ? null : phase)
         };
     }
 
