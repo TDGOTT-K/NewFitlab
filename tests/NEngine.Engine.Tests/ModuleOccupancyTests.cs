@@ -106,11 +106,14 @@ public sealed class ModuleOccupancyTests
     [InlineData("200mm AutoCannon II,EMP S", "Tracking Computer II", Rack.High, Rack.Med)]
     [InlineData("Small Trimark Armor Pump I", "Damage Control II", Rack.Rig, Rack.Low)]
     [InlineData("Medium Trimark Armor Pump I", "Small Trimark Armor Pump I", Rack.Rig, Rack.Rig)]
+    [InlineData("Standup Stasis Webification Burst Projector", "Damage Control II", Rack.Med, Rack.Low, "Fortizar")]
+    [InlineData("Standup Energy Neutralization Burst Projector", "Damage Control II", Rack.Med, Rack.Low, "Fortizar")]
     public void RackAdmissionExcludesSourcesAndLeavesLaterOccupant(string rejected, string later,
-        Rack declared, Rack requested)
+        Rack declared, Rack requested, string hull = "Rifter")
     {
-        var fit = Parse($"[Rifter, test]\n{rejected}/offline\n{later}\n"
-            + "200mm AutoCannon II,EMP S\n200mm AutoCannon II,EMP S\n200mm AutoCannon II,EMP S");
+        var fit = Parse($"[{hull}, test]\n{rejected}/offline\n{later}\n"
+            + (hull == "Rifter" ? "200mm AutoCannon II,EMP S\n200mm AutoCannon II,EMP S\n"
+                + "200mm AutoCannon II,EMP S" : ""));
         Assert.Equal(declared, fit.Modules[0].Rack);
         Assert.Equal(requested, fit.Modules[1].Rack);
         var loser = fit.Modules[0] with { Rack = requested, Index = fit.Modules[1].Index };
@@ -188,9 +191,12 @@ public sealed class ModuleOccupancyTests
     [InlineData("Damage Control II", ModuleState.Active)]
     [InlineData("Damage Control II", ModuleState.Overload)]
     [InlineData("Miner II", ModuleState.Overload)]
-    public void UnsupportedStateRejectsChargeWithoutReservingPosition(string name, ModuleState state)
+    [InlineData("Standup Stasis Webification Burst Projector", ModuleState.Overload, "Fortizar")]
+    [InlineData("Standup Energy Neutralization Burst Projector", ModuleState.Overload, "Fortizar")]
+    public void UnsupportedStateRejectsChargeWithoutReservingPosition(string name, ModuleState state,
+        string hull = "Rifter")
     {
-        var fit = Parse($"[Rifter, unsupported]\n{name}");
+        var fit = Parse($"[{hull}, unsupported]\n{name}");
         var valid = fit.Modules[0];
         var rejected = valid with { State = state, ChargeTypeId = int.MaxValue };
         var actual = Compile(fit with { Modules = [rejected, valid] });

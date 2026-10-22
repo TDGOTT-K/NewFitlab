@@ -1,0 +1,1852 @@
+[
+  {
+    "id": "combat-heat-source-missile",
+    "group": "source heat / missile",
+    "schemaVersion": 21,
+    "seed": 17,
+    "observeAtUs": [
+      0,
+      1000000,
+      2000000,
+      3000000,
+      4000000,
+      8000000,
+      16000000,
+      32000000,
+      64000000,
+      120000000,
+      180000000
+    ],
+    "locks": {
+      "owner": [
+        "target"
+      ],
+      "target": []
+    },
+    "sourceHeat": {
+      "owner": [
+        "module.source/51",
+        "module.source/6",
+        "module.source/54"
+      ]
+    },
+    "heatCommands": [
+      {
+        "timeUs": 1000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 2000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 3000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      },
+      {
+        "timeUs": 16000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 120000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 121000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      }
+    ],
+    "pilots": [
+      {
+        "id": "owner",
+        "x": 0,
+        "shield": 0.5,
+        "armor": 0.5,
+        "eft": "[Kestrel, source]\n\n\nRocket Launcher II, Scourge Rocket\n",
+        "supply": {
+          "loaded": 40,
+          "reserve": 0,
+          "automaticReload": false
+        },
+        "moduleIds": {
+          "eft-4": "source"
+        },
+        "moduleOverloadExperiment": [
+          "source"
+        ],
+        "moduleThermalDamageExperiment": {
+          "policy": "experimental-cycle-end-online-recipients-v1",
+          "initialModuleHitpoints": {}
+        }
+      },
+      {
+        "id": "target",
+        "x": 1000,
+        "shield": 0.5,
+        "armor": 0.5,
+        "capacitor": 0.5,
+        "eft": "[Caracal, target]\n"
+      }
+    ]
+  },
+  {
+    "id": "combat-heat-source-local-armor",
+    "group": "source heat / local-armor",
+    "schemaVersion": 21,
+    "seed": 17,
+    "observeAtUs": [
+      0,
+      1000000,
+      2000000,
+      3000000,
+      4000000,
+      8000000,
+      16000000,
+      32000000,
+      64000000,
+      120000000,
+      180000000
+    ],
+    "locks": {
+      "owner": [
+        "target"
+      ],
+      "target": []
+    },
+    "sourceHeat": {
+      "owner": [
+        "module.source/73",
+        "module.source/6",
+        "module.source/84"
+      ]
+    },
+    "heatCommands": [
+      {
+        "timeUs": 1000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 2000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "owner"
+      },
+      {
+        "timeUs": 3000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      },
+      {
+        "timeUs": 16000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 120000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "owner"
+      },
+      {
+        "timeUs": 121000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      }
+    ],
+    "pilots": [
+      {
+        "id": "owner",
+        "x": 0,
+        "shield": 0.5,
+        "armor": 0.5,
+        "eft": "[Rifter, source]\nSmall Armor Repairer II\n",
+        "moduleIds": {
+          "eft-2": "source"
+        },
+        "moduleOverloadExperiment": [
+          "source"
+        ],
+        "moduleThermalDamageExperiment": {
+          "policy": "experimental-cycle-end-online-recipients-v1",
+          "initialModuleHitpoints": {}
+        }
+      },
+      {
+        "id": "target",
+        "x": 1000,
+        "shield": 0.5,
+        "armor": 0.5,
+        "capacitor": 0.5,
+        "eft": "[Caracal, target]\n"
+      }
+    ]
+  },
+  {
+    "id": "combat-heat-source-local-shield",
+    "group": "source heat / local-shield",
+    "schemaVersion": 21,
+    "seed": 17,
+    "observeAtUs": [
+      0,
+      1000000,
+      2000000,
+      3000000,
+      4000000,
+      8000000,
+      16000000,
+      32000000,
+      64000000,
+      120000000,
+      180000000
+    ],
+    "locks": {
+      "owner": [
+        "target"
+      ],
+      "target": []
+    },
+    "sourceHeat": {
+      "owner": [
+        "module.source/73",
+        "module.source/6",
+        "module.source/68"
+      ]
+    },
+    "heatCommands": [
+      {
+        "timeUs": 1000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 2000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "owner"
+      },
+      {
+        "timeUs": 3000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      },
+      {
+        "timeUs": 16000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 120000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "owner"
+      },
+      {
+        "timeUs": 121000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      },
+      {
+        "timeUs": 122000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "deactivate"
+      }
+    ],
+    "pilots": [
+      {
+        "id": "owner",
+        "x": 0,
+        "shield": 0.5,
+        "armor": 0.5,
+        "eft": "[Rifter, source]\n\nSmall Shield Booster II\n",
+        "moduleIds": {
+          "eft-3": "source"
+        },
+        "moduleOverloadExperiment": [
+          "source"
+        ],
+        "moduleThermalDamageExperiment": {
+          "policy": "experimental-cycle-end-online-recipients-v1",
+          "initialModuleHitpoints": {}
+        }
+      },
+      {
+        "id": "target",
+        "x": 1000,
+        "shield": 0.5,
+        "armor": 0.5,
+        "capacitor": 0.5,
+        "eft": "[Caracal, target]\n"
+      }
+    ]
+  },
+  {
+    "id": "combat-heat-source-remote-armor",
+    "group": "source heat / remote-armor",
+    "schemaVersion": 21,
+    "seed": 17,
+    "observeAtUs": [
+      0,
+      1000000,
+      2000000,
+      3000000,
+      4000000,
+      8000000,
+      16000000,
+      32000000,
+      64000000,
+      120000000,
+      180000000
+    ],
+    "locks": {
+      "owner": [
+        "target"
+      ],
+      "target": []
+    },
+    "sourceHeat": {
+      "owner": [
+        "module.source/73",
+        "module.source/6",
+        "module.source/84",
+        "module.source/54"
+      ]
+    },
+    "heatCommands": [
+      {
+        "timeUs": 1000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 2000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 3000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      },
+      {
+        "timeUs": 16000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 120000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 121000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      }
+    ],
+    "pilots": [
+      {
+        "id": "owner",
+        "x": 0,
+        "shield": 0.5,
+        "armor": 0.5,
+        "eft": "[Rifter, source]\n\n\nSmall Remote Armor Repairer II\n",
+        "moduleIds": {
+          "eft-4": "source"
+        },
+        "moduleOverloadExperiment": [
+          "source"
+        ],
+        "moduleThermalDamageExperiment": {
+          "policy": "experimental-cycle-end-online-recipients-v1",
+          "initialModuleHitpoints": {}
+        },
+        "team": "friendly"
+      },
+      {
+        "id": "target",
+        "x": 1000,
+        "shield": 0.5,
+        "armor": 0.5,
+        "capacitor": 0.5,
+        "eft": "[Caracal, target]\n",
+        "team": "friendly"
+      }
+    ]
+  },
+  {
+    "id": "combat-heat-source-remote-shield",
+    "group": "source heat / remote-shield",
+    "schemaVersion": 21,
+    "seed": 17,
+    "observeAtUs": [
+      0,
+      1000000,
+      2000000,
+      3000000,
+      4000000,
+      8000000,
+      16000000,
+      32000000,
+      64000000,
+      120000000,
+      180000000
+    ],
+    "locks": {
+      "owner": [
+        "target"
+      ],
+      "target": []
+    },
+    "sourceHeat": {
+      "owner": [
+        "module.source/73",
+        "module.source/6",
+        "module.source/68",
+        "module.source/54"
+      ]
+    },
+    "heatCommands": [
+      {
+        "timeUs": 1000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 2000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 3000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      },
+      {
+        "timeUs": 16000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 120000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 121000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      }
+    ],
+    "pilots": [
+      {
+        "id": "owner",
+        "x": 0,
+        "shield": 0.5,
+        "armor": 0.5,
+        "eft": "[Rifter, source]\n\n\nSmall Remote Shield Booster II\n",
+        "moduleIds": {
+          "eft-4": "source"
+        },
+        "moduleOverloadExperiment": [
+          "source"
+        ],
+        "moduleThermalDamageExperiment": {
+          "policy": "experimental-cycle-end-online-recipients-v1",
+          "initialModuleHitpoints": {}
+        },
+        "team": "friendly"
+      },
+      {
+        "id": "target",
+        "x": 1000,
+        "shield": 0.5,
+        "armor": 0.5,
+        "capacitor": 0.5,
+        "eft": "[Caracal, target]\n",
+        "team": "friendly"
+      }
+    ]
+  },
+  {
+    "id": "combat-heat-source-neut",
+    "group": "source heat / neut",
+    "schemaVersion": 21,
+    "seed": 17,
+    "observeAtUs": [
+      0,
+      1000000,
+      2000000,
+      3000000,
+      4000000,
+      8000000,
+      16000000,
+      32000000,
+      64000000,
+      120000000,
+      180000000
+    ],
+    "locks": {
+      "owner": [
+        "target"
+      ],
+      "target": []
+    },
+    "sourceHeat": {
+      "owner": [
+        "module.source/73",
+        "module.source/6",
+        "module.source/97",
+        "module.source/54",
+        "module.source/2044"
+      ]
+    },
+    "heatCommands": [
+      {
+        "timeUs": 1000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 2000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 3000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      },
+      {
+        "timeUs": 16000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 120000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 121000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      }
+    ],
+    "pilots": [
+      {
+        "id": "owner",
+        "x": 0,
+        "shield": 0.5,
+        "armor": 0.5,
+        "eft": "[Rifter, source]\n\n\nSmall Energy Neutralizer II\n",
+        "moduleIds": {
+          "eft-4": "source"
+        },
+        "moduleOverloadExperiment": [
+          "source"
+        ],
+        "moduleThermalDamageExperiment": {
+          "policy": "experimental-cycle-end-online-recipients-v1",
+          "initialModuleHitpoints": {}
+        }
+      },
+      {
+        "id": "target",
+        "x": 1000,
+        "shield": 0.5,
+        "armor": 0.5,
+        "capacitor": 0.5,
+        "eft": "[Caracal, target]\n"
+      }
+    ]
+  },
+  {
+    "id": "combat-heat-source-nos",
+    "group": "source heat / nos",
+    "schemaVersion": 21,
+    "seed": 17,
+    "observeAtUs": [
+      0,
+      1000000,
+      2000000,
+      3000000,
+      4000000,
+      8000000,
+      16000000,
+      32000000,
+      64000000,
+      120000000,
+      180000000
+    ],
+    "locks": {
+      "owner": [
+        "target"
+      ],
+      "target": []
+    },
+    "sourceHeat": {
+      "owner": [
+        "module.source/73",
+        "module.source/6",
+        "module.source/90",
+        "module.source/54",
+        "module.source/2044"
+      ]
+    },
+    "heatCommands": [
+      {
+        "timeUs": 1000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 2000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 3000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      },
+      {
+        "timeUs": 16000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 120000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 121000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      }
+    ],
+    "pilots": [
+      {
+        "id": "owner",
+        "x": 0,
+        "shield": 0.5,
+        "armor": 0.5,
+        "eft": "[Rifter, source]\n\n\nSmall Energy Nosferatu II\n",
+        "moduleIds": {
+          "eft-4": "source"
+        },
+        "moduleOverloadExperiment": [
+          "source"
+        ],
+        "moduleThermalDamageExperiment": {
+          "policy": "experimental-cycle-end-online-recipients-v1",
+          "initialModuleHitpoints": {}
+        },
+        "capacitor": 0.1
+      },
+      {
+        "id": "target",
+        "x": 1000,
+        "shield": 0.5,
+        "armor": 0.5,
+        "capacitor": 0.5,
+        "eft": "[Caracal, target]\n"
+      }
+    ]
+  },
+  {
+    "id": "combat-heat-source-transfer",
+    "group": "source heat / transfer",
+    "schemaVersion": 21,
+    "seed": 17,
+    "observeAtUs": [
+      0,
+      1000000,
+      2000000,
+      3000000,
+      4000000,
+      8000000,
+      16000000,
+      32000000,
+      64000000,
+      120000000,
+      180000000
+    ],
+    "locks": {
+      "owner": [
+        "target"
+      ],
+      "target": []
+    },
+    "sourceHeat": {
+      "owner": [
+        "module.source/73",
+        "module.source/6",
+        "module.source/90",
+        "module.source/54"
+      ]
+    },
+    "heatCommands": [
+      {
+        "timeUs": 1000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 2000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 3000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      },
+      {
+        "timeUs": 16000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 120000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 121000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      }
+    ],
+    "pilots": [
+      {
+        "id": "owner",
+        "x": 0,
+        "shield": 0.5,
+        "armor": 0.5,
+        "eft": "[Rifter, source]\n\n\nSmall Remote Capacitor Transmitter II\n",
+        "moduleIds": {
+          "eft-4": "source"
+        },
+        "moduleOverloadExperiment": [
+          "source"
+        ],
+        "moduleThermalDamageExperiment": {
+          "policy": "experimental-cycle-end-online-recipients-v1",
+          "initialModuleHitpoints": {}
+        },
+        "team": "friendly"
+      },
+      {
+        "id": "target",
+        "x": 1000,
+        "shield": 0.5,
+        "armor": 0.5,
+        "capacitor": 0.5,
+        "eft": "[Caracal, target]\n",
+        "team": "friendly"
+      }
+    ]
+  },
+  {
+    "id": "combat-heat-source-injector",
+    "group": "source heat / injector",
+    "schemaVersion": 21,
+    "seed": 17,
+    "observeAtUs": [
+      0,
+      1000000,
+      2000000,
+      3000000,
+      4000000,
+      8000000,
+      16000000,
+      32000000,
+      64000000,
+      120000000,
+      180000000
+    ],
+    "locks": {
+      "owner": [
+        "target"
+      ],
+      "target": []
+    },
+    "sourceHeat": {
+      "owner": [
+        "module.source/73",
+        "module.source/6"
+      ]
+    },
+    "heatCommands": [
+      {
+        "timeUs": 1000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 2000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "owner"
+      },
+      {
+        "timeUs": 3000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      },
+      {
+        "timeUs": 16000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 120000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "owner"
+      },
+      {
+        "timeUs": 121000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      }
+    ],
+    "pilots": [
+      {
+        "id": "owner",
+        "x": 0,
+        "shield": 0.5,
+        "armor": 0.5,
+        "eft": "[Rifter, source]\n\nSmall Capacitor Booster II, Cap Booster 100\n",
+        "moduleIds": {
+          "eft-3": "source"
+        },
+        "moduleOverloadExperiment": [
+          "source"
+        ],
+        "moduleThermalDamageExperiment": {
+          "policy": "experimental-cycle-end-online-recipients-v1",
+          "initialModuleHitpoints": {}
+        },
+        "capacitor": 0.1,
+        "capacitorInjectionPolicy": "native-fixed-charge-post-payment-cycle-end-reload-v1",
+        "supply": {
+          "loaded": 3,
+          "reserve": 0,
+          "automaticReload": false
+        }
+      },
+      {
+        "id": "target",
+        "x": 1000,
+        "shield": 0.5,
+        "armor": 0.5,
+        "capacitor": 0.5,
+        "eft": "[Caracal, target]\n"
+      }
+    ]
+  },
+  {
+    "id": "combat-heat-source-ecm",
+    "group": "source heat / ecm",
+    "schemaVersion": 21,
+    "seed": 17,
+    "observeAtUs": [
+      0,
+      1000000,
+      2000000,
+      3000000,
+      4000000,
+      8000000,
+      16000000,
+      32000000,
+      64000000,
+      120000000,
+      180000000
+    ],
+    "locks": {
+      "owner": [
+        "target"
+      ],
+      "target": []
+    },
+    "sourceHeat": {
+      "owner": [
+        "module.source/73",
+        "module.source/6",
+        "module.source/54",
+        "module.source/241",
+        "module.source/239",
+        "module.source/240",
+        "module.source/238"
+      ]
+    },
+    "heatCommands": [
+      {
+        "timeUs": 1000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 2000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 3000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      },
+      {
+        "timeUs": 16000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 120000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 121000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      }
+    ],
+    "pilots": [
+      {
+        "id": "owner",
+        "x": 0,
+        "shield": 0.5,
+        "armor": 0.5,
+        "eft": "[Rifter, source]\n\nMultispectral ECM II\n",
+        "moduleIds": {
+          "eft-3": "source"
+        },
+        "moduleOverloadExperiment": [
+          "source"
+        ],
+        "moduleThermalDamageExperiment": {
+          "policy": "experimental-cycle-end-online-recipients-v1",
+          "initialModuleHitpoints": {}
+        }
+      },
+      {
+        "id": "target",
+        "x": 1000,
+        "shield": 0.5,
+        "armor": 0.5,
+        "capacitor": 0.5,
+        "eft": "[Caracal, target]\n"
+      }
+    ]
+  },
+  {
+    "id": "combat-heat-source-damp",
+    "group": "source heat / damp",
+    "schemaVersion": 21,
+    "seed": 17,
+    "observeAtUs": [
+      0,
+      1000000,
+      2000000,
+      3000000,
+      4000000,
+      8000000,
+      16000000,
+      32000000,
+      64000000,
+      120000000,
+      180000000
+    ],
+    "locks": {
+      "owner": [
+        "target"
+      ],
+      "target": []
+    },
+    "sourceHeat": {
+      "owner": [
+        "module.source/73",
+        "module.source/6",
+        "module.source/54",
+        "module.source/309",
+        "module.source/566"
+      ]
+    },
+    "heatCommands": [
+      {
+        "timeUs": 1000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 2000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 3000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      },
+      {
+        "timeUs": 16000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 120000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 121000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      },
+      {
+        "timeUs": 123000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "deactivate"
+      }
+    ],
+    "pilots": [
+      {
+        "id": "owner",
+        "x": 0,
+        "shield": 0.5,
+        "armor": 0.5,
+        "eft": "[Rifter, source]\n\nRemote Sensor Dampener II\n",
+        "moduleIds": {
+          "eft-3": "source"
+        },
+        "moduleOverloadExperiment": [
+          "source"
+        ],
+        "moduleThermalDamageExperiment": {
+          "policy": "experimental-cycle-end-online-recipients-v1",
+          "initialModuleHitpoints": {}
+        }
+      },
+      {
+        "id": "target",
+        "x": 1000,
+        "shield": 0.5,
+        "armor": 0.5,
+        "capacitor": 0.5,
+        "eft": "[Caracal, target]\n"
+      }
+    ]
+  },
+  {
+    "id": "combat-heat-source-disrupt",
+    "group": "source heat / disrupt",
+    "schemaVersion": 21,
+    "seed": 17,
+    "observeAtUs": [
+      0,
+      1000000,
+      2000000,
+      3000000,
+      4000000,
+      8000000,
+      16000000,
+      32000000,
+      64000000,
+      120000000,
+      180000000
+    ],
+    "locks": {
+      "owner": [
+        "target"
+      ],
+      "target": []
+    },
+    "sourceHeat": {
+      "owner": [
+        "module.source/73",
+        "module.source/6",
+        "module.source/54",
+        "module.source/767",
+        "module.source/351",
+        "module.source/349"
+      ],
+      "target": [
+        "module.attack/160",
+        "module.attack/54",
+        "module.attack/158"
+      ]
+    },
+    "heatCommands": [
+      {
+        "timeUs": 1000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 2000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 3000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      },
+      {
+        "timeUs": 16000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 120000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 121000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      },
+      {
+        "timeUs": 123000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "deactivate"
+      }
+    ],
+    "pilots": [
+      {
+        "id": "owner",
+        "x": 0,
+        "shield": 0.5,
+        "armor": 0.5,
+        "eft": "[Rifter, source]\n\nTracking Disruptor II\n",
+        "moduleIds": {
+          "eft-3": "source"
+        },
+        "moduleOverloadExperiment": [
+          "source"
+        ],
+        "moduleThermalDamageExperiment": {
+          "policy": "experimental-cycle-end-online-recipients-v1",
+          "initialModuleHitpoints": {}
+        }
+      },
+      {
+        "id": "target",
+        "x": 1000,
+        "shield": 0.5,
+        "armor": 0.5,
+        "capacitor": 0.5,
+        "eft": "[Rifter, receiver]\n\n\n125mm Gatling AutoCannon I, EMP S\n",
+        "moduleIds": {
+          "eft-4": "attack"
+        }
+      }
+    ]
+  },
+  {
+    "id": "combat-heat-source-warp",
+    "group": "source heat / warp",
+    "schemaVersion": 21,
+    "seed": 17,
+    "observeAtUs": [
+      0,
+      1000000,
+      2000000,
+      3000000,
+      4000000,
+      8000000,
+      16000000,
+      32000000,
+      64000000,
+      120000000,
+      180000000
+    ],
+    "locks": {
+      "owner": [
+        "target"
+      ],
+      "target": []
+    },
+    "sourceHeat": {
+      "owner": [
+        "module.source/73",
+        "module.source/6",
+        "module.source/54",
+        "module.source/105"
+      ]
+    },
+    "heatCommands": [
+      {
+        "timeUs": 1000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 2000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 3000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      },
+      {
+        "timeUs": 16000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 120000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 121000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      },
+      {
+        "timeUs": 123000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "deactivate"
+      }
+    ],
+    "pilots": [
+      {
+        "id": "owner",
+        "x": 0,
+        "shield": 0.5,
+        "armor": 0.5,
+        "eft": "[Rifter, source]\n\nWarp Disruptor II\n",
+        "moduleIds": {
+          "eft-3": "source"
+        },
+        "moduleOverloadExperiment": [
+          "source"
+        ],
+        "moduleThermalDamageExperiment": {
+          "policy": "experimental-cycle-end-online-recipients-v1",
+          "initialModuleHitpoints": {}
+        }
+      },
+      {
+        "id": "target",
+        "x": 1000,
+        "shield": 0.5,
+        "armor": 0.5,
+        "capacitor": 0.5,
+        "eft": "[Caracal, target]\n"
+      }
+    ]
+  },
+  {
+    "id": "combat-heat-source-web",
+    "group": "source heat / web",
+    "schemaVersion": 21,
+    "seed": 17,
+    "observeAtUs": [
+      0,
+      1000000,
+      2000000,
+      3000000,
+      4000000,
+      8000000,
+      16000000,
+      32000000,
+      64000000,
+      120000000,
+      180000000
+    ],
+    "locks": {
+      "owner": [
+        "target"
+      ],
+      "target": []
+    },
+    "sourceHeat": {
+      "owner": [
+        "module.source/73",
+        "module.source/6",
+        "module.source/54",
+        "module.source/20"
+      ]
+    },
+    "heatCommands": [
+      {
+        "timeUs": 1000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 2000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 3000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      },
+      {
+        "timeUs": 16000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 120000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 121000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      },
+      {
+        "timeUs": 123000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "deactivate"
+      }
+    ],
+    "pilots": [
+      {
+        "id": "owner",
+        "x": 0,
+        "shield": 0.5,
+        "armor": 0.5,
+        "eft": "[Rifter, source]\n\nStasis Webifier II\n",
+        "moduleIds": {
+          "eft-3": "source"
+        },
+        "moduleOverloadExperiment": [
+          "source"
+        ],
+        "moduleThermalDamageExperiment": {
+          "policy": "experimental-cycle-end-online-recipients-v1",
+          "initialModuleHitpoints": {}
+        }
+      },
+      {
+        "id": "target",
+        "x": 1000,
+        "shield": 0.5,
+        "armor": 0.5,
+        "capacitor": 0.5,
+        "eft": "[Caracal, target]\n"
+      }
+    ]
+  },
+  {
+    "id": "combat-heat-source-painter",
+    "group": "source heat / painter",
+    "schemaVersion": 21,
+    "seed": 17,
+    "observeAtUs": [
+      0,
+      1000000,
+      2000000,
+      3000000,
+      4000000,
+      8000000,
+      16000000,
+      32000000,
+      64000000,
+      120000000,
+      180000000
+    ],
+    "locks": {
+      "owner": [
+        "target"
+      ],
+      "target": []
+    },
+    "sourceHeat": {
+      "owner": [
+        "module.source/73",
+        "module.source/6",
+        "module.source/54",
+        "module.source/554"
+      ]
+    },
+    "heatCommands": [
+      {
+        "timeUs": 1000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 2000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 3000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      },
+      {
+        "timeUs": 16000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 120000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "target"
+      },
+      {
+        "timeUs": 121000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      },
+      {
+        "timeUs": 123000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "deactivate"
+      }
+    ],
+    "pilots": [
+      {
+        "id": "owner",
+        "x": 0,
+        "shield": 0.5,
+        "armor": 0.5,
+        "eft": "[Rifter, source]\n\nTarget Painter II\n",
+        "moduleIds": {
+          "eft-3": "source"
+        },
+        "moduleOverloadExperiment": [
+          "source"
+        ],
+        "moduleThermalDamageExperiment": {
+          "policy": "experimental-cycle-end-online-recipients-v1",
+          "initialModuleHitpoints": {}
+        }
+      },
+      {
+        "id": "target",
+        "x": 1000,
+        "shield": 0.5,
+        "armor": 0.5,
+        "capacitor": 0.5,
+        "eft": "[Caracal, target]\n"
+      }
+    ]
+  },
+  {
+    "id": "combat-heat-passive-absolute",
+    "group": "source heat / passive hull consumers",
+    "schemaVersion": 21,
+    "seed": 17,
+    "observeAtUs": [
+      0,
+      1000000,
+      2000000,
+      4000000,
+      8000000,
+      16000000,
+      32000000,
+      64000000,
+      120000000,
+      180000000
+    ],
+    "locks": {
+      "owner": [
+        "target"
+      ],
+      "target": [
+        "owner"
+      ]
+    },
+    "sourceHeat": {
+      "owner": [
+        "ship/263",
+        "ship/479",
+        "ship/482",
+        "ship/55"
+      ]
+    },
+    "heatCommands": [
+      {
+        "timeUs": 1000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 2000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "owner"
+      },
+      {
+        "timeUs": 120000000,
+        "ship": "target",
+        "module": "attack",
+        "kind": "activate",
+        "target": "owner"
+      },
+      {
+        "timeUs": 160000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      }
+    ],
+    "pilots": [
+      {
+        "id": "owner",
+        "x": 0,
+        "shield": 0.35,
+        "armor": 1,
+        "capacitor": 0.35,
+        "eft": "[Maelstrom, passive neighbours]\n\nSmall Shield Booster II\nSmall Shield Extender II\nSmall Cap Battery II\nCap Recharger II\nShield Recharger II\nEM Shield Amplifier II\n",
+        "onlineOnly": [
+          "extender",
+          "battery",
+          "cap-recharger",
+          "shield-recharger",
+          "resistance"
+        ],
+        "moduleIds": {
+          "eft-3": "source",
+          "eft-4": "extender",
+          "eft-5": "battery",
+          "eft-6": "cap-recharger",
+          "eft-7": "shield-recharger",
+          "eft-8": "resistance"
+        },
+        "moduleOverloadExperiment": [
+          "source"
+        ],
+        "moduleThermalDamageExperiment": {
+          "policy": "experimental-cycle-end-online-recipients-v1",
+          "initialModuleHitpoints": {
+            "extender": 0.1,
+            "battery": 0.1,
+            "cap-recharger": 0.1,
+            "shield-recharger": 0.1,
+            "resistance": 0.1
+          }
+        }
+      },
+      {
+        "id": "target",
+        "x": 1000,
+        "shield": 1,
+        "armor": 1,
+        "eft": "[Rifter, incoming damage]\n\n\n125mm Gatling AutoCannon I, EMP S\n",
+        "moduleIds": {
+          "eft-4": "attack"
+        }
+      }
+    ]
+  },
+  {
+    "id": "combat-heat-passive-clamp",
+    "group": "source heat / passive hull consumers",
+    "schemaVersion": 21,
+    "seed": 17,
+    "observeAtUs": [
+      0,
+      1000000,
+      2000000,
+      4000000,
+      8000000,
+      16000000,
+      32000000,
+      64000000,
+      120000000,
+      180000000
+    ],
+    "locks": {
+      "owner": [
+        "target"
+      ],
+      "target": [
+        "owner"
+      ]
+    },
+    "sourceHeat": {
+      "owner": [
+        "ship/263",
+        "ship/479",
+        "ship/482",
+        "ship/55"
+      ]
+    },
+    "heatCommands": [
+      {
+        "timeUs": 1000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": true
+      },
+      {
+        "timeUs": 2000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "activate",
+        "target": "owner"
+      },
+      {
+        "timeUs": 120000000,
+        "ship": "target",
+        "module": "attack",
+        "kind": "activate",
+        "target": "owner"
+      },
+      {
+        "timeUs": 160000000,
+        "ship": "owner",
+        "module": "source",
+        "kind": "overload",
+        "overheated": false
+      }
+    ],
+    "pilots": [
+      {
+        "id": "owner",
+        "x": 0,
+        "shield": 1,
+        "armor": 1,
+        "capacitor": 1,
+        "eft": "[Maelstrom, passive neighbours]\n\nSmall Shield Booster II\nSmall Shield Extender II\nSmall Cap Battery II\nCap Recharger II\nShield Recharger II\nEM Shield Amplifier II\n",
+        "onlineOnly": [
+          "extender",
+          "battery",
+          "cap-recharger",
+          "shield-recharger",
+          "resistance"
+        ],
+        "moduleIds": {
+          "eft-3": "source",
+          "eft-4": "extender",
+          "eft-5": "battery",
+          "eft-6": "cap-recharger",
+          "eft-7": "shield-recharger",
+          "eft-8": "resistance"
+        },
+        "moduleOverloadExperiment": [
+          "source"
+        ],
+        "moduleThermalDamageExperiment": {
+          "policy": "experimental-cycle-end-online-recipients-v1",
+          "initialModuleHitpoints": {
+            "extender": 0.1,
+            "battery": 0.1,
+            "cap-recharger": 0.1,
+            "shield-recharger": 0.1,
+            "resistance": 0.1
+          }
+        }
+      },
+      {
+        "id": "target",
+        "x": 1000,
+        "shield": 1,
+        "armor": 1,
+        "eft": "[Rifter, incoming damage]\n\n\n125mm Gatling AutoCannon I, EMP S\n",
+        "moduleIds": {
+          "eft-4": "attack"
+        }
+      }
+    ]
+  }
+]

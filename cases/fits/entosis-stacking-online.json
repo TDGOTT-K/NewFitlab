@@ -1,0 +1,10 @@
+{
+  "id": "entosis-stacking-online",
+  "skills": "all5",
+  "states": {
+    "high:0": "online",
+    "med:0": "active"
+  },
+  "source": "#549 unchanged Pyfa self-sensor control, not impedance authority or combat",
+  "eft": "[Raven, Entosis sensor control]\nEntosis Link II\nSensor Booster II, ECCM Script"
+}

@@ -213,7 +213,7 @@ EFT 深渊输入沿用 Pyfa v2.68.0：装备行 `Damage Control II [1]`（也可
 | 空间 | 房间网格，`pos` 是格子 | 连续三维，`pos` 是 `{x, y, z}` 米；`getRangeTo` 返回米；`findInRange(type, 米)` | EVE 机制 |
 | 区域 | `Game.rooms`、`creep.room` | `Game.systems`、`ship.system`，`system.find(FIND_*)`；阶段 2 只有一个 | 第 7 节按星系分区 |
 | 动作 | 采集、建造、`moveTo` 寻路 | 锁定/解锁、模块激活/停用/过载/换弹、接近、环绕、保持距离、停船、无人机放出/攻击/回收、停靠/出站；具体随 C2–C9 加 | EVE 机制 |
-| 模块 | 身体部件 `body` | `ship.modules` 是对象数组，`module.activate(target)` | EVE 有装配和逐模块循环 |
+| 模块 | 身体部件 `body` | `ship.modules.H1` 等只读槽位表，`ship.activate('H1',target)` | EVE 有装配和逐模块循环 |
 | 指令持续性 | 动作只对当前 tick 有效，移动要每 tick 重发 | 指令切换舰船的持续状态，直到被冲突指令替换（见下） | EVE 机制；性能；可读性 |
 | CPU 计量 | 墙钟毫秒 | 同为墙钟，乘以机器速度系数归一（见下） | 跨机器可比 |
 | 随机与时间 | `Math.random`、`Date` 是真实的 | `Math.random` 用场景种子派生的每所有者独立流；`Date` 返回模拟时间 | 确定性、可回放 |
@@ -225,19 +225,25 @@ EFT 深渊输入沿用 Pyfa v2.68.0：装备行 `Damage Control II [1]`（也可
 - 每个指令属于一个槽位，同槽位互斥，不同槽位互不影响，同一 tick 可以各自改变：
   | 槽位 | 状态 | 写入它的指令（同槽位后调用覆盖前者） |
   |---|---|---|
-  | 舰船机动 | `{type, target, range}` 或停船 | 接近、环绕、保持距离、停船、跃迁 |
+  | 舰船机动 | `{action, target, range}` 或停船 | 接近、环绕、保持距离、朝向目标、停船；跃迁待实现 |
   | 每个模块：运行 | `{active, target}` | `activate(target)`、`deactivate()` |
+  | 每个模块：自动重复 | `autoRepeat` 开/关 | `ship.setAutoRepeat(address,bool)`，不由 activate 改写 |
   | 每个模块：过载 | `overload` 开/关 | `setOverload(bool)` |
   | 每个模块：弹药 | 目标弹药类型 | `reload(chargeType)`（换弹期间运行状态按 EVE 机制暂停） |
   | 每个锁定目标 | 锁定/不锁定 | `lockTarget(t)`、`unlockTarget(t)` |
   | 无人机组 | `{order, target}` | 放出、攻击、回收 |
+
+  #690 将己方 `ship.droneGroups['drone:N']` 的 `launch/engage(target)/returnToBay` 接到 #633
+  同名公开运行命令；成员身份、组状态/任务/目标、计数与带宽均来自实际运行期并经过所有者过滤。
+  组调用按已准入成员顺序执行，保留逐成员结果，不承诺原生原子组语义；脚本不预扣资源。
+  当前 `engage` 显式指定目标，活动目标选择仍属 #535 其余切片；`returnAndOrbit` 仍不支持（#636）。
 
   例如同一 tick 内 `setOverload(true)` 加 `activate(target)` 是两个槽位，都生效。
   新增指令时先归入已有槽位或新增一行；一个指令不能同时写两个槽位。
 - 重复下达与当前状态相同的指令是语法糖：返回 `OK`，不产生意图、不进意图流，不改变任何计时
   （例如不会重置环绕相位或模块循环）。判断在 tick 末逐槽位进行：取该槽位本 tick 最后一次调用得到的完整状态，
   与 tick 开始时观察到的该槽位状态比较，相同则丢弃（例如环绕同一目标但距离不同，算不同状态，会产生意图）。脚本作者可以每 tick 声明"想要的状态"，不需要先判断是否已下过令。
-- 当前状态在观察里可读：`ship.maneuver`（`{type, target, range}` 或 `null`）、`module.active` / `module.target`、
+- 当前状态在观察里可读：`ship.maneuver`（`{action, target, range}` 或 `null`）、`module.active` / `module.target`、
   `module.overload`、`module.charge`、`ship.locks`、`ship.drones`。机制结束状态时，下一 tick 的观察反映出来，脚本据此决定是否重新下令。
 - 超时或异常丢弃意图时，舰船沿用已有状态，这与"死循环只会让该所有者没有新命令"一致。
 
@@ -482,17 +488,53 @@ R1b stdio 错误沿用 8.1 的 JSON-RPC 外壳，场景错误增加
 | -32009 | SESSION_FAULTED |
 | -32010 | EXPORT_FAILED |
 
-R1 沿用会话核心的无脚本输入：舰船初始 `position/velocity` 为 `{x,y,z}`，可选的
-`shield/armor/hull/capacitor` 为比例，`supplies` 按模块路径索引；setup 源由后续初始化工作接入。
-`apply.source` 为代码包对象，初始脚本执行切片仍返回 UNSUPPORTED_MECHANISM；尚未完成完整 C10。
+历史 R1 只支持无脚本会话；当前输入与初始化以 8.2.3 的 `ScenarioInput` / `setup` 为准，
+`apply.source` 接收 CommonJS 代码包对象，用于替换所有者脚本。
 `observe` 返回 `{owner,tick,revision,entities,observation,memory,unsupported:[]}`，entities 为该所有者
-最新完整帧中的舰船；observation 为 `{time,owner,ships}`，ships 含 World 可见舰船的身份、位置、速度、
-HP、电容、机动、已完成/正在进行的锁定与模块运行状态；memory 为已提交的 RawMemory 字符串（初始为 `{}`）。
+在 observation.ships 中的自有对象投影，不是全知 Frame 的实体；observation 为 `{time,owner,ships,events}`，
+配置空间站时另含 `stations`。memory 为已提交的 RawMemory 字符串（初始为 `{}`）。
+脚本与调试 observe 共用同一所有者投影；全知 Frame 和 manifest 不穿过这个观察边界：
+
+- 可见性策略为 `scenario-grid-membership-v1`：自有舰船保留可见；其他舰船及在太空中的无人机，
+  只有位于该所有者任一在太空舰船所在 grid 时才可见。多舰视野取 grid 并集，不按距离、传感器半径或阵营关系推断。
+  离开视野的对象不出现在查询、目标引用或事件端点中；目标引用被过滤为 `null` 或从锁定列表中移除。
+- 字段策略为 `owner-locked-percent-v1`：可见对象公开身份、位置、速度及 `relative` 映射。
+  `relative[observerShipId]` 为 `{distance,transversal,angular,availability}`，每艘 `state="alive"` 的自有舰船
+  各有一项；距离（米）、横向速度（米/秒）和角速度（弧度/秒）均以该观察舰船的位置和速度为基准，
+  不选择单一观察锚点。自有对象才可读绝对 `hp`、`cap`、`signatureRadius`、`attributes`、
+  `maneuver`、`locks` / `locking` 与 `modules`；非自有对象这些字段为 `null`，availability 标记 `notObserved`。
+  自有对象可读 `hpPercent`；非自有对象只有被自有存活舰船完成锁定后才可读三层 HP 百分比（0–100），
+  正在锁定不授予百分比；没有自有存活舰船保持已完成锁定时不可读。不支持的自有字段为 `null` 并标记
+  `unsupported`，不以 0 冒充可用值。
+- `events` 只暴露可见端点的时间、种类、来源和目标：保留摧毁事件或自有舰船发起的事件，
+  不暴露全知事件详情或全局序号。`Game.ships` 只含自己的存活、跃迁中或已停靠舰船。
+
 初始 `scripts` 按所有者 ID 索引 CommonJS 文件表，要求 `main.js` 导出 `loop`，最多 10 个所有者；
 每个 tick 读取上一完整边界的同一状态，脚本意图先于该所有者的预排/手动命令，记录诊断与 Memory 变更。
-当前动作切片提供 `lockTarget/unlockTarget/approach/stop` 和模块 `activate/deactivate`，其他动作返回
-ERR_UNSUPPORTED。单星系 World 当前沿用全可见策略，`Game.ships` 只含自己的存活舰船；每舰最多一个
-正在进行的锁定（复用现有准入的锁定耗时和计时器），不同待锁目标返回 LOCK_BUSY，不冒充并发锁定支持。
+当前脚本动作提供 `lockTarget/unlockTarget/approach/stop`、`orbit(target, range)`、
+`keepAtRange(target, range)`（别名 `keepRange`）、`alignTo(target)` 和模块 `activate/deactivate`；
+`dock/undock/resupply` 仅在 8.2.3 的单站边界内支持。`warpTo(target,distance=0)` 占持续机动槽；
+distance 为非负有限米数，经 `ReplayCommand.range` 记录。出发时取目标位置，在接近方向近侧保留指定距离；
+准备时可替换或 stop，已在途不能取消。拟合速度/质量/耗电、扰断、支付和到达时长由运行期读取。
+采用冻结53ac原生本地端点实验的75%/5度起跳策略及支付/时长，12.1(3) medium；不是服务器轨迹认证。
+在途状态为 `warping`，保留原生出发位置和零速度，到达事件提交端点；不插值虚构连续轨迹。
+旧 `ship.warp` 和模块 `reload` 仍返回 ERR_UNSUPPORTED。
+`setOverload(address,bool)` 接通普通炮台、导弹、本地/远程盾甲维修、neut/nos/远程电容与已准入 EWAR，
+使用独立持续过载槽；#719 的源族捕获覆盖实际支付、热损伤、烧毁与接收端清理，不仅是资格标记。
+受支持离线源返回 ERR_MODULE_OFFLINE=-103；注电过载仍 ERR_UNSUPPORTED（#725），
+含烧毁会改变普通装甲/结构容量模块的同架热源亦不支持（#726）；不自创这两层 HP 过渡。
+requested `overload` 与付费周期实际 `overloadApplied` 分开，后者在周期末采用最新意图；空闲时立即采用。
+己方 `heat.high/mid/low` 为架热比例，模块 `damaged` 为损坏比例、`hitpoints/capacity` 为耐久点数，
+`burnedOut` 为烧毁状态。在线高/中/低槽模块（含未激活邻居）可受热损伤；烧毁清除 online/active/overload
+guards 并停止该模块。后续 activate/setOverload 返回 ERR_MODULE_BURNED_OUT=-104；迟到失败经己方事件投影。
+盾量/共振/回充及电容容量/回充由共享已结算程序驱动实际消费者；容量或回充变化先按旧曲线
+求当前绝对量，仅超出新容量时裁剪，再以新曲线重锚（原生 preserve-absolute-clamp-v1，12.1(3) 中）。
+付费维修在交付前保留其过载 guard；远程交付仍读取当前来源量与接收者2116，#93 的量叠加惩罚不变。
+模块温度 `heat` 仍为 null；无热机制的舰船架热/损伤不可用，敌方模块与架热仍不可观察。
+机动观察为 `{action,target,range}`：action 为 `approach/orbit/keepAtRange/alignTo/warpTo/stop`，
+orbit / keepAtRange 的 range 是正有限米数；warpTo 为非负米数；其余机动的 range 为 `null`。
+#632 改为按舰体/技能/配装 maxLockedTargets 共同占用已完成与待锁槽位，
+不同目标各有独立计时器，不再返回 LOCK_BUSY。#638 跟进批准的槽位命令与完整锁定观察表面。
 初始代码包按规范 JSON 哈希去重入表，open 同时计入 input 和代码表字节；复核仅验证表，不创建脚本运行环境。
 export 在同一工作线程上执行，忙时返回 SESSION_BUSY；
 路径写入失败返回 EXPORT_FAILED，不改变会话记录。会话预算可由 Host 绑定的不可变规则集配置，
@@ -587,14 +629,23 @@ export 在同一工作线程上执行，忙时返回 SESSION_BUSY；
     "id": "r1", "team": "red", "name": "Rifter 1",
     "fit": { /* 与 fit-eval-v1 的 fit.evaluate 参数完全相同 */ }
   }],
+  "grids": [{"id": "arena", "min": {"x": -10000, "y": -10000, "z": -10000},
+              "max": {"x": 10000, "y": 10000, "z": 10000}}],
   "setup": "setup.place('r1', [0, 0, 0], [0, 0, 0]);",
-  "commands": [{"tick": 1, "owner": "red", "command": { /* Command */ }}]   // 预排的手动命令
+  "commands": [{"tick": 1, "owner": "red", "command": { /* Command */ }}],  // 预排的手动命令
+  "stations": [{"id": "jita", "serviceDurationUs": 5000000,
+                 "chargeTypeId": 185, "initialQuantity": 10}]
 }
 ```
 
 - `ruleSetId` 绑定第 7 节的完整不可变规则集（见 8.2.4）。可省略以选择 Host 的默认规则集，
   但 open 必须先解析并固定其身份；manifest 始终返回实际身份，会话内不得变更。未知或不兼容身份拒绝启动。
 - 配装复用 fit-eval-v1 的 `FitInput`：GUI 里已经配好的装配直接拖进战场。
+- `grids` 可省略或为 `null`，此时整个场景共享一个 grid；显式提供时为 `{id,min,max}` 数组，
+  `min/max` 是以米表示的 `{x,y,z}`，各轴有限且 `min < max`，边界为半开区间 `[min,max)`。
+  grid ID 必须非空且唯一，体积不得重叠；非法拓扑以 `INVALID_INPUT` 拒绝。空数组或所有 grid 之外的位置
+  不属于任何 grid，不与其他未归属位置共享视野；自有舰船仍可见。这是场景作者声明的拓扑，
+  不是通用 EVE grid 尺寸，也不从距离自动划分；运动在已完成 tick 边界的观察中反映成员变化（见 8.2.2.1）。
 - 命令可带可选 `timeUs`，限定在该命令执行 tick 的 `(起点, 终点]` 内；超出返回命令拒绝 `INVALID_TIME`。
   省略仍采用起点后 1 µs。显式时间随 `record.commands` 保存，以保留原案例的整秒停用/换目标意图。
   已放出的无人机组可经其 `drone:N` 路径的 `deactivate` 回收；复用既有返回/停泊过程，不绕过准入。
@@ -642,6 +693,11 @@ export 在同一工作线程上执行，忙时返回 SESSION_BUSY；
   `initialState` 的形状固定为 `{ships:[{id,position,velocity,fractions,supplies,locks,modules,drones}]}`；其中 `locks`、模块/无人机
   的状态和 `targetId` 是已准入运行时状态的序列化，不是另一套 `ScenarioInput` 字段，也不能作为 `scenario.open` 输入。
 - 场景最多 100 舰，和 C11 的性能目标对齐。
+- `stations` 至多一个；它声明场景中的空间站身份、服务时长和每舰初始补给量。舰船配装必须含有该
+  `chargeTypeId` 的弹药（省略时取配装中的首个 charge）。空间站启用后，普通场景与脚本可提交
+  `dock(station)`、`undock()` 和 `resupply(quantity)`，并在帧与事件中观察停靠状态、补给完成事实。
+  这些调用复用 C9 `StationCombatSession` 的既有准入和计时器；未配置空间站时仍返回
+  `ERR_UNSUPPORTED`，不改变 C1–C8 场景的默认行为。
 - 准入分两类，不能混用：
   1. **不支持的战斗机制**：会改变战斗结果的东西战斗引擎还没实现。按**实际生效的效果**判断，不按模块整体判断。`open` 直接拒绝启动，返回 `UNSUPPORTED_MECHANISM`，附 `[{path, typeId, effectId, reason}]`，比如 `r1/high:2 effect 6476 未实现`。
      - 判断依据是 S1 的 `effects-coverage.json` 和战斗规则清单。
@@ -707,17 +763,21 @@ header 保存这份完整数据包；复现只使用与该身份内容一致且�
   "entities": [{
     "id": "r1",
     "pos": [0, 0, 0], "vel": [0, 0, 0], "heading": [1, 0, 0],
-    "hp": [0, 0, 0], "cap": 0, "state": "alive",          // alive | destroyed | docked | recalled
+    "hp": [0, 0, 0], "cap": 0, "state": "alive",          // alive | destroyed | docked | recalled | abandoned
     "nav": {"mode": "orbit", "targetId": "b2", "distance": 900, "speedFraction": 1},
     "locks": [{"targetId": "b2", "state": "locked"},
               {"targetId": "b3", "state": "locking", "startUs": 0, "completeUs": 0}],
     "modules": [{
       "path": "high:0", "state": "active",                // offline | online | active | overload
       "targetId": "b2",
+      "desiredActive": true, "autoRepeat": true,         // 运行意图与独立的自动重复开关
+      "cycling": true, "deactivating": false,            // 已支付周期仍在运行；将在周期末停止
       "cycleStartUs": 0, "cycleUs": 0,                    // 当前周期，已含过载、过热影响
       "chargeTypeId": 21894, "charges": 0,
       "reload": null,                                     // 或 {"startUs": 0, "endUs": 0, "chargeTypeId": 0}
-      "heat": 0, "damaged": 0,                            // 模块热损伤比例
+      "overload": true, "overloadApplied": true,         // 请求与当前已支付周期的应用状态
+      "burnedOut": false, "hitpoints": 40, "capacity": 40, "canOverload": true,
+      "heat": null, "damaged": 0,                       // 模块温度不可用；damaged 是损坏比例
       "blocked": null                                     // 或 激活失败原因码
     }],
     "heat": {"high": 0, "mid": 0, "low": 0},
@@ -774,6 +834,7 @@ header 保存这份完整数据包；复现只使用与该身份内容一致且�
 |---|---|
 | `spawned` | `entity: EntityInfo`，以及出生时的 `pos, vel, heading` |
 | `despawned` | `entityId, reason: impact/expired/destroyed/recalled/docked, pos` |
+| `droneState` | `sourceId` 为原载舰，`targetId` 为保留的成员身份；`status: abandoned, reason: CARRIER_DESTROYED` |
 
 - 每个不在 manifest 里的实体，在出现的那一 tick 一定有 `spawned` 事件。
 - 每个消失的子实体，在消失的那一 tick 一定有 `despawned` 事件。
@@ -811,7 +872,8 @@ C9 映射（#391）：`StationCombatSession.DrainEvents()` 一次消费既有 Ke
 补给事实只在服务完成时发出，`ChargeTypeId` 来自不可变准入配装，`Quantity` 直接取既有完成事实的
 `Value`（准入数量上界 100000000，整数可精确表示），不取请求数量、不从库存总量或后续快照差值补算。
 drain 不改变世界哈希；World/Kernel 快照已保存缓冲事实和事件序号，恢复后同样投影，不另存推断状态。
-这是现有有界 C9 Host 边界，不向 R1 的 C1–C8 ScenarioInput、CLI/MCP 或脚本准入增加 C9。
+现有有界 C9 Host 边界现已由 #538 接入普通 ScenarioInput、CLI/MCP 和脚本准入；空间站配置保持单站、
+单弹药类型和既有服务计时器的范围，不扩展跨星系、库存转移或其他未实现生命周期。
 
 规则：
 
@@ -838,6 +900,20 @@ drain 不改变世界哈希；World/Kernel 快照已保存缓冲事实和事件�
 ```
 
 ##### 8.2.7.1 命令
+
+#632 的 Host 模块命令使用 `{ship,action,module,target?,timeUs?,enabled?}`，其中 module 为真实槽位路径。
+`deactivate` 立即确认并清除 desiredActive，已支付周期保留到结束（包括延迟维修交付），再停用。
+`setAutoRepeat` 要求布尔 enabled；false 不重启下一周期，activate 不重置这个开关。
+cycleStartUs 只在 cycling 时给出；deactivating 表示 cycling 且 desiredActive 或 autoRepeat 为 false。
+毁灭/停靠仍立即清理。#638 接通批准的脚本槽位 API：ship.activate(address,target?)、
+ship.deactivate(address) 与 ship.setAutoRepeat(address,enabled)，替代旧模块对象方法，无兼容别名。
+H/M/L 为 1..8，R 为 1..3，仅映射真实槽位；未准入/空槽与 G 组地址保持 ERR_UNSUPPORTED。
+活动目标选择仍属 #535 其余切片；此处目标型 activate 使用显式目标，不实现隐式选取。
+运行槽按 desiredActive 去重；repeat 配置独立按最后成功调用去重。己方 maxLockedTargets 来自
+TargetingApi.Maximum，locks 为可见已锁定 ID，locking 为可见获取的 targetId/startUs/completeUs；
+lockSlotsUsed 是本船实际已占用槽数（含被隐藏的引用），用于按真实上限预留本 tick 的并发获取。
+字段、目标引用均经过 #608 许可过滤，敌方不暴露这些状态。
+实际 LOCK_LIMIT 命令拒绝只在本船可见的 commandRejected 事件上增加 code=ERR_FULL（-8），不转发原始 details。
 
 - `commands` 是这一 tick 实际提交给 World 的全部命令，按执行顺序排列。
   - 来源包括：脚本意图、`apply` 的手动命令、`ScenarioInput.commands` 里预排的命令。
@@ -958,8 +1034,10 @@ Admission 的静态配装替换与通用、战斗准入迁移均已完成。
 | 战斗热路径不分配 | 现有 `HotPathAnalyzer` 加每晚基准 |
 | `ne check` 通过数不低于 main（棘轮） | CI 比较 main 的结果 |
 | 确定性哈希不变，或在 PR 里显式更新 | CI |
-| 每个 PR 手写测试新增行数不超过源码新增行数（案例数据不计） | CI 统计 diff |
-| 不接受只改文档的 PR（`DEVIATIONS.md` 和 `docs/ARCHITECTURE.md` 除外） | CI |
+| 每个 PR 手写测试新增行数不超过源码新增行数（`cases/`、`tests/fixtures/` 数据不计）；测试净减少（新增 ≤ 删除）不受此限 | CI 统计 diff |
+| `test-fix` 仅豁免测试/源码比例：所有变更的源、目标路径均为 `tests/` 下测试路径（不含 `tests/fixtures/`），且 PR 正文含 issue 引用（`#N`、`owner/repo#N` 或 GitHub `/issues/N` URL） | CI 从 `GITHUB_EVENT_PATH` 读取正文，缺失事件或引用不豁免；PR 审查核实所引 issue 说明错误或不稳定测试；其他检查仍适用 |
+| 不接受所有变更均为 `.md` 的 PR；路径全部属于 `cases/DEVIATIONS.md`、`docs/ARCHITECTURE.md`、`docs/script-api/**` 的组合，或带 `arch` 标签时，豁免此项；`AGENTS.md` 仍须用户批准并带 `arch` | CI |
+| 不新增 `docs/` 下的 Markdown（`docs/ARCHITECTURE.md`、`docs/script-api/**` 除外）；不提交 `docs/requests/`、`docs/history/`、`evidence/`；上述例外不豁免其他路径检查，保护路径仍须 `arch` | CI |
 | 参考文件只能由采集脚本改 | CI 核对改参考的 PR 是否同时改了采集脚本或判定表 |
 
 ## 12. 施工顺序
@@ -1028,6 +1106,27 @@ C1 的单船打靶、双船对射、维修对抗已有真实旧引擎参考，�
 | C11 | 性能：100 舰混合达到第 1 节目标 | 现有 CI 基准的 `mixed`（100 舰）单项结果达标（第 1、8 节） |
 | C12 | 打开 `Capabilities.CombatAvailable` | C1–C11 完成 |
 
+C10 的脚本机制缺口由 [#607](https://github.com/TDGOTT-K/NewFitlab/issues/607) 按原批准顺序跟踪。
+#621 只合入第 1 项导航实现，不代表整个机制清单完成；其案例证据仍由 #630 验收。
+以下各项是有边界的交付，不扩大原 C1–C9 的已验收切片，也不因 API 名称存在就算机制完成。
+
+| #607 项 | 实现与验收跟踪 | 完成标志 |
+|---|---|---|
+| 1 导航 | #621 已合入；[#630](https://github.com/TDGOTT-K/NewFitlab/issues/630) 待验收 | orbit、keepAtRange、alignTo 的可观察运动有可重现参考证据；不可采集时明确记录参考缺口，规则疑问走第 12.1 节；自身回放不冒充独立参考 |
+| 2 周期与锁定 | [#632](https://github.com/TDGOTT-K/NewFitlab/issues/632)，未完成 | 周期末停用与独立 auto-repeat；拟合/技能锁定上限（含大于 4）及各有计时器的并发获取，均有战斗案例 |
+| 3 运行期无人机 | [#633](https://github.com/TDGOTT-K/NewFitlab/issues/633)，未完成 | 战斗中放出、回舱后再放出及改攻击目标，有生命周期、容量/带宽与目标失败案例；不是初始部署 |
+| 4 过载与热量 | [#634](https://github.com/TDGOTT-K/NewFitlab/issues/634)，未完成 | 运行期开关结算真实属性，机架热量、模块热损伤及烧毁均有案例；未实现热量保持不可用，不报 0 |
+| 5 跃迁运动 | [#635](https://github.com/TDGOTT-K/NewFitlab/issues/635)，未完成 | warpTo 的实际运动、指定距离到达及电容/扰断等拒绝路径有案例；现有扰断模块不算跃迁 |
+| 6 无人机返回环绕 | [#636](https://github.com/TDGOTT-K/NewFitlab/issues/636)，四个独立原生案例；C20/O15 脚本接线余项 [#733](https://github.com/TDGOTT-K/NewFitlab/issues/733) | 返回母舰后留在太空环绕，可再次攻击；有运动与状态案例，明确区别于 returnToBay |
+
+每项独立 PR，先按本节采集参考或记录精确参考缺口，规则疑问仍按第 12.1 节；
+保留确定性回放回归、既有参考和性能门槛，`ne check` 通过数不低于 main。
+只有六项机制及各自案例验收均完成才关闭 #607，不能用仅完成一项的 PR 关闭总项。
+若继续拆分，父项必须保留每个剩余完成标志的独立 issue 链接，不能丢失范围。
+[#535](https://github.com/TDGOTT-K/NewFitlab/issues/535) 只负责已实现机制的脚本接线；
+接线在机制 PR 或明确链接的后续 PR 完成，尚缺机制的操作继续返回 `ERR_UNSUPPORTED`。
+本清单不代表 API 已全部接通；导航/观察协议文字对齐另由 #631 跟踪。
+
 C11 读取现有基准输出 `scenario=mixed ships=100` 的单项结果验收，范围限定为该 100 舰场景。
 整套基准的 CI 守卫作为仓库准入继续独立执行，既有场景、阈值和失败条件保持不变。
 
@@ -1085,6 +1184,107 @@ R1(1) 按[用户批准的边界](https://github.com/TDGOTT-K/NewFitlab/issues/35
 | `combat-remote-armor` | 排除：beta/eft-6 已 active 且 target=unlocked，但 beta 只锁定 far；此合成负控制不满足 setup 的目标必须已锁定规则。 |
 | `combat-remote-shield` | 排除：beta/eft-6 已 active 且 target=unlocked，但 beta 只锁定 far；此合成负控制不满足 setup 的目标必须已锁定规则。 |
 | `combat-remote-capacitor` | 排除：beta/eft-4 已 active 且 target=zeta，但 beta 无任何锁定；此合成负控制不满足 setup 的目标必须已锁定规则。 |
+
+原 R1 清单保持 17 个公开通过、13 个排除。下列各项单独记账，不增加原 R1 通过或排除数；
+来源及 fixture 的全部 ID 均须恰好归类一次，不能按 schema 版本、前缀或分组忽略新案例。
+`ReplayCorpus.ValidateAccounting` 同时守住 `ne check`（含单案例）、导出器与测试的边界；递归发现
+`tools/capture/combat/` 全部 JSON 来源和 `cases/combat/` 全部 JSON fixture，不按 schema、前缀或组筛选。
+`FixtureOnlyIds` 逐一列出十个 C3 排除 fixture（由 `missile_cases.py` 生成）、无参考的
+`combat-station-resupply` 及自含来源的两份 cycle/lock 命令配置；仅这两份旧配置沿用文件名身份，
+其余来源/fixture 必须有非空 ID，fixture ID 必须匹配文件名，重复、未知和缺失身份均失败。
+`DerivedCases` 将无磁盘 fixture 的单个 counted warp 入口绑定到 `warp-audit-local-endpoint`；
+五份 audit 来源另记辅助，不冒充五个 fixture 或额外通过。导航的独立公开覆盖仍保留原实验。
+`GeneratedSourceCases` 则将十四个有磁盘 fixture 的 `--source-burnout` 配置逐一绑定到其已编写来源；
+只免除不存在的独立 JSON 来源行，不免除任何一个 fixture 的存在、身份或唯一性检查。
+`source_heat_scenarios.json` 实有十七行：十四个支持的来源、一个未支持的注电输入及两个被动邻件输入。
+十四个派生烧毁配置加十四个原来源及两个被动输入，合计三十个 passing fixture，而非三十个已编写来源行。
+注电输入只列入 `UnsupportedSources`，无 fixture、无参考和通过数，不计入原 R1 的十三个排除。
+
+| 独立案例 ID | 记账及具体覆盖 |
+|---|---|
+| `combat-ammo-reload` | 独立：具名 C9 边界，不属原 C1–C8；[ReloadCombatTests](../tests/NEngine.Engine.Tests/ReloadCombatTests.cs) 与离线案例保留装填参考覆盖，不计原 R1 通过。 |
+| `combat-station-resupply` | 独立：#340 单站 owner-rule fixture，无 capture source；不是 C1–C8 捕获或原 R1 通过。 |
+| `combat-navigation-orbit` | 独立：公开 [Public_commands_match_captured_stationary_target_motion](../tests/NEngine.Engine.Tests/NavigationEvidenceTests.cs)，原 All 5 Rifter、双方静止、1500 m、1 s orbit(1000 m)、60 s 观测及导出复核；离线参考比对另保留。 |
+| `combat-navigation-keep-outside` | 独立：公开 [Public_commands_match_captured_stationary_target_motion](../tests/NEngine.Engine.Tests/NavigationEvidenceTests.cs)，原 All 5 Rifter、双方静止、3000 m、1 s keepAtRange(1000 m)、60 s 观测及导出复核；离线参考比对另保留。 |
+| `combat-navigation-orbit-moving` | 独立：仅离线 [Captured_motion_matches_and_a_changed_range_cannot_pass](../tests/NEngine.Engine.Tests/NavigationEvidenceTests.cs)；alpha 初速 (80,-40,0)、z=400，zeta 初速 (40,70,20)，双方初始 motionThrust=velocity/456.25 保持惯行；setup.place 仅设位置/速度，公开准入给初始推力零，不能忠实表达该控制；不计公开回放通过。 |
+| `combat-navigation-keep-inside-moving` | 独立：仅离线 [Captured_motion_matches_and_a_changed_range_cannot_pass](../tests/NEngine.Engine.Tests/NavigationEvidenceTests.cs)；alpha 初速 (100,0,0)，zeta 初速 (40,70,20)、初距 500 m，1 s keepAtRange(1500 m)；双方初始 motionThrust=velocity/456.25 与 setup.place 的零初始推力不同；不计公开回放通过。 |
+| `combat-drone-runtime-orders` | 独立：RuntimeDroneTests；冻结运行期放出、改目标、回舱后保留成员身份再放出，公开命令与回放另验。 |
+| `combat-drone-runtime-rejections` | 独立：RuntimeDroneTests；未部署/返回中、重复放出及锁定/控制距离/缺失目标拒绝，拒绝改目标保留原任务。 |
+| `combat-drone-runtime-count` | 独立：RuntimeDroneTests；拟合五机上限，返回期间占用、入舱后释放及另一组放出。 |
+| `combat-drone-runtime-bandwidth` | 独立：RuntimeDroneTests；拟合带宽，返回期间占用及入舱后释放；不把成员命令聚合冒充原生原子组命令。 |
+| `combat-drone-runtime-target-loss` | 独立：RuntimeDroneTests；目标消失结束任务但不自动回舱，可显式攻击存活目标；不含 #636 返回环绕。 |
+| `combat-drone-carrier-deployed` | 独立：RuntimeDroneTests 逐项比对 796 项冻结观测；CarrierLossTests 保留原 All 5 Tristan 全在舱、1 s 放出、2 s 攻击 eta，三门 Rifter 炮 8 s 实际击毁载舰并公开 export/verify。公开槽位/成员随机身份不同，非全原生数值忠实回放；不增加原 R1 数字。 |
+| `combat-drone-carrier-returning` | 独立：RuntimeDroneTests 逐项比对 799 项冻结观测；CarrierLossTests 保留 7 s 回舱、8 s 击毁的物理输入及公开生命周期/回放后果。原生随机身份无法公开表达，不计全原生数值忠实回放。 |
+| `combat-drone-carrier-acquiring` | 独立：RuntimeDroneTests 逐项比对 559 项冻结观测；CarrierLossTests 保留原 8 s engage/击毁同边界与最初全在舱输入，另验待完成锁清除和公开回放。保留同一随机身份缺口，不增加额外审计或原 R1 通过。 |
+| `combat-drone-orbit-journey` | 独立：RuntimeDroneTests 对原生1074项全比对；原拟合、12s 返回、30/60/90s 持续环绕、100s 无放出重攻击经公开 open/step/export/verify，并比较成员位置/速度/状态/order/目标及组资源；DroneOrbitTests 验证零分配。 |
+| `combat-drone-orbit-bay` | 独立：RuntimeDroneTests 对原生788项及忠实公开回放比对；同拟合和12s 意图，returnToBay 入舱释放带宽，区别于仍 deployed 的 returnAndOrbit。 |
+| `combat-drone-orbit-replacement` | 独立：RuntimeDroneTests 对原生828项及忠实公开回放比对；目标死亡、重复环绕、拒绝保留原任务、engage/回舱替代以及在舱/返舱中环绕拒绝。 |
+| `combat-drone-orbit-owner-loss` | 独立：RuntimeDroneTests 对原生509项全比对及事件/状态逐位恢复；母舰23625000us 死亡后 orbit 清空为 null，成员 abandoned 留在太空减速、释放带宽。原生炮台随机身份不是公开 high:0，不计忠实公开弹道覆盖；DroneOrbitTests 另测公开 abandoned 生命周期、身份保留和 export/verify，不冒充同实验数值证明。 |
+| `combat-heat-runtime-toggle` | 独立：仅离线 [Unchanged_capture_matches_every_observation_including_restore](../tests/NEngine.Engine.Tests/ThermalCombatTests.cs) 对原 schema20 的 461 项原生数值逐项比对并验证 snapshot/事件观测恢复，`CombatCases` 计一次通过；原来源 `heat_scenarios.json` 的 EFT、种子、全套 1/2/3/6/9/12 s 命令及 raw 均保留。原生随机身份 `eft-4` 不等于公开路径 `high:0`，公开 setup 无原生随机身份入口，故不计忠实公开回放；同文件 `Public_commands_observe_requested_applied_paid_cycle_and_replay` 是另一个控制（6 s 停用），不替代原实验或提供其独立数值证明。 |
+| `combat-heat-self-burnout` | 独立：仅离线同一 [ThermalCombatTests](../tests/NEngine.Engine.Tests/ThermalCombatTests.cs) 对原 schema20 的 412 项原生数值及 snapshot/事件观测恢复比对；另有烧毁边界逐位事件/状态恢复与零分配回归，`CombatCases` 计一次通过。原 seed4065、`gun1` 随机身份及初始 0.1 HP 均保留；公开 setup 不接受模块初始耐久或原生随机身份，不计忠实公开回放，不以默认耐久/另一个随机样本替代。 |
+| `combat-heat-neighbour-burnout` | 独立：仅离线同一 [ThermalCombatTests](../tests/NEngine.Engine.Tests/ThermalCombatTests.cs) 对原 schema20 的 1623 项原生数值及 snapshot/事件观测恢复比对，`CombatCases` 计一次通过；原 seed16503、`gun1`/`gun2` 随机身份、未激活 online 邻件 `gun2` 初始 0.1 HP 与烧毁后的三次拒绝保留。公开 setup 不能表达该初始耐久/原生随机身份，不计忠实公开回放，公共过载 smoke 不作替代。 |
+| `combat-warp-native-local-endpoint` | 独立：`WarpCases` 对 [#724 保留并绑定的原生来源](../tools/capture/combat/warp_travel_scenarios.json) `warp-audit-local-endpoint` 全部九帧位置/速度/电容、离开/到达时刻与支付作原容差比对，计一次通过；[Public_travel_matches_native_snapshots_and_events_with_explicit_one_second_origin](../tests/NEngine.Engine.Tests/WarpTravelTests.cs) 保留原 All 5 裸 Rifter、500000 m 端点、零 offset，显式将原生 0 s 命令和全部观测平移至公开 1 s 后比对并 export/verify。此项为忠实独立公开覆盖，不增加原 R1 数字。 |
+| `combat-cycle-end` | 独立：自含来源的旧命令配置，无单独来源 ID/schema；[CycleControlTests](../tests/NEngine.Engine.Tests/CycleControlTests.cs) 对实际原生 paid armor delivery 比对，保留原生立即清除 active 与缺少独立 auto-repeat 控制的精确参考缺口，不宣称全状态原生等价，不增加 `ne check` 或原 R1 通过数。 |
+| `combat-parallel-locks` | 独立：自含来源的旧命令配置，无单独来源 ID/schema；[Parallel_acquisition_limits_cancellation_and_completion_match_unchanged_reference](../tests/NEngine.Engine.Tests/ParallelLockTests.cs) 对原生并行获取/限制/取消/完成进行公开比较及 export/verify，不增加 `ne check` 或原 R1 通过数。 |
+
+以下 #719 schema21 三十项均仅为离线原生数值及 Simulation snapshot/事件恢复覆盖，
+由 [SourceThermalTests](../tests/NEngine.Engine.Tests/SourceThermalTests.cs) 逐项原容差比对，
+各有自己的 `CombatCases` fixture 和一次 `ne check` 通过，不增加原 R1 的公开通过数。
+公开 setup 不能忠实表达原生模块初始 0.1 HP 和随机身份；不以默认耐久、另一个随机样本或公共 smoke 替代。
+所有派生烧毁配置还逐位检查实际烧毁前后 snapshot/事件恢复及零 tick 分配，并非仅由支持标志推断。
+导弹来源只比较 #147 裁决后适用的支付/热/来源字段，保留不兼容原生目标 HP 原值但不将其计作数值通过；
+维修量仍遵守 #93 的叠加惩罚，未采用已知错误的冻结豁免。#727 no-stop 历史负证据原字节仍在 diagnostics；
+正常合入 #753 后，`SourceThermalTests.Historical_no_stop_control_matches_full_native_source_and_snapshot_replay`
+原地比对完整来源及 snapshot 恢复，沿用原 provenance/容差；不新增 fixture、`ne check` 或忠实公开通过数。
+
+| 独立案例 ID | 记账及具体覆盖 |
+|---|---|
+| `combat-heat-source-missile` | 独立：仅离线/Simulation；导弹来源实时成本、周期、射程、适用来源字段及付费热切换。 |
+| `combat-heat-source-local-armor` | 独立：仅离线/Simulation；本地装甲维修实时量、成本、周期及付费完成时点。 |
+| `combat-heat-source-local-shield` | 独立：仅离线/Simulation；本地护盾实时量、成本、周期及显式 paid-stop 后回充，非 #727 长尾通过。 |
+| `combat-heat-source-remote-armor` | 独立：仅离线/Simulation；远程装甲实时来源/接收者参数、射程及付费周期结束交付。 |
+| `combat-heat-source-remote-shield` | 独立：仅离线/Simulation；远程护盾实时来源/接收者参数、射程及付费即时交付。 |
+| `combat-heat-source-neut` | 独立：仅离线/Simulation；中和器实时量、成本、周期、射程及目标电容。 |
+| `combat-heat-source-nos` | 独立：仅离线/Simulation；吸电器实时量、成本、周期、射程及双方电容。 |
+| `combat-heat-source-transfer` | 独立：仅离线/Simulation；远程电容实时量、成本、周期、射程及实际交付。 |
+| `combat-heat-source-ecm` | 独立：仅离线/Simulation；ECM 来源强度、成本、周期、射程及原生接收者观测。 |
+| `combat-heat-source-damp` | 独立：仅离线/Simulation；阻尼来源实时属性与接收者锁距/扫描能力消费者。 |
+| `combat-heat-source-disrupt` | 独立：仅离线/Simulation；干扰来源实时属性与接收炮台 tracking/optimal/falloff 消费者。 |
+| `combat-heat-source-warp` | 独立：仅离线/Simulation；扰断来源实时属性及接收者 warpStatus 消费者。 |
+| `combat-heat-source-web` | 独立：仅离线/Simulation；网子来源实时属性及接收者速度消费者。 |
+| `combat-heat-source-painter` | 独立：仅离线/Simulation；标记来源实时属性及接收者签名消费者。 |
+| `combat-heat-source-missile-burnout` | 独立：仅离线/Simulation；由 missile 来源派生，实际烧毁、后续 activate/overload 拒绝；付费飞行包另有规则回归。 |
+| `combat-heat-source-local-armor-burnout` | 独立：仅离线/Simulation；由 local-armor 来源派生，实际烧毁、待交付维修取消与后续请求拒绝。 |
+| `combat-heat-source-local-shield-burnout` | 独立：仅离线/Simulation；由 local-shield 来源派生，实际烧毁、来源清理与后续请求拒绝。 |
+| `combat-heat-source-remote-armor-burnout` | 独立：仅离线/Simulation；由 remote-armor 来源派生，实际烧毁、待交付维修取消与后续请求拒绝。 |
+| `combat-heat-source-remote-shield-burnout` | 独立：仅离线/Simulation；由 remote-shield 来源派生，实际烧毁、来源清理与后续请求拒绝。 |
+| `combat-heat-source-neut-burnout` | 独立：仅离线/Simulation；由 neut 来源派生，实际烧毁、来源清理与后续请求拒绝。 |
+| `combat-heat-source-nos-burnout` | 独立：仅离线/Simulation；由 nos 来源派生，实际烧毁、来源清理与后续请求拒绝。 |
+| `combat-heat-source-transfer-burnout` | 独立：仅离线/Simulation；由 transfer 来源派生，实际烧毁、来源清理与后续请求拒绝。 |
+| `combat-heat-source-ecm-burnout` | 独立：仅离线/Simulation；由 ecm 来源派生，实际烧毁、目标效果清理与后续请求拒绝。 |
+| `combat-heat-source-damp-burnout` | 独立：仅离线/Simulation；由 damp 来源派生，实际烧毁、接收者消费者恢复与后续请求拒绝。 |
+| `combat-heat-source-disrupt-burnout` | 独立：仅离线/Simulation；由 disrupt 来源派生，实际烧毁、接收炮台消费者恢复与后续请求拒绝。 |
+| `combat-heat-source-warp-burnout` | 独立：仅离线/Simulation；由 warp 来源派生，实际烧毁、扰断效果清理与后续请求拒绝。 |
+| `combat-heat-source-web-burnout` | 独立：仅离线/Simulation；由 web 来源派生，实际烧毁、接收者速度恢复与后续请求拒绝。 |
+| `combat-heat-source-painter-burnout` | 独立：仅离线/Simulation；由 painter 来源派生，实际烧毁、接收者签名恢复与后续请求拒绝。 |
+| `combat-heat-passive-absolute` | 独立：仅离线/Simulation；初始 0.35 资源，实际 extender/抗性/电池/双回充邻件烧毁，保留绝对资源锚并验证后续伤害/回充及恢复。 |
+| `combat-heat-passive-clamp` | 独立：仅离线/Simulation；满资源对照，相同邻件实际烧毁，仅向减少后的容量裁剪再锚定，验证后续伤害/回充及恢复。 |
+
+| 未支持来源 ID | 零通过数的输入边界 |
+|---|---|
+| `combat-heat-source-injector` | 未支持：已编写输入，但 unchanged native assembler 拒绝过载来源准入；有界余项 #725，无 fixture/参考，不给 `ne check` 或原 R1 通过/排除信用。 |
+
+以下五个来源 ID 均由 `CombatProvenance.ValidateWarpAudits` 复用已有配置、原始压缩观测及绑定，
+不重采数值；[WarpProvenanceTests](../tests/NEngine.Engine.Tests/WarpProvenanceTests.cs) 守住来源与单个 counted 入口。
+它们均不作为独立 counted case，不给额外 `ne check` 或原 R1 通过数；保留原生成功、拒绝及差异，不将公开规则测试冒充同实验比对。
+
+| 辅助来源 ID | 零额外通过数的证据用途 |
+|---|---|
+| `warp-audit-local-endpoint` | 辅助：仅支持上述一个 counted case 的原生端点参考及忠实公开比对；本来源自身不另计通过。 |
+| `warp-audit-cancel` | 辅助：原生取消证据；`WarpTravelTests.Preparation_can_be_replaced_but_transit_cannot_be_teleported_or_cancelled` 使用其取消时刻，公开持久意图及 transit 拒绝仍是独立规则回归。 |
+| `warp-audit-low-capacitor` | 辅助：原生低电量实际支付并到达的证据，`Timing_and_payment_match_actual_native_departure_samples` 抽查时长/支付；不将其写成拒绝或忠实公开全轨迹覆盖。 |
+| `warp-audit-admission` | 辅助：原生 missing/short 路径与后续命令证据；公共短路径拒绝使用其原因，公开持久意图替换不宣称与原生后续命令逐项等价。 |
+| `warp-audit-disruption-entry` | 辅助：原生 8 s 立即停用、8.1 s 离开证据；公开 cycle-end 停用的不同语义由 `Disruption_waits_for_actual_cycle_end_not_the_old_native_immediate_stop_contract` 明确分别断言，不冒充同轨迹通过。 |
 
 ### 12.1 游戏规则问题
 

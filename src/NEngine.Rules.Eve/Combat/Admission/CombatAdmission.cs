@@ -36,6 +36,7 @@ public sealed record CombatSession(CombatDefinition Definition, AdmittedSimulati
 public static partial class CombatAdmission
 {
     public const string TurretSampleDomain = "turret-hit-quality-v1";
+    public const int DroneCommandLimit = 128;
     public static CombatAdmissionResult Compile(CombatScenario input, bool replayProjection = false,
         bool scriptControls = false)
     {
@@ -135,10 +136,14 @@ public static partial class CombatAdmission
         var commandError = prepared ? SessionSamples(input.Seed, shipDefinitions, modules)
             : Commands(input, shipDefinitions, shipIndex, modules, out seeds);
         if (commandError != CombatAdmissionError.None) return Reject(commandError, "commands");
+        var droneOrdersError = DroneOrders(input, drones, droneEntities, shipDefinitions,
+            shipIndex, modules, ref seeds);
+        if (droneOrdersError != CombatAdmissionError.None) return Reject(droneOrdersError, "droneCommands");
         var compiledModules = new FittedModule[modules.Count];
         modules.CopyTo(compiledModules);
         var combat = new CombatDefinition(input.Seed, shipDefinitions, bodies, shipEntities, droneEntities,
-            compiledModules, (int)projectiles, drones, prepared || input.Commands is not null,
+            compiledModules, (int)projectiles, drones,
+            prepared || input.Commands is not null || input.DroneCommands is not null,
             input.ReloadCommands is not null,
             input.Station is not null, replayProjection, scriptControls);
         var factories = new List<IModuleFactory>
@@ -147,38 +152,66 @@ public static partial class CombatAdmission
             new TargetingFactory(combat), new TurretFactory(combat), new RepairFactory(combat),
             new FittedFactory(combat),
         };
-        if (input.Station is not null) factories.Add(new StationFactory(combat));
+        var stationModules = input.Station is not null;
         // Kernel module identities form a dense prefix; later families require the earlier factories.
-        if (projectiles != 0 || combat.HasDrones || neutralizers || nos || injection
-            || ecm || damp || disruption || warp || web || painter || remoteCapacitor)
+        // Propagate requirements backwards, then append each owner once in published ID order.
+        var remoteCapacitorModules = remoteCapacitor || stationModules;
+        var painterModules = painter || remoteCapacitorModules;
+        var webModules = web || painterModules;
+        var warpModules = warp || webModules;
+        var disruptionModules = disruption || warpModules;
+        var dampModules = damp || disruptionModules;
+        var ecmModules = ecm || dampModules;
+        var injectionModules = injection || ecmModules;
+        var nosModules = nos || injectionModules;
+        var neutralizerModules = neutralizers || nosModules;
+        var droneModules = combat.HasDrones || neutralizerModules;
+        var missileModules = projectiles != 0 || droneModules;
+        if (missileModules)
             factories.Add(new MissileFactory(combat));
-        if (combat.HasDrones || neutralizers || nos || injection || ecm || damp || disruption || warp || web
-            || painter || remoteCapacitor)
+        if (droneModules)
             factories.Add(new DroneFactory(combat));
-        if (neutralizers && !(nos || injection || ecm || damp || disruption || warp || web || painter
-            || remoteCapacitor)) factories.Add(new NeutralizerFactory(combat));
-        if (nos || injection || ecm || damp || disruption || warp || web || painter || remoteCapacitor)
-        {
+        if (neutralizerModules)
             factories.Add(new NeutralizerFactory(combat));
+        if (nosModules)
             factories.Add(new NosFactory(combat));
-        }
-        if (injection || ecm || damp || disruption || warp || web || painter || remoteCapacitor)
+        if (injectionModules)
             factories.Add(new InjectionFactory(combat));
-        if (ecm || damp || disruption || warp || web || painter || remoteCapacitor)
+        if (ecmModules)
             factories.Add(new EcmFactory(combat));
-        if (damp || disruption || warp || web || painter || remoteCapacitor) factories.Add(new DampFactory(combat));
-        if (disruption || warp || web || painter || remoteCapacitor) factories.Add(new DisruptionFactory(combat));
-        if (warp || web || painter || remoteCapacitor) factories.Add(new WarpFactory(combat));
-        if (web || painter || remoteCapacitor) factories.Add(new WebFactory(combat));
-        if (painter || remoteCapacitor) factories.Add(new PainterFactory(combat));
-        if (remoteCapacitor) factories.Add(new RemoteCapacitorFactory(combat));
+        if (dampModules)
+            factories.Add(new DampFactory(combat));
+        if (disruptionModules)
+            factories.Add(new DisruptionFactory(combat));
+        if (warpModules)
+            factories.Add(new WarpFactory(combat));
+        if (webModules)
+            factories.Add(new WebFactory(combat));
+        if (painterModules)
+            factories.Add(new PainterFactory(combat));
+        if (remoteCapacitorModules)
+            factories.Add(new RemoteCapacitorFactory(combat));
+        if (stationModules)
+            factories.Add(new StationFactory(combat));
+        if (replayProjection)
+            for (var i = 0; i < factories.Count; i++)
+                if (factories[i].Id == EveModules.Id(EveModule.Turrets)
+                    || factories[i].Id == EveModules.Id(EveModule.Repairs)
+                    || factories[i].Id.Value >= EveModules.Id(EveModule.Neutralizers).Value
+                        && factories[i].Id.Value <= EveModules.Id(EveModule.RemoteCapacitor).Value)
+                    factories[i] = new Cycles.CycleControlFactory(combat, factories[i]);
         // Each module has at most two pending queue events (activation plus reload or completion), plus one
         // damage batch per boundary; every boundary handles at most a few events per module.
         var capacity = combat.EntityCount + (int)projectiles;
-        var events = 2 * combat.Modules.Length + (int)projectiles + 8 + seeds.Length
+        var events = (replayProjection ? 3 : 2) * combat.Modules.Length + (int)projectiles + 8 + seeds.Length
             + (replayProjection ? ships.Length * 8 : 0);
+        // Runtime orders add lock deadlines and invalidated guidance clocks. Fixed-drone scenarios retain
+        // their original allocator layout, which is part of the bitwise snapshot contract.
+        foreach (var admittedDrone in drones)
+            if (admittedDrone.Parameters.RuntimeOrders) events += 2;
+        var commandWork = replayProjection ? ReplayCapacity(combat, ref events) : 0;
         var kernel = SimulationAdmission.Compile(new(capacity, combat.EntityCount, EvePhases.Count, events,
-            BoundaryBudget: 64 * (capacity + 4), factories, seeds, EvePhases.Policies(),
+            BoundaryBudget: 64 * (capacity + 4 + commandWork), factories, seeds, EvePhases.Policies(),
             MaxBufferedEvents: 1 << 20));
         return kernel.Accepted
             ? new(new CombatSession(combat, kernel.Value!), CombatAdmissionError.None, "")

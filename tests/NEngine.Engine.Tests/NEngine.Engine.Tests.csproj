@@ -13,7 +13,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../../src/NEngine.Host/AllocationMeasurement.cs" Link="Host/AllocationMeasurement.cs" />
+    <Compile Include="../../src/NEngine.Host/BenchmarkDiagnostics.cs" Link="Host/BenchmarkDiagnostics.cs" />
+    <Compile Include="../../tools/NEngine.ScriptBench/ScenarioTickDiagnostics.cs"
+             Link="ScriptBench/ScenarioTickDiagnostics.cs" />
     <Compile Include="../../tools/NEngine.ScriptBench/CalibrationBench.cs" Link="ScriptBench/CalibrationBench.cs" />
+    <Compile Include="../../tools/NEngine.ScriptBench/ScriptApiProbe.cs" Link="ScriptBench/ScriptApiProbe.cs" />
+    <Compile Include="../../tools/NEngine.ScriptBench/ScriptApiContract.cs" Link="ScriptBench/ScriptApiContract.cs" />
     <Compile Include="../../tools/NEngine.Check/Cases.cs" Link="Check/Cases.cs" />
     <Compile Include="../../tools/NEngine.Check/CapitalTravelComparison.cs" Link="Check/CapitalTravelComparison.cs" />
     <Compile Include="../../tools/NEngine.Check/ConduitSelectorComparison.cs" Link="Check/ConduitSelectorComparison.cs" />
@@ -23,6 +28,8 @@
     <Compile Include="../../tools/NEngine.Check/PanicComparison.cs" Link="Check/PanicComparison.cs" />
     <Compile Include="../../tools/NEngine.Check/CombatCases.cs" Link="Check/CombatCases.cs" />
     <Compile Include="../../tools/NEngine.Check/CombatProvenance.cs" Link="Check/CombatProvenance.cs" />
+    <Compile Include="../../tools/NEngine.Check/CombatProvenance.Warp.cs" Link="Check/CombatProvenance.Warp.cs" />
+    <Compile Include="../../tools/NEngine.Check/WarpCases.cs" Link="Check/WarpCases.cs" />
     <Compile Include="../../tools/NEngine.Check/MissileProvenance.cs" Link="Check/MissileProvenance.cs" />
     <Compile Include="../../tools/NEngine.Check/Comparison.cs" Link="Check/Comparison.cs" />
     <Compile Include="../../tools/NEngine.Check/AncillaryArmorComparison.cs" Link="Check/AncillaryArmorComparison.cs" />
@@ -39,6 +46,10 @@
     <Compile Include="../../tools/NEngine.Check/ExplainTrace.cs" Link="Check/ExplainTrace.cs" />
     <!-- Startup latency is calibrated for Release; build that probe even in IDE/Debug test runs. -->
     <ProjectReference Include="../../tools/NEngine.FitBench/NEngine.FitBench.csproj"
+                      ReferenceOutputAssembly="false" SetConfiguration="Configuration=Release" />
+    <ProjectReference Include="../../tools/NEngine.DataTool/NEngine.DataTool.csproj"
+                      ReferenceOutputAssembly="false" SetConfiguration="Configuration=Release" />
+    <ProjectReference Include="../../src/NEngine.Cli/NEngine.Cli.csproj"
                       ReferenceOutputAssembly="false" SetConfiguration="Configuration=Release" />
     <ProjectReference Include="../../src/NEngine.Data/NEngine.Data.csproj" />
     <ProjectReference Include="../../src/NEngine.Dogma/NEngine.Dogma.csproj" />

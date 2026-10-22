@@ -1,0 +1,9 @@
+{
+  "id": "entosis-40309-active",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  },
+  "source": "#549 unchanged Pyfa self-sensor control, not impedance authority or combat",
+  "eft": "[Raven, Entosis sensor control]\nAffirmative. Modified Entosis Link"
+}

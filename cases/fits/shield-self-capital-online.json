@@ -1,0 +1,9 @@
+{
+  "id": "shield-self-capital-online",
+  "source": "issue #672 explicit native static self reception",
+  "eft": "[Minokawa, Shield self reception]\nShield Command Burst II, Active Shielding Charge\nCapital Remote Shield Booster I\nCapital Shield Booster I\nSmall Armor Repairer II",
+  "skills": "all5",
+  "states": {
+    "high:0": "online"
+  }
+}

@@ -25,11 +25,12 @@ public enum EveModule
     Web = 16,
     Painter = 17,
     RemoteCapacitor = 18,
+    Station = 19,
 }
 
 public static class EveModules
 {
-    public const int Count = 19;
+    public const int Count = 20;
     public static ModuleId Id(EveModule module) => new((int)module);
 }
 
@@ -46,7 +47,7 @@ public static class Recharge
         if (capacity == 0) return 0;
         var fraction = anchorAmount / capacity;
         var elapsed = (nowUs - anchorUs) / 1_000_000d;
-        var root = 1 - (1 - DetMath.Sqrt(fraction)) * DetMath.Exp(-5 * elapsed / seconds);
+        var root = 1 - (1 - DetMath.Sqrt(fraction)) * RechargeDecay.Exp(-5 * elapsed / seconds);
         return capacity * root * root;
     }
 }

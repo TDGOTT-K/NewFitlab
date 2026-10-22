@@ -4,9 +4,6 @@ namespace NEngine.Dogma.Fit;
 
 public static partial class StaticEffectCoverage
 {
-    private static EffectCoverageStatus StructureEwarStaticCoverage(int id, out string reason) => id == 6684
-        ? StructureDampStaticCoverage(out reason) : StructureWebOrPainterStaticCoverage(id, out reason);
-
     // Auto-decision #595 / 6164503238, unchanged ARCHITECTURE12.1(3), applicable native Pyfa source only.
     private static EffectCoverageStatus StructureDampStaticCoverage(out string reason)
     {

@@ -60,6 +60,10 @@ public sealed class ScriptOwnerTests
         Assert.Null(tick.Serialized);
         Assert.Equal(30, tick.UsedMs);
         Assert.InRange(tick.WallMs, 29, 800);
+        Assert.True(tick.WatchdogExpired);
+        Assert.Equal(30, tick.WatchdogLimitMs);
+        Assert.NotNull(tick.WatchdogInterruptMs);
+        Assert.InRange(tick.WatchdogInterruptMs.Value, 0, tick.WallMs);
     }
 
     [Fact]
@@ -77,6 +81,8 @@ public sealed class ScriptOwnerTests
         {
             var tick = owner.Tick();
             Assert.False(tick.Limited);
+            Assert.False(tick.WatchdogExpired);
+            Assert.Null(tick.WatchdogInterruptMs);
             Assert.Null(tick.Error);
             Assert.Equal($"{{\"calls\":{i}}}", tick.Serialized);
         }
@@ -95,6 +101,7 @@ public sealed class ScriptOwnerTests
         Assert.Null(tick.Error);
         Assert.InRange(tick.UsedMs, 20, 100);
         Assert.Equal(tick.WallMs * 2, tick.UsedMs);
+        Assert.Equal(50, tick.WatchdogLimitMs);
     }
 
     [Fact]

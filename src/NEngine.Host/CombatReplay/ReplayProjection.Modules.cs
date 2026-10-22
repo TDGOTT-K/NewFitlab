@@ -4,6 +4,7 @@ using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Damp;
 using NEngine.Rules.Eve.Combat.Disruption;
 using NEngine.Rules.Eve.Combat.Ecm;
+using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Rules.Eve.Combat.Injection;
 using NEngine.Rules.Eve.Combat.Neutralizers;
 using NEngine.Rules.Eve.Combat.Nos;
@@ -33,6 +34,22 @@ internal sealed partial class ReplayProjection
             var initial = setup.InitialState.Ships.Single(s => s.Id == id);
             string? target = initial.Modules.Single(m => m.Path == item.Path).TargetId;
             ReplayReload? reload = null;
+            var desired = false;
+            var repeat = true;
+            var cycling = false;
+            var deactivating = false;
+            ThermalRow? thermal = null;
+            ThermalMember? member = null;
+            var canOverload = false;
+            var shipEntity = runtime.Definition.Ship(ship);
+            var thermalInput = runtime.Definition.Ships[ship].Fitted?.Thermal;
+            if (thermalInput is not null)
+                for (var t = 0; t < thermalInput.Members.Length; t++)
+                    if (thermalInput.Members[t].Path == item.Path)
+                    {
+                        member = thermalInput.Members[t];
+                        thermal = Api<ThermalApi>(EveModule.Fitted).Read(shipEntity, t);
+                    }
             var charge = item.Other >= 0 ? setup.Fits[id].Items[item.Other].TypeId : (int?)null;
             if (initial.Supplies.TryGetValue(item.Path!, out var supply)) charges = supply.Loaded;
             for (var m = 0; m < runtime.Definition.Modules.Length; m++)
@@ -41,12 +58,21 @@ internal sealed partial class ReplayProjection
                     .Resolve(runtime.Definition.Module(m));
                 if (module.Ship != ship || ModulePath(module) != item.Path || module.IsDroneWeapon) continue;
                 var entity = runtime.Definition.Module(m);
+                canOverload = Api<ThermalApi>(EveModule.Fitted).CanOverload(entity);
                 var row = ModuleState(module, entity);
-                state = row.Active ? item.State == NEngine.Dogma.Fit.ModuleState.Overload ? "overload" : "active"
+                var control = Api<NEngine.Rules.Eve.Combat.Cycles.CycleControlApi>(
+                    ControlOwner(module.Kind)).Read(entity);
+                desired = control.DesiredActive;
+                repeat = control.AutoRepeat;
+                cycling = row.Active && control.EndUs > runtime.World.TimeUs;
+                deactivating = cycling && (!desired || !repeat);
+                var appliedOverload = canOverload ? thermal?.Applied == true
+                    : item.State == NEngine.Dogma.Fit.ModuleState.Overload;
+                state = row.Active ? appliedOverload ? "overload" : "active"
                     : item.State == NEngine.Dogma.Fit.ModuleState.Offline ? "offline" : "online";
                 cycle = module.CycleUs;
-                start = row.Active && row.Activations > 0 ? row.Ready - module.CycleUs : null;
-                target = row.Target >= 0 ? runtime.Definition.Ships[row.Target].Id : null;
+                start = cycling ? control.StartUs : null;
+                target = row.Active && row.Target >= 0 ? runtime.Definition.Ships[row.Target].Id : null;
                 if (module.Kind is ModuleKind.Turret or ModuleKind.Missile)
                 {
                     var weapon = Api<TurretApi>(EveModule.Turrets).Read(entity);
@@ -58,11 +84,28 @@ internal sealed partial class ReplayProjection
                 else if (module.Kind == ModuleKind.Injection)
                     charges = Api<InjectionApi>(EveModule.Injection).Read(entity).Ammo;
             }
-            result.Add(new(item.Path!, state, target, start, cycle, charge, charges, reload, null, null,
-                blocked.GetValueOrDefault(id + "/" + item.Path)));
+            if (thermal?.BurnedAtUs >= 0) state = "burnedOut";
+            result.Add(new(item.Path!, state, target, start, cycle, charge, charges, reload, null,
+                thermal is { } tr ? 1 - tr.Hitpoints / member!.Capacity : null,
+                blocked.GetValueOrDefault(id + "/" + item.Path), desired, repeat, cycling, deactivating,
+                canOverload ? thermal?.Requested : null, canOverload ? thermal?.Applied : null,
+                thermal is { } burn ? burn.BurnedAtUs >= 0 : null,
+                thermal?.Hitpoints, member?.Capacity, canOverload));
         }
         return result.AsReadOnly();
     }
+
+    private static EveModule ControlOwner(ModuleKind kind) => kind switch
+    {
+        ModuleKind.Turret or ModuleKind.Missile => EveModule.Turrets,
+        ModuleKind.LocalRepair or ModuleKind.RemoteRepair => EveModule.Repairs,
+        ModuleKind.Neutralizer => EveModule.Neutralizers, ModuleKind.Nos => EveModule.Nos,
+        ModuleKind.Injection => EveModule.Injection, ModuleKind.Ecm => EveModule.Ecm,
+        ModuleKind.SensorDamp => EveModule.Damp, ModuleKind.TrackingDisruption => EveModule.Disruption,
+        ModuleKind.WarpDisruption => EveModule.Warp, ModuleKind.StasisWeb => EveModule.Web,
+        ModuleKind.TargetPainter => EveModule.Painter, ModuleKind.RemoteCapacitor => EveModule.RemoteCapacitor,
+        _ => throw new InvalidOperationException("Unadmitted cycle owner."),
+    };
 
     private (bool Active, long Ready, long Activations, int Target) ModuleState(FittedModule m, EntityId e)
     {

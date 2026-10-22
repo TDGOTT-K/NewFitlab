@@ -10,7 +10,7 @@ namespace NEngine.Dogma.Fit;
 public static partial class Eft
 {
     private const int CategoryModule = 7, CategoryDrone = 18, CategoryImplant = 20, CategorySubsystem = 32,
-        CategoryFighter = 87, AttributeBoosterness = 1087;
+        CategoryStructureModule = 66, CategoryFighter = 87, AttributeBoosterness = 1087;
 
     public sealed record Result(FitInput? Fit, IReadOnlyList<string> Errors)
     {
@@ -97,7 +97,7 @@ public static partial class Eft
                     if (data.TryGetTypeAttribute(type, AttributeBoosterness, out _)) boosters.Add(typeId);
                     else implants.Add(typeId);
                     break;
-                case CategoryModule or CategorySubsystem when !quantity.Success:
+                case CategoryModule or CategorySubsystem or CategoryStructureModule when !quantity.Success:
                     if (FitModuleRacks.Declared(data, type) is not { } rack)
                     {
                         errors.Add($"line {n + 1}: '{itemName}' has no slot effect");

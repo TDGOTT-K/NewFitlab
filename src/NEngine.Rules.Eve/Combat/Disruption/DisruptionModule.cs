@@ -59,11 +59,12 @@ internal sealed class DisruptionModule(CombatDefinition definition) : ISimulatio
         var row = rows.Read(entity);
         if (definition.ReplayProjection && item.Data.Code == 4)
         {
-            if (!row.Active || row.Activation == default)
+            if (!row.Active || row.Activation == default || row.ReadyAtUs <= context.TimeUs)
             {
+                context.CancelTimer(row.Activation);
                 var timer = context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity,
                     Math.Max(context.TimeUs, row.ReadyAtUs), 1));
-                rows.Write(entity, row with { Active = true, Activation = timer });
+                rows.Write(entity, row with { Active = true, Activation = timer, RetryAtUs = -1 });
             }
             ProjectionFacts.Command(definition, context, item, definition.Ship(module.Ship),
                 definition.Ship(module.Target), entity);
@@ -132,7 +133,8 @@ internal sealed class DisruptionModule(CombatDefinition definition) : ISimulatio
             ReadyAtUs = ready, RetryAtUs = -1, Activations = row.Activations + 1,
             ExpiresAtUs = ready, EffectActive = true, Activation = next, Expiry = expiry,
         });
-        attributes.SetEffect(entity, p.Tracking, p.Optimal, p.Falloff);
+        attributes.SetEffect(entity, fitted.Source(entity, 767, p.Tracking),
+            fitted.Source(entity, 351, p.Optimal), fitted.Source(entity, 349, p.Falloff));
     }
 
     public void Apply(in DeferredCommand command, ModuleContext context)

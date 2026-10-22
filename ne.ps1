@@ -18,11 +18,46 @@ $env:DOTNET_NOLOGO='1'
 $env:PATH="$sdk;$env:PATH"
 Push-Location $PSScriptRoot
 $priorApi=$env:NENGINE_UPDATE_API
+$priorDiagnostics=$env:NENGINE_DIAGNOSTICS_DIR
+$priorBenchmarkDiagnostics=$env:NENGINE_BENCHMARK_DIAGNOSTICS
+$priorMonitor=$env:NENGINE_DIAGNOSTICS_MONITOR
+$diagnosticCommands=@('ci', 'test', 'bench', 'script-bench')
+$commandFailed=$false
+$diagnosticMonitor=$null
 try {
+  if ($Command -in $diagnosticCommands -and $priorMonitor -ne 'disabled') {
+    try {
+      if (!$env:NENGINE_DIAGNOSTICS_DIR) {
+        $env:NENGINE_DIAGNOSTICS_DIR=Join-Path $PSScriptRoot ("artifacts/diagnostics/"+[guid]::NewGuid().ToString('N'))
+      }
+      $env:NENGINE_BENCHMARK_DIAGNOSTICS='1'
+      if (!$priorMonitor) {
+        [System.IO.Directory]::CreateDirectory($env:NENGINE_DIAGNOSTICS_DIR) | Out-Null
+        $monitorStart=[System.Diagnostics.ProcessStartInfo]::new((Get-Process -Id $PID).Path)
+        $monitorStart.UseShellExecute=$false
+        $monitorStart.CreateNoWindow=$true
+        foreach ($argument in @('-NoProfile', '-File', "$PSScriptRoot/tools/ci-monitor.ps1", '-OutputDirectory',
+          $env:NENGINE_DIAGNOSTICS_DIR, '-ParentProcessId', "$PID")) { $monitorStart.ArgumentList.Add($argument) }
+        $diagnosticMonitor=[System.Diagnostics.Process]::Start($monitorStart)
+        $env:NENGINE_DIAGNOSTICS_MONITOR="$($diagnosticMonitor.Id)"
+      }
+    } catch {
+      Write-Warning "Failure diagnostic startup failed: $_"
+      $env:NENGINE_BENCHMARK_DIAGNOSTICS=$null
+      $env:NENGINE_DIAGNOSTICS_MONITOR='disabled'
+    }
+  }
+  $crashOptions=@()
+  if ($Command -in @('ci', 'test')) { $crashOptions=@('--blame-crash', '--blame-crash-dump-type', 'mini') }
   if ((& $exe --version).Trim() -ne (Get-Content global.json | ConvertFrom-Json).sdk.version) {
     throw 'SDK does not match global.json.'
   }
   Remove-Item Env:NENGINE_UPDATE_API -ErrorAction SilentlyContinue
+  . (Join-Path $PSScriptRoot 'tools/prepare-static.ps1')
+  . (Join-Path $PSScriptRoot 'tools/runtime-diagnostics.ps1')
+  if ($Command -in @('check', 'ci')) {
+    Initialize-StaticData $PSScriptRoot $exe -RequireBuildCache:($Command -eq 'ci')
+  }
   switch ($Command) {
     'build' {
       & python tools/check_source.py
@@ -35,8 +70,10 @@ try {
       $filter=@()
       $reportOptions=@()
       if ($Rest.Count -gt 0) { $filter=@('--filter',$Rest[0]); $reportOptions=@('--filtered') }
-      & $exe test NEngine.slnx -c Release -m:1 --nologo -v:minimal -p:RestoreLockedMode=true `
-        -p:UseSharedCompilation=false --logger trx --results-directory $Results @filter
+      Invoke-RuntimeDiagnostics 'test' {
+        & $exe test NEngine.slnx -c Release -m:1 --nologo -v:minimal -p:RestoreLockedMode=true `
+          -p:UseSharedCompilation=false --logger trx --results-directory $Results @filter @crashOptions
+      }
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       & python tools/check_trx.py $Results @reportOptions
     }
@@ -57,8 +94,10 @@ try {
       # FrozenBoundaryTests reads oracle/raw sources, so it stays with the local oracle suite.
       $ciFilter='FullyQualifiedName!~FrozenBoundaryTests'
       foreach ($project in $projects | Where-Object { $_ -like 'tests/*.Tests/*' }) {
-        & $exe test $project -c Release --no-build --nologo -v:minimal --logger trx --results-directory $Results `
-          --filter $ciFilter
+        Invoke-RuntimeDiagnostics 'ci-test' {
+          & $exe test $project -c Release --no-build --nologo -v:minimal --logger trx --results-directory $Results `
+            --filter $ciFilter @crashOptions
+        }
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       }
       & python tools/check_trx.py $Results
@@ -66,7 +105,9 @@ try {
       & $exe tools/NEngine.DataTool/bin/Release/net10.0/NEngine.DataTool.dll `
         coverage --check data/effects-coverage.json
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      & $exe tools/NEngine.DataTool/bin/Release/net10.0/NEngine.DataTool.dll load-benchmark
+      Invoke-RuntimeDiagnostics 'static-load' {
+        & $exe tools/NEngine.DataTool/bin/Release/net10.0/NEngine.DataTool.dll load-benchmark
+      }
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       & $PSCommandPath bench
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -95,24 +136,26 @@ try {
         -p:RestoreLockedMode=true -p:UseSharedCompilation=false
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       Write-Output "sdk=$((& $exe --version).Trim()) engine_commit=$((& git rev-parse HEAD).Trim())"
-      $benchmarkStart=[System.Diagnostics.ProcessStartInfo]::new($exe)
-      $benchmarkStart.UseShellExecute=$false
-      $benchmarkStart.CreateNoWindow=$true
-      $benchmarkStart.RedirectStandardOutput=$true
-      $benchmarkStart.RedirectStandardError=$true
-      $benchmarkStart.ArgumentList.Add('src/NEngine.Cli/bin/Release/net10.0/NEngine.Cli.dll')
-      $benchmarkStart.ArgumentList.Add('combat-benchmark')
-      foreach ($argument in $Rest) { $benchmarkStart.ArgumentList.Add($argument) }
-      # Benchmark-only: avoid background-GC counter tail artifacts; https://github.com/dotnet/runtime/issues/134724
-      $benchmarkStart.Environment['DOTNET_gcConcurrent']='0'
-      $benchmarkProcess=[System.Diagnostics.Process]::Start($benchmarkStart)
-      $benchmarkOutput=$benchmarkProcess.StandardOutput.ReadToEndAsync()
-      $benchmarkError=$benchmarkProcess.StandardError.ReadToEndAsync()
-      $benchmarkProcess.WaitForExit()
-      Write-Output $benchmarkOutput.GetAwaiter().GetResult()
-      [Console]::Error.Write($benchmarkError.GetAwaiter().GetResult())
-      $LASTEXITCODE=$benchmarkProcess.ExitCode
-      $benchmarkProcess.Dispose()
+      Invoke-RuntimeDiagnostics 'combat' {
+        $benchmarkStart=[System.Diagnostics.ProcessStartInfo]::new($exe)
+        $benchmarkStart.UseShellExecute=$false
+        $benchmarkStart.CreateNoWindow=$true
+        $benchmarkStart.RedirectStandardOutput=$true
+        $benchmarkStart.RedirectStandardError=$true
+        $benchmarkStart.ArgumentList.Add('src/NEngine.Cli/bin/Release/net10.0/NEngine.Cli.dll')
+        $benchmarkStart.ArgumentList.Add('combat-benchmark')
+        foreach ($argument in $Rest) { $benchmarkStart.ArgumentList.Add($argument) }
+        # Benchmark-only: avoid background-GC counter tail artifacts; https://github.com/dotnet/runtime/issues/134724
+        $benchmarkStart.Environment['DOTNET_gcConcurrent']='0'
+        $benchmarkProcess=[System.Diagnostics.Process]::Start($benchmarkStart)
+        $benchmarkOutput=$benchmarkProcess.StandardOutput.ReadToEndAsync()
+        $benchmarkError=$benchmarkProcess.StandardError.ReadToEndAsync()
+        $benchmarkProcess.WaitForExit()
+        Write-Output $benchmarkOutput.GetAwaiter().GetResult()
+        [Console]::Error.Write($benchmarkError.GetAwaiter().GetResult())
+        $global:LASTEXITCODE=$benchmarkProcess.ExitCode
+        $benchmarkProcess.Dispose()
+      }
     }
     'check' {
       # Every case against the references; see docs/ARCHITECTURE.md section 9.
@@ -130,9 +173,15 @@ try {
       & $exe build tools/NEngine.ScriptBench -c Release -m:1 --nologo -v:minimal `
         -p:RestoreLockedMode=true -p:UseSharedCompilation=false
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      & $exe tools/NEngine.ScriptBench/bin/Release/net10.0/NEngine.ScriptBench.dll @Rest
+      Invoke-RuntimeDiagnostics 'script' {
+        & $exe tools/NEngine.ScriptBench/bin/Release/net10.0/NEngine.ScriptBench.dll @Rest
+      }
     }
     'data' {
+      if ($Rest.Count -eq 1 -and $Rest[0] -eq '--ensure') {
+        Initialize-StaticData $PSScriptRoot $exe -RequireBuildCache
+        break
+      }
       if ($Rest.Count -gt 0 -and $Rest[0] -eq 'coverage') {
         $coverageArgs=@($Rest | Select-Object -Skip 1)
         $coverageCheck=@()
@@ -145,29 +194,41 @@ try {
         & $exe run --project tools/NEngine.DataTool -c Release -- coverage @coverageCheck $coverageOut
         break
       }
-      # SDE zip -> .cache/static/<build>.bin, and current.bin pointing at it. Zip from NENGINE_SDE_ZIP or downloaded.
+      Import-PinnedStaticData $PSScriptRoot $exe
       $lock = Get-Content data/source-lock.json -Raw | ConvertFrom-Json
-      $zip = $env:NENGINE_SDE_ZIP
-      if (!$zip) { $zip = Join-Path $PSScriptRoot ".cache/sde/$(Split-Path $lock.sourceUrl -Leaf)" }
-      if (!(Test-Path -LiteralPath $zip)) {
-        # Download beside the target, then rename: a cancelled job never leaves a truncated zip behind.
-        New-Item -ItemType Directory -Force (Split-Path $zip) | Out-Null
-        Invoke-WebRequest $lock.sourceUrl -OutFile "$zip.part"
-        Move-Item -LiteralPath "$zip.part" $zip -Force
-      }
-      if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLower() -ne $lock.sha256) {
-        throw "SDE zip sha256 does not match data/source-lock.json: $zip"
-      }
       $out = Join-Path $PSScriptRoot ".cache/static/$($lock.buildNumber).bin"
-      & $exe run --project tools/NEngine.DataTool -c Release -- import $zip $lock.buildNumber $out
-      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      Copy-Item -LiteralPath $out (Join-Path $PSScriptRoot '.cache/static/current.bin') -Force
       & $exe run --project tools/NEngine.DataTool -c Release --no-build -- stats $out
     }
     default { throw "Unknown command: $Command" }
   }
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+} catch {
+  $commandFailed=$true
+  throw
 } finally {
+  $commandExitCode=$LASTEXITCODE
+  if ($Command -in $diagnosticCommands -and ($commandFailed -or $commandExitCode -ne 0)) {
+    try {
+      & "$PSScriptRoot/tools/ci-diagnostics.ps1" -OutputDirectory $env:NENGINE_DIAGNOSTICS_DIR
+      if ($Results) {
+        New-Item -ItemType Directory -Force -Path $env:NENGINE_DIAGNOSTICS_DIR | Out-Null
+        $Results | Set-Content -LiteralPath (Join-Path $env:NENGINE_DIAGNOSTICS_DIR 'test-results-path.txt')
+      }
+      Write-Output "Failure diagnostics: $env:NENGINE_DIAGNOSTICS_DIR"
+    }
+    catch { Write-Warning "Failure diagnostic collection failed: $_" }
+  }
+  if ($diagnosticMonitor) {
+    try {
+      New-Item -ItemType File -Force -Path (Join-Path $env:NENGINE_DIAGNOSTICS_DIR "monitor-$PID.stop") | Out-Null
+      if (!$diagnosticMonitor.WaitForExit(10000)) { $diagnosticMonitor.Kill() }
+      $diagnosticMonitor.Dispose()
+    } catch { Write-Warning "Failure diagnostic monitor cleanup failed: $_" }
+  }
+  $LASTEXITCODE=$commandExitCode
+  $env:NENGINE_DIAGNOSTICS_DIR=$priorDiagnostics
+  $env:NENGINE_BENCHMARK_DIAGNOSTICS=$priorBenchmarkDiagnostics
+  $env:NENGINE_DIAGNOSTICS_MONITOR=$priorMonitor
   $env:NENGINE_UPDATE_API=$priorApi
   Pop-Location
 }

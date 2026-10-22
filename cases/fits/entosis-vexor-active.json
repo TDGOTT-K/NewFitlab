@@ -1,0 +1,9 @@
+{
+  "id": "entosis-vexor-active",
+  "skills": "all5",
+  "states": {
+    "high:0": "active"
+  },
+  "source": "#549 unchanged Pyfa self-sensor control, not impedance authority or combat",
+  "eft": "[Vexor, Entosis sensor control]\nEntosis Link I"
+}

@@ -1,6 +1,7 @@
 using NEngine.Dogma.Fit;
 using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Admission;
+using NEngine.Rules.Eve.Combat.Fitted;
 
 namespace NEngine.Host.CombatReplay;
 
@@ -10,16 +11,21 @@ internal static class ScenarioModules
     {
         var values = fit.Evaluate().Items;
         var modules = new List<CombatModuleInput>();
+        var unproven = ThermalEligibility.UnprovenCapacityRacks(fit);
         foreach (var item in fit.Items)
         {
-            if (item.Kind != ItemKind.Module || item.State == ModuleState.Offline) continue;
+            if (item.Kind != ItemKind.Module) continue;
             var effectId = 0;
             ModuleKind? kind = null;
             foreach (var effect in fit.Data.TypeEffects(fit.Data.Type(item.TypeId)))
                 if (effect.IsDefault && ReplayMechanisms.Kind(effect.EffectId) is { } k)
                 { effectId = effect.EffectId; kind = k; }
             if (kind is null) continue;
+            if (item.State == ModuleState.Offline && item.Other < 0
+                && kind is ModuleKind.Turret or ModuleKind.Missile or ModuleKind.Injection) continue;
             var path = item.Path!;
+            if (item.State == ModuleState.Overload && (unproven & (1 << ThermalEligibility.Rack(path))) != 0)
+                throw Unsupported(ship.Id, item, effectId, "thermal source boundary: #726");
             double A(int attr) => values[path].TryGetValue(attr, out var v) ? v : fit.Data.Attribute(attr).DefaultValue;
             var active = item.State >= ModuleState.Active;
             var variant = ReplayMechanisms.Variant(fit, item, kind.Value, values[path]);

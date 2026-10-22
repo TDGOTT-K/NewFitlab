@@ -52,7 +52,13 @@ def main():
             if write:
                 path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             else:
-                assert json.loads(path.read_text(encoding="utf-8")) == value, name
+                expected = json.loads(path.read_text(encoding="utf-8"))
+                if name == "step.response.json":
+                    # Accounting includes the header's build-dependent engineVersion length.
+                    assert value.get("recordBytes", 0) > 0
+                    expected.pop("recordBytes", None)
+                    value.pop("recordBytes", None)
+                assert expected == value, name
 
         source = json.loads((FIXTURES / "rifter.request.json").read_text(encoding="utf-8"))
         opened = query("scenario.open", source)["result"]
@@ -74,7 +80,7 @@ def main():
             ("scenario.step", {"sessionId": session, "opId": "00000000-0000-4000-8000-000000000003",
                                "expectedRevision": 0}),
             ("scenario.apply", {"sessionId": session, "opId": "00000000-0000-4000-8000-000000000004",
-                                "expectedRevision": 2, "owner": "red", "source": {"main.js": ""}}),
+                                "expectedRevision": 2, "owner": "red", "source": {"main.js": "bad("}}),
             ("scenario.frames", {"sessionId": "missing", "fromTick": 0, "toTick": 0}),
             ("scenario.step", {"sessionId": session, "opId": "not-a-uuid", "expectedRevision": 2}),
         ]:

@@ -56,18 +56,11 @@ internal sealed class EcmModule(CombatDefinition definition) : ISimulationModule
     {
         var control = rows.Read(item.Data.Entity);
         if (ReplayControls.Command(definition, context, item,
-            control.Active, ModuleCycle.Due(control.ReadyAtUs, control.RetryAtUs), out var active))
+            control.Active, control.ReadyAtUs, out var active))
         {
-            rows.Write(item.Data.Entity, control with { Active = active,
+            rows.Write(item.Data.Entity, control with { Active = active, RetryAtUs = -1,
                 ReadyAtUs = ReplayControls.StartedAt(control.ReadyAtUs, active, context.TimeUs) });
-            if (!active && control.EffectActive)
-            {
-                rows.Write(item.Data.Entity, control with { Active = false, EffectActive = false });
-                var module = fitted.Resolve(item.Data.Entity);
-                context.Emit((int)EveEvent.EffectEnded, definition.Ship(module.Ship),
-                    definition.Ship(module.Target), item.Data.Entity, 0,
-                    reason: (int)EveReason.SourceDeactivated);
-            }
+            if (!active) EndEffect(item.Data.Entity, EveReason.SourceDeactivated, context);
             return;
         }
         var entity = item.Data.Entity;
@@ -75,11 +68,28 @@ internal sealed class EcmModule(CombatDefinition definition) : ISimulationModule
         else
         {
             var row = rows.Read(entity);
+            if (definition.ReplayProjection)
+            {
+                // Lifecycle cleanup already ended the effect; an old paid expiry is not another end.
+                // A refreshed jam may also outlive this historical expiry.
+                if (row.ExpiresAtUs <= context.TimeUs) EndEffect(entity, EveReason.Expired, context);
+                return;
+            }
             if (row.ExpiresAtUs <= context.TimeUs) rows.Write(entity, row with { EffectActive = false });
             var module = fitted.Resolve(entity);
             context.Emit((int)EveEvent.EffectEnded, definition.Ship(module.Ship), definition.Ship(module.Target),
                 entity, 0, reason: (int)EveReason.Expired);
         }
+    }
+
+    private void EndEffect(EntityId entity, EveReason reason, ModuleContext context)
+    {
+        var row = rows.Read(entity);
+        if (!row.EffectActive) return;
+        rows.Write(entity, row with { EffectActive = false });
+        var module = fitted.Resolve(entity);
+        context.Emit((int)EveEvent.EffectEnded, definition.Ship(module.Ship), definition.Ship(module.Target),
+            entity, 0, reason: (int)reason);
     }
 
     private void Activate(EntityId entity, ModuleContext context)
@@ -92,10 +102,11 @@ internal sealed class EcmModule(CombatDefinition definition) : ISimulationModule
         var target = definition.Ship(module.Target);
         var now = context.TimeUs;
         var p = module.Ecm!;
+        var falloff = fitted.Source(entity, 2044, p.Falloff);
         var distance = space.Distance(source, target);
         var reason = capacitor.Amount(source, now) < module.CapacitorCost ? EveReason.InsufficientCapacitor
             : targeting.Failure(source, target);
-        if (reason == EveReason.None && distance > module.Range + 3 * p.Falloff) reason = EveReason.OutOfRange;
+        if (reason == EveReason.None && distance > module.Range + 3 * falloff) reason = EveReason.OutOfRange;
         if (reason != EveReason.None)
         {
             var retry = ModuleCycle.RetryAfterFailure(row.Active, now, module.CycleUs);
@@ -109,16 +120,21 @@ internal sealed class EcmModule(CombatDefinition definition) : ISimulationModule
         var activation = context.Emit((int)EveEvent.Activated, source, target, entity, module.CapacitorCost);
         var ready = checked(now + module.CycleUs);
         var receiver = definition.Ships[module.Target].EcmReceiver!;
-        var jam = p.Strength(receiver.Channel);
-        var excess = distance <= module.Range ? 0 : (distance - module.Range) / p.Falloff;
+        var strengthAttribute = receiver.Channel switch
+            { SensorChannel.Radar => 241, SensorChannel.Ladar => 239, SensorChannel.Magnetometric => 240, _ => 238 };
+        var jam = fitted.Source(entity, strengthAttribute, p.Strength(receiver.Channel));
+        var sensorAttribute = receiver.Channel switch
+            { SensorChannel.Radar => 208, SensorChannel.Ladar => 209, SensorChannel.Magnetometric => 210, _ => 211 };
+        var sensor = fitted.Hull(target, sensorAttribute, receiver.Strength);
+        var excess = distance <= module.Range ? 0 : (distance - module.Range) / falloff;
         var rangeMultiplier = excess == 0 ? 1 : DetMath.Pow(0.5, excess * excess);
-        var chance = Math.Min(1, jam * receiver.Multiplier * rangeMultiplier / receiver.Strength);
+        var chance = Math.Min(1, jam * fitted.Hull(target, 2253, receiver.Multiplier) * rangeMultiplier / sensor);
         var sample = module.HitSample!.Sample(row.Activations + 1);
         var applied = receiver.Allowed && sample < chance;
         rows.Write(entity, row with
         {
             ReadyAtUs = ready, RetryAtUs = -1, Activations = row.Activations + 1, AttemptAtUs = now,
-            Chance = chance, Sample = sample, Applied = applied, JamStrength = jam, SensorStrength = receiver.Strength,
+            Chance = chance, Sample = sample, Applied = applied, JamStrength = jam, SensorStrength = sensor,
             RangeMultiplier = rangeMultiplier, ExpiresAtUs = applied ? ready : -1, EffectActive = applied,
         });
         context.Emit((int)EveEvent.EffectAttempted, source, target, entity, chance, activation,

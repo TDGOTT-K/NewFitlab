@@ -8,10 +8,33 @@ using NEngine.Host;
 // Adapter links the unchanged frozen assembly; seeds initial state and submits explicit scenario intents.
 var request = Wire.Read<EveBattleRequest>(args[1]);
 var store = new SdeStore(args[0]);
-var world = WorldFactory.Create(EveBattleAssembler.Create(store, request).Scenario);
+WorldState world;
+try { world = WorldFactory.Create(EveBattleAssembler.Create(store, request).Scenario); }
+catch (EngineException error)
+{
+    Console.Error.WriteLine(JsonSerializer.Serialize(new { error.Code, error.Details, error.Issues }));
+    throw;
+}
 using var seed = JsonDocument.Parse(File.ReadAllText(args[2]));
 var setup = seed.RootElement;
+if (setup.TryGetProperty("cycleLockProbe", out _)) { CycleLockCapture.Run(world, setup); return; }
 var version = setup.TryGetProperty("schemaVersion", out var schema) ? schema.GetInt32() : 1;
+var orbit = setup.TryGetProperty("captureFamily", out var family) && family.GetString() == "drone-return-orbit-v1";
+var carrierLoss = version == 21 && !orbit && setup.TryGetProperty("droneGroups", out _)
+    && setup.TryGetProperty("commands", out _) && setup.TryGetProperty("inactiveAbilities", out _);
+var sourceHeat = setup.TryGetProperty("sourceHeat", out _);
+if (version == 21 && (Convert.ToInt32(orbit) + Convert.ToInt32(carrierLoss) + Convert.ToInt32(sourceHeat)) != 1)
+    throw new InvalidDataException("Unknown schema21 capture family.");
+if (setup.TryGetProperty("warpTravelAudit", out var audit) && audit.GetBoolean())
+{
+    Console.WriteLine(WarpTravelCapture.Run(world, setup));
+    return;
+}
+if (version == 20 || version == 21 && sourceHeat)
+{
+    Console.WriteLine(HeatCapture.Run(world, request, setup));
+    return;
+}
 foreach (var s in world.Ships)
 {
     if (s.Drone is not null) continue;
@@ -26,7 +49,8 @@ foreach (var s in world.Ships)
     foreach (var a in s.Abilities)
     {
         a.Active = true;
-        if (version is 11 or 12 && setup.GetProperty("inactiveAbilities").TryGetProperty(s.Id, out var inactive))
+        if ((version is 11 or 12 || carrierLoss)
+            && setup.GetProperty("inactiveAbilities").TryGetProperty(s.Id, out var inactive))
             a.Active = !inactive.EnumerateArray().Any(i => i.GetString() == a.Id);
         a.TargetId = version == 16 ? setup.GetProperty("energyTargets").GetProperty(s.Id).GetString()
             : version == 15 ? setup.GetProperty("repairTargets").GetProperty(s.Id)
@@ -108,6 +132,16 @@ var input = new
     }).ToArray(),
 };
 var controllers = new Dictionary<string, IController>();
+if (version == 19 || version == 21 && (orbit || carrierLoss))
+{
+    Console.WriteLine(DroneCommandCapture.Run(world, input, setup));
+    return;
+}
+if (version == 18)
+{
+    Console.WriteLine(NavigationCapture.Run(world, input, setup));
+    return;
+}
 if (version == 17) controllers.Add("alpha", new ReloadController(setup.GetProperty("reloadCommands")));
 if (version is 11 or 12)
     controllers.Add(setup.GetProperty("stopShip").GetString()!, new DisruptionStopController(setup));

@@ -15,7 +15,7 @@ public static class CombatBenchmark
     public const int MeasurementTicks = 600;
     public const double MaximumMilliseconds = 1000;
     public const double DesignMilliseconds = 200;
-    public const string ExpectedHash = "E7DD2A7F6074F02F27C7229642833E0D29663FC6CD69DA6108794603592015E3";
+    public const string ExpectedHash = "FBE7B4F1B0F4060014341F858ABB80F83FF69F39EE4C6563560DDC81CDA0A1AC";
 
     public static int Run(string root, bool smoke = false)
     {
@@ -41,8 +41,8 @@ public static class CombatBenchmark
             var ticks = smoke ? CombatBenchmarkSuite.SmokeTicks : scenario.Ticks;
             Console.WriteLine($"scenario={scenario.Name} ships={scenario.Ships} " +
                 $"modules={session.Definition.Modules.Length} seed={session.Definition.Seed} measured_ticks={ticks}");
-            var first = CombatBenchmarkMeasurement.Measure(session, ticks, scenario.Name == "soak");
-            var second = CombatBenchmarkMeasurement.Measure(session, ticks, scenario.Name == "soak");
+            var first = CombatBenchmarkMeasurement.Measure(session, ticks, scenario.Name == "soak", scenario.Name, 1);
+            var second = CombatBenchmarkMeasurement.Measure(session, ticks, scenario.Name == "soak", scenario.Name, 2);
             Print(scenario.Name, 1, first);
             Print(scenario.Name, 2, second);
             var expected = smoke ? scenario.SmokeHash : scenario.Hash;

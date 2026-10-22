@@ -31,6 +31,7 @@ jobs:
     env:
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
       DOTNET_NOLOGO: '1'
+      NENGINE_BENCHMARK_DIAGNOSTICS: '1'
     steps:
       - name: Reject untrusted execution
         if: runner.environment != 'self-hosted'
@@ -58,6 +59,14 @@ jobs:
           & $python --version
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+      - name: Pin PR comparison revisions
+        if: github.event_name == 'pull_request'
+        id: comparison
+        shell: pwsh
+        run: |
+          python tools/ci_pr_refs.py "$env:GITHUB_EVENT_PATH" >> $env:GITHUB_OUTPUT
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       # checkout's clean -ffdx erases .tools/ and .cache/ every job, and actions/cache restores from this host stall at
       # 0 bytes until their timeout, so every job re-downloaded the SDK, SDE zip and NuGet packages (10-25 minutes, and
       # each network hiccup turned red). Keep them in the runner tool cache instead (runner context is step-only, hence
@@ -83,7 +92,11 @@ jobs:
 
       - name: Build and test (no oracle)
         shell: pwsh
-        run: ./ne.ps1 ci
+        run: |
+          $env:NENGINE_DIAGNOSTICS_DIR="$env:RUNNER_TEMP/newfitlab-diagnostics"
+          ./ne.ps1 ci -Results "$env:RUNNER_TEMP/newfitlab-diagnostics/tests" 2>&1 |
+            Tee-Object "$env:RUNNER_TEMP/ci.log"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: ne check
         shell: pwsh
@@ -93,7 +106,7 @@ jobs:
         if: github.event_name == 'pull_request'
         shell: pwsh
         run: |
-          git worktree add --detach "$env:RUNNER_TEMP/base" "${{ github.event.pull_request.base.sha }}"
+          git worktree add --detach "$env:RUNNER_TEMP/base" "${{ steps.comparison.outputs.base }}"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $env:NENGINE_STATIC = "$pwd/.cache/static/current.bin"
           & "$env:RUNNER_TEMP/base/ne.ps1" check --json "$env:RUNNER_TEMP/check-base.json"
@@ -105,8 +118,24 @@ jobs:
         env:
           LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
         run: >-
-          python tools/check_budget.py "${{ github.event.pull_request.base.sha }}" --labels "$env:LABELS"
+          python tools/check_budget.py "${{ steps.comparison.outputs.base }}"
+          --head "${{ steps.comparison.outputs.head }}" --labels "$env:LABELS"
           --check "$env:RUNNER_TEMP/check-base.json" "$env:RUNNER_TEMP/check-head.json"
+
+      - name: Collect failure diagnostics
+        if: failure()
+        shell: pwsh
+        run: ./tools/ci-diagnostics.ps1 -OutputDirectory "$env:RUNNER_TEMP/newfitlab-diagnostics"
+
+      - name: Upload failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newfitlab-ci-diagnostics-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/ci.log
+            ${{ runner.temp }}/newfitlab-diagnostics/
+          if-no-files-found: warn
 
       - name: Clean base worktree after success or failure
         if: always() && steps.checkout.outcome == 'success'

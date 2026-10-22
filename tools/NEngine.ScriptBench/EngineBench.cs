@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using NEngine.Host;
 using NEngine.Scripting;
 
 internal static class EngineBench
@@ -66,13 +67,17 @@ internal static class EngineBench
         for (var i = 0; i < modules.Length; i++)
         {
             var samples = new double[10];
+            var ticks = new ScriptTick[samples.Length];
             for (var j = 0; j < samples.Length; j++)
             {
                 using var owner = new ScriptOwner(modules[i], new ScriptParameters());
                 var result = owner.Tick();
+                ticks[j] = result;
                 samples[j] = result.WallMs;
                 pass &= result.Limited && result.Serialized == null && result.UsedMs == 100;
             }
+            for (var j = 0; j < ticks.Length; j++)
+                BenchmarkDiagnostics.Owner("watchdog", names[i], j + 1, 0, ticks[j]);
             Print("watchdog_" + names[i], samples);
         }
         return pass;
@@ -83,10 +88,12 @@ internal static class EngineBench
         var owners = new ScriptOwner[count];
         var results = new ScriptTick[count];
         var samples = new double[30];
+        var timestamps = new long[samples.Length];
         var minBase = double.PositiveInfinity;
         var minBurst = double.PositiveInfinity;
         var maxBurst = 0.0;
         var pass = true;
+        var ownerSamples = BenchmarkDiagnostics.Enabled ? new List<ScriptTick[]>() : null;
         var active = 0;
         var peak = 0;
         for (var i = 0; i < count; i++)
@@ -115,6 +122,8 @@ internal static class EngineBench
                 });
                 if (tick < 0) continue;
                 samples[tick] = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+                timestamps[tick] = Stopwatch.GetTimestamp();
+                ownerSamples?.Add((ScriptTick[])results.Clone());
                 for (var i = 0; i < count; i++)
                 {
                     var result = results[i];
@@ -133,6 +142,17 @@ internal static class EngineBench
             }
         }
         finally { foreach (var owner in owners) owner.Dispose(); }
+        if (ownerSamples is not null)
+            for (var tick = 0; tick < ownerSamples.Count; tick++)
+            {
+                for (var owner = 0; owner < count; owner++)
+                {
+                    BenchmarkDiagnostics.Owner("script-engine", burst ? "burst" : "base", tick + 1, owner,
+                        ownerSamples[tick][owner]);
+                }
+                BenchmarkDiagnostics.Tick("script-engine", burst ? "burst" : "base", tick + 1,
+                    samples[tick], 0, samples[tick], timestamps[tick]);
+            }
         var max = samples.Max();
         pass &= max <= 800 && peak == 8;
         Print(burst ? "full_load_10x20_plus_100" : "full_load_10x20", samples);

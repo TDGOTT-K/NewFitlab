@@ -1,0 +1,162 @@
+[
+  {
+    "name": "unchanged-maneuver-and-module-slots",
+    "source": "Memory.returns=[s.approach('b'),s.stop()];for(const slot of Object.keys(s.modules)){s.activate(slot);s.deactivate(slot);}",
+    "actions": [],
+    "state": "alive",
+    "mode": "stop",
+    "memory": {"returns": [0, 0], "calls": 3}
+  },
+  {
+    "name": "dock-then-stop",
+    "source": "if(Game.time===0)Memory.returns=[s.dock(Game.structures.jita),s.stop()];",
+    "actions": [],
+    "state": "alive",
+    "mode": "stop",
+    "memory": {"returns": [0, 0], "calls": 3}
+  },
+  {
+    "name": "stop-then-dock",
+    "source": "if(Game.time===0)Memory.returns=[s.stop(),s.dock(Game.structures.jita)];",
+    "actions": ["dock"],
+    "state": "docked",
+    "mode": "stop",
+    "memory": {"returns": [0, 0], "calls": 3}
+  },
+  {
+    "name": "dock-then-approach",
+    "source": "if(Game.time===0)Memory.returns=[s.dock(Game.structures.jita),s.approach('b')];",
+    "actions": ["approach"],
+    "state": "alive",
+    "mode": "approach",
+    "memory": {"returns": [0, 0], "calls": 3}
+  },
+  {
+    "name": "dock-then-orbit",
+    "source": "if(Game.time===0)Memory.returns=[s.dock(Game.structures.jita),s.orbit('b',1000)];",
+    "actions": ["orbit"],
+    "state": "alive",
+    "mode": "orbit",
+    "memory": {"returns": [0, 0], "calls": 3}
+  },
+  {
+    "name": "dock-then-keep-at-range",
+    "source": "if(Game.time===0)Memory.returns=[s.dock(Game.structures.jita),s.keepAtRange('b',1500)];",
+    "actions": ["keepAtRange"],
+    "state": "alive",
+    "mode": "keepAtRange",
+    "memory": {"returns": [0, 0], "calls": 3}
+  },
+  {
+    "name": "dock-then-align",
+    "source": "if(Game.time===0)Memory.returns=[s.dock(Game.structures.jita),s.alignTo('b')];",
+    "actions": ["alignTo"],
+    "state": "alive",
+    "mode": "alignTo",
+    "memory": {"returns": [0, 0], "calls": 3}
+  },
+  {
+    "name": "dock-survives-invalid-later-target",
+    "source": "if(Game.time===0)Memory.returns=[s.dock(Game.structures.jita),s.approach('missing')];",
+    "actions": ["dock"],
+    "state": "docked",
+    "mode": "stop",
+    "memory": {"returns": [0, -7], "calls": 3}
+  },
+  {
+    "name": "dock-survives-invalid-later-range",
+    "source": "if(Game.time===0)Memory.returns=[s.dock(Game.structures.jita),s.orbit('b',0)];",
+    "actions": ["dock"],
+    "state": "docked",
+    "mode": "stop",
+    "memory": {"returns": [0, -10], "calls": 3}
+  },
+  {
+    "name": "approach-survives-invalid-later-dock",
+    "source": "if(Game.time===0)Memory.returns=[s.approach('b'),s.dock('missing')];",
+    "actions": ["approach"],
+    "state": "alive",
+    "mode": "approach",
+    "memory": {"returns": [0, -7], "calls": 3}
+  },
+  {
+    "name": "dock-then-unchanged-persistent-approach",
+    "source": "if(Game.time===0)Memory.returns=[s.approach('b')];else Memory.returns=[s.dock(Game.structures.jita),s.approach('b')];",
+    "actions": ["approach"],
+    "state": "alive",
+    "mode": "approach",
+    "memory": {"returns": [0, 0], "calls": 3}
+  },
+  {
+    "name": "approach-then-dock",
+    "source": "if(Game.time===0)Memory.returns=[s.approach('b'),s.dock(Game.structures.jita)];",
+    "actions": ["dock"],
+    "state": "docked",
+    "mode": "stop",
+    "memory": {"returns": [0, 0], "calls": 3}
+  },
+  {
+    "name": "approach-survives-ship-id-as-dock-target",
+    "source": "if(Game.time===0)Memory.returns=[s.approach('b'),s.dock('b')];",
+    "actions": ["approach"],
+    "state": "alive",
+    "mode": "approach",
+    "memory": {"returns": [0, -7], "calls": 3}
+  },
+  {
+    "name": "approach-survives-ship-object-as-dock-target",
+    "source": "if(Game.time===0)Memory.returns=[s.approach('b'),s.dock(Game.getObjectById('b'))];",
+    "actions": ["approach"],
+    "state": "alive",
+    "mode": "approach",
+    "memory": {"returns": [0, -7], "calls": 3}
+  },
+  {
+    "name": "dock-survives-station-as-approach-target",
+    "source": "if(Game.time===0)Memory.returns=[s.dock(Game.structures.jita),s.approach('jita')];",
+    "actions": ["dock"],
+    "state": "docked",
+    "mode": "stop",
+    "memory": {"returns": [0, -7], "calls": 3}
+  },
+  {
+    "name": "dock-survives-station-as-orbit-target",
+    "source": "if(Game.time===0)Memory.returns=[s.dock(Game.structures.jita),s.orbit(Game.structures.jita,1000)];",
+    "actions": ["dock"],
+    "state": "docked",
+    "mode": "stop",
+    "memory": {"returns": [0, -7], "calls": 3}
+  },
+  {
+    "name": "dock-survives-station-as-keep-range-target",
+    "source": "if(Game.time===0)Memory.returns=[s.dock(Game.structures.jita),s.keepAtRange('jita',1500)];",
+    "actions": ["dock"],
+    "state": "docked",
+    "mode": "stop",
+    "memory": {"returns": [0, -7], "calls": 3}
+  },
+  {
+    "name": "dock-survives-station-as-align-target",
+    "source": "if(Game.time===0)Memory.returns=[s.dock(Game.structures.jita),s.alignTo(Game.structures.jita)];",
+    "actions": ["dock"],
+    "state": "docked",
+    "mode": "stop",
+    "memory": {"returns": [0, -7], "calls": 3}
+  },
+  {
+    "name": "independent-lock-slot",
+    "source": "if(Game.time===0)Memory.returns=[s.dock(Game.structures.jita),s.lockTarget('b'),s.stop()];",
+    "actions": ["lock"],
+    "state": "alive",
+    "mode": "stop",
+    "memory": {"returns": [0, 0, 0], "calls": 3}
+  },
+  {
+    "name": "independent-station-service-slot",
+    "source": "if(Game.time===0)Memory.returns=[s.dock(Game.structures.jita),s.resupply(7)];",
+    "actions": ["dock", "resupply"],
+    "state": "docked",
+    "mode": "stop",
+    "memory": {"returns": [0, 0], "calls": 3}
+  }
+]

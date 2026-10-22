@@ -13,6 +13,7 @@ var clock = Stopwatch.StartNew();
 var data = StaticData.LoadDefault(root);
 if (args.Contains("--replay-corpus"))
     return await ReplayCorpus.Run(data, root, Arg("--replay-output") ?? Path.Combine(root, "artifacts/replay-corpus"));
+ReplayCorpus.ValidateAccounting(root);
 var comparer = new Comparer(data, CaseFiles.ReadTolerance(root), SkillScaledCarriers(data));
 string[] sources = ["pyfa", "legacy"];
 var quirks = sources.ToDictionary(s => s, s => CaseFiles.ReadQuirks(root, s));
@@ -66,7 +67,7 @@ foreach (var file in Directory.GetFiles(Path.Combine(root, "cases", "fits"), "*.
 
 var staticVerdicts = new Dictionary<string, int>(verdicts, StringComparer.Ordinal);
 var combatGroups = new SortedDictionary<string, Dictionary<string, int>>(StringComparer.Ordinal);
-foreach (var c in CombatCases.Run(root, only, comparer))
+foreach (var c in CombatCases.Run(root, only, comparer).Concat(WarpCases.Run(root, only, comparer)))
 {
     if (!combatGroups.TryGetValue(c.Group, out var group)) combatGroups[c.Group] = group = new();
     group[c.Verdict] = group.GetValueOrDefault(c.Verdict) + 1;

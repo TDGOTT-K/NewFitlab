@@ -1,0 +1,14 @@
+{
+  "id": "skirmish-self-skills-zero-online",
+  "source": "issue #673 explicit legacy static self reception",
+  "eft": "[Cyclone, Skirmish self reception]\nSkirmish Command Burst I, Evasive Maneuvers Charge\nWarp Disruptor II\nWarp Scrambler II /offline\n10MN Afterburner II /offline\n50MN Microwarpdrive II\nSmall Shield Booster II\nInertial Stabilizers II\nInertial Stabilizers II\nNanofiber Internal Structure II",
+  "skills": {
+    "default": 5,
+    "levels": {
+      "11572": 0
+    }
+  },
+  "states": {
+    "high:0": "online"
+  }
+}

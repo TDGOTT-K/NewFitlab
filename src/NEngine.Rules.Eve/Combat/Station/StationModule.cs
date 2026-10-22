@@ -1,4 +1,6 @@
 using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat.Cycles;
+using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Rules.Eve.Combat.Space;
 
 namespace NEngine.Rules.Eve.Combat.Station;
@@ -31,6 +33,7 @@ internal sealed class StationModule(CombatDefinition definition) : ISimulationMo
     private const long SessionUs = 10_000_000, ProtectionUs = 30_000_000;
     private TableWriter<StationRow> rows = null!;
     private SpaceCommands space = null!;
+    private FittedApi fitted = null!;
 
     public void Initialize(ModuleContext context)
     {
@@ -44,6 +47,7 @@ internal sealed class StationModule(CombatDefinition definition) : ISimulationMo
     public void Bind(ModuleContext context)
     {
         space = SpaceCommands.Bind(context);
+        if (definition.ReplayProjection) fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
     }
 
     public void Handle(in ScheduledEvent item, ModuleContext context)
@@ -64,7 +68,9 @@ internal sealed class StationModule(CombatDefinition definition) : ISimulationMo
         }
         var failure = StationFailure.None;
         if (kind == StationEvent.Dock)
-            failure = parameters.DockingPrevented ? StationFailure.DockingPrevented
+            failure = definition.LiveControls
+                && context.Api<WarpTravelApi>(EveModules.Id(EveModule.Space)).InTransit(ship) ? StationFailure.InTransit
+                : parameters.DockingPrevented ? StationFailure.DockingPrevented
                 : context.TimeUs < row.SessionUntilUs ? StationFailure.SessionTimer
                 : row.Docked ? StationFailure.AlreadyDocked : StationFailure.None;
         else if (kind == StationEvent.Undock)
@@ -80,7 +86,8 @@ internal sealed class StationModule(CombatDefinition definition) : ISimulationMo
         if (failure != StationFailure.None)
         {
             rows.Write(ship, row with { Rejected = row.Rejected + 1, Failure = failure });
-            context.Emit((int)EveEvent.CommandRejected, ship, ship, EntityId.None, 0, reason: (int)failure);
+            ProjectionFacts.Command(definition, context, item, ship, ship, EntityId.None,
+                accepted: false, reason: Reason(failure));
             return;
         }
         row = row with { Accepted = row.Accepted + 1, Failure = StationFailure.None };
@@ -91,6 +98,7 @@ internal sealed class StationModule(CombatDefinition definition) : ISimulationMo
             space.Dock(ship);
             context.Send(EveModules.Id(EveModule.Targeting), new(ship, ship, EntityId.None, 1, 0, 0));
             context.Send(EveModules.Id(EveModule.Turrets), new(ship, ship, EntityId.None, 1, 0, 0));
+            CycleLifecycle.Notify(definition, fitted, context, ship);
         }
         else if (kind == StationEvent.Undock)
             row = row with { Docked = false, SessionUntilUs = checked(context.TimeUs + SessionUs),
@@ -105,11 +113,21 @@ internal sealed class StationModule(CombatDefinition definition) : ISimulationMo
         }
         else space.SetThrust(ship, new(item.Data.Value, 0, 0));
         rows.Write(ship, row);
-        context.Emit((int)EveEvent.CommandAccepted, ship, ship, EntityId.None, 0);
+        ProjectionFacts.Command(definition, context, item, ship, ship, EntityId.None);
         if (kind is StationEvent.Dock or StationEvent.Undock)
             context.Emit((int)(kind == StationEvent.Dock ? EveEvent.StationDocked : EveEvent.StationUndocked),
                 ship, ship, EntityId.None, 0);
     }
+
+    private static EveReason Reason(StationFailure failure) => failure switch
+    {
+        StationFailure.DockingPrevented => EveReason.UnsupportedMechanism,
+        StationFailure.SessionTimer or StationFailure.Busy => EveReason.CycleInProgress,
+        StationFailure.NotDocked => EveReason.SourceUnavailable,
+        StationFailure.AlreadyDocked or StationFailure.InTransit => EveReason.EntityNotInSpace,
+        StationFailure.Full => EveReason.RecipientFull,
+        _ => EveReason.None,
+    };
 
     public void Apply(in DeferredCommand command, ModuleContext context)
     {

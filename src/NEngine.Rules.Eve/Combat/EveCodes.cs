@@ -49,6 +49,8 @@ public enum EveEvent
     StationResupplied,
     StationDocked,
     StationUndocked,
+    WarpRequested, WarpPaid, WarpDeparted, WarpArrived, WarpFailed, WarpCancelled,
+    HeatCycleCompleted, ThermalRoll, ThermalChance, ModuleHeatDamaged, ModuleBurnedOut,
 }
 
 /// <summary>Reason codes carried by events; text is the frozen literal (<see cref="EveReasonText"/>).</summary>
@@ -88,6 +90,24 @@ public enum EveReason
     LockBusy,
     LockLimit,
     UnsupportedMechanism,
+    DroneNotDeployed,
+    DroneAlreadyDeployed,
+    DroneReturning,
+    DroneActiveLimit,
+    DroneBandwidth,
+    DroneOwnerLockRequired,
+    DroneTargetControlRange,
+    DroneControlRange,
+    DroneDestroyed,
+    DroneTaskChanged,
+    WarpTooShort,
+    ModuleBurnedOut,
+    ModuleOffline,
+    CarrierDestroyed,
+    CarrierLostInBay,
+    DroneControlReset,
+    DroneUncontrolled,
+    DroneDamage,
 }
 
 /// <summary>Cold-path text for outputs and differential projections. Never compare these strings in rules.</summary>
@@ -129,6 +149,24 @@ public static class EveReasonText
         EveReason.LockBusy => "LOCK_BUSY",
         EveReason.LockLimit => "LOCK_LIMIT",
         EveReason.UnsupportedMechanism => "UNSUPPORTED_MECHANISM",
+        EveReason.DroneNotDeployed => "DRONE_NOT_DEPLOYED",
+        EveReason.DroneAlreadyDeployed => "DRONE_ALREADY_DEPLOYED",
+        EveReason.DroneReturning => "DRONE_RETURNING",
+        EveReason.DroneActiveLimit => "DRONE_ACTIVE_LIMIT",
+        EveReason.DroneBandwidth => "DRONE_BANDWIDTH",
+        EveReason.DroneOwnerLockRequired => "DRONE_OWNER_LOCK_REQUIRED",
+        EveReason.DroneTargetControlRange => "DRONE_TARGET_CONTROL_RANGE",
+        EveReason.DroneControlRange => "DRONE_CONTROL_RANGE",
+        EveReason.DroneDestroyed => "DRONE_DESTROYED",
+        EveReason.DroneTaskChanged => "DRONE_TASK_CHANGED",
+        EveReason.WarpTooShort => "WARP_LOCAL_DISTANCE_TOO_SHORT",
+        EveReason.ModuleBurnedOut => "MODULE_BURNED_OUT",
+        EveReason.ModuleOffline => "MODULE_OFFLINE",
+        EveReason.CarrierDestroyed => "CARRIER_DESTROYED",
+        EveReason.CarrierLostInBay => "CARRIER_LOST_IN_BAY",
+        EveReason.DroneControlReset => "DRONE_CONTROL_RESET",
+        EveReason.DroneUncontrolled => "DRONE_UNCONTROLLED",
+        EveReason.DroneDamage => "DAMAGE",
         _ => throw new System.ArgumentOutOfRangeException(nameof(reason)),
     };
 }

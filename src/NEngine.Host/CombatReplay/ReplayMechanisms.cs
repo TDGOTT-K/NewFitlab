@@ -44,9 +44,24 @@ internal static class ReplayMechanisms
                     or EffectCoverageCategory.Marker;
                 // Adaptive armor and mining have static handlers, but also unimplemented combat actions.
                 if (effect.EffectId is 4928 or 17 && item.State >= ModuleState.Active) supported = false;
+                // 6734's static own-fit handler does not implement command-burst activation or reception at runtime.
+                if (effect.EffectId == 6734 && item.State >= ModuleState.Active)
+                { supported = false; reason = "static self-reception has no runtime command-burst action"; }
                 // 6753's fitting handler is static self-reception only; its generator action is not implemented.
                 if (effect.EffectId == 6753 && item.State >= ModuleState.Active)
                 { supported = false; reason = "static self-reception has no runtime generator action"; }
+                // #675's own-hull fitting slice does not implement PANIC runtime activation/protection.
+                if (effect.EffectId == 6719 && item.State >= ModuleState.Active)
+                { supported = false; reason = "static own-hull reception is supported, not PANIC runtime gameplay"; }
+                if (effect.EffectId == 6733 && item.State >= ModuleState.Active)
+                { supported = false; reason = "static self-reception is supported, not shield burst runtime gameplay"; }
+                if (effect.EffectId is 6732 or 6736 && item.State >= ModuleState.Active)
+                { supported = false; reason = "static self-reception has no runtime command-burst action"; }
+                if (effect.EffectId == 6063 && item.State >= ModuleState.Active)
+                { supported = false; reason = "receiver impedance is supported, not the Entosis runtime lifecycle"; }
+                // #664 changes static coverage only; keep the generator's existing combat exclusion.
+                if (effect.EffectId == 3380 && item.State >= ModuleState.Active)
+                { supported = false; reason = "own-hull projection is supported, not the interdiction runtime action"; }
                 if (category == EffectCoverageCategory.Runtime)
                     supported = Effects.ContainsKey(effect.EffectId)
                         || (effect.EffectId == 263 && !reference.IsDefault);

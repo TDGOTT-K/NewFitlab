@@ -3,16 +3,18 @@ using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Admission;
 using NEngine.Rules.Eve.Combat.Defense;
+using NEngine.Rules.Eve.Combat.Drones;
 using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Turrets;
 using NEngine.Rules.Eve.Combat.Targeting;
+using NEngine.Rules.Eve.Combat.Station;
 using NEngine.World;
 using WorldModel = NEngine.World.World;
 
 namespace NEngine.Host.CombatReplay;
 
-internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
+internal sealed partial class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisibility
 {
     internal WorldModel World { get; } = new();
     internal Simulation Kernel { get; }
@@ -25,14 +27,24 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
     private readonly Dictionary<long, RecordedCommand> submissions = [];
     private readonly List<(RecordedCommand Command, string? Reason)> outcomes = [];
     private readonly List<RecordedCommand> submitted = [];
+    private long droneCommandBoundary = -1;
+    private int droneCommands;
     private readonly ScenarioSetup setup;
+    private readonly ScenarioGrids grids;
+    private readonly StationCommandAdmission? stationCommands;
+    internal GlobalId Station { get; }
+    internal string StationName { get; }
 
     internal ReplayWorld(ScenarioSetup setup)
     {
         this.setup = setup;
+        grids = new(setup.Input.Grids);
         Definition = setup.Combat.Definition;
         Kernel = new(setup.Combat.Simulation);
-        partition = World.Add(new(0), this, this);
+        var configuredStation = setup.Input.Stations?.SingleOrDefault();
+        StationName = configuredStation?.Id ?? "";
+        Station = configuredStation is null ? GlobalId.None : World.NewGlobalId();
+        partition = World.Add(new(0), this, this, this);
         var nextOwner = 1;
         foreach (var team in setup.Input.Teams.OrderBy(t => t.Id, StringComparer.Ordinal))
             owners.Add(team.Id, new(nextOwner++));
@@ -42,6 +54,8 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
             var global = World.NewGlobalId();
             ships.Add(ship.Id, global);
             partition.Map(global, Definition.Ship(s));
+            if (ship.Station is { } stationFit)
+                partition.Inventory.Add(global, stationFit.ChargeTypeId, stationFit.InitialQuantity);
             var owner = owners[ship.Team];
             partition.SetControl(global, new(owner, owner, setup.Input.Scripts?.ContainsKey(ship.Team) == true
                 ? ControlSource.Script : ControlSource.Manual));
@@ -50,6 +64,8 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
             if (!Definition.Modules[m].IsDroneWeapon)
                 modules.Add(Definition.Ships[Definition.Modules[m].Ship].Id + "/" + Definition.Modules[m].Id, m);
         degraded = setup.Degraded.Select(d => d.Path).ToHashSet(StringComparer.Ordinal);
+        stationCommands = configuredStation is null ? null
+            : new StationCommandAdmission(Definition, Kernel.Api<StationApi>(StationFactory.Module), Station);
     }
 
     internal void Submit(RecordedCommand record)
@@ -58,39 +74,85 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         var command = record.Command;
         if (!owners.TryGetValue(record.Owner, out var owner) || !ships.TryGetValue(command.Ship, out var ship))
         { outcomes.Add((record, "INVALID_TARGET")); return; }
-        var target = command.Target is not null && ships.TryGetValue(command.Target, out var t) ? t : GlobalId.None;
+        var target = command.Target is not null && ships.TryGetValue(command.Target, out var t) ? t
+            : command.Target == StationName ? Station : GlobalId.None;
         var token = record.CommandSeq;
         submissions.Add(token, record);
-        var result = partition.Submit(new(owner, ship, 0, target, A: token));
+        var stationAction = command.Action switch
+        {
+            "dock" => (int)StationCommand.Dock,
+            "undock" => (int)StationCommand.Undock,
+            "resupply" => (int)StationCommand.Resupply,
+            _ => 0,
+        };
+        if (stationAction is (int)StationCommand.Undock or (int)StationCommand.Resupply
+            && command.Target is null) target = Station;
+        var result = partition.Submit(new(owner, ship, stationAction, target,
+            A: stationAction == (int)StationCommand.Resupply ? command.Quantity ?? 0 : token + 1, B: token + 1));
         if (result != CommandResult.Queued)
         { outcomes.Add((record, result.ToString().ToUpperInvariant())); submissions.Remove(token); }
     }
 
-    public IReadOnlyList<EventSeed>? Translate(IPartitionContext context, Command command)
+    private IReadOnlyList<EventSeed>? TranslateCore(IPartitionContext context, Command command,
+        out bool droneGroup)
     {
-        var record = submissions[command.A];
-        submissions.Remove(command.A);
+        droneGroup = false;
+        var token = command.B - 1;
+        var record = submissions[token];
+        submissions.Remove(token);
         var input = record.Command;
         var time = input.TimeUs ?? context.TimeUs + 1;
         if (time <= context.TimeUs || time > context.TimeUs + CombatRuleSet.TickUs)
             return Reject(record, "INVALID_TIME");
+        if (input.Action is "dock" or "undock" or "resupply")
+        {
+            _ = context.TryLocal(command.Subject, out var subject);
+            if (Kernel.Api<WarpTravelApi>(EveModules.Id(EveModule.Space)).InTransit(subject))
+                return Reject(record, "ENTITY_NOT_IN_SPACE");
+            if (stationCommands is null || command.Target != Station)
+                return Reject(record, "INVALID_TARGET");
+            // Resupply translation schedules a World job: reject before that owning-side effect.
+            if (commandSeeds == CombatAdmission.ReplayCommandSeedLimit) return Reject(record, "COMMAND_LIMIT");
+            var stationSeeds = stationCommands.Translate(context, command with { B = command.B - 1 }, time);
+            return stationSeeds is null ? Reject(record, "UNSUPPORTED_MECHANISM")
+                : stationSeeds.Select(seed => seed with { TimeUs = time }).ToArray();
+        }
         var key = input.Ship + "/" + input.Module;
         if (input.Module?.StartsWith("drone:", StringComparison.Ordinal) == true)
         {
-            if (input.Action != "deactivate") return Reject(record, "UNSUPPORTED_MECHANISM");
+            droneGroup = true;
+            var order = input.Action switch
+            {
+                "droneLaunch" => DroneOrder.Launch,
+                "droneEngage" => DroneOrder.Engage,
+                "droneReturnToBay" or "deactivate" => DroneOrder.ReturnToBay,
+                "droneReturnAndOrbit" => DroneOrder.ReturnAndOrbit,
+                _ => (DroneOrder)0,
+            };
+            if ((int)order == 0) return Reject(record, "UNSUPPORTED_MECHANISM");
+            if ((order == DroneOrder.Engage) != (input.Target is not null)) return Reject(record, "INVALID_ARGS");
+            var target = command.Target != GlobalId.None && context.TryLocal(command.Target, out var local)
+                ? Definition.ShipOrdinal(local) : -1;
+            if (droneCommandBoundary != context.TimeUs)
+            { droneCommandBoundary = context.TimeUs; droneCommands = 0; }
+            if (droneCommands == CombatAdmission.DroneCommandLimit) return Reject(record, "COMMAND_LIMIT");
             var recalls = new List<EventSeed>();
             for (var d = 0; d < Definition.Drones.Length; d++)
             {
                 var drone = Definition.Drones[d];
                 if (Definition.Ships[drone.Owner].Id == input.Ship && drone.Parameters.FitPath == input.Module)
-                    recalls.Add(new(time, EvePhases.Id(EvePhase.PreDecisionReload),
-                        record.CommandSeq, EveModules.Id(EveModule.Drones), 3, Definition.Drone(d), 0, 0));
+                    recalls.Add(new(time, EvePhases.Id(EvePhase.OrdinaryActivation),
+                        record.CommandSeq, EveModules.Id(EveModule.Drones), (int)order,
+                        Definition.Drone(d), target, -1));
             }
-            return recalls.Count == 0 ? Reject(record, "UNSUPPORTED_MECHANISM") : recalls;
+            if (recalls.Count == 0) return Reject(record, "UNSUPPORTED_MECHANISM");
+            droneCommands++;
+            return recalls;
         }
-        if (degraded.Contains(key) && input.Action is "online" or "activate" or "overload")
+        if (degraded.Contains(key) && input.Action is "online" or "activate" or "setOverload")
             return Reject(record, "UNSUPPORTED_MECHANISM");
-        if (Definition.ReplayProjection && input.Action is "lock" or "unlock" or "approach" or "stop")
+        if (Definition.ReplayProjection && input.Action is "lock" or "unlock" or "approach" or "stop"
+            or "orbit" or "keepAtRange" or "alignTo" or "warpTo")
             return ShipCommand(context, command, record);
         return TranslateModuleCommand(context, command, record, time, key);
     }
@@ -102,6 +164,20 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         if (!modules.TryGetValue(key, out var m)) return Reject(record, "UNSUPPORTED_MECHANISM");
         var entity = Definition.Module(m);
         var module = Kernel.Api<FittedApi>(EveModules.Id(EveModule.Fitted)).Resolve(entity);
+        var thermal = Kernel.Api<ThermalApi>(EveModules.Id(EveModule.Fitted));
+        if (input.Action == "setOverload")
+        {
+            if (input.Enabled is not { } enabled) return Reject(record, "INVALID_ARGS");
+            if (!thermal.CanOverload(entity)) return Reject(record, "UNSUPPORTED_MECHANISM");
+            if (input.TimeUs is null && !module.Online) return Reject(record, "MODULE_OFFLINE");
+            if (input.TimeUs is null && thermal.Burned(entity)) return Reject(record, "MODULE_BURNED_OUT");
+            return [new(time, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
+                EveModules.Id(EveModule.Fitted), 94, entity, enabled ? 1 : 0, -1)];
+        }
+        if (input.Action == "activate" && input.TimeUs is null && !module.Online)
+            return Reject(record, "MODULE_OFFLINE");
+        if (input.Action == "activate" && input.TimeUs is null && thermal.Burned(entity))
+            return Reject(record, "MODULE_BURNED_OUT");
         var weapon = module.Kind is ModuleKind.Turret or ModuleKind.Missile;
         var targeted = module.Kind is not (ModuleKind.LocalRepair or ModuleKind.Injection);
         var deferEligibility = input.Action == "activate" && input.TimeUs is not null && targeted;
@@ -122,6 +198,12 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         };
         var code = 0;
         var target = -1;
+        if (input.Action == "setAutoRepeat")
+        {
+            if (input.Enabled is not { } enabled) return Reject(record, "INVALID_ARGS");
+            return [new(time, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
+                EveModules.Id(destination), 93, entity, enabled ? 1 : 0, -1)];
+        }
         if (input.Action == "activate" && command.Target != GlobalId.None
             && context.TryLocal(command.Target, out var local)) target = Definition.ShipOrdinal(local);
         if (input.Target is null && input.Action == "activate" && module.HasTarget) target = module.Target;
@@ -182,6 +264,21 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
         if (input.Action != "stop" && (!context.TryLocal(command.Target, out target) || target == source
             || !Kernel.Api<DefenseApi>(EveModules.Id(EveModule.Defense)).InSpace(target)))
             return Reject(record, "INVALID_TARGET");
+        if (input.Action is "orbit" or "keepAtRange"
+            && (input.Range is not { } range || !double.IsFinite(range) || range <= 0))
+            return Reject(record, "INVALID_ARGS");
+        if (input.Action == "warpTo" && (!double.IsFinite(input.Range ?? 0) || input.Range is < 0
+            || input.Range > WarpTravel.MaximumDistance)) return Reject(record, "INVALID_ARGS");
+        if (input.Action == "warpTo" && !Kernel.Api<FittedApi>(EveModules.Id(EveModule.Fitted))
+            .WarpTravelSupported(source)) return Reject(record, "UNSUPPORTED_MECHANISM");
+        if (input.Action == "warpTo")
+        {
+            if (!Visible(record.Owner).Contains(input.Target!)) return Reject(record, "INVALID_TARGET");
+            for (var d = 0; d < Definition.Drones.Length; d++)
+                if (Definition.Ship(Definition.Drones[d].Owner) == source
+                    && Kernel.Api<DroneApi>(EveModules.Id(EveModule.Drones)).InSpace(Definition.Drone(d)))
+                    return Reject(record, "UNSUPPORTED_MECHANISM");
+        }
         var locking = input.Action is "lock" or "unlock";
         // Explicit lock times are stateful at execution; untimed commands retain boundary feedback.
         if (locking && input.Action == "lock" && input.TimeUs is null)
@@ -190,10 +287,23 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
             var rejection = targeting.AcquisitionFailure(source, target);
             if (rejection != EveReason.None) return Reject(record, EveReasonText.Of(rejection)!);
         }
+        var code = input.Action switch
+        {
+            "stop" or "unlock" => 3,
+            "lock" => 1,
+            "approach" => 2,
+            "orbit" => 4,
+            "keepAtRange" => 5,
+            "alignTo" => 6,
+            "warpTo" => 8,
+            _ => 0,
+        };
+        if (code == 0) return Reject(record, "UNSUPPORTED_MECHANISM");
         return [new(input.TimeUs ?? context.TimeUs + 1, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
-            EveModules.Id(locking ? EveModule.Targeting : EveModule.Space),
-            input.Action is "unlock" or "stop" ? 3 : locking ? 1 : 2, source,
-            target == EntityId.None ? 0 : Definition.ShipOrdinal(target), -1)];
+            EveModules.Id(locking ? EveModule.Targeting : EveModule.Space), code, source,
+            target == EntityId.None ? 0 : Definition.ShipOrdinal(target),
+            input.Action == "warpTo" ? input.Range ?? 0
+                : input.Action is "orbit" or "keepAtRange" ? input.Range!.Value : -1)];
     }
 
     private bool ReceiverSupported(int ordinal, int target, bool checkRuntime)
@@ -227,6 +337,9 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
     }
 
     public long TimeUs => Kernel.TimeUs;
+    internal bool HasStation => stationCommands is not null;
+    internal StationRow StationState(EntityId ship) =>
+        Kernel.Api<StationApi>(StationFactory.Module).Read(ship);
     public void AdvanceTo(long timeUs) => Kernel.AdvanceTo(timeUs);
     public bool Enqueue(IReadOnlyList<EventSeed> seeds)
     {
@@ -238,12 +351,36 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation
     public void Restore(object snapshot) => Kernel.Restore((NEngine.Kernel.Runtime.WorldSnapshot)snapshot);
     public string StateHash() => Kernel.StateHash();
     internal IReadOnlyList<string> Visible(string owner) => (IReadOnlyList<string>)partition.Observe(owners[owner]);
+    internal bool CanSee(string owner, Vec3 position) => CanSee(owners[owner], position);
+    private bool CanSee(PartyId owner, Vec3 position)
+    {
+        if (grids.At(position) is not { } grid) return false;
+        var space = Kernel.Api<SpaceApi>(EveModules.Id(EveModule.Space));
+        var defense = Kernel.Api<DefenseApi>(EveModules.Id(EveModule.Defense));
+        for (var s = 0; s < Definition.Ships.Length; s++)
+            if (partition.ControlOf(ships[Definition.Ships[s].Id]).Owner == owner
+                && defense.InSpace(Definition.Ship(s)) && grids.At(space.Read(Definition.Ship(s)).Position) == grid)
+                return true;
+        return false;
+    }
+    public IEnumerable<GlobalId> Visible(IPartitionContext context, PartyId observer)
+    {
+        var space = Kernel.Api<SpaceApi>(EveModules.Id(EveModule.Space));
+        var travel = Kernel.Api<WarpTravelApi>(EveModules.Id(EveModule.Space));
+        for (var s = 0; s < Definition.Ships.Length; s++)
+            // Destroyed contacts still carry destruction events; only station docking hides a hull here.
+            if ((!HasStation || !StationState(Definition.Ship(s)).Docked)
+                && (partition.ControlOf(ships[Definition.Ships[s].Id]).Owner == observer
+                    || !travel.InTransit(Definition.Ship(s)) && CanSee(observer,
+                        space.Read(Definition.Ship(s)).Position)))
+                yield return ships[Definition.Ships[s].Id];
+    }
     public object Observe(IPartitionContext context, PartyId observer, IReadOnlyList<GlobalId> visible)
         => visible.Select(global =>
         {
             _ = context.TryLocal(global, out var local);
             return Definition.Name(local);
         }).ToArray();
-    public void Complete(IPartitionContext context, ServiceJob job) => throw new NotSupportedException();
+    public void Complete(IPartitionContext context, ServiceJob job) => stationCommands?.Complete(context, job);
     public void Receive(IPartitionContext context, Mail mail) => throw new NotSupportedException();
 }

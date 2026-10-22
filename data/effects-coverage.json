@@ -29991,9 +29991,9 @@
     }
   ],
   "counts": {
-    "implemented": 2108,
-    "no static attribute effect": 94,
-    "unimplemented": 24
+    "implemented": 2109,
+    "no static attribute effect": 105,
+    "unimplemented": 12
   },
   "effects": [
     {
@@ -50279,6 +50279,23 @@
       ]
     },
     {
+      "effectId": 3380,
+      "name": "warpDisruptSphere",
+      "category": "handler",
+      "status": "implemented",
+      "reason": "SDE3503375 warpDisruptSphere is Active, has no modifierInfo and binds source6/73/103; all eight published default group899 bearers 4248/28654/37608/37610/37611/37612/37613/85035 retain their existing fitting admission; frozen legacy53ac75391ce1673a2fb591e676a351d10ef51c26 EveFitting active dispatch appends EveInterdictionEmitter.Modifiers: final module554 -\u003E own hull552 PostPercent, stacking-eligible, and final module854 -\u003E own hull854 PostAssign, not stacking-eligible; automatic decision #664 adopts this applicable non-known-bad static adapter under ARCHITECTURE12.1(3), medium confidence, without requiring dual implementation; original source provenance is #662 / 6220160179 and the reproduced adapter blob is ae07c1a8859a1d381ad549032505c0e2405b6652; source inspection is not a fresh numeric capture or reference agreement claim; ordinary Active state gating supplies no3380 edges while offline/online; independent script3617 consumes script1227 and modifies module554 before hull application; scripts29003/45010 do not remove parent3380 or its assistance assignment; hull/skill3468/3345, script3648 and mounted-script4894 remain independent generic effects; source companions804/3601/3602/3615 and overload3002 are unchanged; coverage is only the parent static source/own-hull projection, not recipient support; bubble recipients and focused-script6848/6849 targets remain unimplemented runtime behavior; spatial qualification, payment, cycle, range and activation lifecycle are not implemented; no public API, admission, references, tolerances, comparison policy or gates are expanded",
+      "typeIds": [
+        4248,
+        28654,
+        37608,
+        37610,
+        37611,
+        37612,
+        37613,
+        85035
+      ]
+    },
+    {
       "effectId": 3392,
       "name": "eliteBonusBlackOpsLargeEnergyTurretTracking1",
       "category": "generic",
@@ -58771,6 +58788,21 @@
       ]
     },
     {
+      "effectId": 6063,
+      "name": "entosisLink",
+      "category": "handler",
+      "status": "implemented",
+      "reason": "SDE3503375 entosisLink has no modifierInfo or expressions; Target binds6/73/54; seven category7/group1313 default6063 bearers retain all six published references 34593/34595/40307/40308/40309/40310; unpublished QA34826 is audit-only; admitted active self projection applies stacking-penalized sensor percentages 1027/1028/1029/1030 to hull211/209/210/208, agreed by unchanged Pyfa075d5c45 Effect6063 and frozen legacy53ac7539 EveStaticEntosis under ARCHITECTURE12.1(2); owner ruling #549 / 6172070366 authorizes hull2116 *= final module2754 without854 write; independent generic6104 transfers capital2754=0.00001, subcapital default1 is unchanged; offline/online has no6063 self edges and unsupported overload is still rejected; genuine unchanged Pyfa captures compare subcapital sensors only within full native fitting outputs, not reference-certified impedance; neither reference implements impedance: owner-ruling regressions cover capitals/subcapitals without altering any existing comparison, reference or gate; full static6063 coverage only; follow-up #613 supports current2116 at delivery for bounded remote shield/armor modules and capacitor transmission; remote hull repair and repair drones remain unsupported; this is not an Entosis action: live scenario activation is rejected; the compiled receiver experiment excludes target capture, warmup, payment/fuel and cycle lifecycle; movement/warp/cloak/dock restrictions remain unimplemented runtime behavior",
+      "typeIds": [
+        34593,
+        34595,
+        40307,
+        40308,
+        40309,
+        40310
+      ]
+    },
+    {
       "effectId": 6077,
       "name": "shipHeatDamageCaldariTacticalDestroyer3",
       "category": "generic",
@@ -61715,47 +61747,6 @@
       "typeIds": [
         33297,
         33298
-      ]
-    },
-    {
-      "effectId": 6672,
-      "name": "structureCombatRigSecurityModification",
-      "category": "generic",
-      "status": "implemented",
-      "reason": "all modifiers supported by the generic compiler",
-      "typeIds": [
-        37216,
-        37217,
-        37218,
-        37219,
-        37220,
-        37221,
-        37222,
-        37223,
-        37228,
-        37229,
-        37230,
-        37231,
-        37234,
-        37235,
-        37248,
-        37249,
-        37250,
-        37251,
-        37254,
-        37255,
-        37256,
-        37257,
-        37258,
-        37259,
-        37260,
-        37261,
-        37268,
-        37269,
-        37272,
-        37273,
-        37274,
-        37275
       ]
     },
     {
@@ -78740,23 +78731,6 @@
       ]
     },
     {
-      "effectId": 3380,
-      "name": "warpDisruptSphere",
-      "category": "runtime",
-      "status": "no static attribute effect",
-      "reason": "warp disruption sphere is a spatial runtime action",
-      "typeIds": [
-        4248,
-        28654,
-        37608,
-        37610,
-        37611,
-        37612,
-        37613,
-        85035
-      ]
-    },
-    {
       "effectId": 3772,
       "name": "subSystem",
       "category": "marker",
@@ -79277,6 +79251,17 @@
       ]
     },
     {
+      "effectId": 6222,
+      "name": "structureWarpScrambleBlockMWDWithNPCEffect",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE3503375 structureWarpScrambleBlockMWDWithNPCEffect has three recipient modifiers: targetID ItemModifier105 -\u003E104 ModAdd, LocationRequiredSkillModifier1350 -\u003E1349 ModAdd skill3454 and ItemModifier1470 -\u003E1470 PostAssignment; no source-domain rule or EffectStopper; offensive Target binds discharge6/duration73/range54 and distribution1, not source writes; complete unfiltered census is two published category66/group1442 default6222 bearers35949/47334 with siblings13/16, sole declared group1551 script47336 and no input/result mutation mappings; unchanged Pyfa v2.68.0/075d5c45 early active/projected Effect6222 returns outside projected context; native Citadel35833/Fit/Module controls retain restrictions and actual ownership; both variants, bare/scripted and all0/all5 give eight online/active pairs and eight real owned-module calls, preserving all exported source and own-hull attributes within each pair; independent generic skill6400 modifies source cost and script7026 modifies source54/1350; installation13/16 and all other source skill/hull/charge modifiers remain separate and unchanged; frozen legacy53ac7539 rejects category65 hulls/category66 modules and has no6222 implementation; source inspection is not successful legacy no-op controls or dual-reference agreement; auto-decision #660 / 6223698546 adopts applicable Pyfa fitted-source behavior at medium confidence under12.1(3), not step(5) because modifierInfo is nonempty; supporting captures add no ne-check cases or whole-structure-fit certification; recipient disruption, NPC behavior, MWD/MJD shutdown, velocity reset, targeting/locks/range, activation/payment/cycles and lifecycle remain outside this slice and unimplemented here; no admission, public API or combat expansion; sibling classifications and existing references remain unchanged",
+      "typeIds": [
+        35949,
+        47334
+      ]
+    },
+    {
       "effectId": 6306,
       "name": "serviceSlot",
       "category": "marker",
@@ -79453,6 +79438,16 @@
       ]
     },
     {
+      "effectId": 6447,
+      "name": "lightningWeapon",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE 3503375 lightningWeapon has no modifierInfo or expressions; offensive Target binds discharge6 and duration73 only, with no range/falloff/tracking/resistance binding; complete unfiltered census has only published category66/group1333 default bearer35928, Standup Arcing Vorton Projector I; non-default slot12 and online16 remain separate; source114/116/117/118 and 2104/2105/2106 are declared inputs, not transformations attributed to6447; no declared required skills, charge groups/size or official mutation mappings; independent group1333 rig effects6417/6475 on37274/37275 add2278-\u003E2106 and 2277-\u003E2104 through the generic compiler; skill37797 uses208 to scale66 by level and6679 to modify source73, independently of6447; allowed hulls35834/40340 retain independent6565/6568/7008/7030/7039/7040: 6565 modifies rig inputs including2278, 7008/7040 modify hull hitpoints, 7030 targets groups1328/1331 and7039 targets missile groups1546/1547, not this group1333 weapon; no hull write is attributed to6447; frozen legacy53ac7539 EveFitting rejects category65 hulls with EVE_SHIP_CATEGORY and category66 modules with EVE_MODULE_CATEGORY before effect evaluation; there is no dedicated6447 route in that frozen source; unchanged Pyfa v2.68.0/075d5c45 Effect6447 declares active only and inherits empty BaseEffect.handler; native Citadel/Structure Module and canFitShipType routes admit these categories and hull restrictions, and Module.calculateModifiedAttributes dispatches the inherited handler in fitted module context when active; neither reference implements a6447 static transformation; the official35928 description describes striking multiple targets, not changing source or own-hull attributes; auto-decision #671 / 6226013895 applies unchanged ARCHITECTURE12.1(5): no additional fitted-source/own-hull static effect, medium confidence; legacy rejection is not a no-op measurement, and original-source inspection is not a collected answer; no new capture certifies numerical values or resolves6672 security context; recipient damage/chaining, firing/targets/range/locks, activation/payment/fuel/cycles/cooldowns and combat admission remain unimplemented outside this static classification; no sibling effects, references, tolerances, calculation or public interfaces change",
+      "typeIds": [
+        35928
+      ]
+    },
+    {
       "effectId": 6470,
       "name": "remoteECMFalloff",
       "category": "runtime",
@@ -79550,6 +79545,83 @@
       ]
     },
     {
+      "effectId": 6476,
+      "name": "doomsdayAOEWeb",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE 3503375 doomsdayAOEWeb: complete two-bearer audit retains published default 40635 category7/group842 and Standup47071 category66/group1331; offensive active effect has no modifierInfo or expression; discharge6/duration73 bind activation inputs, with no range/falloff/resistance binding; unchanged Pyfa v2.68.0 handler covers both ordinary and Standup modules and returns outside projected context; local module context adds no source-module or own-hull writes; projected Effect6476 boosts recipient maxVelocity from final source speedFactor20; raw speed20=-55 and effect duration2280=40000ms are independent of activation73; source remoteResistanceID2138 names recipient resistance2115, not a source multiplier; source range54 is independently supplied despite no effect binding; frozen legacy EveBurstProjector validates ordinary default group842 sources requiring27911 and EveFitting records outside_static_projection without source edges; that legacy route does not establish Standup support; independent skill2982 period, hull6713 web strength and structure7030 period/cost modifiers remain generic; existing kb-23919 supplies only one online ordinary-neut observation (6=8250,73=360000,54=200000,97=3000), not active or whole-family numerical captures; automatic decision #663 under ARCHITECTURE12.1(2)/(3) classifies source-only no-static at medium confidence; recipient velocity/capacitor changes, area membership, targets/range/locks, activation/payment/cycles/cooldowns and combat admission remain unimplemented runtime behavior; sibling area effects are unchanged; https://github.com/TDGOTT-K/NewFitlab/issues/663#issuecomment-6224267830",
+      "typeIds": [
+        40635,
+        47071
+      ]
+    },
+    {
+      "effectId": 6477,
+      "name": "doomsdayAOENeut",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE 3503375 doomsdayAOENeut: complete two-bearer audit retains published default 40636 category7/group842 and Standup35944 category66/group1331; offensive active effect has no modifierInfo or expression; discharge6/duration73 bind activation inputs, with no range/falloff/resistance binding; unchanged Pyfa v2.68.0 handler covers both ordinary and Standup modules and returns outside projected context; local module context adds no source-module or own-hull writes; projected Effect6477 reads final source amount97/period73 and registers recipient addDrain; raw amount97=3000 (ordinary) or 4000 (Standup); no web-style duration2280 is required; source remoteResistanceID2138 names recipient resistance2045, not a source multiplier; source range54 is independently supplied despite no effect binding; frozen legacy EveBurstProjector validates ordinary default group842 sources requiring27911 and EveFitting records outside_static_projection without source edges; that legacy route does not establish Standup support; independent skill2982 period, hull6713 web strength and structure7030 period/cost modifiers remain generic; existing kb-23919 supplies only one online ordinary-neut observation (6=8250,73=360000,54=200000,97=3000), not active or whole-family numerical captures; automatic decision #663 under ARCHITECTURE12.1(2)/(3) classifies source-only no-static at medium confidence; recipient velocity/capacitor changes, area membership, targets/range/locks, activation/payment/cycles/cooldowns and combat admission remain unimplemented runtime behavior; sibling area effects are unchanged; https://github.com/TDGOTT-K/NewFitlab/issues/663#issuecomment-6224267830",
+      "typeIds": [
+        35944,
+        40636
+      ]
+    },
+    {
+      "effectId": 6478,
+      "name": "doomsdayAOEPaint",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE 3503375 doomsdayAOEPaint binds discharge 6 and duration 2400; published default bearers 40698 (category7/group842) and 47072 (category66/group1331); legacy reads fitted source 554 and recipient-resistance reference 2138 -\u003E 2114; complete unfiltered census has no other bearers; both effects are offensive Active without modifierInfo, expressions or range/falloff/resistance bindings; descriptions specify affected ships, including missile disruption for Standup tracking; unchanged frozen legacy EveBurstProjector/EveStaticUtilityActivation/EveFitting validates default category7/group842/skill27911 sources without source-module or own-hull attribute edges and records outside_static_projection; legacy rejects category66, so no Standup no-op is established by that implementation; unchanged pinned Pyfa v2.68.0/075d5c45 Module accepts Structure Module, Fit pairs Standup sources with Citadel, and native owned dispatch supplies module context without projected; Effect6478/6479 return before any attribute writes outside projected context for both ship and Standup sources; adopt applicable Pyfa source behavior as source-only no-static at medium confidence under ARCHITECTURE12.1(3), not requiring dual agreement; independent skill/hull/structure effects 2982/6615/6618/7030, installation 12/13/16 and all independent source/charge modifiers remain unchanged; recipient paint/disruption, area membership, targets/locks/range, payment, cycles/cooldowns and combat admission remain unimplemented; source inspection is not capture or numerical certification; automatic decision #665: https://github.com/TDGOTT-K/NewFitlab/issues/665#issuecomment-6224811570",
+      "typeIds": [
+        40698,
+        47072
+      ]
+    },
+    {
+      "effectId": 6479,
+      "name": "doomsdayAOETrack",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE 3503375 doomsdayAOETrack binds discharge 6 and duration 2397; published default bearers 40699 (category7/group842) and 47074 (category66/group1331); legacy reads fitted source 349/351/767/547/596/847/848 and recipient-resistance reference 2138 -\u003E 2113; complete unfiltered census has no other bearers; both effects are offensive Active without modifierInfo, expressions or range/falloff/resistance bindings; descriptions specify affected ships, including missile disruption for Standup tracking; unchanged frozen legacy EveBurstProjector/EveStaticUtilityActivation/EveFitting validates default category7/group842/skill27911 sources without source-module or own-hull attribute edges and records outside_static_projection; legacy rejects category66, so no Standup no-op is established by that implementation; unchanged pinned Pyfa v2.68.0/075d5c45 Module accepts Structure Module, Fit pairs Standup sources with Citadel, and native owned dispatch supplies module context without projected; Effect6478/6479 return before any attribute writes outside projected context for both ship and Standup sources; adopt applicable Pyfa source behavior as source-only no-static at medium confidence under ARCHITECTURE12.1(3), not requiring dual agreement; independent skill/hull/structure effects 2982/6615/6618/7030, installation 12/13/16 and all independent source/charge modifiers remain unchanged; recipient paint/disruption, area membership, targets/locks/range, payment, cycles/cooldowns and combat admission remain unimplemented; source inspection is not capture or numerical certification; automatic decision #665: https://github.com/TDGOTT-K/NewFitlab/issues/665#issuecomment-6224811570",
+      "typeIds": [
+        40699,
+        47074
+      ]
+    },
+    {
+      "effectId": 6481,
+      "name": "doomsdayAOEDamp",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE3503375 doomsdayAOEDamp binds discharge6/duration2399; offensive Active action without modifierInfo, expressions or range/falloff/resistance bindings; complete unfiltered census contains only published default 40697(category7/group842) and47070(category66/group1331); independent installation12/13 and online16 remain separate; no chargeGroup declarations or official dynamic input/result mappings; frozen legacy53ac7539 EveStaticUtilityActivation/EveBurstProjector validates default category7/group842 sources requiring27911; EveFitting records outside_static_projection without source-module or own-hull edges from this action; source309/566 are negative damp percentages and2138=2112 identifies recipient resistance; module54 is read independently of absent effect range binding;2280 is recipient-effect duration, not activation cycle; fuel713/714 and warning/geometry2262/2279/2281 remain inputs; assumed-cycle capacitor readouts do not implement payment or activation; unchanged Pyfa v2.68.0/075d5c45 Effect6481 returns outside projected context and Effect6482 returns unconditionally; gamedata.Effect resolves each ID to its native handler; Module accepts both Module and Structure Module categories; local nonprojected dispatch uses module-only context and active default handlers, with no group842 restriction; native Fit/Citadel includes fitted structure modules in local calculation and requires Standup modules on structures; this establishes applicable Standup47070/47073 source behavior rather than inferring it from class presence or ordinary legacy support; legacy rejects structure hull/module categories65/66 and its group842 path does not apply to Standup group1331; auto-decision #666 under ARCHITECTURE12.1(3) adopts sole applicable unchanged Pyfa for Standup at medium confidence, retaining accepted ordinary legacy attribution; neither action adds independent fitted-source or own-hull transformations; no dual-reference or step12.1(5) requirement; raw ordinary/Standup cost6=8250/13500, cycle2399=300000/90000, range54=500000/300000 and effect-duration2280=60000/60000; independent generic skill2982 modifies required-skill27911 cycles73/2399 from1193, hull6617 modifies2399 from2388 and structure role7030 modifies group1331 cost/cycles from2749; preserve these and all other source/skill/hull/charge effects; this is source inspection, not reference capture or final fitted-value certification; recipient damping/warp prevention, area membership, locks/range/targets, payment/cycle/cooldown/activation gameplay remain unimplemented and outside scope; static no-attribute-effect coverage is not combat/public API/admission expansion and does not claim whole-family/S2 completion",
+      "typeIds": [
+        40697,
+        47070
+      ]
+    },
+    {
+      "effectId": 6482,
+      "name": "doomsdayAOEBubble",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE3503375 doomsdayAOEBubble binds discharge6/duration73; offensive Active action without modifierInfo, expressions or range/falloff/resistance bindings; complete unfiltered census contains only published default 40696(category7/group842) and47073(category66/group1331); independent installation12/13 and online16 remain separate; no chargeGroup declarations or official dynamic input/result mappings; frozen legacy53ac7539 EveStaticUtilityActivation/EveBurstProjector validates default category7/group842 sources requiring27911; EveFitting records outside_static_projection without source-module or own-hull edges from this action; bubble source has no damp-strength or2138 requirement; module54 is read independently of absent effect range binding;2280 is recipient-effect duration, not activation cycle; fuel713/714 and warning/geometry2262/2279/2281 remain inputs; assumed-cycle capacitor readouts do not implement payment or activation; unchanged Pyfa v2.68.0/075d5c45 Effect6481 returns outside projected context and Effect6482 returns unconditionally; gamedata.Effect resolves each ID to its native handler; Module accepts both Module and Structure Module categories; local nonprojected dispatch uses module-only context and active default handlers, with no group842 restriction; native Fit/Citadel includes fitted structure modules in local calculation and requires Standup modules on structures; this establishes applicable Standup47070/47073 source behavior rather than inferring it from class presence or ordinary legacy support; legacy rejects structure hull/module categories65/66 and its group842 path does not apply to Standup group1331; auto-decision #666 under ARCHITECTURE12.1(3) adopts sole applicable unchanged Pyfa for Standup at medium confidence, retaining accepted ordinary legacy attribution; neither action adds independent fitted-source or own-hull transformations; no dual-reference or step12.1(5) requirement; raw ordinary/Standup cost6=8250/30000, cycle73=480000/150000, range54=500000/300000 and effect-duration2280=40000/60000; independent generic skill2982 modifies required-skill27911 cycles73/2399 from1193, hull6617 modifies2399 from2388 and structure role7030 modifies group1331 cost/cycles from2749; preserve these and all other source/skill/hull/charge effects; this is source inspection, not reference capture or final fitted-value certification; recipient damping/warp prevention, area membership, locks/range/targets, payment/cycle/cooldown/activation gameplay remain unimplemented and outside scope; static no-attribute-effect coverage is not combat/public API/admission expansion and does not claim whole-family/S2 completion",
+      "typeIds": [
+        40696,
+        47073
+      ]
+    },
+    {
+      "effectId": 6513,
+      "name": "doomsdayAOEECM",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE3503375 doomsdayAOEECM is offensive Active with no modifierInfo or expressions; discharge6/duration2398/resistance2253 bind activation and recipient inputs, not source writes; complete unfiltered census is published27678 category7/group842 and47069 category66/group1331, plus unpublished41350 category7/group842, all default6513; unchanged legacy53ac7539 EveStaticUtilityActivation/EveBurstProjector validates only default category7/group842 sources requiring27911, reads final238/239/240/241 strength,6/2398/54 and2280, and records outside_static_projection without source-module or own-hull writes; 2398 is the activation cycle,2280 recipient duration, and2138 points to2253, not a source multiplier; unchanged Pyfa v2.68.0/075d5c45 Effect6513 explicitly covers ship and Standup modules; native Module accepts category66 Structure Modules and owned-source dispatch uses module context; Effect6513 returns immediately outside projected context, before any source or own-hull write; auto-decision #667 / 6225199793 adopts source-only no-static at medium confidence under12.1(3); Standup47069 uses this applicable Pyfa implementation alone, not the legacy ship-only validator; legacy rejects category65/66 fitting, so no successful Standup legacy or dual agreement is claimed; unpublished41350 is census-only, not a validated control; the assumed-cycle capacitor consumer is a separate derived readout, not activation/payment; independent skill2982 and hull6616 modify ship-module2398, structure7030 modifies group1331/2398 and6, and installation12/13/16 remain separate; no source/skill/hull/charge modifier is suppressed or attributed to6513; recipient ECM, area membership, locks/targets/range, payment/cycle/cooldown/activation gameplay remain unimplemented runtime; no combat admission or public-interface expansion; source inspection and metadata regression are not captures or fitted-value certification",
+      "typeIds": [
+        27678,
+        47069
+      ]
+    },
+    {
       "effectId": 6651,
       "name": "shipModuleAncillaryRemoteArmorRepairer",
       "category": "runtime",
@@ -79618,6 +79690,17 @@
         35940,
         46577,
         47338
+      ]
+    },
+    {
+      "effectId": 6686,
+      "name": "structureModuleEffectWeaponDisruption",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE3503375 structureModuleEffectWeaponDisruption has no modifierInfo or expressions; offensive Target binds discharge6/duration73/range54/falloff2044/resistance2113, not source writes; complete unfiltered census is two published category66/group1719 default6686 bearers35945/47364, with independent13/16, no unpublished/excluded bearers, declared scripts or mutation mappings; unchanged Pyfa v2.68.0/075d5c45 Effect6686 returns outside projected context; native Citadel35833/Fit/Module controls with restrictions enabled and actual ownership preserve all exported source and own-hull attributes across four online/active pairs, both variants with all0/all5 skills and four real owned-module handler calls; frozen legacy53ac7539 rejects category65 hulls/category66 modules and has no6686 implementation; source inspection is not successful legacy no-op capture or dual-reference agreement; auto-decision #659 / 6223428503 adopts sole applicable Pyfa source behavior at medium confidence under12.1(3); independent rig modifiers6406/6407 remain generic, without fabricated skill/script/hull bonuses; supporting captures add no ne-check cases or whole-structure-fit numerical certification; recipient turret/missile disruption, target selection/locks, resistance/immunity, range, payment, cycles and lifecycle remain out of scope; no admission, public API or combat expansion; sibling6684 and partial6672 decisions and independent modifiers remain unchanged",
+      "typeIds": [
+        35945,
+        47364
       ]
     },
     {
@@ -79791,18 +79874,23 @@
       ]
     },
     {
-      "effectId": 6735,
-      "name": "moduleBonusWarfareLinkInfo",
+      "effectId": 6848,
+      "name": "shipModuleFocusedWarpScramblingScript",
       "category": "runtime",
       "status": "no static attribute effect",
-      "reason": "SDE 3503375 moduleBonusWarfareLinkInfo has no modifierInfo or expression; discharge 6, duration 73 and range 54 bind activation inputs, not static source writes; complete six-bearer audit retains all published default category7/group1770 modules: Information I/II/Presidential 42527/43554/92455 and Expedition I/II/Sisters 89608/89615/89616; descriptions specify fleet recipients for sensor/EWAR or probing/hacking bonuses; unchanged Pyfa Effect6735 registers calculated values with addCommandBonus for later recipient application; frozen legacy validates all six sources and requires explicit assume_self_reception context for loaded active self reception; ordinary active captures remain unsupported, not passing source-only controls; existing paired inactive Myrmidon I and Vulture II references retain source values 13.5/27 and 19.40625/38.8125; these two controls do not certify numerical coverage of all six bearers; charge 6737, information skill/hull 6778/5575 and independent Expedition modifiers remain generic; raw Tech II/faction strength is already 1.25; recipient application including self reception, range eligibility, payment and emission lifecycle remain unimplemented runtime behavior; source-boundary decision at medium confidence: https://github.com/TDGOTT-K/NewFitlab/issues/541#issuecomment-6150898286",
+      "reason": "SDE 3503375 focused warp scripts 45010/29003 bind default target effects 6848/6849; all nine/three modifiers address recipients: 105 -\u003E 104 ModAdd, 1470 -\u003E 1470 assignment and 1974 -\u003E 1973 ModAdd; 6848 additionally has skill3454/4385 1350 -\u003E 1349 ModAdd and EffectStopper 6441/6442/4921/6208; bindings 1319/73/103 are activation parameters, not source transformations; unchanged frozen legacy53ac7539 EveFocusedInterdiction validates these exact selectors and EveFitting records outside_static_projection without adding script target-effect edges to the source graph; independent passive 804/3601/3602/3617/3648 modify parent module 6, 1074/5561, 73, 554 and 103; parent 3615/4894 and hull 3345/3468 remain separate, including the #461 charge1317 mirror; frozen legacy parent3380, not 6848/6849, supplies active own-hull 554 -\u003E 552 and 854 -\u003E 854 edges, with script3617 independently modifying its 554 input; this decision neither implements nor certifies parent3380 own-hull coverage; auto-decision #662 / 6220160179 under ARCHITECTURE12.1(6) establishes only these two effects as source-only no-static at medium confidence from primary SDE attribution; nonempty target modifiers preclude step (5); no Pyfa dispatch or new reference capture is claimed; recipient disruption, propulsion shutdown, bubbles, target/lock/range, activation/payment/cycles and combat remain excluded; no public API or admission expansion, numeric certification or whole-S2 completion is implied",
       "typeIds": [
-        42527,
-        43554,
-        89608,
-        89615,
-        89616,
-        92455
+        45010
+      ]
+    },
+    {
+      "effectId": 6849,
+      "name": "shipModuleFocusedWarpDisruptionScript",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE 3503375 focused warp scripts 45010/29003 bind default target effects 6848/6849; all nine/three modifiers address recipients: 105 -\u003E 104 ModAdd, 1470 -\u003E 1470 assignment and 1974 -\u003E 1973 ModAdd; 6848 additionally has skill3454/4385 1350 -\u003E 1349 ModAdd and EffectStopper 6441/6442/4921/6208; bindings 1319/73/103 are activation parameters, not source transformations; unchanged frozen legacy53ac7539 EveFocusedInterdiction validates these exact selectors and EveFitting records outside_static_projection without adding script target-effect edges to the source graph; independent passive 804/3601/3602/3617/3648 modify parent module 6, 1074/5561, 73, 554 and 103; parent 3615/4894 and hull 3345/3468 remain separate, including the #461 charge1317 mirror; frozen legacy parent3380, not 6848/6849, supplies active own-hull 554 -\u003E 552 and 854 -\u003E 854 edges, with script3617 independently modifying its 554 input; this decision neither implements nor certifies parent3380 own-hull coverage; auto-decision #662 / 6220160179 under ARCHITECTURE12.1(6) establishes only these two effects as source-only no-static at medium confidence from primary SDE attribution; nonempty target modifiers preclude step (5); no Pyfa dispatch or new reference capture is claimed; recipient disruption, propulsion shutdown, bubbles, target/lock/range, activation/payment/cycles and combat remain excluded; no public API or admission expansion, numeric certification or whole-S2 completion is implied",
+      "typeIds": [
+        29003
       ]
     },
     {
@@ -79937,18 +80025,70 @@
       ]
     },
     {
-      "effectId": 6063,
-      "name": "entosisLink",
+      "effectId": 12174,
+      "name": "dotMissileLaunching",
+      "category": "runtime",
+      "status": "no static attribute effect",
+      "reason": "SDE 3503375 dotMissileLaunching has no modifierInfo, expressions or attribute bindings; complete unfiltered census is two published category8/group4808 default charge bearers85088/85089; their descriptions concern boarding damage to target ships, not source or own-hull writes; launchers85084/85085 separately carry12/16/default101; no official mutation mappings; verified unchanged Pyfa075d5c45 has no Effect12174 and falls back to empty DummyEffect; Module.isBreacher/getVolleyParameters/getCycleParametersForDps read final charge parameters for derived damage, not fitted attribute transformations; frozen legacy53ac7539 EveFitting explicitly excludes group4808/12174 as outside_static_projection or inactive_state before attribute processing and excludes launcher group4807 from conventional missile212 binding; neither supplies an additional static12174 implementation; auto-decision #661 / 6223875928 uses current12.1 step5 at medium confidence for fitted-source no-static only; independent generic skills12217/12218/12219/12220/12221 preserve charge5737/5736/37/5735 and launcher51, with skill-level scaling12215/12216; raw flight inputs and own-hull values remain; tools/capture/dot_launcher_audit.py verifies original pinned sources, not captured final values; recipient damage/resistance, projectile flight, activation/payment/cycles/stacking/lifecycle and combat support/admission remain outside this slice and are not certified or implemented",
+      "typeIds": [
+        85088,
+        85089
+      ]
+    },
+    {
+      "effectId": 6672,
+      "name": "structureCombatRigSecurityModification",
+      "category": "generic",
+      "status": "unimplemented",
+      "reason": "partial: SDE3503375 structureCombatRigSecurityModification has11 passive ItemModifier itemID PostMultiply edges from2358 to2278/2435/2436/2437/2438/2439/2440/2441/2442/2449/2748; complete unfiltered census retains32 published category66 non-default6672 bearers; unchanged Pyfa v2.68.0/075d5c45 early passive Effect6672 selects2358 for HISEC,2356 for LOWSEC and2357 for NULLSEC/WSPACE; unspecified native security defaults to NULLSEC; FitInput has no system-security context; current generic compiler preserves2358-only numerical behavior, representing the HISEC branch without a complete security contract; 20 native Fortizar35833/source35941 or47368/legal rig37254 All5 online/active controls retain full source/rig/own-hull attributes within each pair and actual6672 dispatch; source cost I/II is250/300 HISEC versus220/264 default NULLSEC, LOWSEC and WSPACE; other bearers are census-only, not whole-family numerical certification; frozen legacy53ac7539 rejects structure hull/module fitting, not a successful no-op or dual-reference capture; auto-decision #596 / 6165749306 adopts sole applicable Pyfa at medium confidence under12.1(3); overall status is unimplemented until separately scoped explicit context support; independent hull6565/rig6406/6407 and6684 source classification remain unchanged; preserve all prior cases/raw references including595 NULLSEC and HISEC controls; no public input/API, admission, runtime gate, numerical, tolerance or reference-policy change",
+      "typeIds": [
+        37216,
+        37217,
+        37218,
+        37219,
+        37220,
+        37221,
+        37222,
+        37223,
+        37228,
+        37229,
+        37230,
+        37231,
+        37234,
+        37235,
+        37248,
+        37249,
+        37250,
+        37251,
+        37254,
+        37255,
+        37256,
+        37257,
+        37258,
+        37259,
+        37260,
+        37261,
+        37268,
+        37269,
+        37272,
+        37273,
+        37274,
+        37275
+      ]
+    },
+    {
+      "effectId": 6735,
+      "name": "moduleBonusWarfareLinkInfo",
       "category": "runtime",
       "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; Target category is excluded from static fitting",
+      "reason": "partial: one cold loaded active Information source 42527/43554/92455 has static self-reception on its own category6 hull and native location-group fitted items, including offline receivers; no additional active loaded command or phenomena source; existing attribute guards supply activation; complete charge packages 42835/42836/42837 use buff16/26,17,18/19 and native PostPercent stacking; frozen legacy explicit self-reception adopted at medium confidence under 12.1(3), auto-decision #676 / 6222164061; 28 genuine unchanged-native full unfiltered controls cover all nine source/charge pairs online/active, specialist3352 skill0/III/V, Myrmidon/Vulture, all four EWAR groups with offline receivers, two sensor boosters and unloaded states; SDE 3503375 moduleBonusWarfareLinkInfo has no modifierInfo or expression; discharge 6, duration 73 and range 54 bind activation inputs, not static source writes; complete six-bearer audit retains all published default category7/group1770 modules: Information I/II/Presidential 42527/43554/92455 and Expedition I/II/Sisters 89608/89615/89616; descriptions specify fleet recipients for sensor/EWAR or probing/hacking bonuses; unchanged Pyfa Effect6735 registers calculated values with addCommandBonus for later recipient application; frozen legacy validates all six sources and requires explicit assume_self_reception context for loaded active self reception; ordinary active captures remain unsupported, not passing source-only controls; existing paired inactive Myrmidon I and Vulture II references retain source values 13.5/27 and 19.40625/38.8125; these two controls do not certify numerical coverage of all six bearers; charge 6737, information skill/hull 6778/5575 and independent Expedition modifiers remain generic; raw Tech II/faction strength is already 1.25; multiple-source, external reception, range/fleet eligibility, payment and emission lifecycle remain unimplemented runtime behavior; no combat/admission expansion or whole6735/S2 completion; all six weighted references remain S2 residual despite this implemented subset; source-boundary decision at medium confidence: https://github.com/TDGOTT-K/NewFitlab/issues/541#issuecomment-6150898286; partial Expedition static self-reception for 89608/89615/89616 with charges89612/89613/89614; one cold loaded active source in a ship fit only; source state uses the existing active guard; frozen legacy53ac7539 explicit assumed-reception graph and its unchanged DBuff3542233 companion adopted at medium confidence under auto-decision #677 / ARCHITECTURE12.1(3); location skill3412 reaches6118/6119, group538 reaches1909 by ModAdd, hull5796 and location groups538/1122 range54 use PostPercent, skill25863 reaches73; location selectors do not require receiver modules online; native stacking metadata is retained; generic6737 and independent Expedition skill/hull effects still calculate final source strength; 26 full native receiver controls and 24 restored full loaded-probe controls retain every attribute; merged #752 corrects the independent12838/4162 consumer; historical failures remain preserved; Information42527/43554/92455 uses its separate merged receiver helper without numerical changes; external/multiple-source reception, fleet/range eligibility, emission/payment/fuel/duration lifecycle remain unimplemented runtime behavior; not whole6735 or S2 completion",
       "typeIds": [
-        34593,
-        34595,
-        40307,
-        40308,
-        40309,
-        40310
+        42527,
+        43554,
+        89608,
+        89615,
+        89616,
+        92455
       ]
     },
     {
@@ -79967,9 +80107,9 @@
     {
       "effectId": 6732,
       "name": "moduleBonusWarfareLinkArmor",
-      "category": "runtime",
+      "category": "handler",
       "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; armor command burst applies bonuses to recipients; receiver application is not implemented; module-local source values are calculated by charge, skill and hull modifiers",
+      "reason": "partial bounded static self-reception #670: single-source receiver edges for published 42526/43552/88263, loaded armor charges 42832/42833/42834 and a ship hull; 6732 consumes final source 2469, without duplicating generic 6737/6776/5572; buff13 selects hull267/268/269/270, buff14 selects fitted modules requiring3393/16069/24568 for6/73 including offline recipients, buff15 selects hull265; native stacking metadata applies; frozen legacy53ac7539 explicit assume_self_reception and complete DBuff3542233 definitions adopted at medium confidence under12.1(3), not ordinary active rejection as a no-op control; 26 generated legacy controls via tools/capture/armor_burst_self.py cover all bearers/charges, online/active loaded and offline/active unloaded sources, strength skill11569 at0/III/V, Damnation hull and armor stacking; loaded/offline legacy charge participation conflicts with349 parent-online ruling and is not certified by these numerical controls; local/remote repair and offline receivers are measured; capital repair selector24568 is definition-audited only, not numerically certified; retained #17 inactive references unchanged; external/multiple or mixed command/phenomena sources, fleet/range eligibility, activation, payment, fuel and duration lifecycle remain unimplemented; no admission/API expansion; overall unimplemented, all three weighted references remain residual, not whole-S2 completion",
       "typeIds": [
         42526,
         43552,
@@ -79979,9 +80119,9 @@
     {
       "effectId": 6733,
       "name": "moduleBonusWarfareLinkShield",
-      "category": "runtime",
+      "category": "handler",
       "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; shield burst receiver application is unimplemented; source charge/skill/hull modifiers are generic (6737/6777/5573)",
+      "reason": "partial: single-source static self-reception for published Shield I/II/Vigilant 42529/43555/88261; one active loaded source on its own ship hull, with no additional active loaded command or phenomena sources; offline/online and unloaded sources add no receiver edges; complete SDE3503375 census retains exactly three default category7/group1770 bearers, independent12/16/5264, no mutation mappings; active6733 has no modifierInfo or expressions, 6/73/54 bind source inputs; published1769 charges42694/42695/42696 declare slot1 IDs11/10/12, other slots zero; existing generic6737/6777/5573 supply charge/skill/hull source values; T2/Vigilant raw strength1.25 and Vigilant range18000/buffDuration80000 remain unchanged; frozen legacy53ac75391ce1673a2fb591e676a351d10ef51c26 explicit assume_self_reception adopted at medium confidence under auto-decision #672 / 12.1(3), not its ordinary active rejection; independently versioned DBuff3542233 definitions10/11/12 use PostPercent and native stacking: Harmonizing hull271/272/273/274, Active Shielding module6/73 requiring3416/3422/24571 including offline modules with selector-union deduplication, Extension hull263; capital local21802 is not selected; consume final source2469 with source/effect explanations; companion3542233 is not SDE3503375 certification; 28 genuine unchanged-native controls cover all nine bearer/charge pairs online/active, Drake, skill0/3, capital remote/local selectors and unloaded/offline-unloaded states with full unfiltered receiver attributes; preserve #20 inactive controls and active recipient diagnostics without filters; active combat replay explicitly rejects6733 despite this static handler; external/multiple-source reception, fleet/range eligibility, activation/payment/fuel/duration lifecycle remain unimplemented; overall unimplemented, all three weighted references remain S2 residual, no whole-S2/runtime completion or public API/combat/admission expansion",
       "typeIds": [
         42529,
         43555,
@@ -79991,9 +80131,9 @@
     {
       "effectId": 6734,
       "name": "moduleBonusWarfareLinkSkirmish",
-      "category": "runtime",
+      "category": "handler",
       "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; skirmish burst receiver application is unimplemented; source charge/skill/hull modifiers are generic (6737/6779/5574)",
+      "reason": "partial bounded static self-reception #673: published 42530/43556/92458; only one activating loaded skirmish source on its own ship hull, with no additional active loaded command or phenomena source; online/offline/unloaded sources add no receiver edges; charge42838 uses final source2469 for hull552 and2471 for hull70 (DBuff20/60); charge42839 uses2469 for fitted module54 requiring skill3435 (DBuff21); charge42840 uses2469 for fitted module20 requiring3450 or3454 (DBuff22), once per target; offline receivers included; all four receiver channels use PostPercent and native stacking; DBuff20/60 use Minimum and21/22 Maximum; winner selection across sources is outside this subset; unchanged frozen legacy53ac75391ce1673a2fb591e676a351d10ef51c26 explicit assume_self_reception route and independently pinned complete DBuff3542233 definitions adopted at medium confidence under auto-decision #673 / 12.1(3); ordinary active rejection is not a successful no-op; 28 generated legacy controls via tools/capture/skirmish_burst_self.py cover all bearers/charges, online/active loaded and offline/active unloaded sources, strength skill11572 at0/III/V, Claymore hull, independent signature/agility modifiers and an active propulsion receiver; tackle and AB/MWD selectors include measured offline receivers; loaded/offline legacy charge participation conflicts with349 parent-online ruling and is not numerically certified; SDE3503375 complete census has exactly three published category7/group1770 default6734 bearers, no mutation mappings, and exactly three published group1772 charges;6734 has no modifierInfo; source6/73/54 and independent6737/6779/5574 charge/skill/hull transformations stay unchanged; existing inactive controls and active recipient mismatches/rejections stay unchanged; external/multiple-source reception, fleet membership/range eligibility, activation/payment/fuel, duration lifecycle and combat admission remain unimplemented; all three weighted references remain S2 residual; overall status unimplemented, not whole-effect/S2 completion or dual-reference agreement",
       "typeIds": [
         42530,
         43556,
@@ -80003,9 +80143,9 @@
     {
       "effectId": 6736,
       "name": "moduleBonusWarfareLinkMining",
-      "category": "runtime",
+      "category": "handler",
       "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; mining burst receiver application is unimplemented; source charge/skill/hull modifiers are generic (6737/6780/3744)",
+      "reason": "partial: single-source static self-reception for cold loaded mining sources 42528/43551/92456; all four charges 42829/42830/42831/90733 retain complete packages, including hull5979 PostAssignment from final2471 with native bounds; DBuff23/24 select module54 or6/73 by direct skills3386/16281/25544; DBuff25 selects mounted group482/663 crystal783 through skill3386 group483 hosts; DBuff2516 selects module5967 by3386/16281 and2517 selects3154 by all three skills; offline receivers are included, selector unions apply once, native stacking and provenance retained; unchanged frozen legacy explicit assume_self_reception and complete DBuff3542233 adopted at medium confidence under auto-decision #674 / 6221927680 / 12.1(3); 36 genuine generated legacy controls via tools/capture/mining_burst_self.py cover all bearers/charges, online/active pairs, unloaded active/offline sources, Mining Director0/III/V, Orca hull, mindlink and active industrial core with final source operands and native hull5979 bounds; ore/gas offline receivers and both mounted crystal groups are measured; ice selector is definition/regression-only because ice harvesters and these sources have no common explicitly admitted hull; loaded/offline legacy charge participation conflicts with349 and is not numerically certified; rejected prerequisite/hardpoint controls are retained as failures, not passing references; source charge/skill/hull modifiers remain generic (6737/6780/3744 and independent paths); inactive #20 references and ordinary active recipient mismatches/rejections remain unchanged; overheated sources, additional active loaded command sources or active phenomena, external reception, fleet/range eligibility, payment/fuel/duration lifecycle remain unsupported; all three weighted S2 references remain unimplemented, not whole-effect or S2 completion",
       "typeIds": [
         42528,
         43551,
@@ -80013,121 +80153,11 @@
       ]
     },
     {
-      "effectId": 6222,
-      "name": "structureWarpScrambleBlockMWDWithNPCEffect",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "attribute modifier 105 -\u003E 104 in Target domain is excluded from static fitting; Target category is excluded from static fitting",
-      "typeIds": [
-        35949,
-        47334
-      ]
-    },
-    {
-      "effectId": 6476,
-      "name": "doomsdayAOEWeb",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; area electronic warfare is applied to combat targets at runtime",
-      "typeIds": [
-        40635,
-        47071
-      ]
-    },
-    {
-      "effectId": 6477,
-      "name": "doomsdayAOENeut",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; area electronic warfare is applied to combat targets at runtime",
-      "typeIds": [
-        35944,
-        40636
-      ]
-    },
-    {
-      "effectId": 6478,
-      "name": "doomsdayAOEPaint",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; area electronic warfare is applied to combat targets at runtime",
-      "typeIds": [
-        40698,
-        47072
-      ]
-    },
-    {
-      "effectId": 6479,
-      "name": "doomsdayAOETrack",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; area electronic warfare is applied to combat targets at runtime",
-      "typeIds": [
-        40699,
-        47074
-      ]
-    },
-    {
-      "effectId": 6481,
-      "name": "doomsdayAOEDamp",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; area electronic warfare is applied to combat targets at runtime",
-      "typeIds": [
-        40697,
-        47070
-      ]
-    },
-    {
-      "effectId": 6482,
-      "name": "doomsdayAOEBubble",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; area electronic warfare is applied to combat targets at runtime",
-      "typeIds": [
-        40696,
-        47073
-      ]
-    },
-    {
-      "effectId": 6513,
-      "name": "doomsdayAOEECM",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; area electronic warfare is applied to combat targets at runtime",
-      "typeIds": [
-        27678,
-        47069
-      ]
-    },
-    {
-      "effectId": 6686,
-      "name": "structureModuleEffectWeaponDisruption",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; Target category is excluded from static fitting",
-      "typeIds": [
-        35945,
-        47364
-      ]
-    },
-    {
-      "effectId": 12174,
-      "name": "dotMissileLaunching",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; Target category is excluded from static fitting",
-      "typeIds": [
-        85088,
-        85089
-      ]
-    },
-    {
       "effectId": 4489,
       "name": "superWeaponAmarr",
       "category": "runtime",
       "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; Target category is excluded from static fitting",
+      "reason": "established active own-hull applicability, static transformations unimplemented: SDE3503375 4489/superWeaponAmarr has sole published bearer24550, EM114, allowed hulls11567/42241; default category7/group588 action has separate slot12/online16; offensive Target binds6/73 without modifierInfo or expressions and without range/falloff/tracking/resistance bindings; independent skills24563/88377 use152/2402 for damage and41537 uses163/6642 for duration; hull bonuses remain independent and no charge group is declared; each exact source declares speedFactor20=-100 and siegeModeWarpStatus852=100; source2266 is speedFactorFloor, not warp status; unchanged Pyfa v2.68.0/075d5c45 resolves each Effect\u003CID\u003E independently with normal runtime and activeByDefault=True; Module.calculateModifiedAttributes dispatches owned module context at ACTIVE or above, not ONLINE; neither handler is projected or gang; Effect4489 and Effect4490 each boost own-hull maxVelocity37 by final source speedFactor20 with stackingPenalties=True and increase own-hull warpScrambleStatus104 by final source siegeModeWarpStatus852; these imperative writes are absent from current static compilation; unchanged12.1(3) adopts this sole applicable non-known-bad implementation at medium confidence for source-static attribution only, without dual-reference or server-internals requirements; step5 does not apply because an applicable implementation exists; frozen legacy53ac7539 EveFitting leaves inactive actions inactive and active actions reach IMPERATIVE_EFFECT_ADAPTER_MISSING; EveStaticIsolation validates the exact source pair but isolates installation attributes only, leaving other source/own-hull dependencies unresolved in that reference, not contradicting the applicable Pyfa handler; EveDoomsdayInputs accepts online inactive cold uncharged sources only, reads final parameters and sets NativeBattleSupported=false, not an active-source no-static implementation; existing kb-11567/kb-3764 online-only observations do not establish active controls or other hull coverage; retain unimplemented static status, not a whole-effect no-static verdict or runtime support; descriptions place immobility and dock/tether/cloak/jump restrictions after firing, without certifying their timing here; recipient damage, targeting/range, activation/payment/cycles/cooldowns and self-restriction lifecycle remain outside this slice; source inspection is not capture; bounded audit: https://github.com/TDGOTT-K/NewFitlab/issues/668#issuecomment-6225561904",
       "typeIds": [
         24550
       ]
@@ -80137,7 +80167,7 @@
       "name": "superWeaponCaldari",
       "category": "runtime",
       "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; Target category is excluded from static fitting",
+      "reason": "established active own-hull applicability, static transformations unimplemented: SDE3503375 4490/superWeaponCaldari has sole published bearer24552, kinetic117, allowed hulls3764/45649; default category7/group588 action has separate slot12/online16; offensive Target binds6/73 without modifierInfo or expressions and without range/falloff/tracking/resistance bindings; independent skills24563/88377 use152/2402 for damage and41537 uses163/6642 for duration; hull bonuses remain independent and no charge group is declared; each exact source declares speedFactor20=-100 and siegeModeWarpStatus852=100; source2266 is speedFactorFloor, not warp status; unchanged Pyfa v2.68.0/075d5c45 resolves each Effect\u003CID\u003E independently with normal runtime and activeByDefault=True; Module.calculateModifiedAttributes dispatches owned module context at ACTIVE or above, not ONLINE; neither handler is projected or gang; Effect4489 and Effect4490 each boost own-hull maxVelocity37 by final source speedFactor20 with stackingPenalties=True and increase own-hull warpScrambleStatus104 by final source siegeModeWarpStatus852; these imperative writes are absent from current static compilation; unchanged12.1(3) adopts this sole applicable non-known-bad implementation at medium confidence for source-static attribution only, without dual-reference or server-internals requirements; step5 does not apply because an applicable implementation exists; frozen legacy53ac7539 EveFitting leaves inactive actions inactive and active actions reach IMPERATIVE_EFFECT_ADAPTER_MISSING; EveStaticIsolation validates the exact source pair but isolates installation attributes only, leaving other source/own-hull dependencies unresolved in that reference, not contradicting the applicable Pyfa handler; EveDoomsdayInputs accepts online inactive cold uncharged sources only, reads final parameters and sets NativeBattleSupported=false, not an active-source no-static implementation; existing kb-11567/kb-3764 online-only observations do not establish active controls or other hull coverage; retain unimplemented static status, not a whole-effect no-static verdict or runtime support; descriptions place immobility and dock/tether/cloak/jump restrictions after firing, without certifying their timing here; recipient damage, targeting/range, activation/payment/cycles/cooldowns and self-restriction lifecycle remain outside this slice; source inspection is not capture; bounded audit: https://github.com/TDGOTT-K/NewFitlab/issues/668#issuecomment-6225561904",
       "typeIds": [
         24552
       ]
@@ -80147,7 +80177,7 @@
       "name": "superWeaponGallente",
       "category": "runtime",
       "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; Target category is excluded from static fitting",
+      "reason": "SDE3503375 superWeaponGallente has exactly one bearer, published category7/group588 module24554 with default4491 and independent non-default12/16; thermal118 is a source input; allowed hulls1302..1305=671/42126/45649/78576; offensive Target effect has no modifierInfo or expressions; discharge6/duration73 bind source parameters, with no range/falloff/tracking/resistance binding; neither source declares charge groups or dynamic input/result mappings; fuel713/714 is not a loaded-charge modifier; independent skills24563/88377 use152 to scale292 before2402 writes 292 to114/116/117/118; skill41537 uses163 to scale293 before6642 writes293 to73; both selectors require skill24563; these generic source bonuses and all installation/hull/charge effects remain unchanged, including allowed hull warp-strength6647/6648/6649/6650; each official source description places30s immobility and300s dock/tether/cloak/jump restrictions after firing; source20/2266/852/2428/2427 alone do not implement an active snapshot; unchanged frozen legacy53ac7539 EveFitting marks inactive effects inactive_state, but active dispatch reaches unsupported_static/IMPERATIVE_EFFECT_ADAPTER_MISSING; EveDoomsdayInputs explicitly maps each type/effect pair and reads final inputs only for online inactive cold uncharged sources; NativeBattleSupported=false; this is not an active handler; EveStaticIsolation retains non-installation dependencies unresolved, not certified own-hull values; existing kb-671/high:0 and kb-23773/high:7 references are online-only, not activation pairs; unchanged Pyfa075d5c45 Effect4491 and Effect4492 each declare their own active handler; gamedata binds the actual ID and Module.calculateModifiedAttributes dispatches in owned module context at normal pass, default-enabled, ACTIVE or higher, not online or projected; each writes source20 -\u003E hull37 stacking-penalized PostPercent and source852 -\u003E hull104 ModAdd; adopt this sole applicable non-known-bad source-static attribution at medium confidence under unchanged ARCHITECTURE12.1(3), not sibling6201\u0027s separate owner ruling; these active own-hull snapshot paths remain unimplemented in this engine, not no-static; the classification-only change adds no handler or state dispatch; step(5) does not apply; source inspection is not capture or numerical certification; siblings4489/4490 remain unchanged; recipient damage, firing/target/range/locks, activation/payment/cycles/cooldowns and combat support/admission are outside this residual source audit; https://github.com/TDGOTT-K/NewFitlab/issues/669#issuecomment-6225718020",
       "typeIds": [
         24554
       ]
@@ -80157,49 +80187,19 @@
       "name": "superWeaponMinmatar",
       "category": "runtime",
       "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; Target category is excluded from static fitting",
+      "reason": "SDE3503375 superWeaponMinmatar has exactly one bearer, published category7/group588 module23674 with default4492 and independent non-default12/16; explosive116 is a source input; allowed hulls1302..1305=23773/42126/42241/78576; offensive Target effect has no modifierInfo or expressions; discharge6/duration73 bind source parameters, with no range/falloff/tracking/resistance binding; neither source declares charge groups or dynamic input/result mappings; fuel713/714 is not a loaded-charge modifier; independent skills24563/88377 use152 to scale292 before2402 writes 292 to114/116/117/118; skill41537 uses163 to scale293 before6642 writes293 to73; both selectors require skill24563; these generic source bonuses and all installation/hull/charge effects remain unchanged, including allowed hull warp-strength6647/6648/6649/6650; each official source description places30s immobility and300s dock/tether/cloak/jump restrictions after firing; source20/2266/852/2428/2427 alone do not implement an active snapshot; unchanged frozen legacy53ac7539 EveFitting marks inactive effects inactive_state, but active dispatch reaches unsupported_static/IMPERATIVE_EFFECT_ADAPTER_MISSING; EveDoomsdayInputs explicitly maps each type/effect pair and reads final inputs only for online inactive cold uncharged sources; NativeBattleSupported=false; this is not an active handler; EveStaticIsolation retains non-installation dependencies unresolved, not certified own-hull values; existing kb-671/high:0 and kb-23773/high:7 references are online-only, not activation pairs; unchanged Pyfa075d5c45 Effect4491 and Effect4492 each declare their own active handler; gamedata binds the actual ID and Module.calculateModifiedAttributes dispatches in owned module context at normal pass, default-enabled, ACTIVE or higher, not online or projected; each writes source20 -\u003E hull37 stacking-penalized PostPercent and source852 -\u003E hull104 ModAdd; adopt this sole applicable non-known-bad source-static attribution at medium confidence under unchanged ARCHITECTURE12.1(3), not sibling6201\u0027s separate owner ruling; these active own-hull snapshot paths remain unimplemented in this engine, not no-static; the classification-only change adds no handler or state dispatch; step(5) does not apply; source inspection is not capture or numerical certification; siblings4489/4490 remain unchanged; recipient damage, firing/target/range/locks, activation/payment/cycles/cooldowns and combat support/admission are outside this residual source audit; https://github.com/TDGOTT-K/NewFitlab/issues/669#issuecomment-6225718020",
       "typeIds": [
         23674
       ]
     },
     {
-      "effectId": 6447,
-      "name": "lightningWeapon",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; Target category is excluded from static fitting",
-      "typeIds": [
-        35928
-      ]
-    },
-    {
       "effectId": 6719,
       "name": "moduleBonusIndustrialInvulnerability",
-      "category": "runtime",
+      "category": "handler",
       "status": "unimplemented",
-      "reason": "no static attribute implementation established for this runtime exclusion; PANIC invulnerability and shield/motion bonuses apply to runtime recipients, including source hull; recipient application and activation gameplay are not implemented; module duration bonuses are calculated by generic skill modifiers",
+      "reason": "partial: single-source static own-hull shield/motion reception implemented for 42522/default6719 on its own Rorqual28352; offline/online have no 6719 writes; active multiplies four shield resonances by 0.0001, recharge duration by 0.1, mass by 2, maxVelocity by 0.5 and scanResolution by 0.25 through existing state guards and attribute programs; auto-decision #675/comment6309052972 under unchanged ARCHITECTURE12.1(6), medium confidence, adopts CCP Mining Foreman Revolution\u0027s primary numerical bonuses, not a reference capture; SDE3503375 sole bearer42522 category7/group588 has independent12/16 and no6719 modifierInfo; discharge6/duration2788/range54 remain source bindings; independent skill44067 effects208/6807 scale source2535/2788 through the generic compiler, not receiver attributes; frozen legacy53ac7539 rejects active6719 with IMPERATIVE_EFFECT_ADAPTER_MISSING; native assume_self_reception selects6753 or group1770 effects6732..6736, not PANIC; pinned Pyfa075d5c45 has no Effect6719, uses DummyEffect/type=None and rejects active PANIC; neither rejection is a receiver no-op; active reference gap and inactive controls remain; external/multiple recipients, runtime invulnerability/damage suppression, fuel, eligibility, timing, burnout, warp and industrial-core behavior remain unimplemented; no public API/admission expansion or new duration/stacking rules; overall status remains unimplemented, not whole runtime PANIC or S2 completion",
       "typeIds": [
         42522
-      ]
-    },
-    {
-      "effectId": 6848,
-      "name": "shipModuleFocusedWarpScramblingScript",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "attribute modifier 105 -\u003E 104 in Target domain is excluded from static fitting; Target category is excluded from static fitting",
-      "typeIds": [
-        45010
-      ]
-    },
-    {
-      "effectId": 6849,
-      "name": "shipModuleFocusedWarpDisruptionScript",
-      "category": "runtime",
-      "status": "unimplemented",
-      "reason": "attribute modifier 105 -\u003E 104 in Target domain is excluded from static fitting; Target category is excluded from static fitting",
-      "typeIds": [
-        29003
       ]
     }
   ]

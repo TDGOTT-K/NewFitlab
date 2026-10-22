@@ -1,6 +1,8 @@
 using System;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Drones;
+using NEngine.Rules.Eve.Combat.Fitted;
+using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Station;
 
 namespace NEngine.Rules.Eve.Combat.Defense;
@@ -27,6 +29,25 @@ public sealed class DefenseApi
     private readonly DamageBatchCounters work;
     internal DroneApi? Drones { get; set; }
     internal StationApi? Station { get; set; }
+    internal WarpTravelApi? Warps { get; set; }
+    internal FittedApi? Fitted { get; set; }
+    internal ITableView<ResourceCurve>? Curves { get; set; }
+    public double RechargeSeconds(EntityId ship) => Fitted?.Hull(ship, 479,
+        definition.Body(ship.Index).ShieldRecharge.RechargeSeconds * 1000) / 1000
+        ?? definition.Body(ship.Index).ShieldRecharge.RechargeSeconds;
+    public DamageVector Resonances(EntityId ship, RepairLayer layer)
+    {
+        var body = definition.Body(ship.Index);
+        var baseline = layer == RepairLayer.Shield ? body.Shield.Resonances
+            : layer == RepairLayer.Armor ? body.Armor.Resonances : body.Hull.Resonances;
+        if (Fitted is null) return baseline;
+        var em = layer == RepairLayer.Shield ? 271 : layer == RepairLayer.Armor ? 267 : 113;
+        var ex = layer == RepairLayer.Shield ? 272 : layer == RepairLayer.Armor ? 268 : 111;
+        var ki = layer == RepairLayer.Shield ? 273 : layer == RepairLayer.Armor ? 269 : 109;
+        var th = layer == RepairLayer.Shield ? 274 : layer == RepairLayer.Armor ? 270 : 110;
+        return new(Fitted.Hull(ship, em, baseline.Em), Fitted.Hull(ship, ex, baseline.Explosive),
+            Fitted.Hull(ship, ki, baseline.Kinetic), Fitted.Hull(ship, th, baseline.Thermal));
+    }
 
     internal DefenseApi(CombatDefinition definition, ITableView<DefenseRow> rows, DamageBatchCounters work)
     {
@@ -40,26 +61,31 @@ public sealed class DefenseApi
     /// <summary>Frozen <c>DroneSystem.InSpace</c> for this slice: a ship is in space until its hull is gone.</summary>
     public bool InSpace(EntityId entity) => rows.Read(entity).Hull != 0
         && (Station is null || Station.InSpace(entity))
+        && (!definition.IsShip(entity) || Warps is null || !Warps.InTransit(entity))
         && (!definition.IsDrone(entity) || Drones!.InSpace(entity));
 
     public LayerHitpoints Hitpoints(EntityId ship, long nowUs)
     {
         var row = rows.Read(ship);
-        var recharge = definition.Body(ship.Index).ShieldRecharge;
+        var baseline = definition.Body(ship.Index).ShieldRecharge;
+        var recharge = Curves is null ? new ResourceCurve(baseline.Capacity, baseline.RechargeSeconds)
+            : Curves.Read(ship);
         var shield = row.Hull == 0 ? row.ShieldAnchor
-            : Recharge.At(recharge.Capacity, recharge.RechargeSeconds, row.ShieldAnchor, row.ShieldAnchorUs, nowUs);
+            : Recharge.At(recharge.Capacity, recharge.Seconds, row.ShieldAnchor, row.ShieldAnchorUs, nowUs);
         return new(shield, row.Armor, row.Hull);
     }
 
     public double Capacity(EntityId ship, RepairLayer layer)
     {
         var s = definition.Body(ship.Index);
-        return layer switch
+        var baseline = layer switch
         {
             RepairLayer.Shield => s.Shield.Capacity,
             RepairLayer.Armor => s.Armor.Capacity,
             _ => s.Hull.Capacity,
         };
+        return Fitted?.Hull(ship, layer == RepairLayer.Shield ? 263 : layer == RepairLayer.Armor ? 265 : 9,
+            baseline) ?? baseline;
     }
 
 }
@@ -96,6 +122,9 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
     private SourceThenCause sourceOrder = null!;
     private TableWriter<DefenseRow> rows = null!;
     private DefenseApi api = null!;
+    private SpaceApi space = null!;
+    private FittedApi fitted = null!;
+    private TableWriter<ResourceCurve>? curves;
 
     public void Initialize(ModuleContext context)
     {
@@ -110,20 +139,46 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
         targetOrder = new TargetThenArrival(work);
         sourceOrder = new SourceThenCause(work);
         api = new DefenseApi(definition, rows.View, work);
+        if (definition.LiveControls)
+        {
+            curves = context.CreateTable(new ResourceCurveCodec()); api.Curves = curves.View;
+            for (var i = 0; i < definition.BodyCount; i++)
+                curves.Write(definition.BodyEntity(i), new(definition.Body(i).ShieldRecharge.Capacity,
+                    definition.Body(i).ShieldRecharge.RechargeSeconds));
+        }
         context.Publish(api);
     }
 
     public void Bind(ModuleContext context)
     {
+        if (definition.ReplayProjection) space = context.Api<SpaceApi>(EveModules.Id(EveModule.Space));
+        if (definition.ReplayProjection) fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
+        if (definition.LiveControls) api.Fitted = fitted;
         if (definition.HasDrones) api.Drones = context.Api<DroneApi>(EveModules.Id(EveModule.Drones));
+        if (definition.LiveControls) api.Warps = context.Api<WarpTravelApi>(EveModules.Id(EveModule.Space));
         if (definition.StationLifecycle) api.Station = context.Api<StationApi>(StationFactory.Module);
     }
 
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
         var data = command.Data;
+        if (data.Code == LiveHullCommands.Refresh)
+        {
+            var current = new ResourceCurve(api.Capacity(data.Target, RepairLayer.Shield),
+                api.RechargeSeconds(data.Target));
+            if (curves!.Read(data.Target) == current) return;
+            var hp = api.Hitpoints(data.Target, context.TimeUs);
+            rows.Write(data.Target, rows.Read(data.Target) with
+                { ShieldAnchor = Math.Min(hp.Shield, current.Capacity), ShieldAnchorUs = context.TimeUs });
+            curves.Write(data.Target, current);
+            return;
+        }
         switch ((DefenseCommand)data.Code)
         {
+            case DefenseCommand.DestroyCarriedDrone:
+                rows.Write(data.Target, new(0, context.TimeUs, 0, 0));
+                Destruction.Notify(context, data.Target, definition, fitted);
+                return;
             case DefenseCommand.RepairShield: Repair(data, RepairLayer.Shield, context); return;
             case DefenseCommand.RepairArmor: Repair(data, RepairLayer.Armor, context); return;
             case DefenseCommand.RepairHull: Repair(data, RepairLayer.Hull, context); return;
