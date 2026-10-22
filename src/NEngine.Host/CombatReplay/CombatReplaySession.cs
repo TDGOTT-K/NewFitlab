@@ -182,6 +182,7 @@ public sealed partial class CombatReplaySession
         var stop = (string?)null;
         var activeReplacements = Array.Empty<KeyValuePair<string, ScenarioScript>>();
         var activatedReplacements = 0;
+        var exportMeasurements = Environment.GetEnvironmentVariable(AdmissionDiagnostics.FileVariable) is not null;
         try
         {
             for (var i = 0; i < ticks && Tick < input.DurationSeconds; i++)
@@ -205,7 +206,7 @@ public sealed partial class CombatReplaySession
                 var scriptStart = MeasureTick is null ? 0 : Stopwatch.GetTimestamp();
                 var scripted = scripts.Run();
                 var runMs = MeasureTick is null ? 0 : Stopwatch.GetElapsedTime(scriptStart).TotalMilliseconds;
-                if (Environment.GetEnvironmentVariable(AdmissionDiagnostics.FileVariable) is not null)
+                if (exportMeasurements)
                     ScriptMeasurementRun = (opId, acceptedRevision, tick);
                 double publishMs = 0;
                 var scheduled = input.Commands?.Where(c => c.Tick == tick) ?? [];
