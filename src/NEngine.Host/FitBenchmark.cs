@@ -39,10 +39,23 @@ public static class FitBenchmark
     /// <summary>First Compile + Evaluate in a fresh default-runtime process; no compiler warm-up.</summary>
     public static double MeasureFirst(StaticData data, FitInput fit)
     {
+        var diagnostics = BenchmarkDiagnostics.Enabled;
+        var anchor = diagnostics ? BenchmarkClockAnchor.Capture() : default;
+        var before = diagnostics ? FirstFitCounters.Capture() : default;
         var start = Stopwatch.GetTimestamp();
-        FitCompiler.Compile(data, fit).Evaluate();
-        var elapsed = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
-        BenchmarkDiagnostics.Tick("fit", "first", 1, elapsed, 0, 0, Stopwatch.GetTimestamp());
+        var compiled = FitCompiler.Compile(data, fit);
+        // The sole in-window diagnostic read; no counter sampling, formatting or I/O here.
+        var compiledAt = diagnostics ? Stopwatch.GetTimestamp() : 0;
+        compiled.Evaluate();
+        var endedAt = Stopwatch.GetTimestamp();
+        var after = diagnostics ? FirstFitCounters.Capture() : default;
+        var elapsed = Stopwatch.GetElapsedTime(start, endedAt).TotalMilliseconds;
+        BenchmarkDiagnostics.Tick("fit", "first", 1, elapsed, 0, 0, endedAt);
+        if (diagnostics)
+        {
+            BenchmarkDiagnostics.Anchor("fit-first", "before-fit", anchor);
+            FirstFitDiagnostics.Write(start, compiledAt, endedAt, before, after);
+        }
         return elapsed;
     }
 }
