@@ -6,6 +6,9 @@ namespace NEngine.Host.CombatReplay;
 
 public sealed partial class CombatReplaySession
 {
+    internal (int Slots, int RuntimeModules, int MatchedSlots, int DroneWeapons) ModuleProjectionCounts =>
+        projection.ModuleProjectionCounts;
+
     internal Action<double, long>? MeasureProjection { get; set; }
     internal Action<double, long, int>? MeasureModules
     {

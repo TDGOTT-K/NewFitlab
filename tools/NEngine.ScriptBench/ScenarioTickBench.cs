@@ -30,8 +30,7 @@ internal static class ScenarioTickBench
         var input = ScenarioTickFleet.Input(data, burst);
         var session = CombatReplaySession.Open(data, input, rules);
         var instrumentProjection = Environment.GetEnvironmentVariable("NENGINE_PROJECTION_MEASURE") == "1";
-        var projectionSlots = input.Ships.Sum(ship => ship.Fit.Modules.Count);
-        var definitionModules = projectionSlots;
+        var work = session.ModuleProjectionCounts;
         var wall = new List<double>();
         var script = new List<double>();
         var kernel = new List<double>();
@@ -145,10 +144,10 @@ internal static class ScenarioTickBench
         }
         pass &= wall.Count == ScenarioTickFleet.SampleTicks && shots > 0 && repairs > 0
             && timeoutCount == ScenarioTickFleet.SampleTicks * 10;
-        Console.WriteLine($"scenario={name} module_work definition_modules={definitionModules} " +
-            $"projection_slots={projectionSlots} matched_slots={projectionSlots} " +
-            $"baseline_scan_resolves_per_tick={definitionModules * projectionSlots} " +
-            $"indexed_resolves_per_tick={projectionSlots} no_drone_weapons=True");
+        Console.WriteLine($"scenario={name} module_work definition_modules={work.RuntimeModules} " +
+            $"projection_slots={work.Slots} matched_slots={work.MatchedSlots} " +
+            $"baseline_scan_resolves_per_tick={work.RuntimeModules * work.Slots} " +
+            $"indexed_resolves_per_tick={work.MatchedSlots} drone_weapons={work.DroneWeapons}");
         for (var sample = 0; sample < allWall.Count; sample++)
         {
             var line = $"scenario={name} raw_tick={sample + ScenarioTickFleet.WarmupTicks + 1} " +

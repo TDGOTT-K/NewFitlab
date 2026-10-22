@@ -26,6 +26,19 @@ internal sealed partial class ReplayProjection
         string InitialState, string? InitialTarget, int? ChargeTypeId, int? InitialCharges, EntityId Entity,
         bool HasEntity, int ThermalIndex, ThermalMember? Thermal, bool CanOverload, string BlockedKey);
 
+    // Reporting only: read once outside Step from admitted runtime and initialized projection metadata.
+    internal (int Slots, int RuntimeModules, int MatchedSlots, int DroneWeapons) ModuleProjectionCounts
+    {
+        get
+        {
+            var drones = 0;
+            foreach (var module in runtime.Definition.Modules)
+                if (module.IsDroneWeapon) drones++;
+            return (moduleSlots.Sum(slots => slots.Length), runtime.Definition.Modules.Length,
+                moduleSlots.Sum(slots => slots.Count(slot => slot.HasEntity)), drones);
+        }
+    }
+
     private ModuleProjectionSlot[][] BuildModuleSlots()
     {
         var definition = runtime.Definition;
