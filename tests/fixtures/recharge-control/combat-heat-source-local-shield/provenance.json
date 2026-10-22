@@ -1,0 +1,10 @@
+{
+  "issue": 727,
+  "sourceCommit": "53ac75391ce1673a2fb591e676a351d10ef51c26",
+  "coreDllSha256": "fe4672ada4a18d0cbbf041cda47791221e0dac99036bb777fdf157eea14204e1",
+  "sha256": {
+    "request.json": "5ec3b078f15a597ec981853209d144259aa2b33eca8da04bdf358ac90ba9b0f8",
+    "setup.json": "4b4b0692ba7d79ab8b8721f6f4ea87367adc2c78f83da45e3fc541159688ee1a",
+    "raw.json": "cdfaddcbd81ba72d64c9f4edd57bad3f5124d9e8e808745612c6d69b9090668d"
+  }
+}

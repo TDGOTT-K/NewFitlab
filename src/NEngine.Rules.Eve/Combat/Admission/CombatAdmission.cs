@@ -203,31 +203,15 @@ public static partial class CombatAdmission
         // Each module has at most two pending queue events (activation plus reload or completion), plus one
         // damage batch per boundary; every boundary handles at most a few events per module.
         var capacity = combat.EntityCount + (int)projectiles;
-        var events = 2 * combat.Modules.Length + (int)projectiles + 8 + seeds.Length
+        var events = (replayProjection ? 3 : 2) * combat.Modules.Length + (int)projectiles + 8 + seeds.Length
             + (replayProjection ? ships.Length * 8 : 0);
         // Runtime orders add lock deadlines and invalidated guidance clocks. Fixed-drone scenarios retain
         // their original allocator layout, which is part of the bitwise snapshot contract.
         foreach (var admittedDrone in drones)
             if (admittedDrone.Parameters.RuntimeOrders) events += 2;
-        var droneCommandEvents = 0;
-        if (replayProjection)
-        {
-            var groups = new Dictionary<(int Owner, string Path), int>();
-            foreach (var member in drones)
-            {
-                var group = (member.Owner, member.Parameters.FitPath);
-                groups[group] = groups.GetValueOrDefault(group) + 1;
-                droneCommandEvents = Math.Max(droneCommandEvents, groups[group] * DroneCommandLimit);
-            }
-            // One external seed can create guidance, lock and attack events. Retain headroom for
-            // previous-tick guidance and one-second lock deadlines as well as the current batch.
-            events += 6 * droneCommandEvents;
-        }
-        if (replayProjection)
-            for (var s = 0; s < ships.Length; s++)
-                events += Math.Min(ships.Length - 1, checked((int)shipDefinitions[s].Fitted!.MaxLockTargets));
+        var commandWork = replayProjection ? ReplayCapacity(combat, ref events) : 0;
         var kernel = SimulationAdmission.Compile(new(capacity, combat.EntityCount, EvePhases.Count, events,
-            BoundaryBudget: 64 * (capacity + 4 + droneCommandEvents), factories, seeds, EvePhases.Policies(),
+            BoundaryBudget: 64 * (capacity + 4 + commandWork), factories, seeds, EvePhases.Policies(),
             MaxBufferedEvents: 1 << 20));
         return kernel.Accepted
             ? new(new CombatSession(combat, kernel.Value!), CombatAdmissionError.None, "")

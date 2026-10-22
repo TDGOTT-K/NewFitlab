@@ -1,4 +1,5 @@
 using NEngine.Rules.Eve.Combat;
+using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Rules.Eve.Combat.Station;
 
 namespace NEngine.Rules.Eve.Combat.Admission;
@@ -23,7 +24,8 @@ public static partial class CombatAdmission
             || !Positive(s.ShieldRechargeSeconds) || !Layer(s.Shield) || !Layer(s.Armor) || !Layer(s.Hull)
             || s.Hull.Hitpoints <= 0)
             return CombatAdmissionError.Value;
-        var maxTargets = Fitted(s)?.MaxLockTargets ?? bodyIndexById.Count - 1;
+        var fittedDefinition = Fitted(s, seed);
+        var maxTargets = fittedDefinition?.MaxLockTargets ?? bodyIndexById.Count - 1;
         if (s.LockedTargets.Count > maxTargets) return CombatAdmissionError.Target;
         var locks = new int[s.LockedTargets.Count];
         for (var i = 0; i < locks.Length; i++)
@@ -41,6 +43,25 @@ public static partial class CombatAdmission
                 s.Drone is not null, droneOrdinal,
                 allowUntargeted: s.SessionFit is not null || s.Drone?.InitialStatus is not null);
             if (error != CombatAdmissionError.None) return error;
+            if (s.SessionFit is { RuntimeStates: true } fit)
+            {
+                foreach (var item in fit.Items)
+                    if (item.Path == (fitted[i].FitPath ?? fitted[i].Id) && item.Kind == Dogma.Fit.ItemKind.Module)
+                    {
+                        module = module with { Online = item.State != Dogma.Fit.ModuleState.Offline,
+                            LiveSource = LiveSourceAdmission.Build(fit, item, module.Kind) };
+                        if (fittedDefinition!.Thermal is { } thermal)
+                            for (var t = 0; t < thermal.Members.Length; t++)
+                                if (thermal.Members[t].Item == item.Index) module = module with { ThermalMember = t };
+                        if (module.Kind == ModuleKind.Turret && item.Other >= 0)
+                        {
+                            var values = fit.Evaluate().Items[item.Path + "/charge"];
+                            var damage = values[114] + values[116] + values[117] + values[118];
+                            module = module with { LiveWeapon = new(fit.Slots[new(item.Index, 51)],
+                                fit.Slots[new(item.Index, 6)], fit.Slots[new(item.Index, 64)], damage) };
+                        }
+                    }
+            }
             modules.Add(module);
         }
         location = "";
@@ -49,7 +70,7 @@ public static partial class CombatAdmission
             new(s.Shield.Capacity, s.ShieldRechargeSeconds), LayerOf(s.Shield), LayerOf(s.Armor), LayerOf(s.Hull),
             locks, motion, (s.SessionFit ?? s.NeutralizerFit ?? s.NosFit)?.Evaluate().Items["ship"][2045] ?? 1,
             s.EcmFit is null ? null : Receiver(s.EcmFit.Evaluate()),
-            Fitted(s), (s.SessionFit ?? s.DampFit)?.Evaluate().Items["ship"][2112] ?? 1,
+            fittedDefinition, (s.SessionFit ?? s.DampFit)?.Evaluate().Items["ship"][2112] ?? 1,
             (s.SessionFit ?? s.WebFit)?.Evaluate().Items["ship"][37] ?? 0, Station(s, station));
         return CombatAdmissionError.None;
     }

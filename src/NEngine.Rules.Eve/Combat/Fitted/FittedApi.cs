@@ -5,7 +5,7 @@ using NEngine.Kernel.Runtime;
 namespace NEngine.Rules.Eve.Combat.Fitted;
 
 /// <summary>Only published source of settled fitted hull and weapon capabilities; no lifecycle state.</summary>
-public sealed class FittedApi
+public sealed partial class FittedApi
 {
     private readonly CombatDefinition definition;
     private readonly IAttributeView attributes;
@@ -18,10 +18,50 @@ public sealed class FittedApi
     {
         var module = definition.ModuleOf(entity);
         var target = targets is null ? module.Target : targets.Read(entity).Ordinal;
+        if (module.LiveWeapon is { } slots)
+        {
+            var ship = definition.Ship(module.Ship);
+            module = module with { CycleUs = checked((long)(Attribute(ship, slots.Cycle) * 1000)),
+                CapacitorCost = Attribute(ship, slots.Cost),
+                Damage = slots.ChargeDamage * Attribute(ship, slots.Damage) };
+        }
+        if (module.LiveSource is not null)
+            module = module with
+            {
+                CycleUs = checked((long)(Source(entity,
+                    module.Kind is ModuleKind.Turret or ModuleKind.Missile ? 51 : 73, module.CycleUs / 1000d) * 1000)),
+                CapacitorCost = Source(entity, 6, module.CapacitorCost),
+                Range = Source(entity, 54, module.Range),
+                RepairAmount = module.Kind is ModuleKind.LocalRepair or ModuleKind.RemoteRepair
+                    ? Source(entity, module.RepairLayer == RepairLayer.Armor ? 84 : 68, module.RepairAmount)
+                    : module.RepairAmount,
+                Falloff = module.Kind == ModuleKind.RemoteRepair
+                    ? Source(entity, 2044, module.Falloff) : module.Falloff,
+                WebPercent = module.Kind == ModuleKind.StasisWeb ? Source(entity, 20, module.WebPercent!.Value)
+                    : module.WebPercent,
+                PainterPercent = module.Kind == ModuleKind.TargetPainter
+                    ? Source(entity, 554, module.PainterPercent!.Value) : module.PainterPercent,
+            };
         return module with { Target = target, HitSample = target >= 0 && module.TargetSamples is not null
             ? module.TargetSamples[target] : module.HitSample };
     }
     public double Attribute(EntityId ship, int slot) => attributes.Get(ship, slot);
+    public double Hull(EntityId ship, int attribute, double scalar)
+    {
+        if (definition.Body(ship.Index).Fitted?.Hull is not { } live) return scalar;
+        for (var i = 0; i < live.Attributes.Length; i++)
+            if (live.Attributes[i] == attribute) return Attribute(ship, live.Slots[i]);
+        return scalar;
+    }
+    public double Source(EntityId entity, int attribute, double scalar)
+    {
+        var module = definition.ModuleOf(entity);
+        if (module.LiveSource is not { } live) return scalar;
+        for (var i = 0; i < live.Attributes.Length; i++)
+            if (live.Attributes[i] == attribute && live.Slots[i] >= 0)
+                return Attribute(definition.Ship(module.Ship), live.Slots[i]);
+        return scalar;
+    }
     public double MaxSpeed(EntityId ship) => Attribute(ship, definition.Body(ship.Index).Fitted!.SpeedSlot);
     public double Inertia(EntityId ship) => Attribute(ship, definition.Body(ship.Index).Fitted!.InertiaSlot);
     public double Mass(EntityId ship) => Attribute(ship, definition.Body(ship.Index).Fitted!.MassSlot);

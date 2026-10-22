@@ -23,6 +23,17 @@ public sealed class CompiledFit
     /// <summary>Null only when compilation failed; <see cref="Issues"/> says why.</summary>
     public AttributeProgram? Program { get; }
     public IReadOnlyList<FitIssue> Issues { get; }
+    public bool RuntimeStates { get; internal init; }
+
+    public void InitializeGuards(AttributeState state)
+    {
+        if (!RuntimeStates) return;
+        foreach (var item in Items)
+            for (var stage = 0; stage < 3; stage++)
+                if (item.Index * 3 + stage < Program!.GuardCount)
+                    state.SetGuard(item.Index * 3 + stage, (int)item.State > stage);
+        state.Settle();
+    }
 
     public FitResult Evaluate() => FitResult.From(this);
 }
@@ -32,7 +43,8 @@ public static class FitCompiler
     public static CompiledFit Compile(StaticData data, FitInput fit) => Compile(data, fit, null);
 
     /// <summary>Optional hull roots expose runtime defaults through the same modifier program.</summary>
-    public static CompiledFit Compile(StaticData data, FitInput fit, IReadOnlyList<int>? hullAttributes)
+    public static CompiledFit Compile(StaticData data, FitInput fit, IReadOnlyList<int>? hullAttributes,
+        bool runtimeStates = false)
     {
         var issues = new List<FitIssue>();
         var items = FitItems.Build(data, fit, issues);
@@ -48,9 +60,12 @@ public static class FitCompiler
             {
                 if (SpecialEffects.Ignored.Contains(te.EffectId) || !data.TryGetEffect(te.EffectId, out var effect))
                     continue;
-                if (!Targets.EffectLive(effect, item)) continue;
+                var runtimeEffect = runtimeStates && RuntimeEffect(item, effect.Category);
+                if (!Targets.EffectLive(effect, item) && !runtimeEffect)
+                    continue;
                 if (!FitSkills.Applies(data, items[FitItems.Hull], item, te.EffectId)) continue;
                 var sink = new EdgeSink(edges, items, item.Index, te.EffectId);
+                if (te.EffectId == ExpeditionBurst.EffectId && ExpeditionBurst.TryApply(sink)) continue;
                 if (SpecialEffects.Handlers.TryGetValue(te.EffectId, out var handler))
                 {
                     handler(data, sink);
@@ -86,8 +101,8 @@ public static class FitCompiler
             }
         }
         var slots = AllocateSlots(data, items, edges, hullAttributes);
-        var program = Build(data, items, edges, slots, issues);
-        return new CompiledFit(data, items, edges, slots, program, issues);
+        var program = Build(data, items, edges, slots, issues, runtimeStates);
+        return new CompiledFit(data, items, edges, slots, program, issues) { RuntimeStates = runtimeStates };
     }
 
     /// <summary>Slots for every declared attribute of output items, every edge endpoint, and attribute bounds.
@@ -136,7 +151,7 @@ public static class FitCompiler
     }
 
     private static AttributeProgram? Build(StaticData data, List<FitItem> items, List<Edge> edges,
-        Dictionary<ItemAttribute, int> slots, List<FitIssue> issues)
+        Dictionary<ItemAttribute, int> slots, List<FitIssue> issues, bool runtimeStates)
     {
         const int SkillLevel = 280;
         var builder = new AttributeProgramBuilder();
@@ -161,15 +176,16 @@ public static class FitCompiler
             if (!slots.TryGetValue(e.Target, out var target)) continue; // unknown attribute id in the SDE
             var penalized = e.Penalized ?? StackingRules.Penalized(items[e.SourceItem], e.Operation);
             var group = e.PenaltyGroup ?? StackingRules.Group(e.Operation);
+            var guard = runtimeStates ? RuntimeGuard(data, items[e.SourceItem], e.EffectId) : 0;
             if (e.Formula is null)
             {
                 if (slots.TryGetValue(e.Source, out var source))
-                    builder.AddSlotModifier(target, e.Id, e.Operation, penalized, group, source);
+                    builder.AddSlotModifier(target, e.Id, e.Operation, penalized, group, source, guard);
                 continue;
             }
             var nodes = e.Formula.Select(t => new FormulaNode(t.Op, t.Constant,
                 t.Op == FormulaOp.Slot ? slots[t.Ref] : 0, false)).ToList();
-            builder.AddFormulaModifier(target, e.Id, e.Operation, penalized, group, nodes);
+            builder.AddFormulaModifier(target, e.Id, e.Operation, penalized, group, nodes, guard);
         }
         var built = builder.Build();
         if (built.Error != AttributeBuildError.None)
@@ -179,5 +195,21 @@ public static class FitCompiler
 
         int Bound(int item, int attribute) => attribute >= 0 && slots.TryGetValue(new(item, attribute), out var s)
             ? s : -1;
+    }
+
+    private static bool RuntimeEffect(FitItem item, EffectCategory category) =>
+        item.Kind is ItemKind.Module or ItemKind.Charge
+            && category is EffectCategory.Online or EffectCategory.Active or EffectCategory.Overload
+        || item.Kind == ItemKind.Charge && category == EffectCategory.Passive;
+
+    private static int RuntimeGuard(StaticData data, FitItem item, int effectId)
+    {
+        var stage = effectId == FitModuleStates.OnlineEffect ? 0 : data.Effect(effectId).Category switch
+        {
+            EffectCategory.Online => 0, EffectCategory.Active => 1, EffectCategory.Overload => 2,
+            EffectCategory.Passive when item.Kind == ItemKind.Charge => 0, _ => -1,
+        };
+        return stage >= 0 && item.Kind is ItemKind.Module or ItemKind.Charge
+            ? (item.Kind == ItemKind.Charge ? item.Other : item.Index) * 3 + stage + 1 : 0;
     }
 }

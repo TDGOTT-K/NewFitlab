@@ -16,4 +16,7 @@ public sealed record FittedDefinition(AttributeProgram Program, int SpeedSlot, i
     internal int WarpBaseSpeedSlot { get; init; } = -1;
     internal int WarpMultiplierSlot { get; init; } = -1;
     internal int WarpCostSlot { get; init; } = -1;
+    internal bool[]? InitialGuards { get; init; }
+    public ThermalDefinition? Thermal { get; internal init; }
+    internal LiveSourceSlots? Hull { get; init; }
 }

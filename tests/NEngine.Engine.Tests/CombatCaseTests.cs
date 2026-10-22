@@ -27,10 +27,11 @@ public sealed class CombatCaseTests
     {
         Assert.True(NEngine.Rules.Eve.Capabilities.CombatAvailable);
         var results = CombatCases.Run(Root, null, Judge).ToArray();
-        Assert.Equal(41, results.Length);
-        Assert.Equal(39, results.Select(c => c.Group).Distinct().Count());
+        Assert.Equal(81, results.Length);
+        Assert.Equal(64, results.Select(c => c.Group).Distinct().Count());
         Assert.All(results, c => Assert.Equal("pass", c.Verdict));
-        Assert.Equal(420, results.Where(c => !c.Group.StartsWith("C2", StringComparison.Ordinal)
+        Assert.Equal(420 + 461 + 412 + 1623 + 30218,
+            results.Where(c => !c.Group.StartsWith("C2", StringComparison.Ordinal)
             && !c.Group.StartsWith("C3", StringComparison.Ordinal)
             && !c.Group.StartsWith("C4", StringComparison.Ordinal)
             && !c.Group.StartsWith("C5", StringComparison.Ordinal)
@@ -56,6 +57,24 @@ public sealed class CombatCaseTests
         var outcome = Judge.JudgeStats(ours, [CaseFiles.ReadReference(Root, "legacy", scenario.Id)!]);
         Assert.NotEmpty(outcome.Mismatches);
         Assert.Equal(0, ours["12000000/events/Activated"]);
+    }
+
+    [Theory]
+    [InlineData(false), InlineData(true)]
+    public void Schema_twenty_one_does_not_admit_unbound_carrier_commands(bool unknownCarrier)
+    {
+        var carrier = CombatCase.Read(Path.Combine(Root, "cases/combat/combat-drone-carrier-deployed.json"));
+        var scenario = unknownCarrier ? carrier with { Id = "combat-drone-carrier-unknown" }
+            : CombatCase.Read(Path.Combine(Root, "cases/combat/combat-drone-orbit-bay.json"));
+        scenario = scenario with { Input = scenario.Input with { Commands = carrier.Input.Commands } };
+        var directory = Directory.CreateTempSubdirectory();
+        try
+        {
+            var path = Path.Combine(directory.FullName, scenario.Id + ".json");
+            File.WriteAllText(path, JsonSerializer.Serialize(scenario, CombatCase.JsonOptions));
+            Assert.Throws<InvalidDataException>(() => CombatCase.Read(path));
+        }
+        finally { directory.Delete(true); }
     }
 
     [Theory]

@@ -1,0 +1,14 @@
+{
+  "id": "armor-self-skills-zero-online",
+  "source": "issue #670 explicit legacy static self reception",
+  "eft": "[Prophecy, Armor self reception]\nArmor Command Burst I, Armor Energizing Charge\nDamage Control II\nMultispectrum Energized Membrane II\nMultispectrum Energized Membrane II\n200mm Steel Plates II\nSmall Armor Repairer II\nSmall Armor Repairer II /offline\nSmall Remote Armor Repairer II\nSmall Shield Booster II",
+  "skills": {
+    "default": 5,
+    "levels": {
+      "11569": 0
+    }
+  },
+  "states": {
+    "high:0": "online"
+  }
+}

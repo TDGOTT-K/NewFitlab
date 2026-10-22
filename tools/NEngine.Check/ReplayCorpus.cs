@@ -18,9 +18,7 @@ internal static class ReplayCorpus
             throw new InvalidDataException("Replay output already contains replays; choose a fresh destination.");
         using var sources = JsonDocument.Parse(File.ReadAllText(Path.Combine(root,
             "tools/capture/combat/scenarios.json")));
-        ValidateAccounting(sources.RootElement.EnumerateArray().Select(s => s.GetProperty("id").GetString()!)
-            .Concat(DroneSourceIds(root)),
-            FixtureIds(root));
+        ValidateAccounting(root);
         var byId = sources.RootElement.EnumerateArray().ToDictionary(s => s.GetProperty("id").GetString()!);
         var covered = new HashSet<string>();
         var excluded = new HashSet<string>();
@@ -65,9 +63,35 @@ internal static class ReplayCorpus
         "combat-warp-disruption", "combat-stasis-web", "combat-target-painter",
     ];
 
-    // Individually accounted beyond R1; none increases its 17 faithful / 13 excluded totals.
-    internal static IReadOnlyDictionary<string, string> SeparateCases { get; } =
+    // The collector derives exactly these fourteen burnout configurations from authored source rows.
+    private static IReadOnlyList<string> ThermalSources { get; } =
+    [
+        "combat-heat-source-missile", "combat-heat-source-local-armor", "combat-heat-source-local-shield",
+        "combat-heat-source-remote-armor", "combat-heat-source-remote-shield", "combat-heat-source-neut",
+        "combat-heat-source-nos", "combat-heat-source-transfer", "combat-heat-source-ecm",
+        "combat-heat-source-damp", "combat-heat-source-disrupt", "combat-heat-source-warp",
+        "combat-heat-source-web", "combat-heat-source-painter",
+    ];
+
+    // Unlike fixture-less DerivedCases, every generated source configuration requires its own fixture.
+    internal static IReadOnlyDictionary<string, string> GeneratedSourceCases { get; } =
+        ThermalSources.ToDictionary(id => id + "-burnout", id => id, StringComparer.Ordinal);
+
+    internal static IReadOnlyDictionary<string, string> UnsupportedSources { get; } =
         new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["combat-heat-source-injector"] =
+                "Source input only: unchanged native overload enrollment is unsupported (#725); no pass credit.",
+        };
+
+    // Individually accounted beyond R1; none increases its 17 faithful / 13 excluded totals.
+    internal static IReadOnlyDictionary<string, string> SeparateCases { get; } = SeparateCaseAccounting();
+
+    private static IReadOnlyDictionary<string, string> SeparateCaseAccounting()
+    {
+        const string thermal = "Offline native numerical comparison and Simulation snapshot/event replay:"
+            + " SourceThermalTests; no faithful public durability/random identity coverage claimed.";
+        var cases = new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["combat-ammo-reload"] = "C9, not original C1-C8; ReloadCombatTests covers finite ammunition reload.",
             ["combat-station-resupply"] = "C9 #340 owner-rule fixture, not a captured C1-C8 source.",
@@ -86,7 +110,57 @@ internal static class ReplayCorpus
             ["combat-drone-runtime-count"] = "Separate public replay and frozen comparisons: RuntimeDroneTests.",
             ["combat-drone-runtime-bandwidth"] = "Separate public replay and frozen comparisons: RuntimeDroneTests.",
             ["combat-drone-runtime-target-loss"] = "Separate public replay and frozen comparisons: RuntimeDroneTests.",
+            ["combat-drone-carrier-deployed"] = "Separate carrier-loss capture and public replay: CarrierLossTests.",
+            ["combat-drone-carrier-returning"] = "Separate returning carrier-loss capture/replay: CarrierLossTests.",
+            ["combat-drone-carrier-acquiring"] = "Separate pending-lock carrier-loss capture/replay: CarrierLossTests.",
+            ["combat-drone-orbit-journey"] = "Separate native trajectory and public replay: RuntimeDroneTests.",
+            ["combat-drone-orbit-bay"] = "Separate native bay/orbit end-state control: RuntimeDroneTests.",
+            ["combat-drone-orbit-replacement"] =
+                "Separate native replacement/target-loss and replay: RuntimeDroneTests.",
+            ["combat-drone-orbit-owner-loss"] =
+                "Separate offline native orbit owner-loss: DroneOrbitTests; native turret identity is not public slot.",
+            ["combat-heat-runtime-toggle"] =
+                "Offline native comparison and snapshot/event replay: ThermalCombatTests."
+                + " Native random identity eft-4 is not public high:0; no faithful public replay claimed.",
+            ["combat-heat-self-burnout"] =
+                "Offline native comparison and snapshot/event replay: ThermalCombatTests."
+                + " Public setup cannot express initial gun1 durability 0.1 HP or native random identity gun1.",
+            ["combat-heat-neighbour-burnout"] =
+                "Offline native comparison and snapshot/event replay: ThermalCombatTests."
+                + " Public setup cannot express initial gun2 durability 0.1 HP or native gun1/gun2 random identities.",
+            [WarpCases.Id] =
+                "Separate native comparison: WarpCases; faithful public open/step/export/verify: WarpTravelTests."
+                + " Original local endpoint with explicit one-second command/observation origin shift.",
+            ["combat-cycle-end"] =
+                "Separate command-source fixture: CycleControlTests compares paid armor delivery."
+                + " Native immediate active flag/absent auto-repeat controls remain reference gaps; no pass credit.",
+            ["combat-parallel-locks"] =
+                "Separate command-source fixture: ParallelLockTests compares public acquisition and verifies replay;"
+                + " no extra check or R1 pass credit.",
+            ["combat-heat-passive-absolute"] = thermal + " Preserve absolute resource anchors after actual burnout.",
+            ["combat-heat-passive-clamp"] = thermal + " Clamp only to reduced capacity after actual burnout.",
         };
+        foreach (var source in ThermalSources) cases.Add(source, thermal);
+        foreach (var generated in GeneratedSourceCases.Keys)
+            cases.Add(generated, thermal + " Derived by --source-burnout; actual burnout and rejection evidence.");
+        return cases;
+    }
+
+    // These capture experiments are prerequisites/evidence, not five more ne-check cases or R1 passes.
+    internal static IReadOnlyDictionary<string, string> SupportingAudits { get; } =
+        new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["warp-audit-local-endpoint"] = "Supports the single counted native local-endpoint case.",
+            ["warp-audit-cancel"] = "Native cancellation evidence; public preparation control is tested separately.",
+            ["warp-audit-low-capacitor"] = "Native low-capacitor payment/travel evidence, not presumed rejection.",
+            ["warp-audit-admission"] = "Native missing/short route evidence; no persistent-intent equivalence claim.",
+            ["warp-audit-disruption-entry"] =
+                "Native immediate-stop evidence; public cycle-end disruption semantics are tested separately.",
+        };
+
+    // Counted by a dedicated adapter rather than a cases/combat fixture; bind it to its actual source.
+    internal static IReadOnlyDictionary<string, string> DerivedCases { get; } =
+        new Dictionary<string, string>(StringComparer.Ordinal) { [WarpCases.Id] = "warp-audit-local-endpoint" };
 
     // C3 fixtures are generated by missile_cases.py, not the legacy scenarios.json capture source.
     // Station resupply is the separately approved owner-rule fixture without a capture source.
@@ -96,31 +170,58 @@ internal static class ReplayCorpus
         "combat-missile-large-fast", "combat-missile-large-slow", "combat-missile-light-expiry",
         "combat-missile-quantized-down", "combat-missile-quantized-up",
         "combat-missile-small-fast", "combat-missile-small-slow", "combat-station-resupply",
+        "combat-cycle-end", "combat-parallel-locks",
     ];
 
-    internal static string[] FixtureIds(string root) => Directory.GetFiles(Path.Combine(root, "cases/combat"), "*.json")
+    // These two pre-existing source-fixtures use filename identity, without an embedded id/schema.
+    private static IReadOnlyList<string> FilenameSourceIds { get; } = ["combat-cycle-end", "combat-parallel-locks"];
+
+    internal static string[] FixtureIds(string root) =>
+        Directory.GetFiles(Path.Combine(root, "cases/combat"), "*.json", SearchOption.AllDirectories)
         .Select(path =>
         {
             using var document = JsonDocument.Parse(File.ReadAllText(path));
-            var id = document.RootElement.GetProperty("id").GetString()!;
-            if (id != Path.GetFileNameWithoutExtension(path))
+            var filename = Path.GetFileNameWithoutExtension(path);
+            var id = !document.RootElement.TryGetProperty("id", out _) && FilenameSourceIds.Contains(filename)
+                ? filename : SourceId(document.RootElement, path);
+            if (id != filename)
                 throw new InvalidDataException("Combat fixture identity differs from filename: " + path);
             return id;
         }).ToArray();
 
-    internal static string[] DroneSourceIds(string root)
+    internal static string[] SourceIds(string root) =>
+        Directory.GetFiles(Path.Combine(root, "tools/capture/combat"), "*.json", SearchOption.AllDirectories)
+        .SelectMany(path =>
+        {
+            using var source = JsonDocument.Parse(File.ReadAllText(path));
+            return source.RootElement.ValueKind == JsonValueKind.Array
+                ? source.RootElement.EnumerateArray().Select(s => SourceId(s, path)).ToArray()
+                : [SourceId(source.RootElement, path)];
+        }).ToArray();
+
+    private static string SourceId(JsonElement source, string path)
     {
-        using var source = JsonDocument.Parse(File.ReadAllText(Path.Combine(root,
-            "tools/capture/combat/drone_scenarios.json")));
-        return source.RootElement.EnumerateArray().Select(s => s.GetProperty("id").GetString()!).ToArray();
+        if (source.ValueKind != JsonValueKind.Object || !source.TryGetProperty("id", out var id)
+            || id.ValueKind != JsonValueKind.String || string.IsNullOrWhiteSpace(id.GetString()))
+            throw new InvalidDataException("Missing combat identity: " + path);
+        return id.GetString()!;
     }
+
+    internal static void ValidateAccounting(string root) => ValidateAccounting(SourceIds(root), FixtureIds(root));
 
     internal static void ValidateAccounting(IEnumerable<string> sourceIds, IEnumerable<string> fixtureIds)
     {
         var classified = Faithful.Concat(Exclusions.Keys).Concat(SeparateCases.Keys).ToArray();
-        Exact("classifications", classified, classified);
-        Exact("capture sources", sourceIds, classified.Except(FixtureOnlyIds));
-        Exact("fixtures", fixtureIds, classified);
+        var all = classified.Concat(SupportingAudits.Keys).Concat(UnsupportedSources.Keys).ToArray();
+        Exact("classifications", all, all);
+        Exact("capture sources", sourceIds, classified.Except(FixtureOnlyIds).Except(DerivedCases.Keys)
+            .Except(GeneratedSourceCases.Keys).Concat(SupportingAudits.Keys).Concat(UnsupportedSources.Keys));
+        Exact("fixtures", fixtureIds, classified.Except(DerivedCases.Keys));
+        if (DerivedCases.Any(c => !SeparateCases.ContainsKey(c.Key) || !SupportingAudits.ContainsKey(c.Value)))
+            throw new InvalidDataException("Derived combat case has no classified supporting source.");
+        if (GeneratedSourceCases.Any(c => !SeparateCases.ContainsKey(c.Key)
+            || !ThermalSources.Contains(c.Value) || DerivedCases.ContainsKey(c.Key)))
+            throw new InvalidDataException("Generated combat fixture has no classified authored source.");
 
         static void Exact(string kind, IEnumerable<string> actual, IEnumerable<string> expected)
         {
@@ -224,16 +325,22 @@ internal static class ReplayCorpus
             {
                 var path = "drone:" + d.Index;
                 var deployed = fixture.Input.Ships.Where(s => s.Drone?.Owner == ship.Id
-                    && s.Drone.FitPath == path).ToArray();
+                    && s.Drone.FitPath == path && s.Drone.InitialStatus != "in_bay").ToArray();
                 setup.Append($"setup.setDroneState({Json(ship.Id)},{Json(path)},{deployed.Length});");
                 if (deployed.Length == 0) continue;
-                setup.Append($"setup.setDroneTarget({Json(ship.Id)},{Json(path)},{Json(deployed[0].Drone!.Target)});");
-                Add(deployed[0].Drone!.RecallAtUs, ship, new(ship.Id, "deactivate", path));
+                if (deployed[0].Drone!.Target is { } target)
+                    setup.Append($"setup.setDroneTarget({Json(ship.Id)},{Json(path)},{Json(target)});");
+                if (deployed[0].Drone!.InitialStatus is null)
+                    Add(deployed[0].Drone!.RecallAtUs, ship, new(ship.Id, "deactivate", path));
             }
         }
         foreach (var command in fixture.Input.Commands ?? [])
             Add(command.TimeUs, fixture.Input.Ships.Single(s => s.Id == command.Ship),
                 new(command.Ship, "activate", paths[command.Ship + "/" + command.Module], command.Target));
+        foreach (var command in fixture.Input.DroneCommands ?? [])
+            Add(command.TimeUs, fixture.Input.Ships.Single(s => s.Id == command.Ship),
+                new(command.Ship, command.Kind switch { "launch" => "droneLaunch", "engage" => "droneEngage",
+                    _ => "droneReturnToBay" }, command.Group, command.Target));
         var duration = Math.Max(1, checked((int)(fixture.ObserveAtUs[^1] / CombatRuleSet.TickUs)));
         return new(fixture.Input.Seed, duration,
             ships.Select(s => s.Team).Distinct().Select(t => new ScenarioTeam(t, t, "#fff")).ToArray(),

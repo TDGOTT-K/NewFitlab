@@ -88,7 +88,8 @@ internal sealed partial class ScenarioScript : IDisposable
           globalThis.console = Object.freeze({log, warn:log, error:log});
           Object.assign(globalThis, {OK:0, ERR_NOT_OWNER:-1, ERR_BUSY:-4, ERR_NOT_FOUND:-5, ERR_NOT_ENOUGH_RESOURCES:-6,
             ERR_INVALID_TARGET:-7, ERR_FULL:-8, ERR_NOT_IN_RANGE:-9, ERR_INVALID_ARGS:-10,
-            ERR_UNSUPPORTED:-100, FIND_SHIPS:1, FIND_MY_SHIPS:2, FIND_HOSTILE_SHIPS:3,
+            ERR_UNSUPPORTED:-100, ERR_TARGET_NOT_LOCKED:-102, ERR_MODULE_OFFLINE:-103, ERR_MODULE_BURNED_OUT:-104,
+            FIND_SHIPS:1, FIND_MY_SHIPS:2, FIND_HOSTILE_SHIPS:3,
             FIND_STRUCTURES:4});
           const resolve = (name, parent='') => {
             if (typeof name !== 'string' || name.startsWith('/')) throw new Error('Unknown module');
@@ -128,7 +129,7 @@ internal sealed partial class ScenarioScript : IDisposable
               : objects[id].kind==='station')) return ERR_INVALID_TARGET;
             return order(ship,action,slot,initial,module,id,range);
           };
-        """ + Commands + """
+        """ + Commands + Drones + """
           const makeGame = () => {
             objects=Object.create(null); own=Object.create(null); const structures=Object.create(null);
             const find=(type=FIND_SHIPS) => Object.values(objects).filter(s => s.state==='alive' &&
@@ -170,6 +171,8 @@ internal sealed partial class ScenarioScript : IDisposable
               ship.activate=(address,t) => moduleOrder(ship,address,'activate',t);
               ship.deactivate=address => moduleOrder(ship,address,'deactivate');
               ship.setAutoRepeat=(address,enabled) => moduleOrder(ship,address,'setAutoRepeat',null,enabled);
+              ship.setOverload=(address,enabled) => moduleOrder(ship,address,'setOverload',null,enabled);
+              ship.droneGroups=droneGroups(ship,data.droneGroups);
               ship.dock=station => targetOrder(ship,station,'dock','maneuver',ship.maneuver);
               ship.undock=() => order(ship,'undock','station',ship.maneuver);
               ship.resupply=quantity => {

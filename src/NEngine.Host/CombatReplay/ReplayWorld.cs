@@ -14,7 +14,7 @@ using WorldModel = NEngine.World.World;
 
 namespace NEngine.Host.CombatReplay;
 
-internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisibility
+internal sealed partial class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisibility
 {
     internal WorldModel World { get; } = new();
     internal Simulation Kernel { get; }
@@ -93,8 +93,10 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
         { outcomes.Add((record, result.ToString().ToUpperInvariant())); submissions.Remove(token); }
     }
 
-    public IReadOnlyList<EventSeed>? Translate(IPartitionContext context, Command command)
+    private IReadOnlyList<EventSeed>? TranslateCore(IPartitionContext context, Command command,
+        out bool droneGroup)
     {
+        droneGroup = false;
         var token = command.B - 1;
         var record = submissions[token];
         submissions.Remove(token);
@@ -109,6 +111,8 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
                 return Reject(record, "ENTITY_NOT_IN_SPACE");
             if (stationCommands is null || command.Target != Station)
                 return Reject(record, "INVALID_TARGET");
+            // Resupply translation schedules a World job: reject before that owning-side effect.
+            if (commandSeeds == CombatAdmission.ReplayCommandSeedLimit) return Reject(record, "COMMAND_LIMIT");
             var stationSeeds = stationCommands.Translate(context, command with { B = command.B - 1 }, time);
             return stationSeeds is null ? Reject(record, "UNSUPPORTED_MECHANISM")
                 : stationSeeds.Select(seed => seed with { TimeUs = time }).ToArray();
@@ -116,11 +120,13 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
         var key = input.Ship + "/" + input.Module;
         if (input.Module?.StartsWith("drone:", StringComparison.Ordinal) == true)
         {
+            droneGroup = true;
             var order = input.Action switch
             {
                 "droneLaunch" => DroneOrder.Launch,
                 "droneEngage" => DroneOrder.Engage,
                 "droneReturnToBay" or "deactivate" => DroneOrder.ReturnToBay,
+                "droneReturnAndOrbit" => DroneOrder.ReturnAndOrbit,
                 _ => (DroneOrder)0,
             };
             if ((int)order == 0) return Reject(record, "UNSUPPORTED_MECHANISM");
@@ -143,7 +149,7 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
             droneCommands++;
             return recalls;
         }
-        if (degraded.Contains(key) && input.Action is "online" or "activate" or "overload")
+        if (degraded.Contains(key) && input.Action is "online" or "activate" or "setOverload")
             return Reject(record, "UNSUPPORTED_MECHANISM");
         if (Definition.ReplayProjection && input.Action is "lock" or "unlock" or "approach" or "stop"
             or "orbit" or "keepAtRange" or "alignTo" or "warpTo")
@@ -158,6 +164,20 @@ internal sealed class ReplayWorld : IPartitionRules, IPartitionSimulation, IVisi
         if (!modules.TryGetValue(key, out var m)) return Reject(record, "UNSUPPORTED_MECHANISM");
         var entity = Definition.Module(m);
         var module = Kernel.Api<FittedApi>(EveModules.Id(EveModule.Fitted)).Resolve(entity);
+        var thermal = Kernel.Api<ThermalApi>(EveModules.Id(EveModule.Fitted));
+        if (input.Action == "setOverload")
+        {
+            if (input.Enabled is not { } enabled) return Reject(record, "INVALID_ARGS");
+            if (!thermal.CanOverload(entity)) return Reject(record, "UNSUPPORTED_MECHANISM");
+            if (input.TimeUs is null && !module.Online) return Reject(record, "MODULE_OFFLINE");
+            if (input.TimeUs is null && thermal.Burned(entity)) return Reject(record, "MODULE_BURNED_OUT");
+            return [new(time, EvePhases.Id(EvePhase.PreDecisionReload), record.CommandSeq,
+                EveModules.Id(EveModule.Fitted), 94, entity, enabled ? 1 : 0, -1)];
+        }
+        if (input.Action == "activate" && input.TimeUs is null && !module.Online)
+            return Reject(record, "MODULE_OFFLINE");
+        if (input.Action == "activate" && input.TimeUs is null && thermal.Burned(entity))
+            return Reject(record, "MODULE_BURNED_OUT");
         var weapon = module.Kind is ModuleKind.Turret or ModuleKind.Missile;
         var targeted = module.Kind is not (ModuleKind.LocalRepair or ModuleKind.Injection);
         var deferEligibility = input.Action == "activate" && input.TimeUs is not null && targeted;

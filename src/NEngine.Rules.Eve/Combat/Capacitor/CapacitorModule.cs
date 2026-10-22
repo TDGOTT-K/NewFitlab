@@ -1,4 +1,5 @@
 using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat.Fitted;
 
 namespace NEngine.Rules.Eve.Combat.Capacitor;
 
@@ -20,6 +21,13 @@ public sealed class CapacitorApi
     private readonly CombatDefinition definition;
     private readonly ITableView<CapacitorRow> rows;
     internal ITableView<StoppedRecharge>? Stopped { get; set; }
+    internal ITableView<ResourceCurve>? Curves { get; set; }
+    internal FittedApi? Fitted { get; set; }
+    public double Capacity(EntityId ship) => Fitted?.Hull(ship, 482,
+        definition.Body(ship.Index).Capacitor.Capacity) ?? definition.Body(ship.Index).Capacitor.Capacity;
+    public double RechargeSeconds(EntityId ship) => Fitted?.Hull(ship, 55,
+        definition.Body(ship.Index).Capacitor.RechargeSeconds * 1000) / 1000
+        ?? definition.Body(ship.Index).Capacitor.RechargeSeconds;
 
     internal CapacitorApi(CombatDefinition definition, ITableView<CapacitorRow> rows)
     {
@@ -30,9 +38,11 @@ public sealed class CapacitorApi
     public double Amount(EntityId ship, long nowUs)
     {
         var row = rows.Read(ship);
-        var recharge = definition.Body(ship.Index).Capacitor;
+        var baseline = definition.Body(ship.Index).Capacitor;
+        var recharge = Curves is null ? new ResourceCurve(baseline.Capacity, baseline.RechargeSeconds)
+            : Curves.Read(ship);
         return Stopped?.Read(ship).Stopped == true ? row.AnchorAmount
-            : Recharge.At(recharge.Capacity, recharge.RechargeSeconds, row.AnchorAmount, row.AnchorUs, nowUs);
+            : Recharge.At(recharge.Capacity, recharge.Seconds, row.AnchorAmount, row.AnchorUs, nowUs);
     }
 
 }
@@ -52,6 +62,7 @@ internal sealed class CapacitorModule(CombatDefinition definition) : ISimulation
     private TableWriter<CapacitorRow> rows = null!;
     private CapacitorApi api = null!;
     private TableWriter<StoppedRecharge>? stopped;
+    private TableWriter<ResourceCurve>? curves;
 
     public void Initialize(ModuleContext context)
     {
@@ -59,6 +70,13 @@ internal sealed class CapacitorModule(CombatDefinition definition) : ISimulation
         for (var i = 0; i < definition.BodyCount; i++)
             rows.Write(definition.BodyEntity(i), new CapacitorRow(definition.Body(i).CapacitorAmount, 0));
         api = new CapacitorApi(definition, rows.View);
+        if (definition.LiveControls)
+        {
+            curves = context.CreateTable(new ResourceCurveCodec()); api.Curves = curves.View;
+            for (var i = 0; i < definition.BodyCount; i++)
+                curves.Write(definition.BodyEntity(i), new(definition.Body(i).Capacitor.Capacity,
+                    definition.Body(i).Capacitor.RechargeSeconds));
+        }
         if (definition.DestructionLifecycle)
         {
             stopped = context.CreateTable(new StoppedRechargeCodec());
@@ -67,12 +85,25 @@ internal sealed class CapacitorModule(CombatDefinition definition) : ISimulation
         context.Publish(api);
     }
 
-    public void Bind(ModuleContext context) { }
+    public void Bind(ModuleContext context)
+    {
+        if (definition.LiveControls) api.Fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
+    }
     public void Handle(in ScheduledEvent item, ModuleContext context) { }
 
     /// <summary>Frozen SpendCapacitor: subtract from the current amount and re-anchor at now.</summary>
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
+        if (command.Data.Code == LiveHullCommands.Refresh)
+        {
+            var entity = command.Data.Target;
+            var current = new ResourceCurve(api.Capacity(entity), api.RechargeSeconds(entity));
+            if (curves!.Read(entity) == current) return;
+            var retained = Math.Min(api.Amount(entity, context.TimeUs), current.Capacity);
+            rows.Write(entity, new(retained, context.TimeUs));
+            curves.Write(entity, current);
+            return;
+        }
         if (command.Data.Code == Destruction.Command)
         {
             var destroyed = command.Data.Target;

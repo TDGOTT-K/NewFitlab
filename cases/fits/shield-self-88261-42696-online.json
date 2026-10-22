@@ -1,0 +1,10 @@
+{
+  "id": "shield-self-88261-42696-online",
+  "source": "issue #672 explicit native static self reception",
+  "eft": "[Vulture, Shield self reception]\n\u2018Vigilant\u2019 Shield Command Burst, Shield Extension Charge\nDamage Control II\nEM Shield Amplifier II\nEM Shield Amplifier II\nSmall Shield Booster II\nSmall Remote Shield Booster II\nSmall Remote Shield Booster II /offline\nSmall Armor Repairer II",
+  "skills": "all5",
+  "states": {
+    "high:0": "online",
+    "med:2": "active"
+  }
+}

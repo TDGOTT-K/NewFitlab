@@ -8,14 +8,16 @@
 | 字段 | 类型/单位 | 说明 |
 | --- | --- | --- |
 | `slot`, `typeId`, `state` | 字符串、整数、字符串 | HUD 槽名、SDE 类型、`offline/online/active/overload` 等状态。 |
-| `active`, `target`, `overload` | 布尔、ID/`null`、布尔 | 观察到的运行/目标/过载状态；目标受可见性过滤。 |
+| `active`, `target` | 布尔、ID/`null` | 观察到的运行/目标状态；目标受可见性过滤。 |
+| `overload`, `overloadApplied` | 布尔/`null` | 请求过载与实际应用过载分开；无来源适配器时为 `null`。 |
+| `burnedOut`, `hitpoints`, `capacity`, `canOverload` | 布尔/`null`、点数/`null`、布尔 | 耐久/烧毁与来源支持资格分开。 |
 | `desiredActive` | 布尔 | 当前运行意图；停用请求立即清除此值，不等于已支付周期是否完成。 |
 | `autoRepeat` | 布尔 | 独立的自动重复开关；初始为 `true`，激活不重置它。 |
 | `cycling` | 布尔 | 当前存在尚未结束的已支付周期；资源不足的重试等待不算周期。 |
 | `deactivating` | 布尔 | `cycling && (!desiredActive || !autoRepeat)`，当前周期结束后停止。 |
 | `charge`, `charges` | 整数/`null` | 弹种 ID 与装填数量；不可用为 `null`。 |
 | `cycleStartUs`, `cycleUs` | 微秒/`null` | 已支付周期的开始时刻与周期长度；非 `cycling` 时开始时刻为 `null`。 |
-| `heat`, `damaged` | `number \| null` | 当前未模拟热量/热损伤，为 `null`；不是 `false` 或 0。 |
+| `heat`, `damaged` | `number \| null` | 模块温度仍为 `null`；支持热机制时损坏比例为 `1-hitpoints/capacity`。 |
 | `blocked` | 字符串/`null` | 最近机制阻塞原因，不是同步动作返回码的完整替代。 |
 
 `reload` 是只读的 `{startUs,endUs,chargeTypeId}` 或 `null`，不是装填命令。
@@ -52,7 +54,19 @@ ship.deactivate('H1');
 只写独立自动重复配置槽。关闭后让当前已支付周期完成；激活不重置此开关。
 返回 `OK`、`ERR_NOT_OWNER`、`ERR_BUSY`、`ERR_INVALID_ARGS` 或 `ERR_UNSUPPORTED`。
 合法但无装备、无准入周期的槽位和 G 组地址返回 `ERR_UNSUPPORTED`，不伪造组命令。
-非法槽名或非布尔 enabled 返回 `ERR_INVALID_ARGS`。过载/换弹命令仍属 #535 其余切片。
+非法槽名或非布尔 enabled 返回 `ERR_INVALID_ARGS`。换弹命令仍属 #535 其余切片。
 
 同模块运行槽最后一次成功调用覆盖前一次；失败调用不覆盖成功意图。
-过载、弹药的批准接口不是运行槽别名，未来必须分别接通，见 [设计](design.md)。
+过载、弹药的批准接口不是运行槽别名，见 [设计](design.md)。
+
+## `ship.setOverload(address, enabled): number`
+
+只写独立过载槽，同 tick 最后成功调用获胜；重复相同状态不重启周期。已准入普通炮台、导弹、
+本地/远程盾甲维修、neut/nos/远程电容及 EWAR 支持；注电过载（#725）与未证明普通甲/结构
+容量烧毁过渡的同架热源（#726）仍返回 `ERR_UNSUPPORTED`。受支持离线源返回 `ERR_MODULE_OFFLINE=-103`。
+非法地址/非布尔值返回 `ERR_INVALID_ARGS`；
+权限优先，非己方返回 `ERR_NOT_OWNER`。已烧毁模块的开/关过载及激活均返回 `ERR_MODULE_BURNED_OUT=-104`。
+空闲时立即采用请求；已支付周期结束前保留应用状态、周期参数和热生成，周期末应用新请求。
+`ship.heat.high/mid/low` 是架热比例，在线高/中/低槽邻居即使未激活也可能受热损伤。
+模块温度没有受支持机制，保持 null；无热机制的架热和损伤保持不可用。敌方仍不可读模块和架热。
+来源规则采用唯一适用冻结运行期，ARCH12.1(3) 中等置信度，不声称服务器事件认证。

@@ -1,0 +1,87 @@
+[
+  {
+    "id": "combat-drone-carrier-deployed", "group": "C4 carrier loss deployed", "schemaVersion": 21,
+    "observeAtUs": [0, 1000000, 2000000, 3000000, 4000000, 7000000, 8000000, 9000000, 12000000, 20000000],
+    "locks": {"alpha": ["eta"], "eta": [], "zeta": ["alpha"]},
+    "inactiveAbilities": {"zeta": ["eft-2", "eft-3", "eft-4"]},
+    "commands": [
+      {"timeUs": 8000000, "ship": "zeta", "module": "eft-2", "target": "alpha"},
+      {"timeUs": 8000000, "ship": "zeta", "module": "eft-3", "target": "alpha"},
+      {"timeUs": 8000000, "ship": "zeta", "module": "eft-4", "target": "alpha"}
+    ],
+    "droneGroups": [
+      {"ship": "alpha", "path": "drone:0", "members": ["eft-2-0"]},
+      {"ship": "alpha", "path": "drone:1", "members": ["eft-3-0"]}
+    ],
+    "droneCommands": [
+      {"id": "launch", "timeUs": 1000000, "ship": "alpha", "group": "drone:0", "kind": "launch"},
+      {"id": "engage", "timeUs": 2000000, "ship": "alpha", "group": "drone:0", "kind": "engage", "target": "eta"}
+    ],
+    "pilots": [
+      {"id": "alpha", "x": 0, "shield": 0, "armor": 0, "hull": 0.001,
+        "eft": "[Tristan, carrier loss]\nHobgoblin II x1\nWarrior II x1\n",
+        "droneExperiment": {"policy": "scripted-two-speed-live-carrier-v2", "lockDurationSeconds": 1,
+          "acquisitionRangeMeters": 60000, "dockRangeMeters": 100, "dockRelativeSpeedMetersPerSecond": 100}},
+      {"id": "eta", "x": 6000, "shield": 1, "armor": 1, "eft": "[Rifter, surviving target]\n"},
+      {"id": "zeta", "x": 500, "shield": 1, "armor": 1,
+        "eft": "[Rifter, carrier killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}
+    ]
+  },
+  {
+    "id": "combat-drone-carrier-returning", "group": "C4 carrier loss returning", "schemaVersion": 21,
+    "observeAtUs": [0, 1000000, 2000000, 3000000, 4000000, 7000000, 8000000, 9000000, 12000000, 20000000],
+    "locks": {"alpha": ["eta"], "eta": [], "zeta": ["alpha"]},
+    "inactiveAbilities": {"zeta": ["eft-2", "eft-3", "eft-4"]},
+    "commands": [
+      {"timeUs": 8000000, "ship": "zeta", "module": "eft-2", "target": "alpha"},
+      {"timeUs": 8000000, "ship": "zeta", "module": "eft-3", "target": "alpha"},
+      {"timeUs": 8000000, "ship": "zeta", "module": "eft-4", "target": "alpha"}
+    ],
+    "droneGroups": [
+      {"ship": "alpha", "path": "drone:0", "members": ["eft-2-0"]},
+      {"ship": "alpha", "path": "drone:1", "members": ["eft-3-0"]}
+    ],
+    "droneCommands": [
+      {"id": "launch", "timeUs": 1000000, "ship": "alpha", "group": "drone:0", "kind": "launch"},
+      {"id": "engage", "timeUs": 2000000, "ship": "alpha", "group": "drone:0", "kind": "engage", "target": "eta"},
+      {"id": "recall", "timeUs": 7000000, "ship": "alpha", "group": "drone:0", "kind": "returnToBay"}
+    ],
+    "pilots": [
+      {"id": "alpha", "x": 0, "shield": 0, "armor": 0, "hull": 0.001,
+        "eft": "[Tristan, carrier loss]\nHobgoblin II x1\nWarrior II x1\n",
+        "droneExperiment": {"policy": "scripted-two-speed-live-carrier-v2", "lockDurationSeconds": 1,
+          "acquisitionRangeMeters": 60000, "dockRangeMeters": 100, "dockRelativeSpeedMetersPerSecond": 100}},
+      {"id": "eta", "x": 6000, "shield": 1, "armor": 1, "eft": "[Rifter, surviving target]\n"},
+      {"id": "zeta", "x": 500, "shield": 1, "armor": 1,
+        "eft": "[Rifter, carrier killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}
+    ]
+  },
+  {
+    "id": "combat-drone-carrier-acquiring", "group": "C4 carrier loss acquiring", "schemaVersion": 21,
+    "observeAtUs": [0, 1000000, 7000000, 8000000, 9000000, 12000000, 20000000],
+    "locks": {"alpha": ["eta"], "eta": [], "zeta": ["alpha"]},
+    "inactiveAbilities": {"zeta": ["eft-2", "eft-3", "eft-4"]},
+    "commands": [
+      {"timeUs": 8000000, "ship": "zeta", "module": "eft-2", "target": "alpha"},
+      {"timeUs": 8000000, "ship": "zeta", "module": "eft-3", "target": "alpha"},
+      {"timeUs": 8000000, "ship": "zeta", "module": "eft-4", "target": "alpha"}
+    ],
+    "droneGroups": [
+      {"ship": "alpha", "path": "drone:0", "members": ["eft-2-0"]},
+      {"ship": "alpha", "path": "drone:1", "members": ["eft-3-0"]}
+    ],
+    "droneCommands": [
+      {"id": "launch", "timeUs": 1000000, "ship": "alpha", "group": "drone:0", "kind": "launch"},
+      {"id": "engage", "timeUs": 8000000, "ship": "alpha", "group": "drone:0", "kind": "engage", "target": "eta"}
+    ],
+    "pilots": [
+      {"id": "alpha", "x": 0, "shield": 0, "armor": 0, "hull": 0.001,
+        "eft": "[Tristan, carrier loss]\nHobgoblin II x1\nWarrior II x1\n",
+        "droneExperiment": {"policy": "scripted-two-speed-live-carrier-v2", "lockDurationSeconds": 1,
+          "acquisitionRangeMeters": 60000, "dockRangeMeters": 100, "dockRelativeSpeedMetersPerSecond": 100}},
+      {"id": "eta", "x": 6000, "shield": 1, "armor": 1, "eft": "[Rifter, surviving target]\n"},
+      {"id": "zeta", "x": 500, "shield": 1, "armor": 1,
+        "eft": "[Rifter, carrier killer]\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n200mm AutoCannon II, EMP S\n"}
+    ]
+  }
+]
