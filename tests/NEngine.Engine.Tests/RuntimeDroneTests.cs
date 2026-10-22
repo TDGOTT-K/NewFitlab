@@ -18,12 +18,14 @@ public sealed class RuntimeDroneTests
 {
     private static string Root => ScenarioStdioClient.Root;
     private static CombatCase Case(string suffix) => CombatCase.Read(Path.Combine(Root,
-        "cases/combat/combat-drone-" + (suffix.StartsWith("orbit-", StringComparison.Ordinal)
+        "cases/combat/combat-drone-" + (suffix.StartsWith("carrier-", StringComparison.Ordinal)
+            || suffix.StartsWith("orbit-", StringComparison.Ordinal)
             ? suffix : "runtime-" + suffix) + ".json"));
 
     [Theory]
     [InlineData("orders", 1209), InlineData("rejections", 980), InlineData("count", 1578)]
     [InlineData("bandwidth", 1200), InlineData("target-loss", 636)]
+    [InlineData("carrier-deployed", 796), InlineData("carrier-returning", 799), InlineData("carrier-acquiring", 559)]
     [InlineData("orbit-journey", 1074), InlineData("orbit-bay", 788)]
     [InlineData("orbit-replacement", 828), InlineData("orbit-owner-loss", 509)]
     public void All_captured_observations_match_and_changed_orders_cannot_pass(string suffix, int count)
@@ -185,18 +187,59 @@ public sealed class RuntimeDroneTests
     [InlineData("orders"), InlineData("rejections"), InlineData("count")]
     [InlineData("bandwidth"), InlineData("target-loss")]
     [InlineData("orbit-journey"), InlineData("orbit-bay"), InlineData("orbit-replacement")]
-    public async Task Public_orders_match_captured_group_lifecycle_targets_resources_and_export(string suffix)
+    [InlineData("orders", true), InlineData("rejections", true), InlineData("count", true)]
+    [InlineData("bandwidth", true), InlineData("target-loss", true), InlineData("orbit-journey", true)]
+    [InlineData("orbit-bay", true), InlineData("orbit-replacement", true)]
+    public async Task Public_orders_match_captured_group_lifecycle_targets_resources_and_export(string suffix,
+        bool scripted = false)
     {
         var c = Case(suffix);
         var input = PublicInput(c);
-        var session = CombatReplaySession.Open(Shared.Data, input);
+        var codes = suffix switch { "rejections" => new[] { -4, 0, 0, -102, -9, -7, 0, -102, -9, -7, 0, -4 },
+            "count" or "bandwidth" => [0, -8, 0, 0, -8, 0], "target-loss" => [0, 0, -7, 0],
+            "orbit-replacement" => [-4, 0, 0, 0, 0, -7, 0, 0, 0, -4],
+            _ => new int[input.Commands!.Count] };
+        var accepted = input.Commands!.Where((_, i) => codes[i] == 0)
+            .Where(command => !(suffix == "rejections" && command.Tick == 3
+                || suffix == "orbit-replacement" && command.Tick == 7))
+            .Select(command => command with { Tick = command.Tick + 1,
+                Command = command.Command with { TimeUs = null } }).ToArray();
+        var session = CombatReplaySession.Open(Shared.Data, scripted ? ScriptInput(input) : input);
+        var manual = scripted ? CombatReplaySession.Open(Shared.Data,
+            ScriptInput(input with { Commands = [] }) with { Commands = accepted }) : null;
         try
         {
+            var bucket = 0d; JsonNode memory = null!;
             for (var tick = 1; tick <= input.DurationSeconds; tick++)
-                Assert.Single(session.Step("tick-" + tick, session.Revision, budgetMs: 1).Frames);
+            {
+                var before = JsonNode.Parse(ReplayJson.Bytes(session.Observe("alpha")))!;
+                var step = session.Step("tick-" + tick, session.Revision, budgetMs: 1);
+                Assert.Single(step.Frames);
+                if (!scripted) continue;
+                Assert.Equal(ReplayJson.Hash(manual!.Step("t" + tick, manual.Revision).Frames),
+                    ReplayJson.Hash(step.Frames));
+                var record = JsonNode.Parse(ReplayJson.Bytes(step.Records.Single()))!["scripts"]![0]!;
+                Assert.Null(record["fault"]); var used = record["cpuUsed"]!.GetValue<double>();
+                Assert.InRange(used, 0, Math.Min(100, 20 + bucket));
+                bucket = Math.Clamp(bucket + 20 - used, 0, 10000);
+                Assert.Equal(bucket, record["bucket"]!.GetValue<double>());
+                memory = JsonNode.Parse(JsonNode.Parse(ReplayJson.Bytes(session.Observe("alpha")))!
+                    ["memory"]!.GetValue<string>())!;
+                Assert.True(JsonNode.DeepEquals(before["observation"]!["ships"]!.AsArray()
+                    .Single(s => (string?)s!["id"] == "alpha")!["droneGroups"], memory["last"]));
+            }
+            if (scripted)
+            {
+                Assert.Equal(codes, memory["codes"]!.AsArray().Select(n => n!.GetValue<int>()));
+                Assert.Equal(accepted.Select(c => (c.Command, "script")), session.Frames(1, session.Tick).Records
+                    .SelectMany(r => r!.Commands).Select(r => (r.Command, r.Source)));
+            }
             var reference = CaseFiles.ReadReference(Root, "legacy", c.Id)!.Stats;
             foreach (var time in c.ObserveAtUs)
             {
+                // Timed native commands appear in the ending frame; script intents use the next tick's
+                // start +1us. Compare subsequent captured samples, not those pre-intent snapshots.
+                if (scripted && c.Input.DroneCommands!.Any(command => command.TimeUs == time)) continue;
                 var frame = session.Frames((int)(time / 1000000), (int)(time / 1000000)).Frames.Single();
                 foreach (var group in c.Input.DroneGroups!)
                 {
@@ -207,9 +250,8 @@ public sealed class RuntimeDroneTests
                         ("returning", "returning"), ("destroyed", "destroyed") })
                         Assert.Equal(reference[path + native], observed.Members.Count(m => m.Status == status));
                     foreach (var target in input.Ships)
-                        Assert.Equal((path + "target/" + target.Id, reference[path + "target/" + target.Id]),
-                            (path + "target/" + target.Id,
-                                (double)observed.Members.Count(m => m.TargetId == target.Id)));
+                        Assert.Equal(reference[path + "target/" + target.Id],
+                            observed.Members.Count(m => m.TargetId == target.Id));
                     var bay = time + "/ships/" + group.Ship + "/bay/";
                     var carrierGroups = frame.Entities.Single(e => e.Id == group.Ship).DroneGroups!;
                     Assert.Equal(reference[bay + "occupiedActive"], carrierGroups.Sum(g => g.OccupiedActive));
@@ -220,8 +262,8 @@ public sealed class RuntimeDroneTests
                     {
                         var member = observed.Members[i];
                         var pathMember = time + "/ships/" + group.Ship + ".drone." + group.Members[i] + "/drone/";
-                        var orbit = reference[pathMember + "returnAndOrbit"] == 1;
-                        if (orbit) Assert.Equal("returnAndOrbit", observed.Order);
+                        if (reference[pathMember + "returnAndOrbit"] == 1)
+                            Assert.Equal("returnAndOrbit", observed.Order);
                         if (member.Status == "inBay") continue;
                         var entity = frame.Entities.Single(e => e.Id == member.Id);
                         for (var axis = 0; axis < 3; axis++)
@@ -231,15 +273,18 @@ public sealed class RuntimeDroneTests
                         }
                     }
                     var tolerance = CaseFiles.ReadTolerance(Root);
-                    Assert.All(stats, s => Assert.True(tolerance.Close(s.Key, reference[s.Key], s.Value),
+                    // Script motion is bitwise-tested against same-time public inputs above. The intentional
+                    // +1us gate precludes native numerical trajectory parity; retain native motion directions.
+                    if (!scripted) Assert.All(stats, s => Assert.True(tolerance.Close(s.Key, reference[s.Key], s.Value),
                         s.Key + ": " + s.Value + " != " + reference[s.Key]));
+                    Assert.All(stats, s => Assert.Equal(Math.Sign(reference[s.Key]), Math.Sign(s.Value)));
                 }
             }
             var initial = session.InitialFrame.Entities.Single(e => e.Id == "alpha").DroneGroups!;
-            var final = session.Frames(session.Tick, session.Tick).Frames.Single().Entities
-                .Single(e => e.Id == "alpha").DroneGroups!;
+            var final = session.Frames(session.Tick, session.Tick).Frames.Single()
+                .Entities.Single(e => e.Id == "alpha");
             Assert.Equal(initial.SelectMany(g => g.Members).Select(m => m.Id),
-                final.SelectMany(g => g.Members).Select(m => m.Id));
+                final.DroneGroups!.SelectMany(g => g.Members).Select(m => m.Id));
             if (suffix == "orders")
             {
                 var spawned = session.Frames(1, session.Tick).Frames.SelectMany(f => f.Events)
@@ -248,7 +293,18 @@ public sealed class RuntimeDroneTests
             }
             using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
         }
-        finally { await session.CloseAsync(); }
+        finally { await session.CloseAsync(); if (manual is not null) await manual.CloseAsync(); }
+    }
+
+    internal static ScenarioInput ScriptInput(ScenarioInput input)
+    {
+        var calls = input.Commands!.Select(c => $"if(Game.time==={c.Tick}){{"
+            + $"const g=s.droneGroups['{c.Command.Module}'];Memory.codes.push("
+            + ScenarioScriptTests.DroneCall(c.Command) + ");" + ScenarioScriptTests.DroneCall(c.Command) + ";}");
+        return input with { Commands = null, Scripts = new Dictionary<string, IReadOnlyDictionary<string, string>>
+            { ["alpha"] = new Dictionary<string, string> { ["main.js"] = "module.exports.loop=()=>{"
+                + "const s=Game.ships.alpha;Memory.codes||=[];Memory.last=s?.droneGroups;"
+                + string.Concat(calls) + "};" } } };
     }
 
     internal static ScenarioInput PublicInput(CombatCase c)

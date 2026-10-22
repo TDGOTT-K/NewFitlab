@@ -1,0 +1,11 @@
+{
+  "id": "skirmish-self-propulsion-active-online",
+  "source": "issue #673 explicit legacy static self reception",
+  "eft": "[Cyclone, Skirmish self reception]\nSkirmish Command Burst II, Rapid Deployment Charge\nWarp Disruptor II\nWarp Scrambler II /offline\n10MN Afterburner II /offline\n50MN Microwarpdrive II\nSmall Shield Booster II\nInertial Stabilizers II\nInertial Stabilizers II\nNanofiber Internal Structure II",
+  "skills": "all5",
+  "states": {
+    "high:0": "online",
+    "med:2": "active",
+    "med:3": "offline"
+  }
+}

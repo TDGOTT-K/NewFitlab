@@ -7,6 +7,120 @@ namespace NEngine.Engine.Tests;
 
 public sealed class EffectCoverageTests
 {
+    [Fact]
+    public void AreaEcmSourceClassificationIncludesStandupWithoutCertifyingSiblingsOrRuntime()
+    {
+        var effect = Shared.Data.Effect(6513);
+        Assert.Equal(("doomsdayAOEECM", EffectCategory.Active, true, 6, 2398, -1, -1, 2253),
+            (Shared.Data.Name(effect), effect.Category, effect.IsOffensive, effect.DischargeAttributeId,
+                effect.DurationAttributeId, effect.RangeAttributeId, effect.FalloffAttributeId,
+                effect.ResistanceAttributeId));
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        var entries = EffectCoverage.Generate(Shared.Data);
+        var entry = Assert.Single(entries, e => e.EffectId == 6513);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect),
+            (entry.Category, entry.Status));
+        Assert.Equal(new[] { 27678, 47069 }, entry.TypeIds);
+        var bearers = Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
+            .Any(e => e.EffectId == 6513)).ToArray();
+        Assert.Equal(new[] { (27678, 7, 842, true), (41350, 7, 842, false), (47069, 66, 1331, true) },
+            bearers.Select(t => (t.TypeId, t.CategoryId, t.GroupId, t.Published)));
+        foreach (var type in bearers)
+            Assert.Equal(new[] { (type.CategoryId == 7 ? 12 : 13, false), (16, false), (6513, true) },
+                Shared.Data.TypeEffects(type).ToArray().Select(e => (e.EffectId, e.IsDefault)));
+        foreach (var evidence in new[] { "2398 is the activation cycle", "medium confidence under12.1(3)",
+                     "Standup47069 uses this applicable Pyfa implementation alone", "not captures" })
+            Assert.Contains(evidence, entry.Reason);
+        foreach (var id in new[] { 2982, 6616, 7030 })
+            Assert.Equal(EffectCoverageCategory.Generic,
+                EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(id), out _));
+        foreach (var id in new[] { 6476, 6477, 6478, 6479, 6481, 6482 })
+            Assert.DoesNotContain("#667", Assert.Single(entries, e => e.EffectId == id).Reason);
+    }
+
+    [Theory]
+    [InlineData(6478, 2400, 40698, 47072)]
+    [InlineData(6479, 2397, 40699, 47074)]
+    public void AreaPainterTrackingClassifiesBothSourceKindsAndPreservesIndependentModifiers(
+        int id, int duration, int shipModule, int structureModule)
+    {
+        var effect = Shared.Data.Effect(id);
+        Assert.Equal((EffectCategory.Active, true, 6, duration, -1, -1, -1),
+            (effect.Category, effect.IsOffensive, effect.DischargeAttributeId, effect.DurationAttributeId,
+                effect.RangeAttributeId, effect.FalloffAttributeId, effect.ResistanceAttributeId));
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        var entries = EffectCoverage.Generate(Shared.Data);
+        var entry = Assert.Single(entries, e => e.EffectId == id);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect),
+            (entry.Category, entry.Status));
+        Assert.Equal(new[] { shipModule, structureModule }, entry.TypeIds);
+        var bearers = Shared.Data.Types.ToArray().Where(t => Shared.Data.TypeEffects(t).ToArray()
+            .Any(e => e.EffectId == id)).ToArray();
+        Assert.Equal(entry.TypeIds, bearers.Select(t => t.TypeId));
+        Assert.All(bearers, t =>
+        {
+            Assert.Equal((true, t.TypeId == shipModule ? 7 : 66, t.TypeId == shipModule ? 842 : 1331),
+                (t.Published, t.CategoryId, t.GroupId));
+            Assert.True(Assert.Single(Shared.Data.TypeEffects(t).ToArray(), e => e.EffectId == id).IsDefault);
+        });
+        Assert.Contains("source-only no-static at medium confidence", entry.Reason);
+        Assert.Contains("source inspection is not capture", entry.Reason);
+        Assert.Contains("6224811570", entry.Reason);
+        foreach (var independent in new[] { 2982, 6615, 6618, 7030 })
+            Assert.Equal(EffectCoverageCategory.Generic,
+                EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(independent), out _));
+        foreach (var sibling in new[] { 6476, 6477, 6481, 6482, 6513, 6714 })
+            Assert.Equal(EffectCoverageStatus.NoStaticAttributeEffect,
+                Assert.Single(entries, e => e.EffectId == sibling).Status);
+        Assert.Equal(EffectCoverageStatus.Implemented,
+            Assert.Single(entries, e => e.EffectId == 3380).Status);
+    }
+
+    [Theory]
+    [InlineData(4491, 24554, "superWeaponGallente", "thermal118", "671/42126/45649/78576")]
+    [InlineData(4492, 23674, "superWeaponMinmatar", "explosive116", "23773/42126/42241/78576")]
+    public void SuperweaponResidualReasonsRetainTheirOwnSourcesAndMissingSelfProjection(
+        int id, int typeId, string name, string damageInput, string allowedHulls)
+    {
+        var effect = Shared.Data.Effect(id);
+        Assert.Equal((name, EffectCategory.Target, true, false, 6, 73, -1, -1, -1, -1),
+            (Shared.Data.Name(effect), effect.Category, effect.IsOffensive, effect.IsAssistance,
+                effect.DischargeAttributeId, effect.DurationAttributeId, effect.RangeAttributeId,
+                effect.FalloffAttributeId, effect.TrackingSpeedAttributeId, effect.ResistanceAttributeId));
+        Assert.True(Shared.Data.Modifiers(effect).IsEmpty);
+        var bearer = Assert.Single(Shared.Data.Types.ToArray(), t => Shared.Data.TypeEffects(t).ToArray()
+            .Any(e => e.EffectId == id));
+        Assert.Equal((typeId, true, 7, 588), (bearer.TypeId, bearer.Published, bearer.CategoryId, bearer.GroupId));
+        Assert.Equal(new[] { (12, false), (16, false), (id, true) },
+            Shared.Data.TypeEffects(bearer).ToArray().Select(e => (e.EffectId, e.IsDefault)));
+        Assert.Equal(allowedHulls, string.Join('/', Shared.Data.TypeAttributes(bearer).ToArray()
+            .Where(a => a.AttributeId is >= 1302 and <= 1305).Select(a => (int)a.Value)));
+        var entries = EffectCoverage.Generate(Shared.Data);
+        var entry = Assert.Single(entries, e => e.EffectId == id);
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.Unimplemented),
+            (entry.Category, entry.Status));
+        Assert.Equal(new[] { typeId }, entry.TypeIds);
+        foreach (var skill in new[] { 24563, 88377 })
+            foreach (var effectId in new[] { 152, 2402 })
+                Assert.Contains(new TypeEffect(effectId, false),
+                    Shared.Data.TypeEffects(Shared.Data.Type(skill)).ToArray());
+        foreach (var effectId in new[] { 163, 6642 })
+            Assert.Contains(new TypeEffect(effectId, false),
+                Shared.Data.TypeEffects(Shared.Data.Type(41537)).ToArray());
+        Assert.False(SpecialEffects.Handlers.ContainsKey(id));
+        foreach (var evidence in new[] { damageInput, allowedHulls, "IMPERATIVE_EFFECT_ADAPTER_MISSING",
+                     "online inactive",
+                     "not activation pairs", "source20 -> hull37", "source852 -> hull104", "owned",
+                     "remain unimplemented in this engine", "ARCHITECTURE12.1(3)", "6225718020" })
+            Assert.Contains(evidence, entry.Reason);
+        foreach (var independent in new[] { 152, 163, 2402, 6642, 6649, 6650 })
+            Assert.Equal(EffectCoverageCategory.Generic,
+                EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(independent), out _));
+        foreach (var sibling in new[] { 4489, 4490 })
+            Assert.DoesNotContain("669#issuecomment-",
+                Assert.Single(entries, e => e.EffectId == sibling).Reason);
+    }
+
     [Theory]
     [InlineData(6476, 40635, 47071, "Vendetta")]
     [InlineData(6477, 40636, 35944, "Aeon")]
@@ -49,8 +163,8 @@ public sealed class EffectCoverageTests
         Assert.Contains("source-only no-static at medium confidence", entry.Reason);
         Assert.Contains("unimplemented runtime behavior", entry.Reason);
         foreach (var sibling in new[] { 6478, 6479, 6481, 6482, 6513, 6714 })
-            Assert.Equal(sibling is 6481 or 6482 or 6714 ? EffectCoverageStatus.NoStaticAttributeEffect
-                : EffectCoverageStatus.Unimplemented, Assert.Single(entries, e => e.EffectId == sibling).Status);
+            Assert.Equal(EffectCoverageStatus.NoStaticAttributeEffect,
+                Assert.Single(entries, e => e.EffectId == sibling).Status);
         foreach (var independent in new[] { 2982, 6713, 7030 })
             Assert.Equal(EffectCoverageCategory.Generic,
                 EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(independent), out _));
@@ -112,7 +226,7 @@ public sealed class EffectCoverageTests
     }
 
     [Fact]
-    public void InformationBurstRetainsEverySourceWithoutClaimingReceiverSupport()
+    public void InformationBurstRetainsEverySourceAndExplicitReceiverResiduals()
     {
         var effect = Shared.Data.Effect(6735);
         Assert.Equal(("moduleBonusWarfareLinkInfo", EffectCategory.Active, false, 6, 73, 54),
@@ -128,13 +242,16 @@ public sealed class EffectCoverageTests
             e => e.EffectId == 6735).IsDefault));
         var entries = EffectCoverage.Generate(Shared.Data);
         var entry = Assert.Single(entries, e => e.EffectId == 6735);
-        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.NoStaticAttributeEffect),
+        Assert.Equal((EffectCoverageCategory.Runtime, EffectCoverageStatus.Unimplemented),
             (entry.Category, entry.Status));
         Assert.Equal(expected, entry.TypeIds);
         Assert.Contains("addCommandBonus", entry.Reason);
+        Assert.Contains("one cold loaded active Information source", entry.Reason);
         Assert.Contains("unimplemented runtime behavior", entry.Reason);
         Assert.Contains("541#issuecomment-6150898286", entry.Reason);
-        foreach (var id in new[] { 6737, 6778, 5575 })
+        Assert.Contains("partial Expedition static self-reception", entry.Reason);
+        Assert.Contains("not whole6735 or S2 completion", entry.Reason);
+        foreach (var id in new[] { 6737, 6778, 5575, 208, 6775, 12530, 12531, 12838, 12839 })
             Assert.Equal(EffectCoverageCategory.Generic,
                 EffectCoverage.Classify(Shared.Data, Shared.Data.Effect(id), out _));
     }
@@ -201,12 +318,12 @@ public sealed class EffectCoverageTests
     [InlineData(6201, EffectCoverageCategory.Runtime)] // Reaper firing and timed self restrictions unimplemented
     [InlineData(6848, EffectCoverageCategory.Runtime)] // target modifiers and EffectStopper
     [InlineData(4928, EffectCoverageCategory.Handler)] // initial static armor only; no runtime adaptation
-    [InlineData(6719, EffectCoverageCategory.Runtime)] // PANIC source/recipient gameplay unimplemented
-    [InlineData(6732, EffectCoverageCategory.Runtime)] // recipient application unimplemented; source values generic
-    [InlineData(6733, EffectCoverageCategory.Runtime)] // shield receivers; source modifiers are generic
-    [InlineData(6734, EffectCoverageCategory.Runtime)] // skirmish receivers; source modifiers are generic
+    [InlineData(6719, EffectCoverageCategory.Handler)] // Static own hull only; runtime remains unimplemented.
+    [InlineData(6732, EffectCoverageCategory.Handler)] // bounded self reception; overall remains unimplemented
+    [InlineData(6733, EffectCoverageCategory.Handler)] // bounded self reception; overall still unimplemented
+    [InlineData(6734, EffectCoverageCategory.Handler)] // bounded own-fit subset; overall still unimplemented
     [InlineData(6735, EffectCoverageCategory.Runtime)] // information receivers; source modifiers are generic
-    [InlineData(6736, EffectCoverageCategory.Runtime)] // mining receivers; source modifiers are generic
+    [InlineData(6736, EffectCoverageCategory.Handler)] // bounded self reception; overall still unimplemented
     [InlineData(6753, EffectCoverageCategory.Handler)] // local static subset only; overall still unimplemented
     public void RepresentativeEffectsExposeRealSupport(int id, EffectCoverageCategory expected)
     {

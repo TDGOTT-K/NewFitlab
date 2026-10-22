@@ -25,6 +25,7 @@ internal sealed partial class DroneModule
         ref readonly var drone = ref definition.Drones[definition.DroneOrdinal(entity)];
         var p = drone.Parameters;
         var row = rows.Read(entity);
+        if (row.Status == DroneStatus.Destroyed) return;
         var owner = space.Read(definition.Ship(drone.Owner));
         var body = atCommand ?? space.Read(entity);
         var now = context.TimeUs;

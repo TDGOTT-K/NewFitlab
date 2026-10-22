@@ -9,15 +9,21 @@ using NEngine.Rules.Eve.Combat.Space;
 
 namespace NEngine.Host;
 
-/// <summary>Projects the schema19 collector's actual observations, without generating reference answers.</summary>
+/// <summary>Projects schema19/21 actual collector observations, without generating reference answers.</summary>
 public static class RuntimeDroneCombatCase
 {
+    // Original #691 files predate the orbit family tag. Keep their bytes and admit only these three IDs.
+    internal static bool CarrierLoss(string id) => id is "combat-drone-carrier-deployed"
+        or "combat-drone-carrier-returning" or "combat-drone-carrier-acquiring";
+
     public static bool Valid(CombatCase scenario) => scenario.Input.DroneCommands is { Length: > 0 }
         && scenario.Input.DroneGroups is { Length: > 0 }
         && scenario.Input.Ships.Any(s => s.Drone is not null)
         && scenario.Input.Ships.All(s => s.MotionEft is null && s.Velocity == Vec3.Zero
-            && (s.Drone is null ? s.Modules.Length == 0 || scenario.CaptureFamily == "drone-return-orbit-v1"
-                && s.DroneEft is null && s.Modules.All(m => m.Kind == ModuleKind.Turret)
+            && (s.Drone is null ? s.Modules.Length == 0 || s.DroneEft is null
+                && s.Modules.All(m => m.Kind == ModuleKind.Turret)
+                && (scenario.CaptureFamily == "drone-return-orbit-v1"
+                    || CarrierLoss(scenario.Id) && s.Modules.All(m => !m.Active))
                 : s.Drone.InitialStatus == "in_bay"))
         && scenario.ObserveAtUs.All(t => t >= 0 && t % 1_000_000 == 0)
         && scenario.Input.DroneCommands.All(c => c.TimeUs <= scenario.ObserveAtUs[^1]
@@ -57,8 +63,7 @@ public static class RuntimeDroneCombatCase
                 var roster = Enumerable.Range(0, definition.Drones.Length)
                     .Where(d => definition.Drones[d].Owner == s).ToArray();
                 if (roster.Length == 0) continue;
-                var occupied = roster.Where(d => drones.Read(definition.Drone(d)).Status
-                    is DroneStatus.Deployed or DroneStatus.Returning).ToArray();
+                var occupied = roster.Where(d => drones.OccupiesResources(definition.Drone(d))).ToArray();
                 var bandwidth = occupied.Sum(d => definition.Drones[d].Parameters.Bandwidth);
                 var limits = definition.Drones[roster[0]].Parameters;
                 result[path + "bay/registeredVolume"] = roster.Sum(d => definition.Drones[d].Parameters.Volume);
@@ -103,6 +108,8 @@ public static class RuntimeDroneCombatCase
                 result[path + "deployed"] = members.Count(r => r.Status == DroneStatus.Deployed);
                 result[path + "returning"] = members.Count(r => r.Status == DroneStatus.Returning);
                 result[path + "destroyed"] = members.Count(r => r.Status == DroneStatus.Destroyed);
+                if (CarrierLoss(scenario.Id))
+                    result[path + "abandoned"] = members.Count(r => r.Status == DroneStatus.Abandoned);
                 result[path + "engaging"] = members.Count(r => r.Task == 1);
                 for (var t = 0; t < definition.Ships.Length; t++)
                     result[path + "target/" + definition.Ships[t].Id] =

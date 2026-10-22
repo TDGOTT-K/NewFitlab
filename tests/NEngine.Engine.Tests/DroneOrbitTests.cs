@@ -92,13 +92,15 @@ public sealed class DroneOrbitTests
         Assert.Contains(sim.DrainEvents(), e => e.TimeUs == 23625000 && e.Code == (int)EveEvent.ShipDestroyed);
     }
 
-    [Fact]
-    public async Task Public_owner_loss_retains_abandoned_identity_and_verifies_without_claiming_native_shot_parity()
+    [Theory, InlineData(false), InlineData(true)]
+    public async Task Public_owner_loss_retains_abandoned_identity_and_verifies_without_claiming_native_shot_parity(
+        bool scripted)
     {
         // Public high:0 has a different random identity than native eft-4. Native exact values are tested offline.
         var input = RuntimeDroneTests.PublicInput(Case("owner-loss"));
         input = input with { Setup = input.Setup + "setup.setModuleState('zeta','high:0','active');"
             + "setup.setModuleTarget('zeta','high:0','alpha');" };
+        if (scripted) input = RuntimeDroneTests.ScriptInput(input);
         var session = CombatReplaySession.Open(Shared.Data, input);
         try
         {
@@ -111,7 +113,7 @@ public sealed class DroneOrbitTests
             Assert.Equal(0, group.OccupiedActive); Assert.Equal(0, group.OccupiedBandwidth);
             var member = Assert.Single(group.Members);
             Assert.Equal("abandoned", member.Status); Assert.Null(member.TargetId);
-            Assert.Contains(last.Entities, e => e.Id == member.Id && e.State == "alive");
+            Assert.Contains(last.Entities, e => e.Id == member.Id && e.State == "abandoned");
             Assert.Single(frames.SelectMany(f => f.Events), e => e.Kind == "spawned");
             Assert.DoesNotContain(frames.SelectMany(f => f.Events), e => e.Kind == "despawned");
             using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();

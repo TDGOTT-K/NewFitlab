@@ -61,8 +61,10 @@ ship.deactivate('H1');
 
 ## `ship.setOverload(address, enabled): number`
 
-只写独立过载槽，同 tick 最后成功调用获胜；重复相同状态不重启周期。普通已准入炮台支持，
-其他热源/离线资格见 #719，未支持仍返回 `ERR_UNSUPPORTED`。非法地址/非布尔值返回 `ERR_INVALID_ARGS`；
+只写独立过载槽，同 tick 最后成功调用获胜；重复相同状态不重启周期。已准入普通炮台、导弹、
+本地/远程盾甲维修、neut/nos/远程电容及 EWAR 支持；注电过载（#725）与未证明普通甲/结构
+容量烧毁过渡的同架热源（#726）仍返回 `ERR_UNSUPPORTED`。受支持离线源返回 `ERR_MODULE_OFFLINE=-103`。
+非法地址/非布尔值返回 `ERR_INVALID_ARGS`；
 权限优先，非己方返回 `ERR_NOT_OWNER`。已烧毁模块的开/关过载及激活均返回 `ERR_MODULE_BURNED_OUT=-104`。
 空闲时立即采用请求；已支付周期结束前保留应用状态、周期参数和热生成，周期末应用新请求。
 `ship.heat.high/mid/low` 是架热比例，在线高/中/低槽邻居即使未激活也可能受热损伤。

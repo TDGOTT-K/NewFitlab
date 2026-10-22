@@ -23,17 +23,17 @@ public static partial class StaticEffectCoverage {
     ];
     public static EffectCoverageStatus Classify(StaticData data, in EffectDef effect,
         EffectCoverageCategory category, string detail, out string reason) {
-        if (effect.EffectId is 6753 or 6672 or 6481 or 6482 or 6447)
+        if (effect.EffectId is 6732 or 6733 or 6734 or 6736 or 6753 or 6672 or 6481 or 6482 or 6447)
             return AttributedCoverage(effect.EffectId, out reason);
-        reason = detail;
-        if (category is EffectCoverageCategory.Generic or EffectCoverageCategory.Handler)
-            return EffectCoverageStatus.Implemented;
-        if (category == EffectCoverageCategory.Marker && effect.EffectId == 132) // skillLevel substitution
+        if (effect.EffectId == 6735) return InformationBurstStaticCoverage(out reason);
+        reason = detail; if (effect.EffectId == 6719) return PanicStaticCoverage(out reason);
+        if (category is EffectCoverageCategory.Generic or EffectCoverageCategory.Handler
+            || category == EffectCoverageCategory.Marker && effect.EffectId == 132) // skillLevel substitution
             return EffectCoverageStatus.Implemented;
         if (category == EffectCoverageCategory.Marker) return EffectCoverageStatus.NoStaticAttributeEffect;
         if (category == EffectCoverageCategory.Gap) return EffectCoverageStatus.Unimplemented;
-        // #188: all 11 bearers audited; real published/script pairs; independent script/skill/rig/implant writes.
-        if (effect.EffectId == 6427)
+        if (effect.EffectId is 4491 or 4492) return GallenteMinmatarSourceCoverage(effect.EffectId, out reason);
+        if (effect.EffectId == 6427) // #188: 11 audited bearers; published/script captures; independent bonuses.
         {
             reason = "SDE 3503375 remoteSensorBoostFalloff binds fitted source 6/73/54/2044; "
                 + "all eight published bearers have unchanged Pyfa Effect6427 and legacy EveSensorBoost "
@@ -59,6 +59,7 @@ public static partial class StaticEffectCoverage {
         if (effect.EffectId is 1022 or 1023) return ClassifyStarbaseAnchoring(out reason);
         if (effect.EffectId == 1738) return ClassifyHacking(out reason);
         if (effect.EffectId == 2481) return WarpStructureStaticCoverage(out reason);
+        if (effect.EffectId is 4489 or 4490) return AmarrCaldariSuperweaponStaticCoverage(effect.EffectId, out reason);
         if (effect.EffectId == 5934) { // #170 /6072106214: five recipient rules are C7, not source fitting.
             reason = "SDE 3503375 warpScrambleBlockMWDWithNPCEffect has five recipient rules: "
                 + "targetID 105 -> 104 ModAdd, skill3454 1350 -> 1349 ModAdd, 1470 -> 1470 PostAssignment "
@@ -373,7 +374,6 @@ public static partial class StaticEffectCoverage {
         }
         if (effect.EffectId == 54) return ClassifyPassiveTargeting(out reason);
         if (effect.EffectId is 6476 or 6477) return AreaWebOrNeutStaticCoverage(effect.EffectId, out reason);
-        if (effect.EffectId == 6735) return InformationBurstStaticCoverage(out reason);
         if (effect.EffectId == 2255) return TractorBeamStaticCoverage(out reason);
         if (effect.EffectId == 6694) return NpcWeaponDisruptorStaticCoverage(out reason);
         if (effect.EffectId == 6687) return NpcRemoteArmorRepairStaticCoverage(out reason);
@@ -395,6 +395,6 @@ public static partial class StaticEffectCoverage {
             or 2971 or 6443 or 6472 or 6473 or 6474 or 6485 or 55 or 3793 or 4921 or 6208
             or 12126 or 6201 or 7120 or 8093 or 8364)
             return EffectCoverageStatus.NoStaticAttributeEffect;
-        reason = "no static attribute implementation established for this runtime exclusion; " + detail;
-        return EffectCoverageStatus.Unimplemented;
-    } }
+        return RuntimeResidualCoverage(effect.EffectId, detail, out reason);
+    }
+}

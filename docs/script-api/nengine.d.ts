@@ -13,6 +13,7 @@ declare global {
   const ERR_INVALID_ARGS: -10;
   const ERR_UNSUPPORTED: -100;
   const ERR_TARGET_NOT_LOCKED: -102;
+  const ERR_MODULE_OFFLINE: -103;
   const ERR_MODULE_BURNED_OUT: -104;
   const FIND_SHIPS: 1;
   const FIND_MY_SHIPS: 2;
@@ -201,7 +202,7 @@ declare global {
     launch(): 0 | -1 | -4 | -6 | -8 | -100;
     engage(target: Ship | string): 0 | -1 | -4 | -7 | -9 | -100 | -102;
     returnToBay(): 0 | -1 | -4 | -100;
-    returnAndOrbit(): -1 | -100;
+    returnAndOrbit(): 0 | -1 | -4 | -9 | -100;
   }
 
   interface RackHeat {

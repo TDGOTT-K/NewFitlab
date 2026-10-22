@@ -1,0 +1,11 @@
+{
+  "id": "information-self-myrmidon-active",
+  "source": "issue #676 explicit native static self reception",
+  "eft": "[Myrmidon, Information self reception]\nInformation Command Burst II, Sensor Optimization Charge\nSensor Booster II\nSensor Booster II",
+  "skills": "all5",
+  "states": {
+    "high:0": "active",
+    "med:0": "active",
+    "med:1": "active"
+  }
+}

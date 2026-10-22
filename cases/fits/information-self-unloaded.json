@@ -1,0 +1,11 @@
+{
+  "id": "information-self-unloaded",
+  "source": "issue #676 explicit native static self reception",
+  "eft": "[Vulture, Information self reception]\nInformation Command Burst I\nLadar ECM II /offline\nRemote Sensor Dampener II\nTracking Disruptor II\nTarget Painter II\nSensor Booster II\nSensor Booster II",
+  "skills": "all5",
+  "states": {
+    "high:0": "active",
+    "med:4": "active",
+    "med:5": "active"
+  }
+}

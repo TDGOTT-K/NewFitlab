@@ -177,6 +177,8 @@ public readonly record struct FittedModule(
     public bool IsDroneWeapon => Drone >= 0;
     public int ThermalMember { get; init; } = -1;
     public LiveWeaponSlots? LiveWeapon { get; init; }
+    public LiveSourceSlots? LiveSource { get; init; }
+    public bool Online { get; init; } = true;
 }
 
 public enum RepairLayer : byte { Shield, Armor, Hull }

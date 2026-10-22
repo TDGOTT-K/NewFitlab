@@ -1,0 +1,17 @@
+{
+  "id": "mining-self-skills-zero-active",
+  "source": "issue #674 explicit legacy static self reception",
+  "eft": "[Ferox, Mining self reception]\nMining Foreman Burst I, Mining Laser Efficiency Charge\nMiner II /offline\nModulated Deep Core Miner II, Simple Asteroid Mining Crystal Type A II\nModulated Deep Core Miner II, Mercoxit Asteroid Mining Crystal Type A II\n'Crop' Gas Cloud Scoop /offline\nSmall Remote Shield Booster II\nMining Laser Upgrade II\nMining Laser Upgrade II\n",
+  "skills": {
+    "default": 5,
+    "levels": {
+      "22552": 0,
+      "28374": 0,
+      "29637": 0,
+      "62453": 0
+    }
+  },
+  "states": {
+    "high:0": "active"
+  }
+}
