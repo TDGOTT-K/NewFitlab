@@ -31,6 +31,10 @@ public sealed class ScenarioRunSpanTests
                 Scripts: teams.ToDictionary(t => t.Id, _ => bundle)));
             try
             {
+                var snapshot = Read<object>(session.Observe("a"), "observation");
+                var text = (string)typeof(ReplayJson).GetMethod("Text", BindingFlags.Static | BindingFlags.NonPublic)!
+                    .MakeGenericMethod(snapshot.GetType()).Invoke(null, [snapshot])!;
+                Assert.Equal(System.Text.Encoding.UTF8.GetString(ReplayJson.Bytes(snapshot)), text);
                 var step = session.Step("spans", 0, budgetMs: 30000);
                 Assert.Empty(Assert.Single(step.Records).Commands);
                 using var records = System.Text.Json.JsonDocument.Parse(ReplayJson.Bytes(step.Records[0].Scripts));

@@ -1,3 +1,5 @@
+using System.Reflection;
+using System.Text;
 using System.Text.Json.Nodes;
 using NEngine.Host.CombatReplay;
 using NEngine.Rules.Eve.Combat;
@@ -208,6 +210,18 @@ public sealed class ReplayVerifierTests
         using var largeSeed = Export(Guns() with { Seed = ulong.MaxValue });
         Assert.Equal(ulong.MaxValue, largeSeed.Read()[0]["manifest"]!["seed"]!.GetValue<ulong>());
         Assert.True(ReplayVerifier.Verify(Shared.Data, largeSeed.Path).Valid);
+    }
+
+    [Theory, InlineData("null"), InlineData("[]")]
+    [InlineData("""{"z":[true,false,null,"λ\\\"\n"],"a":18446744073709551615,"n":1.0,"tiny":1e-7}""")]
+    public void Canonical_text_matches_existing_bytes(string json)
+    {
+        var value = JsonNode.Parse(json);
+        if (value is JsonObject obj) obj["padding"] = new string('界', 4096);
+        var text = (string)typeof(ReplayJson).GetMethod("Text", BindingFlags.Static | BindingFlags.NonPublic)!
+            .MakeGenericMethod(typeof(JsonNode)).Invoke(null, [value])!;
+        Assert.Equal(Encoding.UTF8.GetString(ReplayJson.Bytes(value)), text);
+        Assert.Equal(ReplayJson.Bytes(value), Encoding.UTF8.GetBytes(text));
     }
 
     internal static ScenarioInput Guns()
