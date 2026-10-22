@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Numerics;
+using System.Text;
 using System.Text.Json;
 using NEngine.Host.Fitting;
 
@@ -16,14 +17,28 @@ public static class ReplayJson
 
     public static byte[] Bytes<T>(T value)
     {
-        var element = JsonSerializer.SerializeToElement(value, OutputJson);
         using var stream = new MemoryStream();
-        using (var writer = new Utf8JsonWriter(stream)) Write(writer, element);
+        Write(stream, value);
         return stream.ToArray();
+    }
+
+    internal static string Text<T>(T value)
+    {
+        using var stream = new MemoryStream();
+        Write(stream, value);
+        // Decode only valid bytes before disposal; no copied array or private buffer escapes.
+        return Encoding.UTF8.GetString(stream.GetBuffer().AsSpan(0, (int)stream.Length));
     }
 
     public static string Hash<T>(T value) => "sha256:" + Convert.ToHexStringLower(SHA256.HashData(Bytes(value)));
     public static long Size<T>(T value) => Bytes(value).LongLength + 1; // JSONL newline
+
+    private static void Write<T>(Stream stream, T value)
+    {
+        var element = JsonSerializer.SerializeToElement(value, OutputJson);
+        using var writer = new Utf8JsonWriter(stream);
+        Write(writer, element);
+    }
 
     private static void Write(Utf8JsonWriter writer, JsonElement element)
     {
