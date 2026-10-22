@@ -145,6 +145,7 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
             for (var i = 0; i < definition.BodyCount; i++)
                 curves.Write(definition.BodyEntity(i), new(definition.Body(i).ShieldRecharge.Capacity,
                     definition.Body(i).ShieldRecharge.RechargeSeconds));
+            InitializeCapacities(context);
         }
         context.Publish(api);
     }
@@ -166,11 +167,14 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
         {
             var current = new ResourceCurve(api.Capacity(data.Target, RepairLayer.Shield),
                 api.RechargeSeconds(data.Target));
-            if (curves!.Read(data.Target) == current) return;
-            var hp = api.Hitpoints(data.Target, context.TimeUs);
-            rows.Write(data.Target, rows.Read(data.Target) with
-                { ShieldAnchor = Math.Min(hp.Shield, current.Capacity), ShieldAnchorUs = context.TimeUs });
-            curves.Write(data.Target, current);
+            if (curves!.Read(data.Target) != current)
+            {
+                var hp = api.Hitpoints(data.Target, context.TimeUs);
+                rows.Write(data.Target, rows.Read(data.Target) with
+                    { ShieldAnchor = Math.Min(hp.Shield, current.Capacity), ShieldAnchorUs = context.TimeUs });
+                curves.Write(data.Target, current);
+            }
+            RefreshCapacities(data.Target, context);
             return;
         }
         switch ((DefenseCommand)data.Code)
@@ -196,6 +200,7 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
     private void Repair(in CommandData data, RepairLayer layer, ModuleContext context)
     {
         var hp = api.Hitpoints(data.Target, context.TimeUs);
+        if (hp.Hull == 0) return; // Depletion is destruction, not a repairable zero-HP anchor.
         var current = layer switch
         {
             RepairLayer.Shield => hp.Shield,

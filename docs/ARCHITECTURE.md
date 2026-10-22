@@ -530,8 +530,11 @@ distance 为非负有限米数，经 `ReplayCommand.range` 记录。出发时取
 旧 `ship.warp` 和模块 `reload` 仍返回 ERR_UNSUPPORTED。
 `setOverload(address,bool)` 接通普通炮台、导弹、本地/远程盾甲维修、neut/nos/远程电容与已准入 EWAR，
 使用独立持续过载槽；#719 的源族捕获覆盖实际支付、热损伤、烧毁与接收端清理，不仅是资格标记。
-受支持离线源返回 ERR_MODULE_OFFLINE=-103；注电过载仍 ERR_UNSUPPORTED（#725），
-含烧毁会改变普通装甲/结构容量模块的同架热源亦不支持（#726）；不自创这两层 HP 过渡。
+受支持离线源返回 ERR_MODULE_OFFLINE=-103；注电过载仍 ERR_UNSUPPORTED（#725）。
+#726 已接通低架邻居烧毁后的普通装甲/结构容量与 HP 消费者，不再以此拒绝同架热源。
+装甲采用原生 preserve-absolute-clamp；普通结构按独立自动判定保留绝对损伤：旧容量 C、剩余 H、新容量 N
+得到 N-(C-H)，耗尽则进入正常毁灭清理。后续伤害、维修与快照使用新状态。
+原生普通结构消费者仍有参考缺口；推导值/自编回归不是 native capture，依据见 `cases/DEVIATIONS.md` #726。
 requested `overload` 与付费周期实际 `overloadApplied` 分开，后者在周期末采用最新意图；空闲时立即采用。
 己方 `heat.high/mid/low` 为架热比例，模块 `damaged` 为损坏比例、`hitpoints/capacity` 为耐久点数，
 `burnedOut` 为烧毁状态。在线高/中/低槽模块（含未激活邻居）可受热损伤；烧毁清除 online/active/overload

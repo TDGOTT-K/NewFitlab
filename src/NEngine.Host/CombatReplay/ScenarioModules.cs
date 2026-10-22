@@ -11,7 +11,6 @@ internal static class ScenarioModules
     {
         var values = fit.Evaluate().Items;
         var modules = new List<CombatModuleInput>();
-        var unproven = ThermalEligibility.UnprovenCapacityRacks(fit);
         foreach (var item in fit.Items)
         {
             if (item.Kind != ItemKind.Module) continue;
@@ -24,8 +23,6 @@ internal static class ScenarioModules
             if (item.State == ModuleState.Offline && item.Other < 0
                 && kind is ModuleKind.Turret or ModuleKind.Missile or ModuleKind.Injection) continue;
             var path = item.Path!;
-            if (item.State == ModuleState.Overload && (unproven & (1 << ThermalEligibility.Rack(path))) != 0)
-                throw Unsupported(ship.Id, item, effectId, "thermal source boundary: #726");
             double A(int attr) => values[path].TryGetValue(attr, out var v) ? v : fit.Data.Attribute(attr).DefaultValue;
             var active = item.State >= ModuleState.Active;
             var variant = ReplayMechanisms.Variant(fit, item, kind.Value, values[path]);

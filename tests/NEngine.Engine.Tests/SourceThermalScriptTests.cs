@@ -44,21 +44,31 @@ public sealed partial class ScenarioScriptTests
     }
 
     [Fact]
-    public async Task Unproven_capacity_rack_remains_explicitly_unsupported()
+    public async Task Capacity_rack_supports_overload_commands_initial_state_and_public_replay()
     {
         const string eft = "[Rifter, bounded]\nSmall Armor Repairer II\n200mm Steel Plates II\n";
         var input = ThermalCombatTests.Input();
         input = input with { Ships = input.Ships.Select(s => s.Id == "owner"
-            ? s with { Fit = CombatReplaySessionTests.Fit(eft) } : s).ToArray() };
+            ? s with { Fit = CombatReplaySessionTests.Fit(eft) } : s).ToArray(),
+            Scripts = new Dictionary<string, IReadOnlyDictionary<string, string>> { ["red"] = Bundle(
+                "module.exports.loop=()=>{Memory.code=Game.ships.Owner.setOverload('L1',true);};") } };
         var session = CombatReplaySession.Open(Shared.Data, input);
         try
         {
-            var memory = RunSnapshot(Snapshot(session),
-                "Memory.code=Game.ships.Owner.setOverload('L1',true);");
-            Assert.Equal(-100, memory["code"]!.GetValue<int>());
+            session.Step("script", 0, 1, 30000);
+            var memory = System.Text.Json.Nodes.JsonNode.Parse(
+                Node(session.Observe("red"))["memory"]!.GetValue<string>())!;
+            Assert.Equal(0, memory["code"]!.GetValue<int>());
         }
         finally { await session.CloseAsync(); }
-        Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, input with
-            { Setup = input.Setup + "setup.setModuleState('owner','low:0','overload');" }));
+        var initial = CombatReplaySession.Open(Shared.Data, input with
+            { Setup = input.Setup + "setup.setModuleState('owner','low:0','overload');" });
+        try
+        {
+            Assert.True(initial.InitialFrame.Entities.Single(e => e.Id == "owner").Modules[0].Overload);
+            initial.Step("capacity", 0, 2, 30000);
+            using var replay = new ReplayTestFile(); initial.Export(replay.Path); replay.Verify();
+        }
+        finally { await initial.CloseAsync(); }
     }
 }
