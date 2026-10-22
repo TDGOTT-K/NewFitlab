@@ -17,8 +17,9 @@ public sealed partial class ScenarioScriptTests
     public async Task Source_admission_preserves_owner_limit_and_ship_names_atomically(
         int initial, bool useMcp, bool forceTimeout)
     {
-        await using var stdio = useMcp ? null : new ScenarioStdioClient();
-        await using var mcp = useMcp ? new McpStdioClient() : null;
+        using var childDiagnostics = new ChildAdmissionFile();
+        await using var stdio = useMcp ? null : new ScenarioStdioClient(admissionDiagnostics: childDiagnostics.Path);
+        await using var mcp = useMcp ? new McpStdioClient(childDiagnostics.Path) : null;
         if (mcp is not null) await mcp.Query("initialize", new { protocolVersion = "2025-06-18",
             capabilities = new { }, clientInfo = new { name = "source-admission", version = "1" } });
         async Task<JsonNode> Call(string method, object args)
@@ -64,14 +65,33 @@ public sealed partial class ScenarioScriptTests
                 { sessionId = id, opId = Guid.NewGuid(), expectedRevision = revision++, budgetMs = 30000 }));
             var record = Assert.Single(step["records"]!.AsArray())!;
             var diagnostics = record["scripts"]!.AsArray();
+            var measurements = childDiagnostics.Read(id, step);
+            var observations = new Dictionary<string, JsonNode>();
+            foreach (var script in diagnostics)
+            {
+                var owner = script!["owner"]!.GetValue<string>();
+                observations.Add(owner, await Observe(owner));
+            }
+            var details = $"initial={initial}, MCP={useMcp}, forced={forceTimeout}; "
+                + $"observations={Node(observations)}; child={measurements}; step={step}";
+            Assert.Equal("admission-owner-v1", measurements["channel"]?.GetValue<string>());
+            var expectedCapture = Environment.GetEnvironmentVariable("NENGINE_BENCHMARK_DIAGNOSTICS") == "1"
+                ? "CAPTURED" : "NOTCAPTURED";
+            Assert.Equal(expectedCapture, measurements["status"]!.GetValue<string>());
+            if (expectedCapture == "CAPTURED")
+            {
+                Assert.Equal(step["opId"]!.GetValue<string>(), measurements["opId"]!.GetValue<string>());
+                Assert.Equal(step["revision"]!.GetValue<long>(), measurements["revision"]!.GetValue<long>());
+                Assert.Equal(step["tick"]!.GetValue<int>(), measurements["tick"]!.GetValue<int>());
+                Assert.Equal(diagnostics.Select(s => s!["owner"]!.GetValue<string>()),
+                    measurements["owners"]!.AsArray().Select(s => s!["owner"]!.GetValue<string>()));
+            }
             Assert.Equal(teams.Take(replaced ? 10 : initial).Select(t => t.Id),
                 diagnostics.Select(s => s!["owner"]!.GetValue<string>()));
             Assert.Empty(record["commands"]!.AsArray());
             foreach (var script in diagnostics)
             {
-                var owner = script!["owner"]!.GetValue<string>(); var observed = await Observe(owner);
-                var details = $"initial={initial}, MCP={useMcp}, forced={forceTimeout}; "
-                    + $"observation={observed}; step={step}";
+                var owner = script!["owner"]!.GetValue<string>(); var observed = observations[owner];
                 var ownShips = ships.Where(s => s.Team == owner).OrderBy(s => s.Id).ToArray();
                 Same(Node(ownShips.Select(s => new { s.Id, s.Name })), Node(observed["observation"]!["ships"]!
                     .AsArray().Where(s => s!["owner"]!.GetValue<string>() == owner)
