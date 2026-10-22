@@ -13,4 +13,29 @@ internal readonly record struct ScriptTick(
     internal bool WatchdogExpired { get; init; }
     internal double WatchdogLimitMs { get; init; }
     internal double? WatchdogInterruptMs { get; init; }
+    internal ScriptExecutionDiagnostics Execution { get; init; }
+    internal ScriptRuntimeCallDiagnostics? RuntimeCall { get; init; }
 }
+
+// Optional call boundary, distinct from the existing timed work after CancelInterrupt.
+internal readonly record struct ScriptRuntimeCallDiagnostics(long EnteredAt, long ReturnedAt, int ManagedThreadId)
+{
+    internal ScriptPrepareDiagnostics? Prepare { get; init; }
+    internal ScriptWorkCounters Counters { get; init; }
+}
+
+// Absolute QPC: Quote covers only Quote(Memory); Format covers interpolation construction and Invariant.
+// Gaps outside these spans remain unpartitioned. Lengths are UTF-16 chars, not bytes or allocation amounts.
+// Optional under captureDiagnostics; no timestamps or lengths are read on the disabled path.
+internal readonly record struct ScriptPrepareDiagnostics(
+    long QuoteEnteredAt, long QuoteReturnedAt, long FormatEnteredAt, long FormatReturnedAt,
+    int MemoryLengthChars, int ObservationLengthChars, int QuotedLengthChars, int PrepareLengthChars)
+{
+    internal ScriptWorkCounters Counters { get; init; }
+}
+
+// Raw observations only: an interrupted exception is not proof of a heap limit or host contention.
+internal readonly record struct ScriptExecutionDiagnostics(
+    long StartedAt, long EndedAt, long DeadlineAt, long CheckedAt, long InterruptedAt,
+    double Speed, bool ResourceLimited, string? ExceptionType, bool? ExceptionFatal,
+    long? ExceptionAt, string? ExceptionPhase);

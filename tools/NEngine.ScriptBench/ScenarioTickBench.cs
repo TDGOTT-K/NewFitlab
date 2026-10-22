@@ -40,6 +40,7 @@ internal static class ScenarioTickBench
         var traces = BenchmarkDiagnostics.Enabled
             ? new List<ScenarioTickTrace>() : null;
         session.MeasureTick = (s, k) => { scriptTiming = s; scriptMs = s.TotalMs; kernelMs = k; };
+        var startAnchor = traces is null ? default : BenchmarkClockAnchor.Capture();
         try
         {
             for (var tick = 1; tick <= session.OriginalInput.GetProperty("durationSeconds").GetInt32(); tick++)
@@ -49,7 +50,7 @@ internal static class ScenarioTickBench
                 var elapsed = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
                 var frame = step.Frames.Single();
                 traces?.Add(new(tick, elapsed, kernelMs, scriptTiming, Stopwatch.GetTimestamp(),
-                    session.ScriptMeasurements));
+                    session.ScriptMeasurements) { Run = session.ScriptRunMeasurements });
                 // Even recharge ticks must meet the wall-clock gate; they cannot hide a stall.
                 if (tick > ScenarioTickFleet.WarmupTicks)
                 {
@@ -92,16 +93,22 @@ internal static class ScenarioTickBench
         {
             if (traces is not null)
             {
+                var endAnchor = BenchmarkClockAnchor.Capture();
                 // Console evidence survives a failed artifact upload; keep it outside every measured Step.
                 ScenarioTickDiagnostics.WriteViolations(Console.Out, name, traces, ScenarioTickFleet.WarmupTicks,
                     Environment.ProcessId, Stopwatch.Frequency);
+                ScenarioTickDiagnostics.WriteRunContext(Console.Out, name, traces, ScenarioTickFleet.WarmupTicks,
+                    Environment.ProcessId, Stopwatch.Frequency, startAnchor, endAnchor);
+                BenchmarkDiagnostics.Anchor(name, "start", startAnchor);
                 foreach (var trace in traces)
                 {
                     for (var owner = 0; owner < trace.Owners.Length; owner++)
                         BenchmarkDiagnostics.Owner("scenario-tick", name, trace.Tick, owner, trace.Owners[owner]);
                     BenchmarkDiagnostics.Tick("scenario-tick", name, trace.Tick, trace.Wall, trace.Kernel,
                         trace.ScriptTiming, trace.End);
+                    BenchmarkDiagnostics.Run(name, trace.Tick, trace.Run, trace.Owners);
                 }
+                BenchmarkDiagnostics.Anchor(name, "end", endAnchor);
             }
             session.CloseAsync().GetAwaiter().GetResult();
         }
