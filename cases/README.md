@@ -40,8 +40,9 @@ Raw frames retain native capabilities, anchors, events and misses. Projection re
 The two passive controls start at0.35/full resources and burn actual resistance, extender, battery and
 recharge neighbours; postburn damage/recharge distinguish absolute-retain/clamp from invented fraction scaling.
 The source matrix includes missiles, local/remote shield/armor repair, neut/nos/remote capacitor and six EWAR
-families. Injector overload remains unsupported under #725; ordinary armor/hull-capacity rack transitions
-remain gated under #726. The original #727 no-stop local-shield request/reference/raw remain historical
+families. Injector overload reuses the shared paid-cycle heat lifecycle under #725's bounded
+Pyfa/SDE eligibility decision; no injector-specific frozen heat reference is claimed. Ordinary
+armor/hull-capacity rack transitions remain gated under #726. The original #727 no-stop local-shield request/reference/raw remain historical
 negative evidence under `diagnostics/719/no-stop`, byte-for-byte unchanged. After normal main integration
 of #753, `SourceThermalTests` compares that full source control and snapshot restoration in place, with
 unchanged provenance/tolerances and no additional corpus/pass/public-replay credit. The paid-stop/recharge

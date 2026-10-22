@@ -75,12 +75,13 @@ public sealed class CycleControlTests
         var session = CombatReplaySession.Open(Shared.Data, input);
         var initial = Module(session.InitialFrame);
         Assert.True(initial.Cycling);
-        Assert.True(initial.DesiredActive);
+        Assert.True(initial.DesiredActive && (!eft.Contains("Capacitor Booster") || initial.OverloadApplied == true));
         var end = initial.CycleStartUs!.Value + initial.CycleUs!.Value;
         session.Apply("stop", 0, "red", [new("a", repeat ? "setAutoRepeat" : "deactivate", slot,
             TimeUs: 1, Enabled: repeat ? false : null)]);
         var pending = Module(Assert.Single(session.Step("request", 1).Frames));
-        Assert.True(pending.Cycling);
+        Assert.True(pending.Cycling && (!eft.Contains("Capacitor Booster")
+            || session.Frames(1, 1).Frames.Single().Entities.Single(e => e.Id == "a").Heat.Mid > 0));
         Assert.True(pending.Deactivating);
         Assert.Equal(initial.TargetId, pending.TargetId);
         Assert.Equal(repeat, pending.DesiredActive);
@@ -98,11 +99,6 @@ public sealed class CycleControlTests
         var scripted = CombatReplaySession.Open(Shared.Data, input with { Scripts =
             Script("module.exports.loop=()=>{const s=Game.ships.A;" + action + ";};") });
         scripted.Step("same", 0, session.Tick, 30000);
-        var path = Path.Combine(Environment.GetEnvironmentVariable("NENGINE_DIAGNOSTICS_DIR") ?? Path.GetTempPath(),
-            $"cycle-{Guid.NewGuid():N}");
-        File.WriteAllBytes(path + ".json", ReplayJson.Bytes(new { eft, slot, repeat,
-            manual = session.Frames(0, 1), scripted = scripted.Frames(0, 1) }));
-        session.Export(path + "-manual.nfreplay.jsonl.gz"); scripted.Export(path + "-script.nfreplay.jsonl.gz");
         Assert.Equal(frames.Select(f => f.Hash), scripted.Frames(0, scripted.Tick).Frames.Select(f => f.Hash));
         Assert.Single(scripted.Frames(1, scripted.Tick).Records.SelectMany(r => r!.Commands));
         Assert.Equal(session.Frames(1, 1).Records[0]!.Commands[0].Command with { TimeUs = null },
@@ -256,6 +252,6 @@ public sealed class CycleControlTests
              "[Rifter, recipient]\n\n\n125mm Gatling AutoCannon II, EMP S\n"))],
         Setup: "setup.place('c',[1000,0,0],[0,0,0]);setup.lock('a','c');"
             + "setup.setFractions('a',{armor:0.5,shield:0.5,capacitor:0.5});"
-            + $"setup.setModuleState('a','{slot}','active');"
+            + $"setup.setModuleState('a','{slot}','{(eft.Contains("Capacitor Booster") ? "overload" : "active")}');"
             + (targeted ? $"setup.setModuleTarget('a','{slot}','c');" : ""));
 }
