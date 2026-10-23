@@ -86,13 +86,19 @@ internal static class ProjectionBench
         {
             var scripts = (ScenarioScripts)typeof(CombatReplaySession).GetField("scripts",
                 BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(session)!;
+            // Bind once outside timing; both baseline and changed binaries use their production output path.
+            var buffer = typeof(ScenarioScripts).GetField("observationBuffer",
+                BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(scripts);
+            var encode = buffer is null ? ScriptObservationJson.Text
+                : buffer.GetType().GetMethod("Text", BindingFlags.Instance | BindingFlags.NonPublic)!
+                    .CreateDelegate<Func<ScriptSnapshot, string>>(buffer);
             inputs.Add(new { mode = "local", input, hash = ReplayJson.Hash(input),
                 counts = session.ModuleProjectionCounts.ToString(), data.Build });
             var frame = session.InitialFrame;
             void Publish() => scripts.Publish(frame);
             void Text()
             {
-                foreach (var team in input.Teams) _ = ScriptObservationJson.Text(scripts.Observation(team.Id));
+                foreach (var team in input.Teams) _ = encode(scripts.Observation(team.Id));
             }
             void Complete()
             {
@@ -116,7 +122,7 @@ internal static class ProjectionBench
             foreach (var team in input.Teams)
             {
                 var observation = scripts.Observation(team.Id);
-                var text = ScriptObservationJson.Text(observation);
+                var text = encode(observation);
                 var canonical = ReplayJson.Text(observation);
                 var own = observation.Ships.Where(s => (string)s["owner"]! == team.Id).ToArray();
                 snapshots.Add(new { team.Id, text, sha256 = Hash(Encoding.UTF8.GetBytes(text)),
@@ -128,6 +134,9 @@ internal static class ProjectionBench
                     relativePairs = observation.Ships.Sum(s =>
                         ((System.Collections.IDictionary)s["relative"]!).Count) });
             }
+            setup.Add(new { mode = "local-output-storage", bufferCapacity = buffer?.GetType()
+                .GetProperty("Capacity", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(buffer),
+                path = buffer is null ? "fresh-stream" : "session-buffer" });
         }
         finally
         {

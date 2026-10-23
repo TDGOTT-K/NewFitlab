@@ -12,6 +12,7 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection proj
     private readonly Dictionary<string, string> memory = new(StringComparer.Ordinal);
     private readonly SortedDictionary<int, IReadOnlyDictionary<string, string>> checkpoints = [];
     private readonly ScriptObservation observation = new(projection, world);
+    private readonly ScriptObservationJson.Buffer observationBuffer = new();
     private double speed;
     private bool calibrated;
     private IReadOnlyDictionary<string, ScriptSnapshot> observations =
@@ -101,7 +102,7 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection proj
         var records = new List<object>();
         var commands = new Dictionary<string, IReadOnlyList<ReplayCommand>>(StringComparer.Ordinal);
         var ordered = owners.OrderBy(pair => pair.Key, StringComparer.Ordinal).ToArray();
-        var snapshots = ordered.Select(pair => ScriptObservationJson.Text(Observation(pair.Key))).ToArray();
+        var snapshots = ordered.Select(pair => observationBuffer.Text(Observation(pair.Key))).ToArray();
         if (diagnostic is not null)
         {
             diagnostic.SnapshotAllocatedBytes = GC.GetAllocatedBytesForCurrentThread()
@@ -185,5 +186,9 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection proj
             System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(seed), speed);
     }
 
-    public void Dispose() { foreach (var owner in owners.Values) owner.Dispose(); }
+    public void Dispose()
+    {
+        foreach (var owner in owners.Values) owner.Dispose();
+        observationBuffer.Release();
+    }
 }
