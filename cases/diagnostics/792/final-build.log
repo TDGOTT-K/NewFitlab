@@ -1,0 +1,104 @@
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.046s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.743s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 4.712s
+
+OK
+.usage: test_burst_capture.py [-h] [--legacy-root LEGACY_ROOT] [--data DATA]
+                             [--cli CLI] [--commit COMMIT]
+                             [--reuse-capture REUSE_CAPTURE]
+                             [--work-root WORK_ROOT] [--assume-self-reception]
+                             [--output OUTPUT]
+                             [--preserve-stats-from PRESERVE_STATS_FROM]
+                             [--case CASE] [--warp-speed] [--cargo-capacity]
+                             [--holds] [--lock-times] [--defense-mode]
+                             [--workers WORKERS]
+test_burst_capture.py: error: output directory must be empty; preserve earlier captures in a separate directory
+.
+----------------------------------------------------------------------
+Ran 2 tests in 9.563s
+
+OK
+All three effect audits reject changed, extra and unpinned Pyfa source before imports.
+Legacy file-path/overload imports and direct/combat/overload help passed (isolated Python).
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 1.668s
+
+OK
+Retention safety regressions passed (old/fresh/live/refresh/unknown/source/junction).
+...
+----------------------------------------------------------------------
+Ran 3 tests in 17.624s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.500s
+
+OK
+Editable source gates passed.
+  正在确定要还原的项目…
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\src\NEngine.World\NEngine.World.csproj (用时 263 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\src\NEngine.Scripting\NEngine.Scripting.csproj (用时 263 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\src\NEngine.Data\NEngine.Data.csproj (用时 263 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\src\NEngine.Host\NEngine.Host.csproj (用时 263 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\src\NEngine.Rules.Sample\NEngine.Rules.Sample.csproj (用时 263 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\src\NEngine.Dogma\NEngine.Dogma.csproj (用时 263 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\tools\NEngine.FitBench\NEngine.FitBench.csproj (用时 263 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\src\NEngine.Rules.Eve\NEngine.Rules.Eve.csproj (用时 263 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\src\NEngine.Mcp\NEngine.Mcp.csproj (用时 264 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\tests\NEngine.Testing\NEngine.Testing.csproj (用时 223 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\tools\NEngine.Check\NEngine.Check.csproj (用时 264 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\src\NEngine.Cli\NEngine.Cli.csproj (用时 263 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\tools\capture\legacy-bench\legacy-bench.csproj (用时 263 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\tests\NEngine.Architecture.Tests\NEngine.Architecture.Tests.csproj (用时 363 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\tests\NEngine.Engine.Tests\NEngine.Engine.Tests.csproj (用时 363 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\tests\NEngine.Integration.Tests\NEngine.Integration.Tests.csproj (用时 362 毫秒)。
+  5 个项目(共 21 个)是最新的，无法还原。
+  NEngine.Analyzers -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\src\NEngine.Analyzers\bin\Release\netstandard2.0\NEngine.Analyzers.dll
+  NEngine.Data -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\src\NEngine.Data\bin\Release\net10.0\NEngine.Data.dll
+  NEngine.Kernel -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\src\NEngine.Kernel\bin\Release\net10.0\NEngine.Kernel.dll
+  NEngine.Dogma -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\src\NEngine.Dogma\bin\Release\net10.0\NEngine.Dogma.dll
+  NEngine.World -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\src\NEngine.World\bin\Release\net10.0\NEngine.World.dll
+  NEngine.Rules.Eve -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\src\NEngine.Rules.Eve\bin\Release\net10.0\NEngine.Rules.Eve.dll
+  NEngine.Rules.Sample -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\src\NEngine.Rules.Sample\bin\Release\net10.0\NEngine.Rules.Sample.dll
+  NEngine.Scripting -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\src\NEngine.Scripting\bin\Release\net10.0\NEngine.Scripting.dll
+  NEngine.Host -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\src\NEngine.Host\bin\Release\net10.0\NEngine.Host.dll
+  NEngine.Mcp -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\src\NEngine.Mcp\bin\Release\net10.0\NEngine.Mcp.dll
+  NEngine.Cli -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\src\NEngine.Cli\bin\Release\net10.0\NEngine.Cli.dll
+  NEngine.Architecture.Tests -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\tests\NEngine.Architecture.Tests\bin\Release\net10.0\NEngine.Architecture.Tests.dll
+  NEngine.FitBench -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\tools\NEngine.FitBench\bin\Release\net10.0\NEngine.FitBench.dll
+  NEngine.DataTool -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\tools\NEngine.DataTool\bin\Release\net10.0\NEngine.DataTool.dll
+  NEngine.Engine.Tests -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\tests\NEngine.Engine.Tests\bin\Release\net10.0\NEngine.Engine.Tests.dll
+  NEngine.Testing -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\tests\NEngine.Testing\bin\Release\net10.0\NEngine.Testing.dll
+  NEngine.Integration.Tests -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\tests\NEngine.Integration.Tests\bin\Release\net10.0\NEngine.Integration.Tests.dll
+  NEngine.Kernel.Tests -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\tests\NEngine.Kernel.Tests\bin\Release\net10.0\NEngine.Kernel.Tests.dll
+  legacy-bench -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\tools\capture\legacy-bench\bin\Release\net10.0\legacy-bench.dll
+  NEngine.Check -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\tools\NEngine.Check\bin\Release\net10.0\NEngine.Check.dll
+  NEngine.ScriptBench -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-762\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.ScriptBench.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:22.00

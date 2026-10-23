@@ -1,0 +1,1596 @@
+{
+  "baseline": "9fb2b586abe1fe666be8021e7dd18d3b3b074519",
+  "changed": "9f155f661eab4ee5dab9010715ce75e4f368e0d1",
+  "different_files": [
+    "NEngine.Kernel.dll",
+    "NEngine.Kernel.pdb"
+  ],
+  "historical_parity": true,
+  "distribution_definition": "median conventional; nearest-rank p95; no discarded samples",
+  "distributions": {
+    "A/console/scenario_tick_10x20/focus/modules_alloc_bytes": {
+      "n": 30,
+      "median": 333600.0,
+      "p95": 333600.0,
+      "max": 333600.0
+    },
+    "A/console/scenario_tick_10x20/focus/modules_ms": {
+      "n": 30,
+      "median": 0.4346,
+      "p95": 1.2961,
+      "max": 3.8539
+    },
+    "A/console/scenario_tick_10x20/focus/projection_alloc_bytes": {
+      "n": 30,
+      "median": 733024.0,
+      "p95": 3222488.0,
+      "max": 3222872.0
+    },
+    "A/console/scenario_tick_10x20/focus/projection_ms": {
+      "n": 30,
+      "median": 22.9073,
+      "p95": 40.7311,
+      "max": 59.4967
+    },
+    "A/console/scenario_tick_10x20/focus/script_ms": {
+      "n": 30,
+      "median": 81.11535,
+      "p95": 120.176,
+      "max": 120.3851
+    },
+    "A/console/scenario_tick_10x20/focus/wall_ms": {
+      "n": 30,
+      "median": 124.57955,
+      "p95": 192.4788,
+      "max": 225.4405
+    },
+    "A/console/scenario_tick_10x20/measured/modules_alloc_bytes": {
+      "n": 30,
+      "median": 333600.0,
+      "p95": 333600.0,
+      "max": 333600.0
+    },
+    "A/console/scenario_tick_10x20/measured/modules_ms": {
+      "n": 30,
+      "median": 0.4346,
+      "p95": 1.2961,
+      "max": 3.8539
+    },
+    "A/console/scenario_tick_10x20/measured/projection_alloc_bytes": {
+      "n": 30,
+      "median": 733024.0,
+      "p95": 3222488.0,
+      "max": 3222872.0
+    },
+    "A/console/scenario_tick_10x20/measured/projection_ms": {
+      "n": 30,
+      "median": 22.9073,
+      "p95": 40.7311,
+      "max": 59.4967
+    },
+    "A/console/scenario_tick_10x20/measured/script_ms": {
+      "n": 30,
+      "median": 81.11535,
+      "p95": 120.176,
+      "max": 120.3851
+    },
+    "A/console/scenario_tick_10x20/measured/wall_ms": {
+      "n": 30,
+      "median": 124.57955,
+      "p95": 192.4788,
+      "max": 225.4405
+    },
+    "A/console/scenario_tick_9x20_plus_100/focus/modules_alloc_bytes": {
+      "n": 30,
+      "median": 333600.0,
+      "p95": 333600.0,
+      "max": 333600.0
+    },
+    "A/console/scenario_tick_9x20_plus_100/focus/modules_ms": {
+      "n": 30,
+      "median": 0.43455,
+      "p95": 0.6681,
+      "max": 4.8313
+    },
+    "A/console/scenario_tick_9x20_plus_100/focus/projection_alloc_bytes": {
+      "n": 30,
+      "median": 733024.0,
+      "p95": 3223832.0,
+      "max": 3226608.0
+    },
+    "A/console/scenario_tick_9x20_plus_100/focus/projection_ms": {
+      "n": 30,
+      "median": 20.136400000000002,
+      "p95": 25.3677,
+      "max": 25.4278
+    },
+    "A/console/scenario_tick_9x20_plus_100/focus/script_ms": {
+      "n": 30,
+      "median": 157.30145,
+      "p95": 277.4199,
+      "max": 286.7315
+    },
+    "A/console/scenario_tick_9x20_plus_100/focus/wall_ms": {
+      "n": 30,
+      "median": 190.8281,
+      "p95": 304.5999,
+      "max": 324.6397
+    },
+    "A/console/scenario_tick_9x20_plus_100/measured/modules_alloc_bytes": {
+      "n": 600,
+      "median": 333600.0,
+      "p95": 333600.0,
+      "max": 333680.0
+    },
+    "A/console/scenario_tick_9x20_plus_100/measured/modules_ms": {
+      "n": 600,
+      "median": 0.41305000000000003,
+      "p95": 0.7143,
+      "max": 6.4485
+    },
+    "A/console/scenario_tick_9x20_plus_100/measured/projection_alloc_bytes": {
+      "n": 600,
+      "median": 733024.0,
+      "p95": 3223448.0,
+      "max": 3456352.0
+    },
+    "A/console/scenario_tick_9x20_plus_100/measured/projection_ms": {
+      "n": 600,
+      "median": 20.127000000000002,
+      "p95": 25.1854,
+      "max": 97.4845
+    },
+    "A/console/scenario_tick_9x20_plus_100/measured/script_ms": {
+      "n": 600,
+      "median": 79.47985,
+      "p95": 159.028,
+      "max": 507.556
+    },
+    "A/console/scenario_tick_9x20_plus_100/measured/wall_ms": {
+      "n": 600,
+      "median": 113.767,
+      "p95": 202.3504,
+      "max": 618.2483
+    },
+    "A/diagnostics/scenario_tick_10x20/all_including_warmup/kernel_ms": {
+      "n": 40,
+      "median": 0.11055,
+      "p95": 11.3586,
+      "max": 13.9725
+    },
+    "A/diagnostics/scenario_tick_10x20/all_including_warmup/parallel_ms": {
+      "n": 40,
+      "median": 60.40205,
+      "p95": 65.4249,
+      "max": 66.3745
+    },
+    "A/diagnostics/scenario_tick_10x20/all_including_warmup/results_ms": {
+      "n": 40,
+      "median": 0.01035,
+      "p95": 0.0139,
+      "max": 0.3138
+    },
+    "A/diagnostics/scenario_tick_10x20/all_including_warmup/script_ms": {
+      "n": 40,
+      "median": 88.46215000000001,
+      "p95": 120.3851,
+      "max": 132.2608
+    },
+    "A/diagnostics/scenario_tick_10x20/all_including_warmup/script_publish_ms": {
+      "n": 40,
+      "median": 7.1941500000000005,
+      "p95": 17.9429,
+      "max": 23.1263
+    },
+    "A/diagnostics/scenario_tick_10x20/all_including_warmup/script_run_ms": {
+      "n": 40,
+      "median": 80.94675000000001,
+      "p95": 117.0853,
+      "max": 124.7566
+    },
+    "A/diagnostics/scenario_tick_10x20/all_including_warmup/setup_snapshot_ms": {
+      "n": 40,
+      "median": 20.833,
+      "p95": 50.6973,
+      "max": 59.7524
+    },
+    "A/diagnostics/scenario_tick_10x20/all_including_warmup/snapshot_thread_allocated_bytes": {
+      "n": 40,
+      "median": 17430064.0,
+      "p95": 23330824.0,
+      "max": 23340760.0
+    },
+    "A/diagnostics/scenario_tick_10x20/all_including_warmup/wall_ms": {
+      "n": 40,
+      "median": 135.7851,
+      "p95": 241.7776,
+      "max": 255.9786
+    },
+    "A/diagnostics/scenario_tick_10x20/focus/kernel_ms": {
+      "n": 30,
+      "median": 0.1094,
+      "p95": 11.3586,
+      "max": 12.9108
+    },
+    "A/diagnostics/scenario_tick_10x20/focus/parallel_ms": {
+      "n": 30,
+      "median": 60.0637,
+      "p95": 64.6413,
+      "max": 64.7706
+    },
+    "A/diagnostics/scenario_tick_10x20/focus/results_ms": {
+      "n": 30,
+      "median": 0.01025,
+      "p95": 0.0113,
+      "max": 0.0139
+    },
+    "A/diagnostics/scenario_tick_10x20/focus/script_ms": {
+      "n": 30,
+      "median": 81.11535,
+      "p95": 120.176,
+      "max": 120.3851
+    },
+    "A/diagnostics/scenario_tick_10x20/focus/script_publish_ms": {
+      "n": 30,
+      "median": 3.7857000000000003,
+      "p95": 19.5614,
+      "max": 23.1263
+    },
+    "A/diagnostics/scenario_tick_10x20/focus/script_run_ms": {
+      "n": 30,
+      "median": 75.33605,
+      "p95": 103.6048,
+      "max": 117.6758
+    },
+    "A/diagnostics/scenario_tick_10x20/focus/setup_snapshot_ms": {
+      "n": 30,
+      "median": 14.420549999999999,
+      "p95": 43.7516,
+      "max": 59.335
+    },
+    "A/diagnostics/scenario_tick_10x20/focus/snapshot_thread_allocated_bytes": {
+      "n": 30,
+      "median": 17432308.0,
+      "p95": 23336992.0,
+      "max": 23340760.0
+    },
+    "A/diagnostics/scenario_tick_10x20/focus/wall_ms": {
+      "n": 30,
+      "median": 124.57955,
+      "p95": 192.4788,
+      "max": 225.4405
+    },
+    "A/diagnostics/scenario_tick_10x20/measured/kernel_ms": {
+      "n": 30,
+      "median": 0.1094,
+      "p95": 11.3586,
+      "max": 12.9108
+    },
+    "A/diagnostics/scenario_tick_10x20/measured/parallel_ms": {
+      "n": 30,
+      "median": 60.0637,
+      "p95": 64.6413,
+      "max": 64.7706
+    },
+    "A/diagnostics/scenario_tick_10x20/measured/results_ms": {
+      "n": 30,
+      "median": 0.01025,
+      "p95": 0.0113,
+      "max": 0.0139
+    },
+    "A/diagnostics/scenario_tick_10x20/measured/script_ms": {
+      "n": 30,
+      "median": 81.11535,
+      "p95": 120.176,
+      "max": 120.3851
+    },
+    "A/diagnostics/scenario_tick_10x20/measured/script_publish_ms": {
+      "n": 30,
+      "median": 3.7857000000000003,
+      "p95": 19.5614,
+      "max": 23.1263
+    },
+    "A/diagnostics/scenario_tick_10x20/measured/script_run_ms": {
+      "n": 30,
+      "median": 75.33605,
+      "p95": 103.6048,
+      "max": 117.6758
+    },
+    "A/diagnostics/scenario_tick_10x20/measured/setup_snapshot_ms": {
+      "n": 30,
+      "median": 14.420549999999999,
+      "p95": 43.7516,
+      "max": 59.335
+    },
+    "A/diagnostics/scenario_tick_10x20/measured/snapshot_thread_allocated_bytes": {
+      "n": 30,
+      "median": 17432308.0,
+      "p95": 23336992.0,
+      "max": 23340760.0
+    },
+    "A/diagnostics/scenario_tick_10x20/measured/wall_ms": {
+      "n": 30,
+      "median": 124.57955,
+      "p95": 192.4788,
+      "max": 225.4405
+    },
+    "A/diagnostics/scenario_tick_10x20/warmup/kernel_ms": {
+      "n": 10,
+      "median": 0.1139,
+      "p95": 13.9725,
+      "max": 13.9725
+    },
+    "A/diagnostics/scenario_tick_10x20/warmup/parallel_ms": {
+      "n": 10,
+      "median": 60.580600000000004,
+      "p95": 66.3745,
+      "max": 66.3745
+    },
+    "A/diagnostics/scenario_tick_10x20/warmup/results_ms": {
+      "n": 10,
+      "median": 0.011300000000000001,
+      "p95": 0.3138,
+      "max": 0.3138
+    },
+    "A/diagnostics/scenario_tick_10x20/warmup/script_ms": {
+      "n": 10,
+      "median": 113.33535,
+      "p95": 132.2608,
+      "max": 132.2608
+    },
+    "A/diagnostics/scenario_tick_10x20/warmup/script_publish_ms": {
+      "n": 10,
+      "median": 11.09665,
+      "p95": 15.0579,
+      "max": 15.0579
+    },
+    "A/diagnostics/scenario_tick_10x20/warmup/script_run_ms": {
+      "n": 10,
+      "median": 103.626,
+      "p95": 124.7566,
+      "max": 124.7566
+    },
+    "A/diagnostics/scenario_tick_10x20/warmup/setup_snapshot_ms": {
+      "n": 10,
+      "median": 41.68015,
+      "p95": 59.7524,
+      "max": 59.7524
+    },
+    "A/diagnostics/scenario_tick_10x20/warmup/snapshot_thread_allocated_bytes": {
+      "n": 10,
+      "median": 17401084.0,
+      "p95": 23266064.0,
+      "max": 23266064.0
+    },
+    "A/diagnostics/scenario_tick_10x20/warmup/wall_ms": {
+      "n": 10,
+      "median": 210.84595000000002,
+      "p95": 255.9786,
+      "max": 255.9786
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/all_including_warmup/kernel_ms": {
+      "n": 610,
+      "median": 0.0426,
+      "p95": 4.2684,
+      "max": 15.7171
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/all_including_warmup/parallel_ms": {
+      "n": 610,
+      "median": 59.57275,
+      "p95": 131.5867,
+      "max": 258.4267
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/all_including_warmup/results_ms": {
+      "n": 610,
+      "median": 0.0251,
+      "p95": 0.0461,
+      "max": 2.7575
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/all_including_warmup/script_ms": {
+      "n": 610,
+      "median": 79.4583,
+      "p95": 159.028,
+      "max": 507.556
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/all_including_warmup/script_publish_ms": {
+      "n": 610,
+      "median": 3.57035,
+      "p95": 11.6147,
+      "max": 428.7392
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/all_including_warmup/script_run_ms": {
+      "n": 610,
+      "median": 75.25455,
+      "p95": 154.2066,
+      "max": 296.4671
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/all_including_warmup/setup_snapshot_ms": {
+      "n": 610,
+      "median": 14.956,
+      "p95": 41.2009,
+      "max": 240.3281
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/all_including_warmup/snapshot_thread_allocated_bytes": {
+      "n": 610,
+      "median": 17510608.0,
+      "p95": 23378160.0,
+      "max": 23428352.0
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/all_including_warmup/wall_ms": {
+      "n": 610,
+      "median": 113.66635,
+      "p95": 202.3504,
+      "max": 618.2483
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/focus/kernel_ms": {
+      "n": 30,
+      "median": 0.04265,
+      "p95": 5.1422,
+      "max": 7.6127
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/focus/parallel_ms": {
+      "n": 30,
+      "median": 138.5652,
+      "p95": 227.8476,
+      "max": 258.4267
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/focus/results_ms": {
+      "n": 30,
+      "median": 0.00695,
+      "p95": 0.0099,
+      "max": 0.0102
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/focus/script_ms": {
+      "n": 30,
+      "median": 157.30145,
+      "p95": 277.4199,
+      "max": 286.7315
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/focus/script_publish_ms": {
+      "n": 30,
+      "median": 3.79175,
+      "p95": 10.3792,
+      "max": 13.1645
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/focus/script_run_ms": {
+      "n": 30,
+      "median": 152.83925,
+      "p95": 275.3803,
+      "max": 284.5304
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/focus/setup_snapshot_ms": {
+      "n": 30,
+      "median": 15.169899999999998,
+      "p95": 58.4367,
+      "max": 143.2116
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/focus/snapshot_thread_allocated_bytes": {
+      "n": 30,
+      "median": 17513276.0,
+      "p95": 23376248.0,
+      "max": 23428352.0
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/focus/wall_ms": {
+      "n": 30,
+      "median": 190.8281,
+      "p95": 304.5999,
+      "max": 324.6397
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/measured/kernel_ms": {
+      "n": 600,
+      "median": 0.0421,
+      "p95": 4.2684,
+      "max": 15.7171
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/measured/parallel_ms": {
+      "n": 600,
+      "median": 59.6578,
+      "p95": 131.5867,
+      "max": 258.4267
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/measured/results_ms": {
+      "n": 600,
+      "median": 0.025,
+      "p95": 0.0443,
+      "max": 2.7575
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/measured/script_ms": {
+      "n": 600,
+      "median": 79.47985,
+      "p95": 159.028,
+      "max": 507.556
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/measured/script_publish_ms": {
+      "n": 600,
+      "median": 3.56205,
+      "p95": 11.6147,
+      "max": 428.7392
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/measured/script_run_ms": {
+      "n": 600,
+      "median": 75.2713,
+      "p95": 154.2066,
+      "max": 296.4671
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/measured/setup_snapshot_ms": {
+      "n": 600,
+      "median": 14.956,
+      "p95": 41.2009,
+      "max": 240.3281
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/measured/snapshot_thread_allocated_bytes": {
+      "n": 600,
+      "median": 17510688.0,
+      "p95": 23378160.0,
+      "max": 23428352.0
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/measured/wall_ms": {
+      "n": 600,
+      "median": 113.767,
+      "p95": 202.3504,
+      "max": 618.2483
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/warmup/kernel_ms": {
+      "n": 10,
+      "median": 0.06055,
+      "p95": 4.1082,
+      "max": 4.1082
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/warmup/parallel_ms": {
+      "n": 10,
+      "median": 58.37205,
+      "p95": 65.1358,
+      "max": 65.1358
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/warmup/results_ms": {
+      "n": 10,
+      "median": 0.0509,
+      "p95": 0.7095,
+      "max": 0.7095
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/warmup/script_ms": {
+      "n": 10,
+      "median": 78.66925,
+      "p95": 85.6014,
+      "max": 85.6014
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/warmup/script_publish_ms": {
+      "n": 10,
+      "median": 4.123950000000001,
+      "p95": 9.0352,
+      "max": 9.0352
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/warmup/script_run_ms": {
+      "n": 10,
+      "median": 73.3744,
+      "p95": 78.5877,
+      "max": 78.5877
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/warmup/setup_snapshot_ms": {
+      "n": 10,
+      "median": 14.40105,
+      "p95": 20.196,
+      "max": 20.196
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/warmup/snapshot_thread_allocated_bytes": {
+      "n": 10,
+      "median": 17401084.0,
+      "p95": 23266064.0,
+      "max": 23266064.0
+    },
+    "A/diagnostics/scenario_tick_9x20_plus_100/warmup/wall_ms": {
+      "n": 10,
+      "median": 109.92375,
+      "p95": 126.8415,
+      "max": 126.8415
+    },
+    "A/micro/dominix/build/all/allocated": {
+      "n": 21,
+      "median": 1184304,
+      "p95": 1185008,
+      "max": 1207240
+    },
+    "A/micro/dominix/build/all/ms": {
+      "n": 21,
+      "median": 4.3974,
+      "p95": 45.7396,
+      "max": 49.8147
+    },
+    "A/micro/dominix/build/first/allocated": {
+      "n": 1,
+      "median": 1207240,
+      "p95": 1207240,
+      "max": 1207240
+    },
+    "A/micro/dominix/build/first/ms": {
+      "n": 1,
+      "median": 45.7396,
+      "p95": 45.7396,
+      "max": 45.7396
+    },
+    "A/micro/dominix/build/subsequent/allocated": {
+      "n": 20,
+      "median": 1184304.0,
+      "p95": 1185008,
+      "max": 1185008
+    },
+    "A/micro/dominix/build/subsequent/ms": {
+      "n": 20,
+      "median": 4.19745,
+      "p95": 37.9756,
+      "max": 49.8147
+    },
+    "A/micro/dominix/first-hash/all/allocated": {
+      "n": 21,
+      "median": 4504,
+      "p95": 4728,
+      "max": 4728
+    },
+    "A/micro/dominix/first-hash/all/ms": {
+      "n": 21,
+      "median": 0.7546,
+      "p95": 1.117,
+      "max": 23.2281
+    },
+    "A/micro/dominix/first-hash/first/allocated": {
+      "n": 1,
+      "median": 4504,
+      "p95": 4504,
+      "max": 4504
+    },
+    "A/micro/dominix/first-hash/first/ms": {
+      "n": 1,
+      "median": 0.8579,
+      "p95": 0.8579,
+      "max": 0.8579
+    },
+    "A/micro/dominix/first-hash/subsequent/allocated": {
+      "n": 20,
+      "median": 4504.0,
+      "p95": 4728,
+      "max": 4728
+    },
+    "A/micro/dominix/first-hash/subsequent/ms": {
+      "n": 20,
+      "median": 0.68935,
+      "p95": 1.117,
+      "max": 23.2281
+    },
+    "A/micro/dominix/program-write/all/allocated": {
+      "n": 21,
+      "median": 4504,
+      "p95": 4504,
+      "max": 4504
+    },
+    "A/micro/dominix/program-write/all/ms": {
+      "n": 21,
+      "median": 0.4881,
+      "p95": 0.6299,
+      "max": 0.652
+    },
+    "A/micro/dominix/retained/all/payloadBytes": {
+      "n": 21,
+      "median": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "A/micro/dominix/state-hash/all/allocated": {
+      "n": 21,
+      "median": 4504,
+      "p95": 4504,
+      "max": 4504
+    },
+    "A/micro/dominix/state-hash/all/ms": {
+      "n": 21,
+      "median": 0.5879,
+      "p95": 0.7262,
+      "max": 0.7472
+    },
+    "A/micro/observer/observer/all/allocated": {
+      "n": 21,
+      "median": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "A/micro/observer/observer/all/ticks": {
+      "n": 21,
+      "median": 0,
+      "p95": 1,
+      "max": 1
+    },
+    "A/micro/unicode-formula/build/all/allocated": {
+      "n": 21,
+      "median": 2064,
+      "p95": 2064,
+      "max": 2176
+    },
+    "A/micro/unicode-formula/build/all/ms": {
+      "n": 21,
+      "median": 0.0015,
+      "p95": 0.0437,
+      "max": 5.4843
+    },
+    "A/micro/unicode-formula/build/first/allocated": {
+      "n": 1,
+      "median": 2176,
+      "p95": 2176,
+      "max": 2176
+    },
+    "A/micro/unicode-formula/build/first/ms": {
+      "n": 1,
+      "median": 5.4843,
+      "p95": 5.4843,
+      "max": 5.4843
+    },
+    "A/micro/unicode-formula/build/subsequent/allocated": {
+      "n": 20,
+      "median": 2064.0,
+      "p95": 2064,
+      "max": 2064
+    },
+    "A/micro/unicode-formula/build/subsequent/ms": {
+      "n": 20,
+      "median": 0.00145,
+      "p95": 0.0057,
+      "max": 0.0437
+    },
+    "A/micro/unicode-formula/first-hash/all/allocated": {
+      "n": 21,
+      "median": 4504,
+      "p95": 4504,
+      "max": 7872
+    },
+    "A/micro/unicode-formula/first-hash/all/ms": {
+      "n": 21,
+      "median": 0.0057,
+      "p95": 0.0449,
+      "max": 5.3035
+    },
+    "A/micro/unicode-formula/first-hash/first/allocated": {
+      "n": 1,
+      "median": 7872,
+      "p95": 7872,
+      "max": 7872
+    },
+    "A/micro/unicode-formula/first-hash/first/ms": {
+      "n": 1,
+      "median": 5.3035,
+      "p95": 5.3035,
+      "max": 5.3035
+    },
+    "A/micro/unicode-formula/first-hash/subsequent/allocated": {
+      "n": 20,
+      "median": 4504.0,
+      "p95": 4504,
+      "max": 4504
+    },
+    "A/micro/unicode-formula/first-hash/subsequent/ms": {
+      "n": 20,
+      "median": 0.00555,
+      "p95": 0.0136,
+      "max": 0.0449
+    },
+    "A/micro/unicode-formula/program-write/all/allocated": {
+      "n": 21,
+      "median": 4504,
+      "p95": 4504,
+      "max": 4504
+    },
+    "A/micro/unicode-formula/program-write/all/ms": {
+      "n": 21,
+      "median": 0.0048,
+      "p95": 0.0075,
+      "max": 0.0089
+    },
+    "A/micro/unicode-formula/retained/all/payloadBytes": {
+      "n": 21,
+      "median": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "A/micro/unicode-formula/state-hash/all/allocated": {
+      "n": 21,
+      "median": 4504,
+      "p95": 4504,
+      "max": 4504
+    },
+    "A/micro/unicode-formula/state-hash/all/ms": {
+      "n": 21,
+      "median": 0.0061,
+      "p95": 0.01,
+      "max": 0.0111
+    },
+    "B/console/scenario_tick_10x20/focus/modules_alloc_bytes": {
+      "n": 30,
+      "median": 333600.0,
+      "p95": 333600.0,
+      "max": 333600.0
+    },
+    "B/console/scenario_tick_10x20/focus/modules_ms": {
+      "n": 30,
+      "median": 1.1046,
+      "p95": 5.546,
+      "max": 14.3531
+    },
+    "B/console/scenario_tick_10x20/focus/projection_alloc_bytes": {
+      "n": 30,
+      "median": 733024.0,
+      "p95": 3222488.0,
+      "max": 3222872.0
+    },
+    "B/console/scenario_tick_10x20/focus/projection_ms": {
+      "n": 30,
+      "median": 25.37745,
+      "p95": 33.6868,
+      "max": 34.2478
+    },
+    "B/console/scenario_tick_10x20/focus/script_ms": {
+      "n": 30,
+      "median": 98.19444999999999,
+      "p95": 123.8717,
+      "max": 127.0779
+    },
+    "B/console/scenario_tick_10x20/focus/wall_ms": {
+      "n": 30,
+      "median": 141.7103,
+      "p95": 202.9897,
+      "max": 203.383
+    },
+    "B/console/scenario_tick_10x20/measured/modules_alloc_bytes": {
+      "n": 30,
+      "median": 333600.0,
+      "p95": 333600.0,
+      "max": 333600.0
+    },
+    "B/console/scenario_tick_10x20/measured/modules_ms": {
+      "n": 30,
+      "median": 1.1046,
+      "p95": 5.546,
+      "max": 14.3531
+    },
+    "B/console/scenario_tick_10x20/measured/projection_alloc_bytes": {
+      "n": 30,
+      "median": 733024.0,
+      "p95": 3222488.0,
+      "max": 3222872.0
+    },
+    "B/console/scenario_tick_10x20/measured/projection_ms": {
+      "n": 30,
+      "median": 25.37745,
+      "p95": 33.6868,
+      "max": 34.2478
+    },
+    "B/console/scenario_tick_10x20/measured/script_ms": {
+      "n": 30,
+      "median": 98.19444999999999,
+      "p95": 123.8717,
+      "max": 127.0779
+    },
+    "B/console/scenario_tick_10x20/measured/wall_ms": {
+      "n": 30,
+      "median": 141.7103,
+      "p95": 202.9897,
+      "max": 203.383
+    },
+    "B/console/scenario_tick_9x20_plus_100/focus/modules_alloc_bytes": {
+      "n": 30,
+      "median": 333600.0,
+      "p95": 333600.0,
+      "max": 333600.0
+    },
+    "B/console/scenario_tick_9x20_plus_100/focus/modules_ms": {
+      "n": 30,
+      "median": 0.4167,
+      "p95": 0.5843,
+      "max": 4.7049
+    },
+    "B/console/scenario_tick_9x20_plus_100/focus/projection_alloc_bytes": {
+      "n": 30,
+      "median": 733024.0,
+      "p95": 3223832.0,
+      "max": 3226328.0
+    },
+    "B/console/scenario_tick_9x20_plus_100/focus/projection_ms": {
+      "n": 30,
+      "median": 15.3036,
+      "p95": 19.2912,
+      "max": 21.8755
+    },
+    "B/console/scenario_tick_9x20_plus_100/focus/script_ms": {
+      "n": 30,
+      "median": 154.89315,
+      "p95": 252.8693,
+      "max": 459.5196
+    },
+    "B/console/scenario_tick_9x20_plus_100/focus/wall_ms": {
+      "n": 30,
+      "median": 184.18325,
+      "p95": 290.4807,
+      "max": 487.1476
+    },
+    "B/console/scenario_tick_9x20_plus_100/measured/modules_alloc_bytes": {
+      "n": 600,
+      "median": 333600.0,
+      "p95": 333600.0,
+      "max": 333600.0
+    },
+    "B/console/scenario_tick_9x20_plus_100/measured/modules_ms": {
+      "n": 600,
+      "median": 0.408,
+      "p95": 0.8593,
+      "max": 15.3391
+    },
+    "B/console/scenario_tick_9x20_plus_100/measured/projection_alloc_bytes": {
+      "n": 600,
+      "median": 733024.0,
+      "p95": 3223448.0,
+      "max": 3456352.0
+    },
+    "B/console/scenario_tick_9x20_plus_100/measured/projection_ms": {
+      "n": 600,
+      "median": 15.1746,
+      "p95": 19.7991,
+      "max": 45.97
+    },
+    "B/console/scenario_tick_9x20_plus_100/measured/script_ms": {
+      "n": 600,
+      "median": 79.2709,
+      "p95": 161.8549,
+      "max": 604.0409
+    },
+    "B/console/scenario_tick_9x20_plus_100/measured/wall_ms": {
+      "n": 600,
+      "median": 108.2225,
+      "p95": 193.0064,
+      "max": 636.5529
+    },
+    "B/diagnostics/scenario_tick_10x20/all_including_warmup/kernel_ms": {
+      "n": 40,
+      "median": 0.14075,
+      "p95": 11.9416,
+      "max": 14.4426
+    },
+    "B/diagnostics/scenario_tick_10x20/all_including_warmup/parallel_ms": {
+      "n": 40,
+      "median": 56.7852,
+      "p95": 65.9556,
+      "max": 72.1778
+    },
+    "B/diagnostics/scenario_tick_10x20/all_including_warmup/results_ms": {
+      "n": 40,
+      "median": 0.0114,
+      "p95": 0.0172,
+      "max": 0.3211
+    },
+    "B/diagnostics/scenario_tick_10x20/all_including_warmup/script_ms": {
+      "n": 40,
+      "median": 102.087,
+      "p95": 133.22,
+      "max": 150.3307
+    },
+    "B/diagnostics/scenario_tick_10x20/all_including_warmup/script_publish_ms": {
+      "n": 40,
+      "median": 11.57125,
+      "p95": 17.9656,
+      "max": 26.8435
+    },
+    "B/diagnostics/scenario_tick_10x20/all_including_warmup/script_run_ms": {
+      "n": 40,
+      "median": 90.3914,
+      "p95": 120.1042,
+      "max": 142.673
+    },
+    "B/diagnostics/scenario_tick_10x20/all_including_warmup/setup_snapshot_ms": {
+      "n": 40,
+      "median": 35.539649999999995,
+      "p95": 56.0124,
+      "max": 68.3911
+    },
+    "B/diagnostics/scenario_tick_10x20/all_including_warmup/snapshot_thread_allocated_bytes": {
+      "n": 40,
+      "median": 17430748.0,
+      "p95": 23330824.0,
+      "max": 23340760.0
+    },
+    "B/diagnostics/scenario_tick_10x20/all_including_warmup/wall_ms": {
+      "n": 40,
+      "median": 151.3641,
+      "p95": 204.9789,
+      "max": 231.0344
+    },
+    "B/diagnostics/scenario_tick_10x20/focus/kernel_ms": {
+      "n": 30,
+      "median": 0.14245,
+      "p95": 11.9416,
+      "max": 14.4426
+    },
+    "B/diagnostics/scenario_tick_10x20/focus/parallel_ms": {
+      "n": 30,
+      "median": 56.5818,
+      "p95": 65.9556,
+      "max": 66.1019
+    },
+    "B/diagnostics/scenario_tick_10x20/focus/results_ms": {
+      "n": 30,
+      "median": 0.01085,
+      "p95": 0.0172,
+      "max": 0.0187
+    },
+    "B/diagnostics/scenario_tick_10x20/focus/script_ms": {
+      "n": 30,
+      "median": 98.19444999999999,
+      "p95": 123.8717,
+      "max": 127.0779
+    },
+    "B/diagnostics/scenario_tick_10x20/focus/script_publish_ms": {
+      "n": 30,
+      "median": 10.6905,
+      "p95": 18.297,
+      "max": 26.8435
+    },
+    "B/diagnostics/scenario_tick_10x20/focus/script_run_ms": {
+      "n": 30,
+      "median": 88.10945000000001,
+      "p95": 108.1153,
+      "max": 109.1123
+    },
+    "B/diagnostics/scenario_tick_10x20/focus/setup_snapshot_ms": {
+      "n": 30,
+      "median": 34.07745,
+      "p95": 43.7368,
+      "max": 47.4813
+    },
+    "B/diagnostics/scenario_tick_10x20/focus/snapshot_thread_allocated_bytes": {
+      "n": 30,
+      "median": 17432704.0,
+      "p95": 23336992.0,
+      "max": 23340760.0
+    },
+    "B/diagnostics/scenario_tick_10x20/focus/wall_ms": {
+      "n": 30,
+      "median": 141.7103,
+      "p95": 202.9897,
+      "max": 203.383
+    },
+    "B/diagnostics/scenario_tick_10x20/measured/kernel_ms": {
+      "n": 30,
+      "median": 0.14245,
+      "p95": 11.9416,
+      "max": 14.4426
+    },
+    "B/diagnostics/scenario_tick_10x20/measured/parallel_ms": {
+      "n": 30,
+      "median": 56.5818,
+      "p95": 65.9556,
+      "max": 66.1019
+    },
+    "B/diagnostics/scenario_tick_10x20/measured/results_ms": {
+      "n": 30,
+      "median": 0.01085,
+      "p95": 0.0172,
+      "max": 0.0187
+    },
+    "B/diagnostics/scenario_tick_10x20/measured/script_ms": {
+      "n": 30,
+      "median": 98.19444999999999,
+      "p95": 123.8717,
+      "max": 127.0779
+    },
+    "B/diagnostics/scenario_tick_10x20/measured/script_publish_ms": {
+      "n": 30,
+      "median": 10.6905,
+      "p95": 18.297,
+      "max": 26.8435
+    },
+    "B/diagnostics/scenario_tick_10x20/measured/script_run_ms": {
+      "n": 30,
+      "median": 88.10945000000001,
+      "p95": 108.1153,
+      "max": 109.1123
+    },
+    "B/diagnostics/scenario_tick_10x20/measured/setup_snapshot_ms": {
+      "n": 30,
+      "median": 34.07745,
+      "p95": 43.7368,
+      "max": 47.4813
+    },
+    "B/diagnostics/scenario_tick_10x20/measured/snapshot_thread_allocated_bytes": {
+      "n": 30,
+      "median": 17432704.0,
+      "p95": 23336992.0,
+      "max": 23340760.0
+    },
+    "B/diagnostics/scenario_tick_10x20/measured/wall_ms": {
+      "n": 30,
+      "median": 141.7103,
+      "p95": 202.9897,
+      "max": 203.383
+    },
+    "B/diagnostics/scenario_tick_10x20/warmup/kernel_ms": {
+      "n": 10,
+      "median": 0.1195,
+      "p95": 14.0611,
+      "max": 14.0611
+    },
+    "B/diagnostics/scenario_tick_10x20/warmup/parallel_ms": {
+      "n": 10,
+      "median": 58.402150000000006,
+      "p95": 72.1778,
+      "max": 72.1778
+    },
+    "B/diagnostics/scenario_tick_10x20/warmup/results_ms": {
+      "n": 10,
+      "median": 0.011949999999999999,
+      "p95": 0.3211,
+      "max": 0.3211
+    },
+    "B/diagnostics/scenario_tick_10x20/warmup/script_ms": {
+      "n": 10,
+      "median": 110.0002,
+      "p95": 150.3307,
+      "max": 150.3307
+    },
+    "B/diagnostics/scenario_tick_10x20/warmup/script_publish_ms": {
+      "n": 10,
+      "median": 12.51665,
+      "p95": 15.5038,
+      "max": 15.5038
+    },
+    "B/diagnostics/scenario_tick_10x20/warmup/script_run_ms": {
+      "n": 10,
+      "median": 98.4079,
+      "p95": 142.673,
+      "max": 142.673
+    },
+    "B/diagnostics/scenario_tick_10x20/warmup/setup_snapshot_ms": {
+      "n": 10,
+      "median": 38.82465,
+      "p95": 68.3911,
+      "max": 68.3911
+    },
+    "B/diagnostics/scenario_tick_10x20/warmup/snapshot_thread_allocated_bytes": {
+      "n": 10,
+      "median": 17401084.0,
+      "p95": 23266064.0,
+      "max": 23266064.0
+    },
+    "B/diagnostics/scenario_tick_10x20/warmup/wall_ms": {
+      "n": 10,
+      "median": 182.344,
+      "p95": 231.0344,
+      "max": 231.0344
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/all_including_warmup/kernel_ms": {
+      "n": 610,
+      "median": 0.04285,
+      "p95": 4.421,
+      "max": 7.669
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/all_including_warmup/parallel_ms": {
+      "n": 610,
+      "median": 60.048249999999996,
+      "p95": 128.8873,
+      "max": 461.2819
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/all_including_warmup/results_ms": {
+      "n": 610,
+      "median": 0.0246,
+      "p95": 0.0456,
+      "max": 1.3078
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/all_including_warmup/script_ms": {
+      "n": 610,
+      "median": 79.2709,
+      "p95": 161.8549,
+      "max": 604.0409
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/all_including_warmup/script_publish_ms": {
+      "n": 610,
+      "median": 3.4939999999999998,
+      "p95": 12.1942,
+      "max": 132.9447
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/all_including_warmup/script_run_ms": {
+      "n": 610,
+      "median": 75.78575000000001,
+      "p95": 155.9483,
+      "max": 593.9066
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/all_including_warmup/setup_snapshot_ms": {
+      "n": 610,
+      "median": 13.7863,
+      "p95": 50.3705,
+      "max": 255.4271
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/all_including_warmup/snapshot_thread_allocated_bytes": {
+      "n": 610,
+      "median": 17510608.0,
+      "p95": 23378488.0,
+      "max": 23428352.0
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/all_including_warmup/wall_ms": {
+      "n": 610,
+      "median": 108.2225,
+      "p95": 193.0064,
+      "max": 636.5529
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/focus/kernel_ms": {
+      "n": 30,
+      "median": 0.03995,
+      "p95": 5.0388,
+      "max": 5.2695
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/focus/parallel_ms": {
+      "n": 30,
+      "median": 135.09665,
+      "p95": 143.4694,
+      "max": 193.7687
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/focus/results_ms": {
+      "n": 30,
+      "median": 0.0077,
+      "p95": 0.0106,
+      "max": 0.0174
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/focus/script_ms": {
+      "n": 30,
+      "median": 154.89315,
+      "p95": 252.8693,
+      "max": 459.5196
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/focus/script_publish_ms": {
+      "n": 30,
+      "median": 3.4783999999999997,
+      "p95": 11.4561,
+      "max": 132.9447
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/focus/script_run_ms": {
+      "n": 30,
+      "median": 151.0704,
+      "p95": 250.9919,
+      "max": 326.5749
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/focus/setup_snapshot_ms": {
+      "n": 30,
+      "median": 14.32615,
+      "p95": 123.0014,
+      "max": 189.7583
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/focus/snapshot_thread_allocated_bytes": {
+      "n": 30,
+      "median": 17513276.0,
+      "p95": 23376248.0,
+      "max": 23428352.0
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/focus/wall_ms": {
+      "n": 30,
+      "median": 184.18325,
+      "p95": 290.4807,
+      "max": 487.1476
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/measured/kernel_ms": {
+      "n": 600,
+      "median": 0.04195,
+      "p95": 4.3031,
+      "max": 7.669
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/measured/parallel_ms": {
+      "n": 600,
+      "median": 60.11855,
+      "p95": 128.8873,
+      "max": 461.2819
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/measured/results_ms": {
+      "n": 600,
+      "median": 0.0246,
+      "p95": 0.0437,
+      "max": 0.1198
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/measured/script_ms": {
+      "n": 600,
+      "median": 79.2709,
+      "p95": 161.8549,
+      "max": 604.0409
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/measured/script_publish_ms": {
+      "n": 600,
+      "median": 3.4939999999999998,
+      "p95": 12.178,
+      "max": 132.9447
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/measured/script_run_ms": {
+      "n": 600,
+      "median": 75.8178,
+      "p95": 155.9483,
+      "max": 593.9066
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/measured/setup_snapshot_ms": {
+      "n": 600,
+      "median": 13.78,
+      "p95": 50.3705,
+      "max": 255.4271
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/measured/snapshot_thread_allocated_bytes": {
+      "n": 600,
+      "median": 17510636.0,
+      "p95": 23378488.0,
+      "max": 23428352.0
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/measured/wall_ms": {
+      "n": 600,
+      "median": 108.2225,
+      "p95": 193.0064,
+      "max": 636.5529
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/warmup/kernel_ms": {
+      "n": 10,
+      "median": 0.06665,
+      "p95": 6.2513,
+      "max": 6.2513
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/warmup/parallel_ms": {
+      "n": 10,
+      "median": 59.093,
+      "p95": 66.159,
+      "max": 66.159
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/warmup/results_ms": {
+      "n": 10,
+      "median": 0.0544,
+      "p95": 1.3078,
+      "max": 1.3078
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/warmup/script_ms": {
+      "n": 10,
+      "median": 79.18795,
+      "p95": 97.7993,
+      "max": 97.7993
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/warmup/script_publish_ms": {
+      "n": 10,
+      "median": 3.5667999999999997,
+      "p95": 14.5365,
+      "max": 14.5365
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/warmup/script_run_ms": {
+      "n": 10,
+      "median": 75.11420000000001,
+      "p95": 95.7809,
+      "max": 95.7809
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/warmup/setup_snapshot_ms": {
+      "n": 10,
+      "median": 15.0909,
+      "p95": 36.7092,
+      "max": 36.7092
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/warmup/snapshot_thread_allocated_bytes": {
+      "n": 10,
+      "median": 17401084.0,
+      "p95": 23266064.0,
+      "max": 23266064.0
+    },
+    "B/diagnostics/scenario_tick_9x20_plus_100/warmup/wall_ms": {
+      "n": 10,
+      "median": 108.16550000000001,
+      "p95": 140.3274,
+      "max": 140.3274
+    },
+    "B/micro/dominix/build/all/allocated": {
+      "n": 21,
+      "median": 1184448,
+      "p95": 1202112,
+      "max": 1232544
+    },
+    "B/micro/dominix/build/all/ms": {
+      "n": 21,
+      "median": 3.5519,
+      "p95": 39.0856,
+      "max": 48.2839
+    },
+    "B/micro/dominix/build/first/allocated": {
+      "n": 1,
+      "median": 1232544,
+      "p95": 1232544,
+      "max": 1232544
+    },
+    "B/micro/dominix/build/first/ms": {
+      "n": 1,
+      "median": 48.2839,
+      "p95": 48.2839,
+      "max": 48.2839
+    },
+    "B/micro/dominix/build/subsequent/allocated": {
+      "n": 20,
+      "median": 1184448.0,
+      "p95": 1201576,
+      "max": 1202112
+    },
+    "B/micro/dominix/build/subsequent/ms": {
+      "n": 20,
+      "median": 3.5359499999999997,
+      "p95": 37.8585,
+      "max": 39.0856
+    },
+    "B/micro/dominix/first-hash/all/allocated": {
+      "n": 21,
+      "median": 166072,
+      "p95": 166296,
+      "max": 166296
+    },
+    "B/micro/dominix/first-hash/all/ms": {
+      "n": 21,
+      "median": 0.3019,
+      "p95": 3.9205,
+      "max": 9.4649
+    },
+    "B/micro/dominix/first-hash/first/allocated": {
+      "n": 1,
+      "median": 166072,
+      "p95": 166072,
+      "max": 166072
+    },
+    "B/micro/dominix/first-hash/first/ms": {
+      "n": 1,
+      "median": 0.8545,
+      "p95": 0.8545,
+      "max": 0.8545
+    },
+    "B/micro/dominix/first-hash/subsequent/allocated": {
+      "n": 20,
+      "median": 166072.0,
+      "p95": 166296,
+      "max": 166296
+    },
+    "B/micro/dominix/first-hash/subsequent/ms": {
+      "n": 20,
+      "median": 0.30110000000000003,
+      "p95": 3.9205,
+      "max": 9.4649
+    },
+    "B/micro/dominix/program-write/all/allocated": {
+      "n": 21,
+      "median": 4504,
+      "p95": 4504,
+      "max": 4504
+    },
+    "B/micro/dominix/program-write/all/ms": {
+      "n": 21,
+      "median": 0.0941,
+      "p95": 0.1113,
+      "max": 0.1848
+    },
+    "B/micro/dominix/retained/all/payloadBytes": {
+      "n": 21,
+      "median": 161540,
+      "p95": 161540,
+      "max": 161540
+    },
+    "B/micro/dominix/state-hash/all/allocated": {
+      "n": 21,
+      "median": 4504,
+      "p95": 4504,
+      "max": 4504
+    },
+    "B/micro/dominix/state-hash/all/ms": {
+      "n": 21,
+      "median": 0.1734,
+      "p95": 0.2304,
+      "max": 0.2743
+    },
+    "B/micro/observer/observer/all/allocated": {
+      "n": 21,
+      "median": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "B/micro/observer/observer/all/ticks": {
+      "n": 21,
+      "median": 0,
+      "p95": 1,
+      "max": 1
+    },
+    "B/micro/unicode-formula/build/all/allocated": {
+      "n": 21,
+      "median": 2208,
+      "p95": 2208,
+      "max": 2320
+    },
+    "B/micro/unicode-formula/build/all/ms": {
+      "n": 21,
+      "median": 0.0034,
+      "p95": 0.0314,
+      "max": 7.1935
+    },
+    "B/micro/unicode-formula/build/first/allocated": {
+      "n": 1,
+      "median": 2320,
+      "p95": 2320,
+      "max": 2320
+    },
+    "B/micro/unicode-formula/build/first/ms": {
+      "n": 1,
+      "median": 7.1935,
+      "p95": 7.1935,
+      "max": 7.1935
+    },
+    "B/micro/unicode-formula/build/subsequent/allocated": {
+      "n": 20,
+      "median": 2208.0,
+      "p95": 2208,
+      "max": 2208
+    },
+    "B/micro/unicode-formula/build/subsequent/ms": {
+      "n": 20,
+      "median": 0.00245,
+      "p95": 0.007,
+      "max": 0.0314
+    },
+    "B/micro/unicode-formula/first-hash/all/allocated": {
+      "n": 21,
+      "median": 4840,
+      "p95": 4840,
+      "max": 8208
+    },
+    "B/micro/unicode-formula/first-hash/all/ms": {
+      "n": 21,
+      "median": 0.0065,
+      "p95": 0.0505,
+      "max": 5.5606
+    },
+    "B/micro/unicode-formula/first-hash/first/allocated": {
+      "n": 1,
+      "median": 8208,
+      "p95": 8208,
+      "max": 8208
+    },
+    "B/micro/unicode-formula/first-hash/first/ms": {
+      "n": 1,
+      "median": 5.5606,
+      "p95": 5.5606,
+      "max": 5.5606
+    },
+    "B/micro/unicode-formula/first-hash/subsequent/allocated": {
+      "n": 20,
+      "median": 4840.0,
+      "p95": 4840,
+      "max": 4840
+    },
+    "B/micro/unicode-formula/first-hash/subsequent/ms": {
+      "n": 20,
+      "median": 0.0065,
+      "p95": 0.0106,
+      "max": 0.0505
+    },
+    "B/micro/unicode-formula/program-write/all/allocated": {
+      "n": 21,
+      "median": 4504,
+      "p95": 4504,
+      "max": 4504
+    },
+    "B/micro/unicode-formula/program-write/all/ms": {
+      "n": 21,
+      "median": 0.0061,
+      "p95": 0.0085,
+      "max": 0.01
+    },
+    "B/micro/unicode-formula/retained/all/payloadBytes": {
+      "n": 21,
+      "median": 312,
+      "p95": 312,
+      "max": 312
+    },
+    "B/micro/unicode-formula/state-hash/all/allocated": {
+      "n": 21,
+      "median": 4504,
+      "p95": 4504,
+      "max": 4504
+    },
+    "B/micro/unicode-formula/state-hash/all/ms": {
+      "n": 21,
+      "median": 0.0052,
+      "p95": 0.0082,
+      "max": 0.0085
+    }
+  }
+}

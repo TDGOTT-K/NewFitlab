@@ -22,7 +22,7 @@ def main(root):
     groups = defaultdict(list)
     parity = {}
     for variant in ("A", "B"):
-        micro = [json.loads(line) for line in (root / f"{variant}-micro.log").read_text().splitlines()]
+        micro = [json.loads(line) for line in (root / f"{variant}-micro.log").read_text(encoding="utf-8").splitlines()]
         parity[variant] = [(x["name"], x["stage"], x["hash"]) for x in micro if x["kind"] == "parity"]
         for row in micro:
             kind = row["kind"]
@@ -38,10 +38,10 @@ def main(root):
                         groups[(variant, "micro", name, kind, scope, metric)].append(row[metric])
                 if kind == "observer":
                     groups[(variant, "micro", name, kind, scope, "ticks")].append(row["end"] - row["start"])
-        raw = (root / f"{variant}-endtoend.log").read_text().splitlines()
+        raw = (root / f"{variant}-endtoend.log").read_text(encoding="utf-8").splitlines()
         traces = []
         for path in sorted((root / f"{variant}-diagnostics").glob("benchmark-*.log")):
-            traces.extend(path.read_text().splitlines())
+            traces.extend(path.read_text(encoding="utf-8").splitlines())
         for line in raw:
             f = fields(line)
             if "raw_tick" not in f:
@@ -77,7 +77,7 @@ def main(root):
             for scope in scopes:
                 for key, value in metrics.items():
                     groups[(variant, "diagnostics", scenario, scope, key)].append(value)
-    setup = json.loads((root / "setup.json").read_text())
+    setup = json.loads((root / "setup.json").read_text(encoding="utf-8"))
     a = {x["name"]: x["sha256"] for x in setup["A"]}
     b = {x["name"]: x["sha256"] for x in setup["B"]}
     result = {"baseline": setup["baseline"], "changed": setup["changed"],
