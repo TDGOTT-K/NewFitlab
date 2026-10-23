@@ -57,12 +57,16 @@ class CleanupTests(unittest.TestCase):
             with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
                 worker = threading.Thread(target=server.serve_forever, daemon=True)
                 worker.start()
-                def invoke(apply=False):
-                    command = ["pwsh", "-NoProfile", "-File", str(ROOT / "tools/cleanup-pilot.ps1"),
+                def invoke(apply=False, worktrees=(), processes=()):
+                    inventory = {"Worktrees": list(worktrees), "Processes": list(processes)}
+                    (fixture / "inventory.json").write_text(json.dumps(inventory), encoding="utf-8")
+                    command = ["pwsh", "-NoProfile", "-File", str(ROOT / "tests/tooling/cleanup-entrypoint.ps1"),
                                "-FixtureRoot", directory, "-FixtureEndpoint",
                                f"http://127.0.0.1:{server.server_port}"]
-                    result = subprocess.run(command + (["-Apply"] if apply else []), check=True,
+                    result = subprocess.run(command + (["-Apply"] if apply else []),
                                             capture_output=True, text=True, timeout=120)
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.protection_evidence = result.stdout + result.stderr
                     return [json.loads(line) for line in result.stdout.splitlines() if line.startswith("{")]
                 try:
                     protected = invoke(apply=True)
@@ -71,12 +75,26 @@ class CleanupTests(unittest.TestCase):
                     with contextlib.closing(sqlite3.connect(database)) as db:
                         db.execute("UPDATE sessions SET prompt=''")
                         db.commit()
+                    # Both ambient collectors used to leak into this fixture. Inject each independently;
+                    # protection must still win over -Apply, including a whitespace-truncated path prefix.
+                    inventories = [
+                        {"worktrees": [str(root / "newfitlab-901/dump.txt") for root in roots]},
+                        {"processes": [{"ProcessId": -1, "CommandLine": 'reader "' + path + ' suffix"'}
+                                       for path in (roots[0].as_posix()[:-1],
+                                                    (roots[1] / "newfitlab-901/dump.txt").as_posix())]},
+                    ]
+                    for inventory in inventories:
+                        referenced = invoke(apply=True, **inventory)
+                        for root in roots:
+                            row = next(r for r in referenced if Path(r["Path"]) == root / "newfitlab-901")
+                            self.assertEqual(row["State"], "protected", self.protection_evidence)
+                            self.assertTrue((root / "newfitlab-901/dump.txt").exists(), self.protection_evidence)
                     dry = invoke()
                     for root in roots:
                         decisions = {Path(r["Path"]).name: r["State"] for r in dry
                                      if Path(r["Path"]).parent == root}
                         self.assertEqual(decisions, {"newfitlab-901": "eligible", "newfitlab-902": "fresh",
-                                                     "newfitlab-903": "protected"})
+                                                     "newfitlab-903": "protected"}, self.protection_evidence)
                     sessions[-1]["isTerminated"] = True
                     failed = invoke(apply=True)
                     self.assertEqual(sum(r["State"] == "skipped-error" for r in failed), 6)
