@@ -145,7 +145,7 @@ internal static class ProjectionBench
         }
     }
 
-    private static void Load(StaticData data, bool burst, List<object> inputs, List<object> rows,
+    internal static void Load(StaticData data, bool burst, List<object> inputs, List<object> rows,
         List<object> outcomes, List<object> setup)
     {
         var input = ScenarioTickFleet.Input(data, burst);
