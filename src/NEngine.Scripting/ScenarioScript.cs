@@ -178,7 +178,8 @@ internal sealed partial class ScenarioScript : IDisposable
             // Freeze snapshots without traversing the ship/system cycle or evaluating Memory getters.
             for (const station of Object.values(objects).filter(s => s.kind==='station')) Object.freeze(station);
             for (const ship of Object.values(objects)) {
-              freeze(ship.pos); freeze(ship.modules); freeze(ship.locks); freeze(ship.locking); freeze(ship.maneuver);
+              // Nested fields retain the frozen data references; only pos was rebuilt above.
+              freeze(ship.pos);
               Object.freeze(ship);
             }
             Object.freeze(system); Object.freeze(objects); Object.freeze(own);

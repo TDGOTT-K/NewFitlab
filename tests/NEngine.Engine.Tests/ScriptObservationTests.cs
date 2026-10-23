@@ -155,7 +155,8 @@ public sealed partial class ScenarioScriptTests
                 Memory.range=s.pos.findInRange(FIND_HOSTILE_SHIPS,5000).map(o=>o.id);
                 enemy.hpPercent && (enemy.hpPercent[0]=999);
                 Memory.hp=enemy.hpPercent;
-                Memory.frozen=Object.isFrozen(enemy.availability) && Object.isFrozen(enemy.relative.a);
+                Memory.frozen=[enemy.availability,enemy.relative.a,s,s.pos,s.modules,...Object.values(s.modules),
+                  s.locks,s.locking,s.maneuver].every(Object.isFrozen);
                 """);
             Assert.True(memory["same"]!.GetValue<bool>()); Assert.True(memory["frozen"]!.GetValue<bool>());
             Assert.Equal("b", memory["hostile"]![0]!.GetValue<string>());
