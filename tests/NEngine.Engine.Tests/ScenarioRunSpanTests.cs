@@ -206,10 +206,9 @@ public sealed class ScenarioRunSpanTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void PrepareCapturePreservesEscapingAndCountsCharsNotEncodedBytes(bool enabled)
+    public void PrepareCapturePreservesPrimitiveStringsAndCountsCharsWithoutGeneratedSource(bool enabled)
     {
         const string memory = "\"\\\n\u0001😀";
-        const string quoted = "\"\\\"\\\\\\u000a\\u0001😀\"";
         const string observation = "{\"time\":0,\"owner\":\"a\",\"ships\":[]}";
         using var script = new ScenarioScript("{\"main.js\":\"module.exports.loop=()=>{};\"}", 17, 0.1);
         script.Commit(memory);
@@ -248,13 +247,12 @@ public sealed class ScenarioRunSpanTests
             span.FormatReturnedAt, call.EnteredAt, tick.Execution.StartedAt, tick.Execution.EndedAt, call.ReturnedAt];
         Assert.Equal(ordered.Order(), ordered);
         Assert.Equal(Environment.CurrentManagedThreadId, call.ManagedThreadId);
-        Assert.Equal((memory.Length, observation.Length, quoted.Length,
-            $"__scenario.begin({observation}, {quoted}, 20, 0);".Length),
+        Assert.Equal((memory.Length, observation.Length, 0, 0),
             (span.MemoryLengthChars, span.ObservationLengthChars, span.QuotedLengthChars, span.PrepareLengthChars));
         foreach (var field in new[] { $"quote_entered_at={span.QuoteEnteredAt}",
             $"quote_returned_at={span.QuoteReturnedAt}", $"format_entered_at={span.FormatEnteredAt}",
             $"format_returned_at={span.FormatReturnedAt}", $"memory_length_chars={memory.Length}",
-            $"observation_length_chars={observation.Length}", $"quoted_length_chars={quoted.Length}",
+            $"observation_length_chars={observation.Length}", "quoted_length_chars=0",
             $"prepare_length_chars={span.PrepareLengthChars}" }) Assert.Contains(field, line);
     }
 }
