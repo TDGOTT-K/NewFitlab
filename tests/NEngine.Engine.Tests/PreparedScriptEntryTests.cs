@@ -12,7 +12,8 @@ public sealed class PreparedScriptEntryTests
     public void Primitive_transfer_keeps_raw_memory_and_literal_order_numbers_and_prototypes()
     {
         const string source = """
-            module.exports.loop=()=>{const e=Game.events[0];Memory={raw:RawMemory.get(),keys:Object.keys(e),
+            module.exports.loop=()=>{const e=Game.events[0];Memory={rawCodes:Array.from(
+              {length:RawMemory.get().length},(_,i)=>RawMemory.get().charCodeAt(i)),keys:Object.keys(e),
               proto:Object.hasOwn(e,'__proto__'),inherited:e.marker,negativeZero:Object.is(e.zero,-0),
               large:e.large,small:e.small,text:e.text};};
             """;
@@ -26,7 +27,7 @@ public sealed class PreparedScriptEntryTests
         Assert.False(output.Limited);
         Assert.Null(output.Error);
         var memory = JsonNode.Parse(JsonNode.Parse(output.Serialized!)!["memory"]!.GetValue<string>())!;
-        Assert.Equal(raw, memory["raw"]!.GetValue<string>());
+        Assert.Equal(raw.Select(c => (int)c), memory["rawCodes"]!.AsArray().Select(v => v!.GetValue<int>()));
         Assert.Equal("[\"2\",\"10\",\"z\",\"zero\",\"large\",\"small\",\"text\"]",
             memory["keys"]!.ToJsonString());
         Assert.False(memory["proto"]!.GetValue<bool>());
@@ -58,6 +59,6 @@ public sealed class PreparedScriptEntryTests
             JsonNode.Parse(second.Serialized!)!["memory"]!.GetValue<string>());
     }
 
-    private static ScenarioScript Create(string source) => new(ReplayJson.Text(
-        new Dictionary<string, string> { ["main.js"] = source }), 17, 0.01);
+    private static ScenarioScript Create(string source) => new(System.Text.Encoding.UTF8.GetString(ReplayJson.Bytes(
+        new Dictionary<string, string> { ["main.js"] = source })), 17, 0.01);
 }
