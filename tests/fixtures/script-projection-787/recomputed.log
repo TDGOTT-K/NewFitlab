@@ -1,0 +1,132 @@
+.cache/projection-787/recompute/A.json revision 8fc2da17cfc6e58ba436c709ec531d82f03115ad UTC 2026-10-23T02:11:55.0688106+00:00 2026-10-23T02:13:29.8267462+00:00
+outcomes [{'burst': False, 'pass': True, 'focusCount': 30, 'shots': 5400, 'repairs': 300, 'timeouts': 300}, {'burst': True, 'pass': False, 'focusCount': 30, 'shots': 94200, 'repairs': 5400, 'timeouts': 300}] failures [] pass False
+empty timestamp/allocation observer ticks median/p95/max 0.0000/1.0000/1.0000
+local encode False n 30 ms 29.7433/45.9614/48.6418 bytes 8086296.0000/8089632.0000/8091400.0000
+local encode True n 30 ms 33.8195/52.2104/57.7340 bytes 25155584.0000/25159536.0000/25159760.0000
+burst False full-horizon n 40
+  wallMs 135.6882/176.3277/205.8503
+  scriptMs 89.5797/116.4551/130.0688
+  RunMs 78.8315/89.4475/100.4286
+  PublishMs 6.8211/45.5314/50.0970
+  kernelMs 0.1101/9.5397/12.0097
+  processAllocatedBytes 45499816.0000/53460176.0000/55146528.0000
+  snapshotAllocatedBytes 17430832.0000/23330824.0000/23340760.0000
+  snapshotMs 15.0743/29.5384/43.0453
+ violations []
+burst False post-warmup n 30
+  wallMs 127.1298/161.3164/173.7163
+  scriptMs 87.1817/124.4675/130.0688
+  RunMs 77.9631/90.3060/100.4286
+  PublishMs 6.3636/46.6193/50.0970
+  kernelMs 0.1011/6.0020/9.5397
+  processAllocatedBytes 45528184.0000/54177736.0000/55146528.0000
+  snapshotAllocatedBytes 17432416.0000/23336992.0000/23340760.0000
+  snapshotMs 15.1594/29.5209/43.0453
+ violations []
+burst False focus n 30
+  wallMs 127.1298/161.3164/173.7163
+  scriptMs 87.1817/124.4675/130.0688
+  RunMs 77.9631/90.3060/100.4286
+  PublishMs 6.3636/46.6193/50.0970
+  kernelMs 0.1011/6.0020/9.5397
+  processAllocatedBytes 45528184.0000/54177736.0000/55146528.0000
+  snapshotAllocatedBytes 17432416.0000/23336992.0000/23340760.0000
+  snapshotMs 15.1594/29.5209/43.0453
+ violations []
+burst True full-horizon n 610
+  wallMs 116.4071/199.8821/1040.3345
+  scriptMs 81.3229/155.5580/231.6589
+  RunMs 74.4737/147.9409/198.3244
+  PublishMs 6.4464/14.6011/120.8254
+  kernelMs 0.0386/4.2684/20.7085
+  processAllocatedBytes 44054520.0000/53510760.0000/58086048.0000
+  snapshotAllocatedBytes 17510624.0000/23378160.0000/23428352.0000
+  snapshotMs 15.5884/27.5473/144.6546
+ violations [(240, 1040.3345, 156.7751)]
+burst True post-warmup n 600
+  wallMs 116.4213/199.8821/1040.3345
+  scriptMs 81.4601/155.5580/231.6589
+  RunMs 74.4740/147.9409/198.3244
+  PublishMs 6.4464/14.6011/120.8254
+  kernelMs 0.0383/4.2031/20.7085
+  processAllocatedBytes 44054520.0000/53497856.0000/58086048.0000
+  snapshotAllocatedBytes 17510736.0000/23378160.0000/23428352.0000
+  snapshotMs 15.5972/27.5473/144.6546
+ violations [(240, 1040.3345, 156.7751)]
+burst True focus n 30
+  wallMs 193.3561/211.3799/237.6835
+  scriptMs 159.4114/174.0329/174.8692
+  RunMs 151.7438/166.0261/166.1457
+  PublishMs 6.0703/13.5199/14.4023
+  kernelMs 0.0399/4.8815/5.9879
+  processAllocatedBytes 45816312.0000/51356864.0000/54580688.0000
+  snapshotAllocatedBytes 17513376.0000/23376248.0000/23428352.0000
+  snapshotMs 15.8254/22.8809/23.7982
+ violations []
+.cache/projection-787/recompute/B.json revision 1240705f3b49ed95d05a2114d6bfe6904efbacd5 UTC 2026-10-23T02:13:30.0859492+00:00 2026-10-23T02:14:56.0364821+00:00
+outcomes [{'burst': False, 'pass': True, 'focusCount': 30, 'shots': 5400, 'repairs': 300, 'timeouts': 300}, {'burst': True, 'pass': True, 'focusCount': 30, 'shots': 94200, 'repairs': 5400, 'timeouts': 300}] failures [] pass True
+empty timestamp/allocation observer ticks median/p95/max 0.0000/1.0000/1.0000
+local encode False n 30 ms 11.0348/17.5483/17.8059 bytes 4921576.0000/4921576.0000/4921576.0000
+local encode True n 30 ms 36.0627/61.2265/61.7350 bytes 22285904.0000/22476704.0000/22476704.0000
+burst False full-horizon n 40
+  wallMs 119.4813/152.0198/181.9638
+  scriptMs 79.2707/99.1453/116.5590
+  RunMs 74.8371/90.9389/93.8118
+  PublishMs 3.1036/10.2005/41.5042
+  kernelMs 0.0938/6.9071/10.9817
+  processAllocatedBytes 41384256.0000/48476264.0000/50216512.0000
+  snapshotAllocatedBytes 17430832.0000/23330824.0000/23340760.0000
+  snapshotMs 14.4061/20.1813/32.6670
+ violations []
+burst False post-warmup n 30
+  wallMs 112.1070/134.6283/152.0198
+  scriptMs 79.2707/100.5297/116.5590
+  RunMs 75.4245/90.9389/93.8118
+  PublishMs 3.3451/10.4237/41.5042
+  kernelMs 0.0896/5.5739/6.9071
+  processAllocatedBytes 41852656.0000/48908872.0000/50216512.0000
+  snapshotAllocatedBytes 17432416.0000/23336992.0000/23340760.0000
+  snapshotMs 15.2316/30.2328/32.6670
+ violations []
+burst False focus n 30
+  wallMs 112.1070/134.6283/152.0198
+  scriptMs 79.2707/100.5297/116.5590
+  RunMs 75.4245/90.9389/93.8118
+  PublishMs 3.3451/10.4237/41.5042
+  kernelMs 0.0896/5.5739/6.9071
+  processAllocatedBytes 41852656.0000/48908872.0000/50216512.0000
+  snapshotAllocatedBytes 17432416.0000/23336992.0000/23340760.0000
+  snapshotMs 15.2316/30.2328/32.6670
+ violations []
+burst True full-horizon n 610
+  wallMs 110.2150/176.3972/340.9870
+  scriptMs 78.6548/137.3728/311.8962
+  RunMs 74.9816/135.3877/309.9877
+  PublishMs 3.2525/10.9081/32.0700
+  kernelMs 0.0385/3.9878/7.8692
+  processAllocatedBytes 41182400.0000/50489464.0000/55389488.0000
+  snapshotAllocatedBytes 17510592.0000/23378488.0000/23428352.0000
+  snapshotMs 13.5760/32.4300/177.6531
+ violations []
+burst True post-warmup n 600
+  wallMs 110.1693/176.3972/340.9870
+  scriptMs 78.6144/137.3728/311.8962
+  RunMs 74.9651/135.3877/309.9877
+  PublishMs 3.2525/10.8479/32.0700
+  kernelMs 0.0383/3.9807/5.9929
+  processAllocatedBytes 41182400.0000/50489464.0000/55389488.0000
+  snapshotAllocatedBytes 17510640.0000/23378488.0000/23428352.0000
+  snapshotMs 13.5684/32.4300/177.6531
+ violations []
+burst True focus n 30
+  wallMs 176.0031/297.9105/340.9870
+  scriptMs 140.3092/263.1913/311.8962
+  RunMs 137.3245/261.3648/309.9877
+  PublishMs 2.9965/11.4295/12.0358
+  kernelMs 0.0386/4.0029/4.4643
+  processAllocatedBytes 41199360.0000/51957992.0000/54363128.0000
+  snapshotAllocatedBytes 17513376.0000/23376248.0000/23428352.0000
+  snapshotMs 13.2250/143.9134/177.6531
+ violations []
+All input hashes, ten complete canonical owner strings/work populations and650world hashes match.
+Visibility-derived work per publication: [{'Id': 'owner-0', 'sha256': 'c70ce58234fdde530cb436025de0f65806d86d1d6838e5be7b8f67da5f7407cd', 'visible': 100, 'own': 10, 'aliveObservers': 10, 'modules': 180, 'relativePairs': 1000}, {'Id': 'owner-1', 'sha256': 'ea34ada4d0c812a89e8eec614fed9a0d134fb9ead9ed219f47aa09172dae33ba', 'visible': 100, 'own': 10, 'aliveObservers': 10, 'modules': 180, 'relativePairs': 1000}, {'Id': 'owner-2', 'sha256': '425ecbc41d891348ab3dfafb7ad35c51c9ee4bfcf60d764ca079537f540c250d', 'visible': 100, 'own': 10, 'aliveObservers': 10, 'modules': 180, 'relativePairs': 1000}, {'Id': 'owner-3', 'sha256': '9e19ab9616adde9164dc6bca68a5e9dc9a11c5b6aefec5881ac6af36fd3018d3', 'visible': 100, 'own': 10, 'aliveObservers': 10, 'modules': 180, 'relativePairs': 1000}, {'Id': 'owner-4', 'sha256': '042e72318ea8ddd201931960e71f0842f7c1295f109d36e939b95e1843f09941', 'visible': 100, 'own': 10, 'aliveObservers': 10, 'modules': 180, 'relativePairs': 1000}, {'Id': 'owner-5', 'sha256': '8b96b6e2948b1aae9825aad935bc84095a7ab11a01c7cc02f5db2b60ac3e62f6', 'visible': 100, 'own': 10, 'aliveObservers': 10, 'modules': 180, 'relativePairs': 1000}, {'Id': 'owner-6', 'sha256': '7b2b184d04c54654c0450e4790893bccd32eeda007865445727e0c2ef39d38c2', 'visible': 100, 'own': 10, 'aliveObservers': 10, 'modules': 180, 'relativePairs': 1000}, {'Id': 'owner-7', 'sha256': '8f9fa5e771144689df31ff5e2c0e7d16b6237d027e594afd654030f38359a33c', 'visible': 100, 'own': 10, 'aliveObservers': 10, 'modules': 180, 'relativePairs': 1000}, {'Id': 'owner-8', 'sha256': '530f2dc35f02eaf69c2248aaa13a2151dd296bb84e4f4a344dae70137a6a2130', 'visible': 100, 'own': 10, 'aliveObservers': 10, 'modules': 180, 'relativePairs': 1000}, {'Id': 'owner-9', 'sha256': 'ffadeb446b89d19a760918df1c1e6ae7b623d1eecc02b18156528b4706d6e26c', 'visible': 100, 'own': 10, 'aliveObservers': 10, 'modules': 180, 'relativePairs': 1000}]
