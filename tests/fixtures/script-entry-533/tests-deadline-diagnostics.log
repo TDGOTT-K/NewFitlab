@@ -1,0 +1,30 @@
+  正在确定要还原的项目…
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Rules.Eve\NEngine.Rules.Eve.csproj (用时 280 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Kernel\NEngine.Kernel.csproj (用时 280 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Scripting\NEngine.Scripting.csproj (用时 280 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Data\NEngine.Data.csproj (用时 280 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.World\NEngine.World.csproj (用时 280 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Rules.Sample\NEngine.Rules.Sample.csproj (用时 280 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Host\NEngine.Host.csproj (用时 280 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Dogma\NEngine.Dogma.csproj (用时 280 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Analyzers\NEngine.Analyzers.csproj (用时 280 毫秒)。
+  5 个项目(共 14 个)是最新的，无法还原。
+  NEngine.Data -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Data\bin\Release\net10.0\NEngine.Data.dll
+  NEngine.Analyzers -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Analyzers\bin\Release\netstandard2.0\NEngine.Analyzers.dll
+  NEngine.Kernel -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Kernel\bin\Release\net10.0\NEngine.Kernel.dll
+  NEngine.Dogma -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Dogma\bin\Release\net10.0\NEngine.Dogma.dll
+  NEngine.World -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.World\bin\Release\net10.0\NEngine.World.dll
+  NEngine.Rules.Eve -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Rules.Eve\bin\Release\net10.0\NEngine.Rules.Eve.dll
+  NEngine.Rules.Sample -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Rules.Sample\bin\Release\net10.0\NEngine.Rules.Sample.dll
+  NEngine.Scripting -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Scripting\bin\Release\net10.0\NEngine.Scripting.dll
+  NEngine.Host -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Host\bin\Release\net10.0\NEngine.Host.dll
+  NEngine.FitBench -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\tools\NEngine.FitBench\bin\Release\net10.0\NEngine.FitBench.dll
+  NEngine.DataTool -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\tools\NEngine.DataTool\bin\Release\net10.0\NEngine.DataTool.dll
+  NEngine.Mcp -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Mcp\bin\Release\net10.0\NEngine.Mcp.dll
+  NEngine.Cli -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Cli\bin\Release\net10.0\NEngine.Cli.dll
+  NEngine.Engine.Tests -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\tests\NEngine.Engine.Tests\bin\Release\net10.0\NEngine.Engine.Tests.dll
+D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\tests\NEngine.Engine.Tests\bin\Release\net10.0\NEngine.Engine.Tests.dll (.NETCoreApp,Version=v10.0)的测试运行
+总共 1 个测试文件与指定模式相匹配。
+结果文件: D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\artifacts\entry-deadline-tests\23779_TDGOTT_2026-10-23_11_55_53_net10.0.trx
+
+已通过! - 失败:     0，通过:    11，已跳过:     0，总计:    11，持续时间: 1 s - NEngine.Engine.Tests.dll (net10.0)
