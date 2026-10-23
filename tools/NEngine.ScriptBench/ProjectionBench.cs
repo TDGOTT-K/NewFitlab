@@ -155,9 +155,9 @@ internal static class ProjectionBench
                         ? Stopwatch.GetElapsedTime(run.RunEnteredAt, run.SnapshotDoneAt).TotalMilliseconds
                         : (double?)null,
                     utcAfter = DateTimeOffset.UtcNow });
+                pass &= ProjectionTimingGate.Passes(wall, phases.TotalMs);
                 if (tick > ScenarioTickFleet.WarmupTicks)
                 {
-                    pass &= wall <= 1000 && phases.TotalMs <= 800;
                     shots += frame.Events.Count(e => e.Kind == "turretShot");
                     repairs += frame.Events.Count(e => e.Kind == "repair");
                 }

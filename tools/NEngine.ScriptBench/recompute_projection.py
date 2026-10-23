@@ -17,6 +17,9 @@ def summarize(path):
     frequency = data["metadata"]["frequency"]
     print(path, "revision", data["metadata"]["revision"], "UTC", data["started"], data["ended"])
     print("outcomes", data["outcomes"], "failures", data["failures"], "pass", data["pass"])
+    print("Measured harness timing-pass scope: post-warmup only; final harness gates every tick.")
+    print("Recomputed full-horizon timing pass:",
+          all(r["wallMs"] <= 1000 and r["scriptMs"] <= 800 for r in data["ticks"]))
     assert len(data["overhead"]) == 30
     print("empty timestamp/allocation observer ticks median/p95/max",
           stats([s["elapsedTicks"] for s in data["overhead"]]))
