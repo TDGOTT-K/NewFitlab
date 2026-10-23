@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json.Nodes;
 using NEngine.Host.CombatReplay;
@@ -214,6 +215,14 @@ public sealed class ReplayVerifierTests
         using var largeSeed = Export(Guns() with { Seed = ulong.MaxValue });
         Assert.Equal(ulong.MaxValue, largeSeed.Read()[0]["manifest"]!["seed"]!.GetValue<ulong>());
         Assert.True(ReplayVerifier.Verify(Shared.Data, largeSeed.Path).Valid);
+    }
+
+    [Fact]
+    public void Hash_matches_the_complete_canonical_bytes()
+    {
+        var value = new JsonObject { ["padding"] = new string('界', 4096), ["n"] = 1e-7 };
+        var bytes = ReplayJson.Bytes(value);
+        Assert.Equal("sha256:" + Convert.ToHexStringLower(SHA256.HashData(bytes)), ReplayJson.Hash(value));
     }
 
     [Theory, InlineData("null"), InlineData("[]")]

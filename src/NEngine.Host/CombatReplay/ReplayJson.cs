@@ -30,7 +30,13 @@ public static class ReplayJson
         return Encoding.UTF8.GetString(stream.GetBuffer().AsSpan(0, (int)stream.Length));
     }
 
-    public static string Hash<T>(T value) => "sha256:" + Convert.ToHexStringLower(SHA256.HashData(Bytes(value)));
+    public static string Hash<T>(T value)
+    {
+        using var stream = new MemoryStream();
+        Write(stream, value);
+        return "sha256:" + Convert.ToHexStringLower(
+            SHA256.HashData(stream.GetBuffer().AsSpan(0, checked((int)stream.Length))));
+    }
     public static long Size<T>(T value)
     {
         var output = new CountingJsonOutput();
