@@ -26,7 +26,9 @@ internal static class ProjectionBench
         var overhead = new List<object>();
         var metadata = new
         {
-            revision = Revision(), hostVersion = typeof(ReplayJson).Assembly
+            checkoutRevision = Revision(), revision = typeof(ProjectionBench).Assembly
+                .GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion.Split('+')[1],
+            hostVersion = typeof(ReplayJson).Assembly
                 .GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion,
             hostSha256 = Hash(File.ReadAllBytes(typeof(ReplayJson).Assembly.Location)),
             harnessSha256 = Hash(File.ReadAllBytes("tools/NEngine.ScriptBench/ProjectionBench.cs")),
