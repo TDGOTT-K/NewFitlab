@@ -55,13 +55,21 @@ public static class ReplayJson
         {
             case JsonValueKind.Object:
                 writer.WriteStartObject();
-                IEnumerable<JsonProperty> properties = sortObjects
-                    ? element.EnumerateObject().OrderBy(p => p.Name, StringComparer.Ordinal)
-                    : element.EnumerateObject();
-                foreach (var property in properties)
+                if (sortObjects)
                 {
-                    writer.WritePropertyName(property.Name);
-                    Write(writer, property.Value, sortObjects);
+                    foreach (var property in element.EnumerateObject().OrderBy(p => p.Name, StringComparer.Ordinal))
+                    {
+                        writer.WritePropertyName(property.Name);
+                        Write(writer, property.Value);
+                    }
+                }
+                else
+                {
+                    foreach (var property in element.EnumerateObject())
+                    {
+                        writer.WritePropertyName(property.Name);
+                        Write(writer, property.Value, false);
+                    }
                 }
                 writer.WriteEndObject();
                 break;
