@@ -15,6 +15,9 @@ public sealed class AttributeTableLifecycleTests
         table.Attach(original, Program(10));
         table.SetBase(original, 0, 20);
         var snapshot = table.State.Capture();
+        using var before = new StateWriter();
+        table.State.WriteState(before);
+        var expectedHash = before.Finish();
         var entitySnapshot = entities.Capture();
         entities.Destroy(original);
         table.State.Clear(0);
@@ -25,6 +28,9 @@ public sealed class AttributeTableLifecycleTests
         Assert.Equal(100, table.Get(next, 0));
         table.State.Restore(snapshot);
         entities.Restore(entitySnapshot);
+        using var after = new StateWriter();
+        table.State.WriteState(after);
+        Assert.Equal(expectedHash, after.Finish());
         table.State.Settle();
         Assert.Equal(20, table.Get(original, 0));
     }

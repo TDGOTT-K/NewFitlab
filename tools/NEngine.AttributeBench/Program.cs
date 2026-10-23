@@ -44,6 +44,11 @@ try
             allocated = GC.GetAllocatedBytesForCurrentThread() - allocated;
             Emit(new { kind = "first-hash", name, i, start, end, allocated, hash,
                 ms = Stopwatch.GetElapsedTime(start, end).TotalMilliseconds });
+            var cache = typeof(AttributeProgram).GetField("canonicalState",
+                BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(fresh);
+            Emit(new { kind = "retained", name, i,
+                payloadBytes = cache is Lazy<byte[]> lazy && lazy.IsValueCreated ? lazy.Value.Length : 0,
+                scope = "exact array payload, excludes array/object headers, lazy/delegate and preexisting program" });
         }
         var program = Build();
         var bytes = CanonicalProbe.Bytes(program);

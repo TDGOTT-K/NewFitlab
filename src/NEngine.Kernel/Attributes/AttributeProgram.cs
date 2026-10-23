@@ -10,7 +10,7 @@ namespace NEngine.Kernel.Attributes;
 /// </summary>
 public sealed partial class AttributeProgram
 {
-    private readonly byte[] canonicalState;
+    private readonly Lazy<byte[]> canonicalState;
     internal AttributeProgram(
         SlotDefinition[] slots,
         CompiledModifier[] modifiers,
@@ -41,7 +41,9 @@ public sealed partial class AttributeProgram
         MaxModifiersPerSlot = maxModifiersPerSlot;
         TopologicalPosition = new int[slots.Length];
         for (var i = 0; i < topologicalOrder.Length; i++) TopologicalPosition[topologicalOrder[i]] = i;
-        canonicalState = EncodeCanonicalState();
+        // Most fitting-only programs are never hashed. Pay for the full encoding on first use only;
+        // all states/snapshots sharing this exact program then share its one immutable byte array.
+        canonicalState = new Lazy<byte[]>(EncodeCanonicalState);
     }
 
     public int SlotCount => Slots.Length;
@@ -101,7 +103,7 @@ public sealed partial class AttributeProgram
         return lo;
     }
 
-    internal ReadOnlySpan<byte> CanonicalState => canonicalState;
+    internal ReadOnlySpan<byte> CanonicalState => canonicalState.Value;
 
     private byte[] EncodeCanonicalState()
     {
