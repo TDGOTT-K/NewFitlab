@@ -23,7 +23,8 @@ public sealed class ScenarioTickDiagnosticsTests
         run.Owners[0] = new("a", 0, 0, 0); run.Owners[1] = new("z", 0, 0, 0);
         NEngine.Scripting.ScriptTick[] results = [new(24.25, 20, true, null, "one\ntwo")
             { WatchdogLimitMs = 40, WatchdogInterruptMs = 42,
-                Execution = new(0, 1, 2, 3, 4, 0.5, true, "interrupted", null, 1, "invoke") },
+                Execution = new(0, 1, 2, 3, 4, 0.5, true, "interrupted", null, 1, "invoke")
+                    { NativeReturns = new() { PrepareReturnedAt = 11, BeforeEndAt = 80 } } },
             new(5, 2, false, "{}", null)];
         results[0] = results[0] with { RuntimeCall = new(1, 2, 3)
             { Prepare = new(4, 5, 6, 7, 8, 9, 0, 0), Counters = new(123, null, null) } };
@@ -46,6 +47,9 @@ public sealed class ScenarioTickDiagnosticsTests
         Assert.Equal(24.25, owners[0]!["wallMs"]!.GetValue<double>());
         Assert.Equal(5, owners[1]!["wallMs"]!.GetValue<double>());
         Assert.Equal(0.5, owners[0]!["execution"]!["speed"]!.GetValue<double>());
+        Assert.Equal(11, owners[0]!["execution"]!["nativeReturns"]!["prepareReturnedAt"]!.GetValue<long>());
+        Assert.Null(owners[0]!["execution"]!["nativeReturns"]!["serializeReturnedAt"]);
+        Assert.Null(owners[1]!["execution"]!["nativeReturns"]);
         Assert.Equal("one\ntwo", owners[0]!["error"]!.GetValue<string>());
         Assert.Null(owners[1]!["watchdogInterruptMs"]);
         Assert.Contains("watchdog_limit_ms=40.000000", owners[0]!["line"]!.GetValue<string>());

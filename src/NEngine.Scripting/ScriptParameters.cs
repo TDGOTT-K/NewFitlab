@@ -39,4 +39,18 @@ internal readonly record struct ScriptPrepareDiagnostics(
 internal readonly record struct ScriptExecutionDiagnostics(
     long StartedAt, long EndedAt, long DeadlineAt, long CheckedAt, long InterruptedAt,
     double Speed, bool ResourceLimited, string? ExceptionType, bool? ExceptionFatal,
-    long? ExceptionAt, string? ExceptionPhase);
+    long? ExceptionAt, string? ExceptionPhase)
+{
+    public ScriptNativeReturns? NativeReturns { get; init; }
+}
+
+// Opt-in managed observations after successful native calls, not JS subphase or CPU measurements.
+// Null means skipped/unreached; BeforeEndAt precedes End's gate acquisition, not just its clock read.
+internal sealed class ScriptNativeReturns
+{
+    public long? PrepareReturnedAt { get; set; }
+    public long? ModuleReturnedAt { get; set; }
+    public long? InvokeReturnedAt { get; set; }
+    public long? SerializeReturnedAt { get; set; }
+    public long? BeforeEndAt { get; set; }
+}
