@@ -1,0 +1,84 @@
+Storage (preflight):
+free_bytes=58181713920 required_bytes=1073741824 targets=workspace:D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-758
+free_bytes=39726891008 required_bytes=1073741824 targets=temporary:C:\Users\23779\AppData\Local\Temp
+
+
+    0 个警告
+    0 个错误
+
+已用时间 00:00:02.75
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:12.80
+pass 1671  fail 0  input-error 0  no-ref 42   (values: 0 disputed, 4568 reference gaps; 4 pyfa refs dropped for data drift)
+static: pass 1589 fail 0
+combat C2 far / high falloff: pass 1 fail 0 no-ref 0
+combat C2 high transversal: pass 1 fail 0 no-ref 0
+combat C2 near / low transversal: pass 1 fail 0 no-ref 0
+combat C3 acceleration: pass 1 fail 0 no-ref 0
+combat C3 contact-at-expiry: pass 1 fail 0 no-ref 0
+combat C3 expiry-before-contact: pass 1 fail 0 no-ref 0
+combat C3 large-fast: pass 1 fail 0 no-ref 0
+combat C3 large-slow: pass 1 fail 0 no-ref 0
+combat C3 light-expiry: pass 1 fail 0 no-ref 0
+combat C3 quantized-down: pass 1 fail 0 no-ref 0
+combat C3 quantized-up: pass 1 fail 0 no-ref 0
+combat C3 small-fast: pass 1 fail 0 no-ref 0
+combat C3 small-slow: pass 1 fail 0 no-ref 0
+combat C4 carrier loss acquiring: pass 1 fail 0 no-ref 0
+combat C4 carrier loss deployed: pass 1 fail 0 no-ref 0
+combat C4 carrier loss returning: pass 1 fail 0 no-ref 0
+combat C4 fitted combat drone lifecycle: pass 1 fail 0 no-ref 0
+combat C4 return and orbit bay distinction: pass 1 fail 0 no-ref 0
+combat C4 return and orbit journey: pass 1 fail 0 no-ref 0
+combat C4 return and orbit owner loss: pass 1 fail 0 no-ref 0
+combat C4 return and orbit replacement: pass 1 fail 0 no-ref 0
+combat C4 runtime drone bandwidth: pass 1 fail 0 no-ref 0
+combat C4 runtime drone count: pass 1 fail 0 no-ref 0
+combat C4 runtime drone failures: pass 1 fail 0 no-ref 0
+combat C4 runtime drone orders: pass 1 fail 0 no-ref 0
+combat C4 runtime drone target loss: pass 1 fail 0 no-ref 0
+combat C5 three-hull destruction and retargeting: pass 1 fail 0 no-ref 0
+combat C6 fitted NOS capacitor transfer: pass 1 fail 0 no-ref 0
+combat C6 fitted capacitor injection: pass 1 fail 0 no-ref 0
+combat C6 fitted capacitor neutralization: pass 1 fail 0 no-ref 0
+combat C7 fitted ECM: pass 1 fail 0 no-ref 0
+combat C7 fitted sensor dampening: pass 1 fail 0 no-ref 0
+combat C7 fitted stasis webifier: pass 1 fail 0 no-ref 0
+combat C7 fitted target painter: pass 1 fail 0 no-ref 0
+combat C7 fitted tracking disruption: pass 1 fail 0 no-ref 0
+combat C7 fitted warp disruption: pass 1 fail 0 no-ref 0
+combat C8 fitted friendly remote armor: pass 1 fail 0 no-ref 0
+combat C8 fitted friendly remote shield: pass 1 fail 0 no-ref 0
+combat C8 fitted remote capacitor: pass 1 fail 0 no-ref 0
+combat C9 docking and station ammunition resupply (rule-based #340): pass 1 fail 0 no-ref 0
+combat C9 fitted in-space ammunition reload: pass 1 fail 0 no-ref 0
+combat native warp travel: pass 1 fail 0 no-ref 0
+combat navigation / keep-at-range: pass 2 fail 0 no-ref 0
+combat navigation / orbit: pass 2 fail 0 no-ref 0
+combat repair contest: pass 1 fail 0 no-ref 0
+combat runtime overload / inactive online recipient: pass 1 fail 0 no-ref 0
+combat runtime overload / paid heat cycles: pass 1 fail 0 no-ref 0
+combat runtime overload / self burnout: pass 1 fail 0 no-ref 0
+combat single-ship firing range: pass 1 fail 0 no-ref 0
+combat source heat / damp: pass 2 fail 0 no-ref 0
+combat source heat / disrupt: pass 2 fail 0 no-ref 0
+combat source heat / ecm: pass 2 fail 0 no-ref 0
+combat source heat / local-armor: pass 2 fail 0 no-ref 0
+combat source heat / local-shield: pass 2 fail 0 no-ref 0
+combat source heat / missile: pass 2 fail 0 no-ref 0
+combat source heat / neut: pass 2 fail 0 no-ref 0
+combat source heat / nos: pass 2 fail 0 no-ref 0
+combat source heat / painter: pass 2 fail 0 no-ref 0
+combat source heat / passive hull consumers: pass 2 fail 0 no-ref 0
+combat source heat / remote-armor: pass 2 fail 0 no-ref 0
+combat source heat / remote-shield: pass 2 fail 0 no-ref 0
+combat source heat / transfer: pass 2 fail 0 no-ref 0
+combat source heat / warp: pass 2 fail 0 no-ref 0
+combat source heat / web: pass 2 fail 0 no-ref 0
+combat two-ship exchange: pass 1 fail 0 no-ref 0
+agreement with engine: pyfa 371337/371347  legacy 1019689/1019711  formula 3870/3870
+1713 cases in 43.3 s

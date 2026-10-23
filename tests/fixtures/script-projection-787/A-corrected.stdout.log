@@ -1,0 +1,1 @@
+projection_bench=tests/fixtures/script-projection-787/A-corrected.json pass=False ticks=650 local=60

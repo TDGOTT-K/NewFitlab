@@ -1,0 +1,76 @@
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.055s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 1.028s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 5.832s
+
+OK
+.usage: test_burst_capture.py [-h] [--legacy-root LEGACY_ROOT] [--data DATA]
+                             [--cli CLI] [--commit COMMIT]
+                             [--reuse-capture REUSE_CAPTURE]
+                             [--work-root WORK_ROOT] [--assume-self-reception]
+                             [--output OUTPUT]
+                             [--preserve-stats-from PRESERVE_STATS_FROM]
+                             [--case CASE] [--warp-speed] [--cargo-capacity]
+                             [--holds] [--lock-times] [--defense-mode]
+                             [--workers WORKERS]
+test_burst_capture.py: error: output directory must be empty; preserve earlier captures in a separate directory
+.
+----------------------------------------------------------------------
+Ran 2 tests in 9.424s
+
+OK
+All three effect audits reject changed, extra and unpinned Pyfa source before imports.
+Legacy file-path/overload imports and direct/combat/overload help passed (isolated Python).
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 1.821s
+
+OK
+Retention safety regressions passed (old/fresh/live/refresh/unknown/source/junction).
+F..
+======================================================================
+FAIL: test_actual_entrypoint_both_roots_without_cleanup_session (__main__.CleanupTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-758\tests\tooling\test_cleanup.py", line 78, in test_actual_entrypoint_both_roots_without_cleanup_session
+    self.assertEqual(decisions, {"newfitlab-901": "eligible", "newfitlab-902": "fresh",
+AssertionError: {'newfitlab-901': 'protected', 'newfitlab-902': 'fresh', 'ne[21 chars]ted'} != {'newfitlab-901': 'eligible', 'newfitlab-902': 'fresh', 'new[20 chars]ted'}
+- {'newfitlab-901': 'protected',
+?                    ---- ^^ -
+
++ {'newfitlab-901': 'eligible',
+?                     ^^^^^^
+
+   'newfitlab-902': 'fresh',
+   'newfitlab-903': 'protected'}
+
+----------------------------------------------------------------------
+Ran 3 tests in 14.846s
+
+FAILED (failures=1)
+Editable source gates passed.
+Traceback (most recent call last):
+  File "D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-758\tools\check_source.py", line 39, in <module>
+    subprocess.run([sys.executable, "-I", str(ROOT / "tests/tooling/test_cleanup.py")], check=True)
+  File "C:\Main\IT\Python\3.9\lib\subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Main\\IT\\Python\\3.9\\python.exe', '-I', 'D:\\AI\\Workspaces\\OrchestratorPilot\\newfitlab\\state\\worktrees\\newfitlab\\newfitlab-758\\tests\\tooling\\test_cleanup.py']' returned non-zero exit status 1.

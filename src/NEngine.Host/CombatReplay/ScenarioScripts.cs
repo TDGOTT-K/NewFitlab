@@ -11,6 +11,7 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection proj
     private readonly Dictionary<string, ScenarioScript> owners = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> memory = new(StringComparer.Ordinal);
     private readonly SortedDictionary<int, IReadOnlyDictionary<string, string>> checkpoints = [];
+    private readonly ScriptObservation observation = new(projection, world);
     private double speed;
     private bool calibrated;
     private IReadOnlyDictionary<string, ScriptSnapshot> observations =
@@ -90,7 +91,7 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection proj
     // Called only by the simulation writer at a completed boundary, under the session's publication lock.
     // Readers never construct projections or touch the live kernel/metadata while the next tick advances.
     internal void Publish(ReplayFrame frame) => observations = input.Teams.ToDictionary(t => t.Id,
-        t => new ScriptObservation(projection, world).Build(t.Id, frame), StringComparer.Ordinal);
+        t => observation.Build(t.Id, frame), StringComparer.Ordinal);
     internal ScriptSnapshot Observation(string owner) => observations[owner];
 
     internal (IReadOnlyList<object> Records, IReadOnlyDictionary<string, IReadOnlyList<ReplayCommand>> Commands)
