@@ -1,0 +1,31 @@
+**********************
+PowerShell transcript start
+Start time: 20261023152220
+Username: TDGOTT\23779
+RunAs User: TDGOTT\23779
+Configuration Name: 
+Machine: TDGOTT (Microsoft Windows NT 10.0.22631.0)
+Host Application: C:\Users\23779\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell\pwsh.dll -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+ao report --checkpoint --note '#799 exact PR789 final ad5ad235 one-shot07:19:14.600–07:20:44.306Z PASS: all650ticks including20warmup/570recharge <=1000wall/800script; normal max186.8462/124.1053ms, burst528.7726/335.0795ms, no violations/failures/retries/discards. All input/full owner strings/650world hashes match historical B. Raw SHA25670e5534e8a563a513d8ec059ea26633c21f218f69eb723390b52a24f97b9b171. Preparing evidence-only PR; no production/gate/PR789 edits.' --artifact 'D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-766/tests/fixtures/script-projection-799/final-head.json' --artifact 'D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-766/tests/fixtures/script-projection-799/verified.log'; $rawRoot = Join-Path $PWD 'tests/fixtures/script-projection-799'; Start-Transcript -LiteralPath (Join-Path $rawRoot 'necheck-after.log') -NoClobber | Out-Null; Write-Output "command=./ne.ps1 check revision=$((git rev-parse HEAD).Trim()) evidence-only additions"; & ./ne.ps1 check; $checkResult = $LASTEXITCODE; Write-Output "necheck_exit=$checkResult"; Stop-Transcript | Out-Null; exit $checkResult
+Process ID: 22120
+PSVersion: 7.6.5
+PSEdition: Core
+GitCommitId: 7.6.5
+OS: Microsoft Windows 10.0.22631
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+command=./ne.ps1 check revision=a31553eb520b4988996adef59b3041adbe3754aa evidence-only additions
+
+
+
+
+
+necheck_exit=0
+**********************
+PowerShell transcript end
+End time: 20261023152247
+**********************

@@ -1,0 +1,26 @@
+**********************
+PowerShell transcript start
+Start time: 20261023150821
+Username: TDGOTT\23779
+RunAs User: TDGOTT\23779
+Configuration Name: 
+Machine: TDGOTT (Microsoft Windows NT 10.0.22631.0)
+Host Application: C:\Users\23779\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell\pwsh.dll -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+$rawRoot = Join-Path $PWD 'tests/fixtures/script-projection-799'; Start-Transcript -LiteralPath (Join-Path $rawRoot 'source-check.log') -NoClobber | Out-Null; & python tools/check_source.py; $sourceResult = $LASTEXITCODE; Write-Output "source_check_exit=$sourceResult"; Stop-Transcript | Out-Null; exit $sourceResult
+Process ID: 55432
+PSVersion: 7.6.5
+PSEdition: Core
+GitCommitId: 7.6.5
+OS: Microsoft Windows 10.0.22631
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+
+source_check_exit=0
+**********************
+PowerShell transcript end
+End time: 20261023150907
+**********************

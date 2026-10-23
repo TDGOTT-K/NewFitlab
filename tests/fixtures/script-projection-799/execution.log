@@ -1,0 +1,193 @@
+**********************
+PowerShell transcript start
+Start time: 20261023151009
+Username: TDGOTT\23779
+RunAs User: TDGOTT\23779
+Configuration Name: 
+Machine: TDGOTT (Microsoft Windows NT 10.0.22631.0)
+Host Application: C:\Users\23779\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell\pwsh.dll -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+$rawRoot = Join-Path $PWD 'tests/fixtures/script-projection-799'; $measureRoot = 'D:/AI/Temp/newfitlab-766-pr789-final'; Start-Transcript -LiteralPath (Join-Path $rawRoot 'execution.log') -NoClobber | Out-Null; $waitStarted = [DateTimeOffset]::UtcNow; Write-Output "observed_conflict=hosted-canonical39912703023 wait_started_utc=$($waitStarted.ToString('O'))"; do { $observed = gh run view 39912703023 --json status,conclusion; if ($LASTEXITCODE -ne 0) { throw 'Cannot establish prior hosted workload status; no measurement started.' }; $observedRun = $observed | ConvertFrom-Json; Write-Output "observed_utc=$([DateTimeOffset]::UtcNow.ToString('O')) prior_run=$observed"; if ($observedRun.status -eq 'completed') { break }; if (([DateTimeOffset]::UtcNow - $waitStarted).TotalMinutes -ge 30) { throw 'Observed prior workload did not clear in30minutes; no measurement started.' }; Start-Sleep -Seconds 30 } while ($true); Write-Output 'Same-host active engine/dotnet commands immediately before measurement (idle MSBuild nodes excluded):'; Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'NEngine|dotnet' -and $_.CommandLine -notmatch 'nodemode:1' } | Select-Object ProcessId,Name,CommandLine | Format-List; $env:DOTNET_ROOT = $env:NENGINE_DOTNET_ROOT; $env:PATH = "$env:DOTNET_ROOT;$env:PATH"; $env:NENGINE_BENCHMARK_DIAGNOSTICS = '1'; $env:NENGINE_DIAGNOSTICS_MONITOR = 'disabled'; Push-Location $measureRoot; if ((git rev-parse HEAD).Trim() -ne 'ad5ad235da893d18d979a316db1d006011ac14c8') { throw 'Wrong measurement head.' }; if (git status --porcelain=v1) { throw 'Measurement checkout is not clean.' }; Write-Output 'Exact unchanged all-tick gate source:'; Get-Content tools/NEngine.ScriptBench/ProjectionTimingGate.cs; Write-Output 'Exact unchanged threshold declarations:'; Select-String -Path tools/NEngine.ScriptBench/ScenarioTickDiagnostics.cs -Pattern 'const double.*GateMs'; Write-Output 'All executable/runtime dependency SHA256 including native ClearScript:'; Get-ChildItem -LiteralPath tools/NEngine.ScriptBench/bin/Release/net10.0 -Recurse -File | Get-FileHash -Algorithm SHA256 | Format-List Algorithm,Hash,Path; $rawPath = Join-Path $rawRoot 'final-head.json'; $stdoutPath = Join-Path $rawRoot 'final-head.stdout.log'; if ((Test-Path -LiteralPath $rawPath) -or (Test-Path -LiteralPath $stdoutPath)) { throw 'Raw output already exists; never overwrite/retry.' }; Write-Output "measurement_start_utc=$([DateTimeOffset]::UtcNow.ToString('O'))"; Write-Output "command=dotnet tools/NEngine.ScriptBench/bin/Release/net10.0/NEngine.ScriptBench.dll --projection-bench ad5ad235da893d18d979a316db1d006011ac14c8 $rawPath"; & "$env:DOTNET_ROOT/dotnet.exe" tools/NEngine.ScriptBench/bin/Release/net10.0/NEngine.ScriptBench.dll --projection-bench ad5ad235da893d18d979a316db1d006011ac14c8 $rawPath 2>&1 | Tee-Object -FilePath $stdoutPath; $measurementExit = $LASTEXITCODE; Write-Output "measurement_exit=$measurementExit measurement_end_utc=$([DateTimeOffset]::UtcNow.ToString('O'))"; git status --porcelain=v1; Get-FileHash -Algorithm SHA256 -LiteralPath $rawPath | Format-List; Write-Output 'Same-host active engine/dotnet commands immediately after measurement:'; Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'NEngine|dotnet' -and $_.CommandLine -notmatch 'nodemode:1' } | Select-Object ProcessId,Name,CommandLine | Format-List; Pop-Location; Stop-Transcript | Out-Null; exit $measurementExit
+Process ID: 9476
+PSVersion: 7.6.5
+PSEdition: Core
+GitCommitId: 7.6.5
+OS: Microsoft Windows 10.0.22631
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+observed_conflict=hosted-canonical39912703023 wait_started_utc=2026-10-23T07:10:09.6929766+00:00
+observed_utc=2026-10-23T07:10:11.8307237+00:00 prior_run={"conclusion":"","status":"in_progress"}
+observed_utc=2026-10-23T07:10:43.5474077+00:00 prior_run={"conclusion":"","status":"in_progress"}
+observed_utc=2026-10-23T07:11:15.7211260+00:00 prior_run={"conclusion":"","status":"in_progress"}
+observed_utc=2026-10-23T07:11:47.8179437+00:00 prior_run={"conclusion":"","status":"in_progress"}
+observed_utc=2026-10-23T07:12:19.7875199+00:00 prior_run={"conclusion":"","status":"in_progress"}
+observed_utc=2026-10-23T07:12:51.6097375+00:00 prior_run={"conclusion":"","status":"in_progress"}
+observed_utc=2026-10-23T07:13:23.3513352+00:00 prior_run={"conclusion":"","status":"in_progress"}
+observed_utc=2026-10-23T07:13:55.0233809+00:00 prior_run={"conclusion":"","status":"in_progress"}
+observed_utc=2026-10-23T07:14:26.8873442+00:00 prior_run={"conclusion":"","status":"in_progress"}
+observed_utc=2026-10-23T07:14:58.5571839+00:00 prior_run={"conclusion":"","status":"in_progress"}
+observed_utc=2026-10-23T07:15:30.4543606+00:00 prior_run={"conclusion":"","status":"in_progress"}
+observed_utc=2026-10-23T07:16:02.3836370+00:00 prior_run={"conclusion":"","status":"in_progress"}
+observed_utc=2026-10-23T07:16:34.4524009+00:00 prior_run={"conclusion":"","status":"in_progress"}
+observed_utc=2026-10-23T07:17:06.3715588+00:00 prior_run={"conclusion":"","status":"in_progress"}
+observed_utc=2026-10-23T07:17:38.1035422+00:00 prior_run={"conclusion":"","status":"in_progress"}
+observed_utc=2026-10-23T07:18:09.9361753+00:00 prior_run={"conclusion":"","status":"in_progress"}
+observed_utc=2026-10-23T07:18:41.8303134+00:00 prior_run={"conclusion":"","status":"in_progress"}
+observed_utc=2026-10-23T07:19:13.8365642+00:00 prior_run={"conclusion":"failure","status":"completed"}
+Same-host active engine/dotnet commands immediately before measurement (idle MSBuild nodes excluded):
+Exact unchanged all-tick gate source:
+// The finite comparison must gate every recorded Step, including warmup and recharge ticks.
+internal static class ProjectionTimingGate
+{
+    internal static bool Passes(double wallMs, double scriptMs) =>
+        wallMs <= ScenarioTickDiagnostics.TickGateMs && scriptMs <= ScenarioTickDiagnostics.ScriptGateMs;
+}
+Exact unchanged threshold declarations:
+
+tools\NEngine.ScriptBench\ScenarioTickDiagnostics.cs:17:    internal const double TickGateMs = 1000;
+tools\NEngine.ScriptBench\ScenarioTickDiagnostics.cs:18:    internal const double ScriptGateMs = 800;
+All executable/runtime dependency SHA256 including native ClearScript:
+
+
+Algorithm : SHA256
+Hash      : AC5AABF46EA4C8BA5F92F887B974B2B2102E69D954B9B3CBCF5ED54132D4DB91
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\ClearScript.Core.dll
+
+Algorithm : SHA256
+Hash      : 2CF8C4327D1B67A402A7385665872400023297F61507509531569640ADC1D030
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\ClearScript.V8.dll
+
+Algorithm : SHA256
+Hash      : 4C4C0D32C1186A3B8955AE5C32A034B2A801BBB6BDDE9947492FC8584DF22A07
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\ClearScript.V8.ICUData.d
+            ll
+
+Algorithm : SHA256
+Hash      : 931798B833F91979A66C9311FAC0C7B80400BC96A86D7995D58276B16AB83453
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Data.dll
+
+Algorithm : SHA256
+Hash      : AD7B036313AEA273BCFCF729F4CBE2A273E968A5E127E418705684819241D487
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Data.pdb
+
+Algorithm : SHA256
+Hash      : 95C39F6DDD0EFF5F09552D5F7DB81559DDDC1406FAE7FEE7F6C5DB34EC324934
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Dogma.dll
+
+Algorithm : SHA256
+Hash      : C2F192BF832F8AE3F8484E70E34F82C1DA8953D3EE2202F6233E4A0A6450DF86
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Dogma.pdb
+
+Algorithm : SHA256
+Hash      : A9C2895C02233A46EDD800A38F64C5316F42567328B88C8ADC359A070DC4A739
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Host.dll
+
+Algorithm : SHA256
+Hash      : 776FA49C476C698AB0A2DA900F2D3F5C1EAD326FAC80569314DB02F188673A68
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Host.pdb
+
+Algorithm : SHA256
+Hash      : C7EEB8D27EE17F997FE3F4913499B26965B4D942B14E5D9BE529993C7EDCBA22
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Kernel.dll
+
+Algorithm : SHA256
+Hash      : D6130AB0F232C1D6D77FB024C59ED6176B96C1F91C6C805522AF199198B6E8E9
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Kernel.pdb
+
+Algorithm : SHA256
+Hash      : ADDE02950A9C661A0CA32DB23D3A203A80B5484161B472732CF04FADC24CD77D
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Rules.Eve.dll
+
+Algorithm : SHA256
+Hash      : 5E5F0D893E866ED13C97247BC9C8AA30B3C957D91CC7E89C66A46AFE84AA61FA
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Rules.Eve.pdb
+
+Algorithm : SHA256
+Hash      : A5F5B1EDEBFE7DE4437EE84B5854F12C758AE2DEFBB14C2D7484F678A84FCC22
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Rules.Sample.dll
+
+Algorithm : SHA256
+Hash      : F46D29B0062F8ECA3EEFBDD54636776484DD50AEE26DFB1FA828545CA012A8CD
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Rules.Sample.pdb
+
+Algorithm : SHA256
+Hash      : A59CE20E76498700278F93800D60367FCE42FD0EAD8B97173C2D81F4490FB40E
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.ScriptBench.deps
+            .json
+
+Algorithm : SHA256
+Hash      : 973944EAD647016AA6E540245621F41F62424F33F8964DF4CB9273058963B21A
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.ScriptBench.dll
+
+Algorithm : SHA256
+Hash      : 92187FD2858F7540DE2973BBA1D5DDAFC0EC1C6312CA29FAA2B0D9A5C16910E4
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.ScriptBench.exe
+
+Algorithm : SHA256
+Hash      : 06D4AA2EFE064207EACCCA3112834A7A44CECD6EAF8898D0EBCF87C2773DA013
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.ScriptBench.pdb
+
+Algorithm : SHA256
+Hash      : 2CA90A18BAC3B48286C20ACD3C1AE4F83FA38DE5ACF4B2F8CDD277BF90DC9BD7
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.ScriptBench.runt
+            imeconfig.json
+
+Algorithm : SHA256
+Hash      : DEC46F3EEF51955D9B9B0B3F14EAC7827712AE3349FE2C0BDB05CCA91CDAE9CE
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Scripting.dll
+
+Algorithm : SHA256
+Hash      : 012D76E0E324DB66257F7C558A65153B3177BC51B384087932EDB040E61486CE
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Scripting.pdb
+
+Algorithm : SHA256
+Hash      : 05B8E79426E3EB21D1F8DC756362A5996BB46667E2BAF3E098E1339D6D0DDFF1
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.World.dll
+
+Algorithm : SHA256
+Hash      : 2A79D280E957D3A7C63E4594489DFFD7E471D3B2B9CBA183277E976932D7394C
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.World.pdb
+
+Algorithm : SHA256
+Hash      : 22C649F75FCE5BE7C7CCDA8880473B634EF69ECF33F5D1AB8AD892CAF47D5A07
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\Newtonsoft.Json.dll
+
+Algorithm : SHA256
+Hash      : 9922E919800682DAC39C32B213F5049BD58CA3244BE853F4B80834FF763CC93A
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\runtimes\linux-x64\nativ
+            e\ClearScriptV8.linux-x64.so
+
+Algorithm : SHA256
+Hash      : E0D3E2DFC532E8E37BDE69CB047C05EBAE309F2D30D1C6206924FCB53C739DF2
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\runtimes\linux-x64\nativ
+            e\ClearScriptV8.linux-x64.so.pem
+
+Algorithm : SHA256
+Hash      : DDAC86DF0C49A0FF80B1F60C58C7D7C95410264CA6E6D84A987A8D1EC015862D
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\runtimes\linux-x64\nativ
+            e\ClearScriptV8.linux-x64.so.sig
+
+Algorithm : SHA256
+Hash      : 23F7B297C59CD77E103E5C3E39EB784E7D43D50670D2DD9AE51BDCEFE51A883A
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\runtimes\win-x64\native\
+            ClearScriptV8.win-x64.dll
+
+measurement_start_utc=2026-10-23T07:19:14.5140372+00:00
+command=dotnet tools/NEngine.ScriptBench/bin/Release/net10.0/NEngine.ScriptBench.dll --projection-bench ad5ad235da893d18d979a316db1d006011ac14c8 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-766\tests\fixtures\script-projection-799\final-head.json
+projection_bench=D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-766\tests\fixtures\script-projection-799\final-head.json pass=True ticks=650 local=60
+measurement_exit=0 measurement_end_utc=2026-10-23T07:20:44.4487055+00:00
+
+
+Algorithm : SHA256
+Hash      : 70E5534E8A563A513D8EC059EA26633C21F218F69EB723390B52A24F97B9B171
+Path      : D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-766\tests\fixtures\script-
+            projection-799\final-head.json
+
+Same-host active engine/dotnet commands immediately after measurement:
+**********************
+PowerShell transcript end
+End time: 20261023152044
+**********************
