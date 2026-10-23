@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Concurrent;
+using System.Buffers;
 using System.Numerics;
 using System.Reflection;
 using System.Text;
@@ -23,6 +24,22 @@ internal static class ScriptObservationJson
         using var stream = new MemoryStream();
         using (var writer = new Utf8JsonWriter(stream)) Write(writer, snapshot);
         return Encoding.UTF8.GetString(stream.GetBuffer().AsSpan(0, (int)stream.Length));
+    }
+
+    // One instance belongs to one session's simulation writer. Only decoded strings escape the buffer.
+    internal sealed class Buffer
+    {
+        private ArrayBufferWriter<byte> output = new();
+
+        internal int Capacity => output.Capacity;
+        internal void Release() => output = new();
+
+        internal string Text(ScriptSnapshot snapshot)
+        {
+            output.ResetWrittenCount();
+            using (var writer = new Utf8JsonWriter(output)) Write(writer, snapshot);
+            return Encoding.UTF8.GetString(output.WrittenSpan);
+        }
     }
 
     private static void Write(Utf8JsonWriter writer, object? value)
