@@ -26,7 +26,8 @@ internal static class EntryComparison
         var setup = new List<object>();
         var metadata = new
         {
-            revision, harnessVersion = Version(typeof(EntryComparison)), scriptingVersion = Version(typeof(ScriptOwner)),
+            revision, harnessVersion = Version(typeof(EntryComparison)),
+            scriptingVersion = Version(typeof(ScriptOwner)),
             harnessSha256 = AssemblyHash(typeof(EntryComparison)), scriptingSha256 = AssemblyHash(typeof(ScriptOwner)),
             dependencies = Directory.GetFiles(AppContext.BaseDirectory, "*.dll").Order(StringComparer.Ordinal)
                 .Select(p => new { file = Path.GetFileName(p), sha256 = Hash(File.ReadAllBytes(p)) }).ToArray(),
