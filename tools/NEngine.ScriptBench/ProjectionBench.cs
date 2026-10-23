@@ -13,7 +13,7 @@ using NEngine.Host.Fitting;
 // Explicit finite comparison entry point; never invoked by canonical CI or normal script-bench.
 internal static class ProjectionBench
 {
-    internal static int Run(string path)
+    internal static int Run(string revision, string path)
     {
         using var output = new FileStream(path, FileMode.CreateNew, FileAccess.Write);
         var started = DateTimeOffset.UtcNow;
@@ -26,12 +26,14 @@ internal static class ProjectionBench
         var overhead = new List<object>();
         var metadata = new
         {
-            checkoutRevision = Revision(), revision = typeof(ProjectionBench).Assembly
-                .GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion.Split('+')[1],
+            checkoutRevision = Revision(), revision,
+            harnessVersion = typeof(ProjectionBench).Assembly
+                .GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion,
             hostVersion = typeof(ReplayJson).Assembly
                 .GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion,
             hostSha256 = Hash(File.ReadAllBytes(typeof(ReplayJson).Assembly.Location)),
-            harnessSha256 = Hash(File.ReadAllBytes("tools/NEngine.ScriptBench/ProjectionBench.cs")),
+            harnessSha256 = Hash(File.ReadAllBytes(typeof(ProjectionBench).Assembly.Location)),
+            harnessSourceSha256 = Hash(File.ReadAllBytes("tools/NEngine.ScriptBench/ProjectionBench.cs")),
             machine = Environment.MachineName, cpu = Environment.GetEnvironmentVariable("PROCESSOR_IDENTIFIER"),
             os = RuntimeInformation.OSDescription, runtime = RuntimeInformation.FrameworkDescription,
             cpus = Environment.ProcessorCount, serverGc = GCSettings.IsServerGC,
