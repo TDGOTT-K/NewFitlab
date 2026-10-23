@@ -24,7 +24,8 @@ internal readonly record struct ScriptRuntimeCallDiagnostics(long EnteredAt, lon
     internal ScriptWorkCounters Counters { get; init; }
 }
 
-// Absolute QPC: Quote covers only Quote(Memory); Format covers interpolation construction and Invariant.
+// Absolute QPC: Quote is now an empty legacy span; Format covers primitive argument-array construction.
+// Quoted/Prepare lengths are zero when no generated JS source exists. Parsing stays in runtime Prepare.
 // Gaps outside these spans remain unpartitioned. Lengths are UTF-16 chars, not bytes or allocation amounts.
 // Optional under captureDiagnostics; no timestamps or lengths are read on the disabled path.
 internal readonly record struct ScriptPrepareDiagnostics(

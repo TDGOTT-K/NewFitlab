@@ -13,6 +13,7 @@ internal sealed class ScriptOwner : IDisposable
     private readonly string _module;
     private readonly V8Script _invoke;
     private readonly V8Script _serialize;
+    private ScriptObject? _entry;
     private bool _initialized;
     private long _started;
 
@@ -48,10 +49,19 @@ internal sealed class ScriptOwner : IDisposable
 
     internal void Prepare(string source) => _engine.Execute(source);
 
+    // Capture the trusted bootstrap function once; tick inputs remain primitive values, not host objects.
+    internal void PrepareEntry(string source) => _entry = (ScriptObject)_engine.Evaluate(source);
+
     internal ScriptTick Tick() => Tick(_parameters.TickLimitMs);
 
     // Explicit quota for benchmark warm-up; normal ticks retain their rules-set quota and accounting.
     internal ScriptTick Tick(double tickLimitMs, string? prepare = null)
+        => TickCore(tickLimitMs, prepare, null);
+
+    internal ScriptTick Tick(double tickLimitMs, object[] arguments)
+        => TickCore(tickLimitMs, null, arguments);
+
+    private ScriptTick TickCore(double tickLimitMs, string? prepare, object[]? arguments)
     {
         _engine.CancelInterrupt();
         _started = Stopwatch.GetTimestamp();
@@ -67,6 +77,7 @@ internal sealed class ScriptOwner : IDisposable
         try
         {
             if (prepare is not null) _engine.Execute(prepare);
+            if (arguments is not null) _entry!.Invoke(false, arguments);
             if (!_initialized)
             {
                 phase = "module";
@@ -115,6 +126,7 @@ internal sealed class ScriptOwner : IDisposable
     public void Dispose()
     {
         _watchdog.Dispose();
+        _entry?.Dispose();
         _serialize.Dispose();
         _invoke.Dispose();
         _engine.Dispose();
