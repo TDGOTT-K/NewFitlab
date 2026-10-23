@@ -82,4 +82,35 @@ public sealed class DestructionCombatTests
         Assert.False(CombatAdmission.Compile(input with { Commands = [new(0, "alpha", "missing", "zeta")] }).Accepted);
         Assert.False(CombatAdmission.Compile(input with { Commands = [new(0, "alpha", "eft-4", "missing")] }).Accepted);
     }
+
+    [Theory, InlineData(false), InlineData(true)]
+    public void Completed_lock_mask_preserves_hull_membership_without_allocation(bool scalable)
+    {
+        var fixture = CombatCase.Read(Path.Combine(ScenarioStdioClient.Root,
+            "cases/combat/combat-drone-runtime-orders.json")).Input.Scenario(Shared.Data);
+        var hulls = fixture.Ships.Where(s => s.Drone is null).ToArray();
+        var drone = fixture.Ships.First(s => s.Drone is not null).Id;
+        var targets = new[] { hulls[2].Id, drone, hulls[1].Id, hulls[2].Id, drone };
+        var input = fixture with { DroneCommands = [], Ships = fixture.Ships.Select(s => s.Id == hulls[0].Id
+            ? s with { LockedTargets = targets.Take(scalable ? 5 : 4).ToArray() } : s)
+            .Append(hulls[1] with { Id = "fourth", LockedTargets = [], Modules = [] }).ToArray() };
+        var result = CombatAdmission.Compile(input);
+        Assert.True(result.Accepted, result.Location);
+        var definition = result.Value!.Definition;
+        var sim = new Simulation(result.Value.Simulation);
+        var api = sim.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
+        var mask = new bool[definition.Ships.Length];
+        api.ReadLockedShips(definition.Ship(0), mask);
+        Assert.Equal(new[] { "eta", "zeta" }, Enumerable.Range(0, mask.Length).Where(i => mask[i])
+            .Select(i => definition.Ships[i].Id));
+        var snapshot = sim.Capture(); sim.Restore(snapshot);
+        for (var s = 0; s < mask.Length; s++)
+        {
+            Array.Fill(mask, true);
+            using (var allocation = new AllocationMeasurement())
+            { api.ReadLockedShips(definition.Ship(s), mask); Assert.Equal(0, allocation.AllocatedBytes); }
+            Assert.Equal(Enumerable.Range(0, mask.Length).Select(t =>
+                api.Contains(definition.Ship(s), definition.Ship(t))), mask);
+        }
+    }
 }

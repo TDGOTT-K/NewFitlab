@@ -83,6 +83,33 @@ public sealed class TargetingApi
         return false;
     }
 
+    /// <summary>
+    /// Read completed hull-lock membership into one caller-owned entry per admitted ship ordinal.
+    /// Non-hull targets are omitted and duplicate slots collapse, as with per-hull Contains queries.
+    /// </summary>
+    public void ReadLockedShips(EntityId ship, Span<bool> lockedShips)
+    {
+        lockedShips.Clear();
+        if (Slots is null)
+        {
+            var row = rows.Read(ship);
+            MarkLockedShip(row.T0, lockedShips);
+            MarkLockedShip(row.T1, lockedShips);
+            MarkLockedShip(row.T2, lockedShips);
+            MarkLockedShip(row.T3, lockedShips);
+        }
+        else
+            for (var i = 0; i < Slots.Length; i++)
+                if (Slots[i].Read(ship) is { Locked: true } row)
+                    MarkLockedShip(row.Target, lockedShips);
+    }
+
+    private void MarkLockedShip(int target, Span<bool> lockedShips)
+    {
+        var entity = new EntityId(target, 0);
+        if (definition.IsShip(entity)) lockedShips[definition.ShipOrdinal(entity)] = true;
+    }
+
     /// <summary>Completed and pending targets reserve fitted slots; old capture slices retain their layout.</summary>
     public EveReason AcquisitionFailure(EntityId ship, EntityId target)
     {

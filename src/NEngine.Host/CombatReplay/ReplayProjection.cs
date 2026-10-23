@@ -22,6 +22,7 @@ internal sealed partial class ReplayProjection
     private readonly SpaceApi space;
     private readonly FittedApi fitted;
     private readonly TargetingApi targeting;
+    private readonly bool[] lockedShips;
     private readonly ThermalApi thermal;
     private readonly ModuleProjectionSlot[][] moduleSlots;
     internal Action<double, long, int>? MeasureModules { get; set; }
@@ -43,6 +44,7 @@ internal sealed partial class ReplayProjection
         defense = Api<DefenseApi>(EveModule.Defense); capacitor = Api<CapacitorApi>(EveModule.Capacitor);
         space = Api<SpaceApi>(EveModule.Space); fitted = Api<FittedApi>(EveModule.Fitted);
         targeting = Api<TargetingApi>(EveModule.Targeting); thermal = Api<ThermalApi>(EveModule.Fitted);
+        lockedShips = new bool[runtime.Definition.Ships.Length];
         moduleSlots = BuildModuleSlots();
         // Generated child identities must also stay disjoint from the public Station identity.
         if (runtime.HasStation) allocated.Add(runtime.StationName);
@@ -94,8 +96,9 @@ internal sealed partial class ReplayProjection
             var current = CurrentAttributes(entity, ship);
             foreach (var (name, value) in current) if (value != info.Base[name]) cur.Add(name, value);
             var locks = new List<ReplayLock>();
+            targeting.ReadLockedShips(entity, lockedShips);
             for (var t = 0; t < runtime.Definition.Ships.Length; t++)
-                if (targeting.Contains(entity, runtime.Definition.Ship(t)))
+                if (lockedShips[t])
                     locks.Add(new(runtime.Definition.Ships[t].Id, "locked"));
             if (runtime.Definition.ReplayProjection)
                 for (var slot = 0; slot < targeting.AcquisitionSlots; slot++)
