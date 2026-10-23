@@ -72,7 +72,9 @@ internal static class BenchmarkDiagnostics
         "thread_cpu_units_do_not_imply_resolution=True thread_cpu_can_quantize_to_zero=True " +
         "snapshot_cpu_scope_is_setup_and_snapshot_not_pure_serialization=True " +
         "snapshot_thread_cpu_excludes_other_threads=True snapshot_cpu_read_brackets_are_not_exact_wall_window=True " +
-        "cpu_deltas_do_not_identify_gc_deschedule_or_wait=True";
+        "cpu_deltas_do_not_identify_gc_deschedule_or_wait=True " +
+        "native_returns_are_managed_success_observations_not_js_subphases=True " +
+        "before_end_precedes_gate_acquisition_not_proof_of_wait=True";
     internal static bool Enabled => Environment.GetEnvironmentVariable("NENGINE_BENCHMARK_DIAGNOSTICS") == "1";
 
     internal static void Tick(string gate, string scenario, int tick, double wallMs, double kernelMs,
@@ -161,7 +163,19 @@ internal static class BenchmarkDiagnostics
             $"runtime_exception_type={execution.ExceptionType ?? "none"} " +
             $"runtime_exception_fatal={execution.ExceptionFatal?.ToString() ?? "none"} " +
             $"runtime_exception_at={execution.ExceptionAt?.ToString(CultureInfo.InvariantCulture) ?? "none"} " +
-            $"runtime_exception_phase={execution.ExceptionPhase ?? "none"}");
+            $"runtime_exception_phase={execution.ExceptionPhase ?? "none"} ") +
+            NativeReturnBoundary(execution.NativeReturns);
+
+    private static string NativeReturnBoundary(ScriptNativeReturns? returns) => returns is null
+        ? "native_returns_status=NOTCAPTURED"
+        : "native_returns_status=CAPTURED " +
+            $"native_prepare_returned_at={ReturnStamp(returns.PrepareReturnedAt)} " +
+            $"native_module_returned_at={ReturnStamp(returns.ModuleReturnedAt)} " +
+            $"native_invoke_returned_at={ReturnStamp(returns.InvokeReturnedAt)} " +
+            $"native_serialize_returned_at={ReturnStamp(returns.SerializeReturnedAt)} " +
+            $"before_watchdog_end_at={ReturnStamp(returns.BeforeEndAt)}";
+
+    private static string ReturnStamp(long? stamp) => stamp?.ToString(CultureInfo.InvariantCulture) ?? "unavailable";
 
     private static string PrepareBoundary(ScriptPrepareDiagnostics? prepare) => prepare is { } captured
         ? $"prepare_status=CAPTURED quote_entered_at={captured.QuoteEnteredAt} " +
