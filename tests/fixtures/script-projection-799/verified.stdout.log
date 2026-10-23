@@ -1,0 +1,35 @@
+raw_sha256 70e5534e8a563a513d8ec059ea26633c21f218f69eb723390b52a24f97b9b171
+UTC 2026-10-23T07:19:14.6000027+00:00 2026-10-23T07:20:44.306093+00:00
+metadata {"checkoutRevision": "ad5ad235da893d18d979a316db1d006011ac14c8", "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel", "cpus": 20, "environment": {"DOTNET_ROOT": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet", "NENGINE_BENCHMARK_DIAGNOSTICS": "1", "NENGINE_DIAGNOSTICS_MONITOR": "disabled", "NENGINE_DOTNET_ROOT": "D:\\AI\\GPT6\\N\u53f7\u5f15\u64ce-\u7ef4\u62a4-0.201-r45\\.tools\\dotnet"}, "exclusions": "setup/calibration, output hashing, row construction, close, I/O and summary", "frequency": 10000000, "gcLatency": "Interactive", "harnessSha256": "973944ead647016aa6e540245621f41f62424f33f8964df4cb9273058963b21a", "harnessSourceSha256": "c1cf75edaea782bba01317ae1f2c35d19fa31bfd48d720d3900bfbf0f04e2264", "harnessVersion": "0.1.0", "hostSha256": "a9c2895c02233a46edd800a38f64c5316f42567328b88c8adc359a070dc4a739", "hostVersion": "0.1.0", "localWindow": "current-thread allocation before timestamp through return/end timestamp", "machine": "TDGOTT", "os": "Microsoft Windows 10.0.22631", "plan": "30 empty observer samples;10 warmups+30 Publish;10 warmups+30 Publish+Text;40normal+610burst", "processAllocation": "approximate total allocation outside and wider than Step timestamps", "revision": "ad5ad235da893d18d979a316db1d006011ac14c8", "runtime": ".NET 10.0.12", "serverGc": false, "sourceLockSha256": "3b807fbcbe8c18923d2b0ddb3e4f5c37f9c9cabcd6eda4f288c3a82be8edc3b3", "stepWindow": "timestamp immediately before Step through timestamp immediately after Step"}
+All three input hashes, ten complete owner strings/populations and650world hashes match historical B.
+burst False all n 40 median/p95/max ms wall 119.1471/168.2030/186.8462 script 78.8984/92.5683/124.1053
+ peak wallMs tick 1 wall 186.8462 script 86.4794
+ peak scriptMs tick 30 wall 163.5553 script 124.1053
+ violations []
+burst False warmup n 10 median/p95/max ms wall 140.2410/186.8462/186.8462 script 79.8467/92.5683/92.5683
+ peak wallMs tick 1 wall 186.8462 script 86.4794
+ peak scriptMs tick 4 wall 168.203 script 92.5683
+ violations []
+burst False focus n 30 median/p95/max ms wall 113.2142/146.6127/163.5553 script 78.8984/103.8578/124.1053
+ peak wallMs tick 30 wall 163.5553 script 124.1053
+ peak scriptMs tick 30 wall 163.5553 script 124.1053
+ violations []
+burst True all n 610 median/p95/max ms wall 113.1311/198.2641/528.7726 script 79.4119/156.1339/335.0795
+ peak wallMs tick 336 wall 528.7726 script 77.35430000000001
+ peak scriptMs tick 371 wall 361.5509 script 335.0795
+ violations []
+burst True warmup n 10 median/p95/max ms wall 113.4630/128.5161/128.5161 script 77.6402/86.1317/86.1317
+ peak wallMs tick 4 wall 128.5161 script 82.5214
+ peak scriptMs tick 6 wall 115.4632 script 86.1317
+ violations []
+burst True focus n 30 median/p95/max ms wall 189.6394/295.3784/361.5509 script 156.2504/268.6003/335.0795
+ peak wallMs tick 371 wall 361.5509 script 335.0795
+ peak scriptMs tick 371 wall 361.5509 script 335.0795
+ violations []
+burst True recharge n 570 median/p95/max ms wall 112.2743/181.0882/528.7726 script 78.9359/110.0679/291.7479
+ peak wallMs tick 336 wall 528.7726 script 77.35430000000001
+ peak scriptMs tick 426 wall 322.7661 script 291.7479
+ violations []
+failures [] outcomes [{'burst': False, 'pass': True, 'focusCount': 30, 'shots': 5400, 'repairs': 300, 'timeouts': 300}, {'burst': True, 'pass': True, 'focusCount': 30, 'shots': 94200, 'repairs': 5400, 'timeouts': 300}]
+ALL650TICK_GATE PASS wall<=1000ms AND script<=800ms
+HARNESS PASS no retries/discards; offline verification only

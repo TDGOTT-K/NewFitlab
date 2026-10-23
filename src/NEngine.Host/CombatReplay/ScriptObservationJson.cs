@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Concurrent;
+using System.Buffers;
 using System.Numerics;
 using System.Reflection;
 using System.Text;
@@ -25,11 +26,28 @@ internal static class ScriptObservationJson
         return Encoding.UTF8.GetString(stream.GetBuffer().AsSpan(0, (int)stream.Length));
     }
 
+    // One instance belongs to one session's simulation writer. Only decoded strings escape the buffer.
+    internal sealed class Buffer
+    {
+        private ArrayBufferWriter<byte> output = new();
+
+        internal int Capacity => output.Capacity;
+        internal void Release() => output = new();
+
+        internal string Text(ScriptSnapshot snapshot)
+        {
+            output.ResetWrittenCount();
+            using (var writer = new Utf8JsonWriter(output)) Write(writer, snapshot);
+            return Encoding.UTF8.GetString(output.WrittenSpan);
+        }
+    }
+
     private static void Write(Utf8JsonWriter writer, object? value)
     {
         if (value is null) { writer.WriteNullValue(); return; }
         if (value is string text) { writer.WriteStringValue(text); return; }
         if (value is JsonElement element) { element.WriteTo(writer); return; }
+        if (value is ScriptRelative relative) { WriteRelative(writer, relative); return; }
         var type = value.GetType();
         if (type.IsEnum) { JsonSerializer.Serialize(writer, value, type, Options); return; }
         if (WriteNumber(writer, value, type)) return;
@@ -55,6 +73,21 @@ internal static class ScriptObservationJson
         return false;
     }
 
+    private static void WriteRelative(Utf8JsonWriter writer, ScriptRelative value)
+    {
+        writer.WriteStartObject();
+        writer.WritePropertyName("angular");
+        if (value.Angular is double angular) writer.WriteNumberValue(angular);
+        else writer.WriteNullValue();
+        writer.WritePropertyName("availability");
+        Write(writer, value.Availability);
+        writer.WriteNumber("distance", value.Distance);
+        writer.WritePropertyName("transversal");
+        if (value.Transversal is double transversal) writer.WriteNumberValue(transversal);
+        else writer.WriteNullValue();
+        writer.WriteEndObject();
+    }
+
     private static void WriteSigned(Utf8JsonWriter writer, long value)
     {
         var number = (double)value;
@@ -71,6 +104,21 @@ internal static class ScriptObservationJson
 
     private static void WriteDictionary(Utf8JsonWriter writer, IDictionary dictionary)
     {
+        if (dictionary is IReadOnlyDictionary<string, object?> objects)
+        {
+            WriteObjectDictionary(writer, objects);
+            return;
+        }
+        if (dictionary is IReadOnlyDictionary<string, string> strings)
+        {
+            WriteStringDictionary(writer, strings);
+            return;
+        }
+        if (dictionary is IReadOnlyDictionary<string, double?> nullableDoubles)
+        {
+            WriteNullableDoubleDictionary(writer, nullableDoubles);
+            return;
+        }
         var entries = new List<DictionaryEntry>(dictionary.Count);
         foreach (DictionaryEntry entry in dictionary) entries.Add(entry);
         entries.Sort(static (left, right) => string.CompareOrdinal((string)left.Key, (string)right.Key));
@@ -81,6 +129,54 @@ internal static class ScriptObservationJson
             Write(writer, entry.Value);
         }
         writer.WriteEndObject();
+    }
+
+    private static void WriteObjectDictionary(Utf8JsonWriter writer,
+        IReadOnlyDictionary<string, object?> dictionary)
+    {
+        var entries = Sorted(dictionary);
+        writer.WriteStartObject();
+        foreach (var entry in entries)
+        {
+            writer.WritePropertyName(entry.Key);
+            Write(writer, entry.Value);
+        }
+        writer.WriteEndObject();
+    }
+
+    private static void WriteStringDictionary(Utf8JsonWriter writer,
+        IReadOnlyDictionary<string, string> dictionary)
+    {
+        var entries = Sorted(dictionary);
+        writer.WriteStartObject();
+        foreach (var entry in entries)
+        {
+            writer.WritePropertyName(entry.Key);
+            writer.WriteStringValue(entry.Value);
+        }
+        writer.WriteEndObject();
+    }
+
+    private static void WriteNullableDoubleDictionary(Utf8JsonWriter writer,
+        IReadOnlyDictionary<string, double?> dictionary)
+    {
+        var entries = Sorted(dictionary);
+        writer.WriteStartObject();
+        foreach (var entry in entries)
+        {
+            writer.WritePropertyName(entry.Key);
+            if (entry.Value is double value) writer.WriteNumberValue(value);
+            else writer.WriteNullValue();
+        }
+        writer.WriteEndObject();
+    }
+
+    private static List<KeyValuePair<string, T>> Sorted<T>(IReadOnlyDictionary<string, T> dictionary)
+    {
+        var entries = new List<KeyValuePair<string, T>>(dictionary.Count);
+        foreach (var entry in dictionary) entries.Add(entry);
+        entries.Sort(static (left, right) => string.CompareOrdinal(left.Key, right.Key));
+        return entries;
     }
 
     private static void WriteSequence(Utf8JsonWriter writer, IEnumerable sequence)
