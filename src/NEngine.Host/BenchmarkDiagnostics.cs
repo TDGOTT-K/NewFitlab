@@ -222,7 +222,7 @@ internal static class BenchmarkDiagnostics
         if (edge == "start") Write(SpanLimits);
     }
 
-    private static void Write(string line)
+    internal static void Write(string line)
     {
         var directory = Environment.GetEnvironmentVariable("NENGINE_DIAGNOSTICS_DIR");
         if (directory is null) { Console.WriteLine(line); return; }

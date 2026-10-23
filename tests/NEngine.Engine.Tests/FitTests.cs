@@ -264,6 +264,11 @@ public sealed class FitTests(ITestOutputHelper output)
         var milliseconds = double.Parse(await stdout, CultureInfo.InvariantCulture);
         output.WriteLine($"First Compile + Evaluate: {milliseconds:F3} ms; " +
             $"limit={FitBenchmark.MaximumFirstMilliseconds} ms (fresh default-runtime process)");
+        var directory = Environment.GetEnvironmentVariable("NENGINE_DIAGNOSTICS_DIR");
+        if (milliseconds >= FitBenchmark.MaximumFirstMilliseconds && directory is not null) {
+            var log = Path.Combine(directory, $"benchmark-{process.Id}.log");
+            if (File.Exists(log)) output.WriteLine(await File.ReadAllTextAsync(log, cancellation));
+        }
         Assert.True(milliseconds >= 0 && milliseconds < FitBenchmark.MaximumFirstMilliseconds,
             $"first compile={milliseconds:F3} ms");
     }
