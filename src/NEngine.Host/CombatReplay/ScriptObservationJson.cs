@@ -71,6 +71,21 @@ internal static class ScriptObservationJson
 
     private static void WriteDictionary(Utf8JsonWriter writer, IDictionary dictionary)
     {
+        if (dictionary is IReadOnlyDictionary<string, object?> objects)
+        {
+            WriteObjectDictionary(writer, objects);
+            return;
+        }
+        if (dictionary is IReadOnlyDictionary<string, string> strings)
+        {
+            WriteStringDictionary(writer, strings);
+            return;
+        }
+        if (dictionary is IReadOnlyDictionary<string, double?> nullableDoubles)
+        {
+            WriteNullableDoubleDictionary(writer, nullableDoubles);
+            return;
+        }
         var entries = new List<DictionaryEntry>(dictionary.Count);
         foreach (DictionaryEntry entry in dictionary) entries.Add(entry);
         entries.Sort(static (left, right) => string.CompareOrdinal((string)left.Key, (string)right.Key));
@@ -81,6 +96,54 @@ internal static class ScriptObservationJson
             Write(writer, entry.Value);
         }
         writer.WriteEndObject();
+    }
+
+    private static void WriteObjectDictionary(Utf8JsonWriter writer,
+        IReadOnlyDictionary<string, object?> dictionary)
+    {
+        var entries = Sorted(dictionary);
+        writer.WriteStartObject();
+        foreach (var entry in entries)
+        {
+            writer.WritePropertyName(entry.Key);
+            Write(writer, entry.Value);
+        }
+        writer.WriteEndObject();
+    }
+
+    private static void WriteStringDictionary(Utf8JsonWriter writer,
+        IReadOnlyDictionary<string, string> dictionary)
+    {
+        var entries = Sorted(dictionary);
+        writer.WriteStartObject();
+        foreach (var entry in entries)
+        {
+            writer.WritePropertyName(entry.Key);
+            writer.WriteStringValue(entry.Value);
+        }
+        writer.WriteEndObject();
+    }
+
+    private static void WriteNullableDoubleDictionary(Utf8JsonWriter writer,
+        IReadOnlyDictionary<string, double?> dictionary)
+    {
+        var entries = Sorted(dictionary);
+        writer.WriteStartObject();
+        foreach (var entry in entries)
+        {
+            writer.WritePropertyName(entry.Key);
+            if (entry.Value is double value) writer.WriteNumberValue(value);
+            else writer.WriteNullValue();
+        }
+        writer.WriteEndObject();
+    }
+
+    private static List<KeyValuePair<string, T>> Sorted<T>(IReadOnlyDictionary<string, T> dictionary)
+    {
+        var entries = new List<KeyValuePair<string, T>>(dictionary.Count);
+        foreach (var entry in dictionary) entries.Add(entry);
+        entries.Sort(static (left, right) => string.CompareOrdinal(left.Key, right.Key));
+        return entries;
     }
 
     private static void WriteSequence(Utf8JsonWriter writer, IEnumerable sequence)
