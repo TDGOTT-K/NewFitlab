@@ -24,11 +24,15 @@ public sealed class CombatReplayBaselineTests
             ("shieldKiResonance", em * 0.6), ("shieldThResonance", em * 0.8) };
         active.Step("all", 0, 3);
         foreach (var frame in active.Frames(0, 3).Frames.Reverse())
+        {
+            Assert.Equal(values.Select(v => v.Item1), frame.Entities[0].Cur.Keys);
+            if (frame.Tick > 0) Assert.NotSame(active.InitialFrame.Entities[0].Cur, frame.Entities[0].Cur);
             foreach (var (key, expected) in values)
             {
                 Assert.Equal(expected, frame.Entities[0].Cur[key]!.Value, 12);
                 Assert.Equal(expected, Current(active, frame, key), 12);
             }
+        }
         using var file = new ReplayTestFile(); active.Export(file.Path); file.Verify();
         online.Export(file.Path); file.Verify();
         active.Export(file.Path); var lines = file.Read();

@@ -87,12 +87,9 @@ internal sealed partial class ReplayProjection
         {
             var entity = runtime.Definition.Ship(s);
             var ship = runtime.Definition.Ships[s];
-            var info = infos[ship.Id];
             var body = space.Read(entity);
             var hp = defense.Hitpoints(entity, runtime.World.TimeUs);
-            var cur = new Dictionary<string, double?>(StringComparer.Ordinal);
-            var current = CurrentAttributes(entity, ship);
-            foreach (var (name, value) in current) if (value != info.Base[name]) cur.Add(name, value);
+            var cur = CurrentAttributes(entity, ship);
             var locks = new List<ReplayLock>();
             for (var t = 0; t < runtime.Definition.Ships.Length; t++)
                 if (targeting.Contains(entity, runtime.Definition.Ship(t)))

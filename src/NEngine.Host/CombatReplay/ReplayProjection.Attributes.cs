@@ -13,28 +13,32 @@ internal sealed partial class ReplayProjection
         var shield = defense.Resonances(entity, RepairLayer.Shield);
         var armor = defense.Resonances(entity, RepairLayer.Armor);
         var hull = defense.Resonances(entity, RepairLayer.Hull);
-        return new(StringComparer.Ordinal)
+        var baseline = infos[ship.Id].Base;
+        var cur = new Dictionary<string, double?>(StringComparer.Ordinal);
+        void Add(string name, double? value)
         {
-            ["maxSpeed"] = Attribute(37),
-            ["signatureRadius"] = fitted.Signature(entity),
-            ["lockRange"] = fitted.LockRange(entity),
-            ["scanResolution"] = Attribute(564),
-            ["shield"] = defense.Capacity(entity, RepairLayer.Shield),
-            ["armor"] = defense.Capacity(entity, RepairLayer.Armor),
-            ["hull"] = defense.Capacity(entity, RepairLayer.Hull),
-            ["capacitor"] = capacitor.Capacity(entity),
-            ["shieldEmResonance"] = shield.Em,
-            ["shieldExResonance"] = shield.Explosive,
-            ["shieldKiResonance"] = shield.Kinetic,
-            ["shieldThResonance"] = shield.Thermal,
-            ["armorEmResonance"] = armor.Em,
-            ["armorExResonance"] = armor.Explosive,
-            ["armorKiResonance"] = armor.Kinetic,
-            ["armorThResonance"] = armor.Thermal,
-            ["hullEmResonance"] = hull.Em,
-            ["hullExResonance"] = hull.Explosive,
-            ["hullKiResonance"] = hull.Kinetic,
-            ["hullThResonance"] = hull.Thermal,
-        };
+            if (value != baseline[name]) cur.Add(name, value);
+        }
+        Add("maxSpeed", Attribute(37));
+        Add("signatureRadius", fitted.Signature(entity));
+        Add("lockRange", fitted.LockRange(entity));
+        Add("scanResolution", Attribute(564));
+        Add("shield", defense.Capacity(entity, RepairLayer.Shield));
+        Add("armor", defense.Capacity(entity, RepairLayer.Armor));
+        Add("hull", defense.Capacity(entity, RepairLayer.Hull));
+        Add("capacitor", capacitor.Capacity(entity));
+        Add("shieldEmResonance", shield.Em);
+        Add("shieldExResonance", shield.Explosive);
+        Add("shieldKiResonance", shield.Kinetic);
+        Add("shieldThResonance", shield.Thermal);
+        Add("armorEmResonance", armor.Em);
+        Add("armorExResonance", armor.Explosive);
+        Add("armorKiResonance", armor.Kinetic);
+        Add("armorThResonance", armor.Thermal);
+        Add("hullEmResonance", hull.Em);
+        Add("hullExResonance", hull.Explosive);
+        Add("hullKiResonance", hull.Kinetic);
+        Add("hullThResonance", hull.Thermal);
+        return cur;
     }
 }
