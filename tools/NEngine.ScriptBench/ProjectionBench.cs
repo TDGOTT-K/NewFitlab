@@ -122,12 +122,17 @@ internal static class ProjectionBench
         finally { session.CloseAsync().GetAwaiter().GetResult(); }
     }
 
-    private static void Load(StaticData data, bool burst, List<object> inputs, List<object> rows,
-        List<object> outcomes)
+    internal static void Load(StaticData data, bool burst, List<object> inputs, List<object> rows,
+        List<object> outcomes, List<object>? setup = null)
     {
         var input = ScenarioTickFleet.Input(data, burst);
+        var openBytes = GC.GetAllocatedBytesForCurrentThread();
+        var openStart = Stopwatch.GetTimestamp();
         var session = CombatReplaySession.Open(data, input);
+        var openEnd = Stopwatch.GetTimestamp();
+        var openAllocated = GC.GetAllocatedBytesForCurrentThread() - openBytes;
         inputs.Add(new { mode = "endtoend", burst, input, hash = ReplayJson.Hash(input), data.Build });
+        setup?.Add(new { stage = "open", burst, elapsedTicks = openEnd - openStart, openAllocated });
         ScriptPhaseTiming phases = default;
         double kernel = 0;
         session.MeasureTick = (s, k) => { phases = s; kernel = k; };
@@ -151,6 +156,7 @@ internal static class ProjectionBench
                 rows.Add(new { burst, tick, focus, start, end, wallMs = wall, scriptMs = phases.TotalMs,
                     phases.RunMs, phases.PublishMs, kernelMs = kernel, processAllocatedBytes = allocated,
                     frame.Hash, snapshotAllocatedBytes = session.ScriptRunMeasurements?.SnapshotAllocatedBytes,
+                    owners = session.ScriptMeasurements,
                     snapshotMs = session.ScriptRunMeasurements is { } run
                         ? Stopwatch.GetElapsedTime(run.RunEnteredAt, run.SnapshotDoneAt).TotalMilliseconds
                         : (double?)null,
