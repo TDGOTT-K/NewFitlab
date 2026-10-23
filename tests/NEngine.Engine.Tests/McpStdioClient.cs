@@ -10,7 +10,7 @@ internal sealed class McpStdioClient : IAsyncDisposable
     private readonly Process process;
     private int nextId;
 
-    internal McpStdioClient()
+    internal McpStdioClient(string? admissionDiagnostics = null)
     {
         var root = ScenarioStdioClient.Root;
         var start = new ProcessStartInfo(Path.Combine(Environment.GetEnvironmentVariable("DOTNET_ROOT")!,
@@ -26,6 +26,8 @@ internal sealed class McpStdioClient : IAsyncDisposable
         start.ArgumentList.Add(Path.Combine(root, "src/NEngine.Cli/bin/Release/net10.0/NEngine.Cli.dll"));
         start.ArgumentList.Add("mcp");
         start.ArgumentList.Add("--stdio");
+        if (admissionDiagnostics is not null)
+            start.Environment["NENGINE_ADMISSION_DIAGNOSTICS_FILE"] = admissionDiagnostics;
         process = Process.Start(start)!;
     }
 

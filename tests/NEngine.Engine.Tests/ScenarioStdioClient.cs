@@ -25,7 +25,7 @@ internal sealed class ScenarioStdioClient : IAsyncDisposable
         }
     }
 
-    internal ScenarioStdioClient(FittingRpcServer? host = null)
+    internal ScenarioStdioClient(FittingRpcServer? host = null, string? admissionDiagnostics = null)
     {
         if (host is not null)
         {
@@ -43,6 +43,8 @@ internal sealed class ScenarioStdioClient : IAsyncDisposable
         };
         start.ArgumentList.Add(Path.Combine(Root, "src/NEngine.Cli/bin/Release/net10.0/NEngine.Cli.dll"));
         start.ArgumentList.Add("serve"); start.ArgumentList.Add("--stdio");
+        if (admissionDiagnostics is not null)
+            start.Environment["NENGINE_ADMISSION_DIAGNOSTICS_FILE"] = admissionDiagnostics;
         process = Process.Start(start)!; input = process.StandardInput;
     }
 
@@ -99,4 +101,14 @@ internal sealed class ScenarioStdioClient : IAsyncDisposable
         public override void Flush() => Thread.Sleep(10);
         protected override void Dispose(bool disposing) { channel.TryComplete(); base.Dispose(disposing); }
     }
+}
+
+internal sealed class ChildAdmissionFile : IDisposable
+{
+    internal string Path { get; } = System.IO.Path.GetTempPath() + Guid.NewGuid() + ".admission.jsonl";
+    internal JsonNode Read(string sessionId, JsonNode step) => (File.Exists(Path) ? File.ReadLines(Path)
+        .Select(line => JsonNode.Parse(line)!).LastOrDefault(n => n["sessionId"]!.GetValue<string>() == sessionId
+            && new[] { "opId", "revision", "tick" }.All(key => JsonNode.DeepEquals(n[key], step[key]))) : null)
+        ?? new JsonObject { ["status"] = "NOTCAPTURED", ["reason"] = "no-matching-child-export" };
+    public void Dispose() => File.Delete(Path);
 }

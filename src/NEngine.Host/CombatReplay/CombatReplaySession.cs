@@ -48,6 +48,7 @@ public sealed partial class CombatReplaySession
     internal Action<ScriptPhaseTiming, double>? MeasureTick { get; set; }
     internal ScriptTick[] ScriptMeasurements => scripts.LastTicks;
     internal ScriptRunDiagnostics? ScriptRunMeasurements => scripts.LastRun;
+    internal (string? Operation, long Revision, int Tick) ScriptMeasurementRun { get; private set; }
 
     private CombatReplaySession(ScenarioSetup setup, CombatRuleSet rules, bool executeScripts = false)
     {
@@ -204,6 +205,8 @@ public sealed partial class CombatReplaySession
                 var scriptStart = MeasureTick is null ? 0 : Stopwatch.GetTimestamp();
                 var scripted = scripts.Run();
                 var runMs = MeasureTick is null ? 0 : Stopwatch.GetElapsedTime(scriptStart).TotalMilliseconds;
+                if (Environment.GetEnvironmentVariable(AdmissionDiagnostics.FileVariable) is not null)
+                    ScriptMeasurementRun = (opId, acceptedRevision, tick);
                 double publishMs = 0;
                 var scheduled = input.Commands?.Where(c => c.Tick == tick) ?? [];
                 // Same-owner input retains its input order; manual commands follow it.

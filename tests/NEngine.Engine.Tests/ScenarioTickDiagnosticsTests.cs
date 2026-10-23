@@ -1,11 +1,49 @@
 using System.Globalization;
 using NEngine.Host;
+using NEngine.Host.CombatReplay;
 using Xunit;
 
 namespace NEngine.Engine.Tests;
 
 public sealed class ScenarioTickDiagnosticsTests
 {
+    [Theory]
+    [InlineData(false, true, 1, 7, 1, false, false), InlineData(true, false, 1, 7, 1, false, false)]
+    [InlineData(true, true, 2, 7, 1, false, false), InlineData(true, true, 1, 8, 1, false, false)]
+    [InlineData(true, true, 1, 7, 2, false, false), InlineData(true, true, 1, 7, 1, true, false)]
+    [InlineData(true, true, 1, 7, 1, false, true)]
+    public void AdmissionExportKeepsSameStepOwnerDataOrReportsMissingWithoutChangingReply(
+        bool enabled, bool buffered, int currentTick, long currentRevision, int count,
+        bool mismatchedIdentity, bool captured)
+    {
+        using var file = new ChildAdmissionFile();
+        var step = new StepResult("op", 7, 1, true, [],
+            Enumerable.Range(1, count).Select(t => new TickRecord(t, [], [], [])).ToArray(), 123, 456, null);
+        var reply = ReplayJson.Bytes(step); var run = new ScriptRunDiagnostics(2);
+        run.Owners[0] = new("a", 0, 0, 0); run.Owners[1] = new("z", 0, 0, 0);
+        NEngine.Scripting.ScriptTick[] results = [new(24.25, 20, true, null, "one\ntwo")
+            { WatchdogLimitMs = 40, WatchdogInterruptMs = 42,
+                Execution = new(0, 1, 2, 3, 4, 0.5, true, "interrupted", null, 1, "invoke") },
+            new(5, 2, false, "{}", null)];
+        AdmissionDiagnostics.Write(enabled ? file.Path : null, "session", step, currentTick, currentRevision,
+            buffered ? mismatchedIdentity ? "other" : step.OpId : null, step.Revision, step.Tick,
+            buffered ? run : null, results);
+        Assert.Equal(reply, ReplayJson.Bytes(step));
+        var request = System.Text.Json.Nodes.JsonNode.Parse(reply)!; var payload = file.Read("session", request);
+        Assert.Equal(captured ? "CAPTURED" : "NOTCAPTURED", payload["status"]!.GetValue<string>());
+        if (!enabled) { Assert.False(File.Exists(file.Path)); return; }
+        Assert.Single(File.ReadAllLines(file.Path)); Assert.Equal("NOTCAPTURED",
+            file.Read("other", request)["status"]!.GetValue<string>());
+        if (!captured) { Assert.Empty(payload["owners"]!.AsArray()); return; }
+        var owners = payload["owners"]!.AsArray();
+        Assert.Equal(new[] { "a", "z" }, owners.Select(o => o!["owner"]!.GetValue<string>()));
+        Assert.Equal(24.25, owners[0]!["wallMs"]!.GetValue<double>());
+        Assert.Equal(5, owners[1]!["wallMs"]!.GetValue<double>());
+        Assert.Equal(0.5, owners[0]!["execution"]!["speed"]!.GetValue<double>());
+        Assert.Equal("one\ntwo", owners[0]!["error"]!.GetValue<string>());
+        Assert.Null(owners[1]!["watchdogInterruptMs"]);
+        Assert.Contains("watchdog_limit_ms=40.000000", owners[0]!["line"]!.GetValue<string>());
+    }
     // Synthetic formatter inputs, not a reproduction or reference answer for any historical failure.
     private static ScenarioTickTrace Sample(int tick, double wall, double script) =>
         new(tick, wall, 3.5, new(script - 1, 1), tick * 10000L, [new(24.25, 20, true, null, "interrupted")

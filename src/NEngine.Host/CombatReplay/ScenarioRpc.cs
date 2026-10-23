@@ -49,8 +49,23 @@ internal sealed class ScenarioRpc(StaticData data, CombatRuleSet? rules = null)
         if (request.Ticks is < 1 or > 3600 || request.BudgetMs <= 0)
             throw RpcFault.InvalidParams("ticks must be 1-3600 and budgetMs must be positive.");
         var worker = Find(request.SessionId);
-        return worker.Run(token => worker.Session.StepOnWorker(request.OpId, request.ExpectedRevision,
-            request.Ticks, request.BudgetMs, token), delivered);
+        return worker.Run(token =>
+        {
+            var session = worker.Session;
+            var result = session.StepOnWorker(request.OpId, request.ExpectedRevision,
+                request.Ticks, request.BudgetMs, token);
+            // Not part of Step timing, replies, recordings or accounting. Serialize opt-in file writes
+            // across this server's session workers without introducing a collector or another buffer.
+            var path = Environment.GetEnvironmentVariable(AdmissionDiagnostics.FileVariable);
+            if (path is not null)
+            {
+                var buffer = session.ScriptMeasurementRun;
+                lock (gate) AdmissionDiagnostics.Write(path, session.SessionId, result, session.Tick,
+                    session.Revision, buffer.Operation, buffer.Revision, buffer.Tick,
+                    session.ScriptRunMeasurements, session.ScriptMeasurements);
+            }
+            return result;
+        }, delivered);
     }
 
     private Task<object> Apply(ApplyRequest request, Task delivered)
