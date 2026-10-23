@@ -34,25 +34,28 @@ internal sealed partial class ScriptObservation(ReplayProjection projection, Rep
             : e.State is "alive" or "abandoned" && world.CanSee(owner, Point(e.Pos))).ToArray();
         var ids = visible.Select(e => e.Id).ToHashSet(StringComparer.Ordinal);
         var own = visible.Where(e => projection.Info(e.Id) is { Kind: "ship" } i && i.Team == owner).ToArray();
+        var alive = own.Where(s => s.State == "alive").ToArray();
+        var lockedIds = alive.SelectMany(s => s.Locks).Where(l => l.State == "locked")
+            .Select(l => l.TargetId).ToHashSet(StringComparer.Ordinal);
+        var drones = visible.Where(d => projection.Info(d.Id).Kind == "drone")
+            .ToLookup(d => projection.Info(d.Id).OwnerId);
         string? Target(string? id) => id is not null && ids.Contains(id) ? id : null;
         return visible.Select((e, index) =>
         {
             var info = projection.Info(e.Id);
             var mine = info.Team == owner;
-            var locked = own.Any(s => s.State == "alive"
-                && s.Locks.Any(l => l.TargetId == e.Id && l.State == "locked"));
-            var availability = new Dictionary<string, string>(StringComparer.Ordinal);
+            var locked = lockedIds.Contains(e.Id);
+            var signature = mine ? Attribute(e, info, "signatureRadius") : null;
             var fields = new Dictionary<string, object?>(StringComparer.Ordinal)
             {
                 ["id"] = e.Id, ["name"] = info.Name, ["owner"] = info.Team, ["typeId"] = info.TypeId,
                 ["kind"] = info.Kind, ["index"] = index, ["state"] = e.State,
                 ["pos"] = Vector(e.Pos), ["vel"] = Vector(e.Vel),
-                ["relative"] = Frozen(own.Where(s => s.State == "alive")
-                    .ToDictionary(s => s.Id, s => Relative(s, e), StringComparer.Ordinal)),
+                ["relative"] = Frozen(alive.ToDictionary(s => s.Id, s => Relative(s, e), StringComparer.Ordinal)),
                 ["hp"] = mine ? e.Hp : null,
                 ["hpPercent"] = e.Hp is not null && (mine || locked) ? Percent(e, info) : null,
                 ["cap"] = mine ? e.Cap : null,
-                ["signatureRadius"] = mine ? Attribute(e, info, "signatureRadius") : null,
+                ["signatureRadius"] = signature,
                 ["attributes"] = mine ? Frozen(info.Base.Keys.ToDictionary(name => name,
                     name => Attribute(e, info, name), StringComparer.Ordinal)) : null,
                 ["maneuver"] = mine && e.Nav is { } nav ? new { action = nav.Mode,
@@ -63,43 +66,12 @@ internal sealed partial class ScriptObservation(ReplayProjection projection, Rep
                     .Select(l => new { l.TargetId, l.StartUs, l.CompleteUs }).ToArray()) : null,
                 ["maxLockedTargets"] = mine && info.Kind == "ship" ? projection.MaxLockedTargets(e.Id) : (int?)null,
                 ["lockSlotsUsed"] = mine && info.Kind == "ship" ? e.Locks.Count : (int?)null,
-                ["modules"] = mine ? Frozen(e.Modules.Where(m => !m.Path.StartsWith("sub:", StringComparison.Ordinal))
-                    .ToDictionary(m => Slot(m.Path), m => new { slot = Slot(m.Path),
-                    typeId = info.Modules.Single(i => i.Path == m.Path).TypeId, m.State,
-                    active = m.State is "active" or "overload", target = Target(m.TargetId),
-                    m.Overload, m.OverloadApplied, m.BurnedOut, m.Hitpoints, m.Capacity, m.CanOverload,
-                    charge = m.ChargeTypeId, m.Charges,
-                    m.CycleStartUs, m.CycleUs, m.Reload, m.Heat, m.Damaged, m.Blocked,
-                    m.DesiredActive, m.AutoRepeat, m.Cycling, m.Deactivating }, StringComparer.Ordinal)) : null,
+                ["modules"] = mine ? Modules(e, ids) : null,
                 ["heat"] = mine ? e.Heat : null, ["weaponGroups"] = null,
                 ["droneGroups"] = mine && info.Kind == "ship" ? DroneGroups(e, ids) : null,
-                ["drones"] = Frozen(visible.Where(d => projection.Info(d.Id) is { Kind: "drone" } di
-                    && di.OwnerId == e.Id).Select(d => d.Id).ToArray()),
-                ["availability"] = new ReadOnlyDictionary<string, string>(availability),
+                ["drones"] = Frozen(drones[e.Id].Select(d => d.Id).ToArray()),
+                ["availability"] = Availability(e, mine, locked, signature),
             };
-            if (!mine)
-            {
-                foreach (var field in new[] { "hp", "cap", "signatureRadius", "maneuver", "locks", "locking",
-                    "maxLockedTargets", "lockSlotsUsed", "modules", "heat", "weaponGroups", "attributes",
-                    "droneGroups" })
-                    availability.Add(field, "notObserved");
-                if (!locked || e.Hp is null) availability.Add("hpPercent", "notObserved");
-            }
-            else
-            {
-                if (e.Heat.High is null)
-                {
-                    availability.Add("heat", "unsupported");
-                    availability.Add("modules.damaged", "unsupported");
-                }
-                availability.Add("weaponGroups", "unsupported");
-                availability.Add("modules.heat", "unsupported");
-                if (e.Hp is null)
-                { availability.Add("hp", "unsupported"); availability.Add("hpPercent", "unsupported"); }
-                if (e.Nav is null) availability.Add("maneuver", "unsupported");
-                if (e.Cap is null) availability.Add("cap", "unsupported");
-                if (fields["signatureRadius"] is null) availability.Add("signatureRadius", "unsupported");
-            }
             return new ReadOnlyDictionary<string, object?>(fields);
         }).ToArray();
     }
