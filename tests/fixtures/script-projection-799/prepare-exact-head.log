@@ -1,0 +1,34 @@
+**********************
+PowerShell transcript start
+Start time: 20261023150347
+Username: TDGOTT\23779
+RunAs User: TDGOTT\23779
+Configuration Name: 
+Machine: TDGOTT (Microsoft Windows NT 10.0.22631.0)
+Host Application: C:\Users\23779\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell\pwsh.dll -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+$measureRoot = 'D:/AI/Temp/newfitlab-766-pr789-final'; $rawRoot = Join-Path $PWD 'tests/fixtures/script-projection-799'; Start-Transcript -LiteralPath (Join-Path $rawRoot 'prepare-exact-head.log') -NoClobber | Out-Null; git -C $measureRoot rev-parse HEAD; git -C $measureRoot status --short; $staticRoot = Join-Path $measureRoot '.cache/static'; New-Item -ItemType Directory -Path $staticRoot | Out-Null; Copy-Item -LiteralPath '.cache/static/3503375.bin' -Destination (Join-Path $staticRoot '3503375.bin'); Copy-Item -LiteralPath '.cache/static/current.bin' -Destination (Join-Path $staticRoot 'current.bin'); Get-FileHash -Algorithm SHA256 -LiteralPath '.cache/static/3503375.bin',(Join-Path $staticRoot '3503375.bin'); $env:DOTNET_ROOT = 'D:/AI/GPT6/N号引擎-维护-0.201-r45/.tools/dotnet'; & "$env:DOTNET_ROOT/dotnet.exe" --info; Push-Location $measureRoot; & "$env:DOTNET_ROOT/dotnet.exe" build tools/NEngine.ScriptBench -c Release -m:1 --nologo -v:minimal -p:RestoreLockedMode=true -p:UseSharedCompilation=false -nodeReuse:false; $buildResult = $LASTEXITCODE; Write-Output "exact_head_build_exit=$buildResult"; Pop-Location; Stop-Transcript | Out-Null; exit $buildResult
+Process ID: 25504
+PSVersion: 7.6.5
+PSEdition: Core
+GitCommitId: 7.6.5
+OS: Microsoft Windows 10.0.22631
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+
+
+
+Algorithm       Hash                                                                   Path
+---------       ----                                                                   ----
+SHA256          9DE8D06CBB2FCD623704B2A4120FFB358CAB08B34A402BD66A3658B2951650E0       D:\AI\Workspaces\OrchestratorPi…
+SHA256          9DE8D06CBB2FCD623704B2A4120FFB358CAB08B34A402BD66A3658B2951650E0       D:\AI\Temp\newfitlab-766-pr789-…
+
+
+exact_head_build_exit=0
+**********************
+PowerShell transcript end
+End time: 20261023150433
+**********************

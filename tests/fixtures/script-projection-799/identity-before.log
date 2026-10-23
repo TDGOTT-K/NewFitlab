@@ -1,0 +1,183 @@
+**********************
+PowerShell transcript start
+Start time: 20261023150555
+Username: TDGOTT\23779
+RunAs User: TDGOTT\23779
+Configuration Name: 
+Machine: TDGOTT (Microsoft Windows NT 10.0.22631.0)
+Host Application: C:\Users\23779\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell\pwsh.dll -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+$rawRoot = Join-Path $PWD 'tests/fixtures/script-projection-799'; $measureRoot = 'D:/AI/Temp/newfitlab-766-pr789-final'; Start-Transcript -LiteralPath (Join-Path $rawRoot 'identity-before.log') -NoClobber | Out-Null; Write-Output "observed_utc=$([DateTimeOffset]::UtcNow.ToString('O'))"; Write-Output 'measurement_checkout'; git -C $measureRoot rev-parse HEAD; git -C $measureRoot status --porcelain=v1; git -C $measureRoot diff --exit-code; git -C $measureRoot ls-tree HEAD tools/NEngine.ScriptBench/ProjectionBench.cs tools/NEngine.ScriptBench/ProjectionTimingGate.cs tools/NEngine.ScriptBench/ScenarioTickDiagnostics.cs tools/NEngine.ScriptBench/ScenarioTickFleet.cs; Get-FileHash -Algorithm SHA256 -LiteralPath "$measureRoot/tools/NEngine.ScriptBench/ProjectionBench.cs","$measureRoot/tools/NEngine.ScriptBench/ProjectionTimingGate.cs","$measureRoot/tools/NEngine.ScriptBench/ScenarioTickDiagnostics.cs","$measureRoot/tools/NEngine.ScriptBench/ScenarioTickFleet.cs","$measureRoot/data/source-lock.json","$measureRoot/.cache/static/current.bin" | Format-List Algorithm,Hash,Path; Get-ChildItem -LiteralPath "$measureRoot/tools/NEngine.ScriptBench/bin/Release/net10.0" -File | Get-FileHash -Algorithm SHA256 | Format-List Algorithm,Hash,Path; Write-Output 'historical787_git_blob_identity'; foreach ($historicFile in (git ls-files tests/fixtures/script-projection-787)) { $expected = (git rev-parse "HEAD:$historicFile").Trim(); $actual = (git hash-object --path=$historicFile $historicFile).Trim(); if ($actual -ne $expected) { throw "Historical file changed: $historicFile" }; Write-Output "$actual $historicFile" }; Stop-Transcript | Out-Null; Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'NEngine|dotnet' -and $_.CommandLine -notmatch 'nodemode:1' } | Select-Object ProcessId,Name,CommandLine | Format-List; gh run view 39912703023 --json status,conclusion,jobs --jq '{status,conclusion,jobs:[.jobs[] | {name,status,steps:[.steps[] | select(.status != "completed") | {name,status}]}]}'
+Process ID: 59580
+PSVersion: 7.6.5
+PSEdition: Core
+GitCommitId: 7.6.5
+OS: Microsoft Windows 10.0.22631
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+observed_utc=2026-10-23T07:05:55.6706624+00:00
+measurement_checkout
+
+
+
+
+
+Algorithm : SHA256
+Hash      : C1CF75EDAEA782BBA01317AE1F2C35D19FA31BFD48D720D3900BFBF0F04E2264
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\ProjectionBench.cs
+
+Algorithm : SHA256
+Hash      : 5BD023606775CCF7A86B6F1569B83A5AA2EA6B0D1819997D1B3B66BBAA855E25
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\ProjectionTimingGate.cs
+
+Algorithm : SHA256
+Hash      : 13D2479F777728C81B7AD938AA464E8614C219828FA2E15BF66377654AF21A4A
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\ScenarioTickDiagnostics.cs
+
+Algorithm : SHA256
+Hash      : 7C7BBA0466379434E13374340BEA56545C1F6C813CC3FD2557DCEA636D4641B1
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\ScenarioTickFleet.cs
+
+Algorithm : SHA256
+Hash      : 3B807FBCBE8C18923D2B0DDB3E4F5C37F9C9CABCD6EDA4F288C3A82BE8EDC3B3
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\data\source-lock.json
+
+Algorithm : SHA256
+Hash      : 9DE8D06CBB2FCD623704B2A4120FFB358CAB08B34A402BD66A3658B2951650E0
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\.cache\static\current.bin
+
+
+Algorithm : SHA256
+Hash      : AC5AABF46EA4C8BA5F92F887B974B2B2102E69D954B9B3CBCF5ED54132D4DB91
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\ClearScript.Core.dll
+
+Algorithm : SHA256
+Hash      : 2CF8C4327D1B67A402A7385665872400023297F61507509531569640ADC1D030
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\ClearScript.V8.dll
+
+Algorithm : SHA256
+Hash      : 4C4C0D32C1186A3B8955AE5C32A034B2A801BBB6BDDE9947492FC8584DF22A07
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\ClearScript.V8.ICUData.d
+            ll
+
+Algorithm : SHA256
+Hash      : 931798B833F91979A66C9311FAC0C7B80400BC96A86D7995D58276B16AB83453
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Data.dll
+
+Algorithm : SHA256
+Hash      : AD7B036313AEA273BCFCF729F4CBE2A273E968A5E127E418705684819241D487
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Data.pdb
+
+Algorithm : SHA256
+Hash      : 95C39F6DDD0EFF5F09552D5F7DB81559DDDC1406FAE7FEE7F6C5DB34EC324934
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Dogma.dll
+
+Algorithm : SHA256
+Hash      : C2F192BF832F8AE3F8484E70E34F82C1DA8953D3EE2202F6233E4A0A6450DF86
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Dogma.pdb
+
+Algorithm : SHA256
+Hash      : A9C2895C02233A46EDD800A38F64C5316F42567328B88C8ADC359A070DC4A739
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Host.dll
+
+Algorithm : SHA256
+Hash      : 776FA49C476C698AB0A2DA900F2D3F5C1EAD326FAC80569314DB02F188673A68
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Host.pdb
+
+Algorithm : SHA256
+Hash      : C7EEB8D27EE17F997FE3F4913499B26965B4D942B14E5D9BE529993C7EDCBA22
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Kernel.dll
+
+Algorithm : SHA256
+Hash      : D6130AB0F232C1D6D77FB024C59ED6176B96C1F91C6C805522AF199198B6E8E9
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Kernel.pdb
+
+Algorithm : SHA256
+Hash      : ADDE02950A9C661A0CA32DB23D3A203A80B5484161B472732CF04FADC24CD77D
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Rules.Eve.dll
+
+Algorithm : SHA256
+Hash      : 5E5F0D893E866ED13C97247BC9C8AA30B3C957D91CC7E89C66A46AFE84AA61FA
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Rules.Eve.pdb
+
+Algorithm : SHA256
+Hash      : A5F5B1EDEBFE7DE4437EE84B5854F12C758AE2DEFBB14C2D7484F678A84FCC22
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Rules.Sample.dll
+
+Algorithm : SHA256
+Hash      : F46D29B0062F8ECA3EEFBDD54636776484DD50AEE26DFB1FA828545CA012A8CD
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Rules.Sample.pdb
+
+Algorithm : SHA256
+Hash      : A59CE20E76498700278F93800D60367FCE42FD0EAD8B97173C2D81F4490FB40E
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.ScriptBench.deps
+            .json
+
+Algorithm : SHA256
+Hash      : 973944EAD647016AA6E540245621F41F62424F33F8964DF4CB9273058963B21A
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.ScriptBench.dll
+
+Algorithm : SHA256
+Hash      : 92187FD2858F7540DE2973BBA1D5DDAFC0EC1C6312CA29FAA2B0D9A5C16910E4
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.ScriptBench.exe
+
+Algorithm : SHA256
+Hash      : 06D4AA2EFE064207EACCCA3112834A7A44CECD6EAF8898D0EBCF87C2773DA013
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.ScriptBench.pdb
+
+Algorithm : SHA256
+Hash      : 2CA90A18BAC3B48286C20ACD3C1AE4F83FA38DE5ACF4B2F8CDD277BF90DC9BD7
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.ScriptBench.runt
+            imeconfig.json
+
+Algorithm : SHA256
+Hash      : DEC46F3EEF51955D9B9B0B3F14EAC7827712AE3349FE2C0BDB05CCA91CDAE9CE
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Scripting.dll
+
+Algorithm : SHA256
+Hash      : 012D76E0E324DB66257F7C558A65153B3177BC51B384087932EDB040E61486CE
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.Scripting.pdb
+
+Algorithm : SHA256
+Hash      : 05B8E79426E3EB21D1F8DC756362A5996BB46667E2BAF3E098E1339D6D0DDFF1
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.World.dll
+
+Algorithm : SHA256
+Hash      : 2A79D280E957D3A7C63E4594489DFFD7E471D3B2B9CBA183277E976932D7394C
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.World.pdb
+
+Algorithm : SHA256
+Hash      : 22C649F75FCE5BE7C7CCDA8880473B634EF69ECF33F5D1AB8AD892CAF47D5A07
+Path      : D:\AI\Temp\newfitlab-766-pr789-final\tools\NEngine.ScriptBench\bin\Release\net10.0\Newtonsoft.Json.dll
+
+historical787_git_blob_identity
+52f7ebb06b44cd30bbb302c12e9e052080837604 tests/fixtures/script-projection-787/A-corrected.json
+6b84cde413a605877e97aa8fc1f5eae69dcada88 tests/fixtures/script-projection-787/A-corrected.stdout.log
+e69de29bb2d1d6434b8b29ae775ad8c2e48c5391 tests/fixtures/script-projection-787/A.json
+9432d5cee4aea2f9aca06edc9972b864dadaa674 tests/fixtures/script-projection-787/A.stdout.log
+fb0c22f7f1f86239eb50042c1d3d4270a2b783b2 tests/fixtures/script-projection-787/B-corrected.json
+54cc789b66eb2cb8e7a9e3f85f9d2826bbc994ab tests/fixtures/script-projection-787/B-corrected.stdout.log
+e69de29bb2d1d6434b8b29ae775ad8c2e48c5391 tests/fixtures/script-projection-787/B.json
+9432d5cee4aea2f9aca06edc9972b864dadaa674 tests/fixtures/script-projection-787/B.stdout.log
+76d59535d1499c7ea4a5bbb24925c6e04341b529 tests/fixtures/script-projection-787/build-787-baseline-final.log
+31c8e0edbde55cb2601396c07985c5a639bfe0a4 tests/fixtures/script-projection-787/build-787-baseline-identity.log
+55d50504489e410faede550396a263321be777b6 tests/fixtures/script-projection-787/build-787-baseline.log
+3865e1833f46b33444cd7c8e3612fb28408dd32c tests/fixtures/script-projection-787/build-787-changed-final.log
+d2637e5af8e3e16661be5400d6bb7743c02232e4 tests/fixtures/script-projection-787/build-787-changed-first.log
+2aa7a6c10446cf8474e423c3ce211bc5a34c55af tests/fixtures/script-projection-787/build-787-gate-fix.log
+a9ad8ba29b99f1b201032e04efad93a5d420dbfb tests/fixtures/script-projection-787/build-787-harness-corrected.log
+361f060da30f6eaecd2965f7aed1b819d382b14c tests/fixtures/script-projection-787/dotnet-info.log
+d75caf0c3c157acece1a1b73932675258a5c0ded tests/fixtures/script-projection-787/necheck-787-head.log
+04d6484b0b79b796bebf1b097f03a29d9f03809b tests/fixtures/script-projection-787/necheck-787-main.log
+d162934bddbadffde8e9223ac83d96ad18797186 tests/fixtures/script-projection-787/recomputed-full-gate.log
+4ec44c4d8f95313ceacc7c1e38702cf9b9bce889 tests/fixtures/script-projection-787/recomputed.log
+5d6c0063eb7c0edcbf96c960b9617e9990c2f204 tests/fixtures/script-projection-787/source-787.log
+8a15e08630e1481b946b4ce9b5731b07804ea18b tests/fixtures/script-projection-787/tests-787-focused.log
+5610959f836ff3fcddd4fec8f4ed787994eed733 tests/fixtures/script-projection-787/tests-787-gate-fix.log
+**********************
+PowerShell transcript end
+End time: 20261023150559
+**********************
