@@ -25,6 +25,8 @@ public sealed class ScenarioTickDiagnosticsTests
             { WatchdogLimitMs = 40, WatchdogInterruptMs = 42,
                 Execution = new(0, 1, 2, 3, 4, 0.5, true, "interrupted", null, 1, "invoke") },
             new(5, 2, false, "{}", null)];
+        results[0] = results[0] with { RuntimeCall = new(1, 2, 3)
+            { Prepare = new(4, 5, 6, 7, 8, 9, 0, 0), Counters = new(123, null, null) } };
         AdmissionDiagnostics.Write(enabled ? file.Path : null, "session", step, currentTick, currentRevision,
             buffered ? mismatchedIdentity ? "other" : step.OpId : null, step.Revision, step.Tick,
             buffered ? run : null, results);
@@ -34,7 +36,11 @@ public sealed class ScenarioTickDiagnosticsTests
         if (!enabled) { Assert.False(File.Exists(file.Path)); return; }
         Assert.Single(File.ReadAllLines(file.Path)); Assert.Equal("NOTCAPTURED",
             file.Read("other", request)["status"]!.GetValue<string>());
-        if (!captured) { Assert.Empty(payload["owners"]!.AsArray()); return; }
+        if (!captured) { Assert.Null(payload["runLines"]); Assert.Empty(payload["owners"]!.AsArray()); return; }
+        Assert.Equal(BenchmarkDiagnostics.RunLines("session", 1, run, results,
+            Environment.ProcessId, System.Diagnostics.Stopwatch.Frequency),
+            payload["runLines"]!.AsArray().Select(l => l!.GetValue<string>()));
+        Assert.Equal(BenchmarkDiagnostics.SpanLimits, payload["spanLimits"]!.GetValue<string>());
         var owners = payload["owners"]!.AsArray();
         Assert.Equal(new[] { "a", "z" }, owners.Select(o => o!["owner"]!.GetValue<string>()));
         Assert.Equal(24.25, owners[0]!["wallMs"]!.GetValue<double>());
