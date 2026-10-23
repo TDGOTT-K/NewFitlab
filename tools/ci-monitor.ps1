@@ -3,13 +3,172 @@ param(
   [Parameter(Mandatory)][string]$OutputDirectory,
   [Parameter(Mandatory, ParameterSetName='Legacy')][int]$ParentProcessId,
   [Parameter(Mandatory, ParameterSetName='Owned')][Diagnostics.Process]$WorkloadProcess,
+  [Parameter(Mandatory, ParameterSetName='Prepared')][Diagnostics.ProcessStartInfo]$WorkloadStartInfo,
+  [Parameter(Mandatory, ParameterSetName='Prepared')][object[]]$PriorResourceSamples,
+  [Parameter(ParameterSetName='Prepared')][System.Collections.IDictionary]$AdmissionBasis,
+  [Parameter(ParameterSetName='Prepared')][scriptblock]$ConfirmAdmission,
+  [Parameter(Mandatory, ParameterSetName='Prepared')]
   [Parameter(Mandatory, ParameterSetName='Owned')][ValidateRange(1, 86400)][int]$TimeoutSeconds,
+  [Parameter(ParameterSetName='Prepared')]
   [Parameter(ParameterSetName='Owned')][ValidateRange(1, 86400)][int]$ObserverTimeoutSeconds = 10,
+  [Parameter(ParameterSetName='Prepared')]
   [Parameter(ParameterSetName='Owned')][ValidateRange(1, 86400)][int]$SampleIntervalSeconds = 5,
+  [Parameter(ParameterSetName='Prepared')]
   [Parameter(ParameterSetName='Owned')][string]$ObserverScript = "$PSScriptRoot/ci-diagnostics.ps1",
+  [Parameter(ParameterSetName='Prepared')]
   [Parameter(ParameterSetName='Owned')][string[]]$ObserverArgumentList = @(),
   [Parameter(ParameterSetName='Owned')][object]$InitialResourceSample
 )
+
+if ($PSCmdlet.ParameterSetName -eq 'Prepared') {
+  $ErrorActionPreference = 'Stop'
+  $workload = [Diagnostics.Process]::new()
+  $collector = [Diagnostics.Process]::new()
+  $streams = @()
+  $started = $false
+  $collectorStarted = $false
+  $record = [ordered]@{
+    reason = 'setup_error'; failure = $null; failure_id = $null; failure_type = $null
+    native_exit = $null; start_utc = $null; end_utc = $null; workload_identity = $null
+    collector_identity = $null; collector_native_exit = $null; collector_completed_utc = $null
+    final_sample_path = $null; captured_utc = $null; confirmation = $null; freshness_check_utc = $null
+    age_at_check_ms = $null; start_return_utc = $null; supervision = $null; root_cpu_end_ms = $null
+    age_at_process_creation_ms = $null
+    c_protected_shared_drop_bytes = $null; cleanup = @()
+    admission_basis = $AdmissionBasis
+    limitations = 'Sequential shared observations; unknown own demand/peaks. Known handles only, not full drain.'
+  }
+  try {
+    if ($PriorResourceSamples.Count -ne 2) { throw 'Prepared launch requires exactly two prior observations.' }
+    $dimensions = @('physical_commit', 'paging', 'cpu', 'disk_storage', 'own_demand')
+    $directory = New-Item -ItemType Directory -Path $OutputDirectory -ErrorAction Stop
+    $sampleDirectory = Join-Path $directory.FullName 'final-admission'
+    $workload.StartInfo = $WorkloadStartInfo
+    $info = [Diagnostics.ProcessStartInfo]::new()
+    $info.FileName = [Environment]::ProcessPath
+    $info.UseShellExecute = $false; $info.CreateNoWindow = $true
+    $info.RedirectStandardOutput = $true; $info.RedirectStandardError = $true
+    foreach ($argument in @('-NoProfile', '-NonInteractive', '-File', $ObserverScript,
+        '-OutputDirectory', $sampleDirectory, '-SkipProcessInventory') + $ObserverArgumentList) {
+      $info.ArgumentList.Add($argument)
+    }
+    $collector.StartInfo = $info
+    $owned = @{
+      OutputDirectory = Join-Path $OutputDirectory 'observation'; WorkloadProcess = $workload
+      TimeoutSeconds = $TimeoutSeconds; ObserverTimeoutSeconds = $ObserverTimeoutSeconds
+      SampleIntervalSeconds = $SampleIntervalSeconds; ObserverScript = $ObserverScript
+      ObserverArgumentList = $ObserverArgumentList; InitialResourceSample = $PriorResourceSamples[0]
+    }
+    foreach ($name in @('workload.stdout', 'workload.stderr', 'collector.stdout', 'collector.stderr')) {
+      $streams += @{ file = [IO.File]::Open((Join-Path $OutputDirectory "$name.log"),
+          'CreateNew', 'Write', 'Read'); task = $null }
+    }
+    $record.reason = 'final_sample_error'
+    $collectorStarted = $collector.Start()
+    $null = $collector.Handle
+    $record.collector_identity = @{
+      pid = $collector.Id; creation_utc = $collector.StartTime.ToUniversalTime().ToString('o')
+    }
+    $streams[2].task = $collector.StandardOutput.BaseStream.CopyToAsync($streams[2].file)
+    $streams[3].task = $collector.StandardError.BaseStream.CopyToAsync($streams[3].file)
+    if (!$collector.WaitForExit($ObserverTimeoutSeconds * 1000)) { throw 'Final observer timeout.' }
+    $record.collector_completed_utc = [DateTime]::UtcNow.ToString('o')
+    $record.collector_native_exit = $collector.ExitCode
+    if ($collector.ExitCode -ne 0) { throw 'Final observer native failure.' }
+    $files = @(Get-ChildItem -LiteralPath $sampleDirectory -Filter 'host-*.json')
+    if ($files.Count -ne 1) { throw 'Final observer must produce exactly one resource record.' }
+    $record.final_sample_path = $files[0].FullName
+    $sample = Get-Content -LiteralPath $files[0].FullName -Raw | ConvertFrom-Json
+    $record.captured_utc = $sample.captured_utc
+    foreach ($field in @('captured_utc', 'cpu_load_percent', 'available_memory_bytes',
+        'committed_memory_bytes', 'commit_limit_bytes', 'commit_margin_bytes',
+        'pages_input_per_sec', 'pages_output_per_sec')) {
+      if ($null -eq $sample.$field) { throw "Required final field unavailable: $field" }
+    }
+    if ($sample.collection_errors.Count) { throw 'Final observer reported errors; preserve raw record.' }
+    foreach ($drive in @('C:', 'D:')) {
+      if ($null -eq $sample.drive_availability.$drive.free_space_bytes -or
+          $sample.drive_availability.$drive.io_unavailable_reason) { throw "$drive unavailable." }
+      $io = @($sample.resource_samples.disk_io.instances | Where-Object Name -eq $drive)
+      if ($io.Count -ne 1) { throw "$drive disk-I/O instance unavailable." }
+      foreach ($field in @('PercentDiskTime', 'PercentIdleTime', 'CurrentDiskQueueLength',
+          'AvgDiskQueueLength', 'DiskBytesPersec', 'DiskReadBytesPersec', 'DiskWriteBytesPersec',
+          'DiskReadsPersec', 'DiskWritesPersec', 'DiskTransfersPersec')) {
+        if ($null -eq $io[0].$field -or $io[0].unavailable_fields.$field) { throw "$drive $field unavailable." }
+      }
+    }
+    if (!$sample.pagefiles_bytes -or @($sample.pagefiles_bytes | Where-Object {
+        $null -eq $_.allocated_bytes -or $null -eq $_.used_bytes }).Count) { throw 'Paging fields unavailable.' }
+    $first = $PriorResourceSamples[0]
+    $firstPage = @($first.pagefiles_bytes | Where-Object name -eq 'C:\pagefile.sys')
+    $currentPage = @($sample.pagefiles_bytes | Where-Object name -eq 'C:\pagefile.sys')
+    if ($null -eq $first.drive_availability.'C:'.free_space_bytes -or $firstPage.Count -ne 1 -or
+        $currentPage.Count -ne 1 -or $null -eq $firstPage[0].allocated_bytes) { throw 'C baseline unavailable.' }
+    $growth = [Math]::Max(0, [long]$currentPage[0].allocated_bytes - [long]$firstPage[0].allocated_bytes)
+    $record.c_protected_shared_drop_bytes = [long]$first.drive_availability.'C:'.free_space_bytes -
+      [long]$sample.drive_availability.'C:'.free_space_bytes - $growth
+    if ($record.c_protected_shared_drop_bytes -gt 104857600) { throw 'C protection stop.' }
+    if ($ConfirmAdmission) {
+      $record.reason = 'basis_unconfirmed'
+      # Optional caller policy, not a capacity proof; no probes/waits after final capture.
+      $record.confirmation = & $ConfirmAdmission $PriorResourceSamples $sample $AdmissionBasis
+      foreach ($dimension in $dimensions) {
+        $decision = $record.confirmation[$dimension]
+        if ($decision.confirmed -isnot [bool] -or !$decision.confirmed -or !$decision.reason) {
+          throw "Admission basis not confirmed: $dimension"
+        }
+      }
+    }
+    $record.reason = 'stale'
+    $checkInstant = [DateTimeOffset]::UtcNow
+    $capturedInstant = [DateTimeOffset]$sample.captured_utc
+    $record.freshness_check_utc = $checkInstant.ToString('o')
+    $record.age_at_check_ms = ($checkInstant - $capturedInstant).TotalMilliseconds
+    if ($record.age_at_check_ms -lt 0 -or $record.age_at_check_ms -gt 30000) { throw 'Final sample stale/future.' }
+    $record.reason = 'launch_error'
+    $started = $workload.Start()
+    $record.start_return_utc = [DateTime]::UtcNow.ToString('o')
+    $null = $workload.Handle
+    $record.start_utc = $workload.StartTime.ToUniversalTime().ToString('o')
+    $record.workload_identity = @{ pid = $workload.Id; creation_utc = $record.start_utc }
+    $record.age_at_process_creation_ms =
+      ([DateTimeOffset]$workload.StartTime.ToUniversalTime() - $capturedInstant).TotalMilliseconds
+    if ($record.age_at_process_creation_ms -gt 30000) { throw 'Process creation exceeded final freshness.' }
+    $streams[0].task = $workload.StandardOutput.BaseStream.CopyToAsync($streams[0].file)
+    $streams[1].task = $workload.StandardError.BaseStream.CopyToAsync($streams[1].file)
+    $record.supervision = & $PSCommandPath @owned
+    $record.reason = $record.supervision.reason
+    $record.native_exit = $record.supervision.native_exit
+    if ($workload.HasExited) { $record.root_cpu_end_ms = $workload.TotalProcessorTime.TotalMilliseconds }
+  } catch {
+    $record.failure = $_.Exception.Message
+    $record.failure_id = $_.FullyQualifiedErrorId
+    $record.failure_type = $_.Exception.GetType().FullName
+  }
+  finally {
+    foreach ($entry in @(@{ process = $collector; started = $collectorStarted },
+        @{ process = $workload; started = $started })) {
+      if ($entry.started) {
+        try {
+          if (!$entry.process.HasExited) { $entry.process.Kill() }
+          $record.cleanup += @{ pid = $entry.process.Id; exited = $entry.process.WaitForExit(1000) }
+        } catch { $record.cleanup += @{ exited = $null; error = $_.Exception.Message } }
+      }
+    }
+    foreach ($stream in $streams) {
+      try { if ($stream.task -and !$stream.task.Wait(250)) { throw 'Log copy incomplete at bounded close.' } }
+      catch { $record.cleanup += @{ log_error = $_.Exception.Message } }
+      finally { $stream.file.Dispose() }
+    }
+    if ($started) {
+      $record.end_utc = [DateTime]::UtcNow.ToString('o')
+      if ($workload.HasExited) { $record.native_exit = $workload.ExitCode }
+    }
+    $collector.Dispose(); $workload.Dispose()
+  }
+  $record
+  return
+}
 
 if ($PSCmdlet.ParameterSetName -eq 'Owned') {
   $ErrorActionPreference = 'Stop'
