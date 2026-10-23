@@ -1,0 +1,13 @@
+  正在确定要还原的项目…
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Kernel\NEngine.Kernel.csproj (用时 206 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Analyzers\NEngine.Analyzers.csproj (用时 206 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Scripting\NEngine.Scripting.csproj (用时 206 毫秒)。
+  NEngine.Analyzers -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Analyzers\bin\Release\netstandard2.0\NEngine.Analyzers.dll
+  NEngine.Kernel -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Kernel\bin\Release\net10.0\NEngine.Kernel.dll
+  NEngine.Scripting -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Scripting\bin\Release\net10.0\NEngine.Scripting.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:06.22

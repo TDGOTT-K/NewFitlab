@@ -1,0 +1,14 @@
+tests/fixtures/script-entry-533/A.json 049f58667719793b21f698cbf2f6b76821f26637 2026-10-23T03:57:31.6400006+00:00 2026-10-23T03:59:04.6210891+00:00
+outcomes [{'burst': False, 'pass': True, 'focusCount': 30, 'shots': 5400, 'repairs': 300, 'timeouts': 300}, {'burst': True, 'pass': True, 'focusCount': 30, 'shots': 94200, 'repairs': 5400, 'timeouts': 300}] failures [] pass True
+setup {'stage': 'ScenarioScript-constructor', 'elapsedTicks': 231850, 'allocatedBytes': 25256}
+setup {'stage': 'open', 'burst': False, 'elapsedTicks': 16659943, 'openAllocated': 1006349784}
+setup {'stage': 'open', 'burst': True, 'elapsedTicks': 14742944, 'openAllocated': 1005325736}
+timestamp-only floor ticks 0.0000/1.0000/1.0000 bytes 48.0000/48.0000/48.0000
+Traceback (most recent call last):
+  File "D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\tools\NEngine.ScriptBench\recompute_entry.py", line 89, in <module>
+    a, b = (compare(p) for p in sys.argv[1:])
+  File "D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\tools\NEngine.ScriptBench\recompute_entry.py", line 89, in <genexpr>
+    a, b = (compare(p) for p in sys.argv[1:])
+  File "D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\tools\NEngine.ScriptBench\recompute_entry.py", line 48, in compare
+    call = row["result"]["RuntimeCall"]
+KeyError: 'RuntimeCall'

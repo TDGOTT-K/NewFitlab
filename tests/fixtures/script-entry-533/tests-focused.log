@@ -1,0 +1,26 @@
+  正在确定要还原的项目…
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Cli\NEngine.Cli.csproj (用时 273 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Data\NEngine.Data.csproj (用时 273 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.World\NEngine.World.csproj (用时 273 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Dogma\NEngine.Dogma.csproj (用时 273 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Rules.Sample\NEngine.Rules.Sample.csproj (用时 273 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Rules.Eve\NEngine.Rules.Eve.csproj (用时 273 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Host\NEngine.Host.csproj (用时 273 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Mcp\NEngine.Mcp.csproj (用时 273 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\tools\NEngine.FitBench\NEngine.FitBench.csproj (用时 273 毫秒)。
+  已还原 D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\tests\NEngine.Engine.Tests\NEngine.Engine.Tests.csproj (用时 540 毫秒)。
+  4 个项目(共 14 个)是最新的，无法还原。
+  NEngine.Data -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Data\bin\Release\net10.0\NEngine.Data.dll
+  NEngine.Analyzers -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Analyzers\bin\Release\netstandard2.0\NEngine.Analyzers.dll
+  NEngine.Kernel -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Kernel\bin\Release\net10.0\NEngine.Kernel.dll
+  NEngine.Dogma -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Dogma\bin\Release\net10.0\NEngine.Dogma.dll
+  NEngine.World -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.World\bin\Release\net10.0\NEngine.World.dll
+  NEngine.Rules.Eve -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Rules.Eve\bin\Release\net10.0\NEngine.Rules.Eve.dll
+  NEngine.Rules.Sample -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Rules.Sample\bin\Release\net10.0\NEngine.Rules.Sample.dll
+  NEngine.Scripting -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Scripting\bin\Release\net10.0\NEngine.Scripting.dll
+  NEngine.Host -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Host\bin\Release\net10.0\NEngine.Host.dll
+  NEngine.FitBench -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\tools\NEngine.FitBench\bin\Release\net10.0\NEngine.FitBench.dll
+  NEngine.DataTool -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\tools\NEngine.DataTool\bin\Release\net10.0\NEngine.DataTool.dll
+  NEngine.Mcp -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Mcp\bin\Release\net10.0\NEngine.Mcp.dll
+  NEngine.Cli -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Cli\bin\Release\net10.0\NEngine.Cli.dll
+D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\tests\NEngine.Engine.Tests\PreparedScriptEntryTests.cs(61,75): error CS0117: “ReplayJson”未包含“Text”的定义 [D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\tests\NEngine.Engine.Tests\NEngine.Engine.Tests.csproj]
