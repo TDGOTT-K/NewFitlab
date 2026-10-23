@@ -110,7 +110,7 @@ internal sealed partial class ReplayProjection
             entities.Add(new(ship.Id, Vector(body.Position), Vector(body.Velocity), heading,
                 Array.AsReadOnly(new[] { hp.Shield, hp.Armor, hp.Hull }),
                 capacitor.Amount(entity, runtime.World.TimeUs),
-                state, Navigation(ship), locks.AsReadOnly(),
+                state, Navigation(ship, nav), locks.AsReadOnly(),
                 Modules(s), RackHeat(entity), Frozen(cur), DroneGroups(s)));
         }
         ProjectChildren(entities);
@@ -136,14 +136,10 @@ internal sealed partial class ReplayProjection
         return [new(runtime.StationName, states)];
     }
 
-    private ReplayNav Navigation(ShipDefinition ship)
+    private ReplayNav Navigation(ShipDefinition ship, NavigationRow row)
     {
         if (runtime.Definition.ReplayProjection)
         {
-            var ordinal = -1;
-            for (var s = 0; s < runtime.Definition.Ships.Length; s++)
-                if (runtime.Definition.Ships[s].Id == ship.Id) ordinal = s;
-            var row = Api<NavigationApi>(EveModule.Space).Read(runtime.Definition.Ship(ordinal));
             if (row.Mode != NavigationMode.Stop)
                 return new(row.Mode switch
                 {
