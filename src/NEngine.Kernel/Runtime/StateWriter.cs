@@ -31,6 +31,18 @@ public sealed class StateWriter : IDisposable
         for (var i = 0; i < value.Length; i++) Int32(value[i]);
     }
     public void Entity(EntityId value) { Int32(value.Index); Int32(value.Generation); }
+    internal void Bytes(ReadOnlySpan<byte> bytes)
+    {
+        while (!bytes.IsEmpty)
+        {
+            var available = buffer.Length - buffered;
+            if (available == 0) { Flush(); available = buffer.Length; }
+            var count = Math.Min(available, bytes.Length);
+            bytes[..count].CopyTo(buffer.AsSpan(buffered));
+            buffered += count;
+            bytes = bytes[count..];
+        }
+    }
     public string Finish()
     {
         Flush();

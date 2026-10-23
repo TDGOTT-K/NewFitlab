@@ -1,0 +1,375 @@
+{
+  "environment": {
+    "DOTNET_TieredCompilation": null,
+    "DOTNET_ROOT": null,
+    "NENGINE_STATIC": null,
+    "COMPlus_TieredCompilation": null
+  },
+  "changed": "9f155f661eab4ee5dab9010715ce75e4f368e0d1",
+  "dotnet": "D:/AI/GPT6/N号引擎-维护-0.201-r45/.tools/dotnet/dotnet.exe",
+  "instrumentation": "same existing diagnostic/projection callbacks enabled on both; no monitor or forced GC",
+  "inputs": [
+    {
+      "name": "current.bin",
+      "sha256": "9DE8D06CBB2FCD623704B2A4120FFB358CAB08B34A402BD66A3658B2951650E0",
+      "bytes": 32594851
+    },
+    {
+      "name": "source-lock.json",
+      "sha256": "3B807FBCBE8C18923D2B0DDB3E4F5C37F9C9CABCD6EDA4F288C3A82BE8EDC3B3",
+      "bytes": 609
+    },
+    {
+      "name": "ScenarioTickFleet.cs",
+      "sha256": "7C7BBA0466379434E13374340BEA56545C1F6C813CC3FD2557DCEA636D4641B1",
+      "bytes": 3634
+    }
+  ],
+  "A": [
+    {
+      "name": "ClearScript.Core.dll",
+      "sha256": "AC5AABF46EA4C8BA5F92F887B974B2B2102E69D954B9B3CBCF5ED54132D4DB91",
+      "bytes": 493192
+    },
+    {
+      "name": "ClearScript.V8.dll",
+      "sha256": "2CF8C4327D1B67A402A7385665872400023297F61507509531569640ADC1D030",
+      "bytes": 470152
+    },
+    {
+      "name": "ClearScript.V8.ICUData.dll",
+      "sha256": "4C4C0D32C1186A3B8955AE5C32A034B2A801BBB6BDDE9947492FC8584DF22A07",
+      "bytes": 10833544
+    },
+    {
+      "name": "NEngine.AttributeBench.deps.json",
+      "sha256": "3B4E50E8A46845EE8C00A3C98B166DE4DDB85FFBD14E7884BAAABC6721976899",
+      "bytes": 8326
+    },
+    {
+      "name": "NEngine.AttributeBench.dll",
+      "sha256": "E2F195FFB823F289119BC4988E454DC647EF0E3AE277DF04F3C9096B4A92141B",
+      "bytes": 34304
+    },
+    {
+      "name": "NEngine.AttributeBench.exe",
+      "sha256": "A14FE5420E3EDD1A83386B3A3F3EC2C37FBCC661206E3F66437984888EDABAF9",
+      "bytes": 162304
+    },
+    {
+      "name": "NEngine.AttributeBench.pdb",
+      "sha256": "7D040FCB7C2B4FDE4C0768C7E30AA39EC125D6124EFA7DD0983F7F20E16DE75E",
+      "bytes": 15040
+    },
+    {
+      "name": "NEngine.AttributeBench.runtimeconfig.json",
+      "sha256": "2CA90A18BAC3B48286C20ACD3C1AE4F83FA38DE5ACF4B2F8CDD277BF90DC9BD7",
+      "bytes": 449
+    },
+    {
+      "name": "NEngine.Data.dll",
+      "sha256": "8E4948F10368EE91F6E0BC690ABDA50A20AAC5D2284210A1E5963B45E94B61A5",
+      "bytes": 74752
+    },
+    {
+      "name": "NEngine.Data.pdb",
+      "sha256": "F44F0660F5488608EEF22C61B5FAB03F5F4EF7E28AF70C8D5E294EF8FFBA78D0",
+      "bytes": 28972
+    },
+    {
+      "name": "NEngine.Dogma.dll",
+      "sha256": "A01769788F505784A9D0F01B8D869ADA9173DBE6F7A72541FB15CC6BA9F75E5D",
+      "bytes": 373760
+    },
+    {
+      "name": "NEngine.Dogma.pdb",
+      "sha256": "3A7E517237415C5F7077123FFE380FD22AF636A2A4AA59484E3ED9B081E14436",
+      "bytes": 60060
+    },
+    {
+      "name": "NEngine.Host.dll",
+      "sha256": "A0B8C32F2D3549D63D60F3524827862FA7EB42FF365B2B3EFE4CB1F593092AE8",
+      "bytes": 608256
+    },
+    {
+      "name": "NEngine.Host.pdb",
+      "sha256": "F44C5D5FD7344C0DA45A6EE2E430D0B514CD9674FCB3A3CEAA802F233B39BBDD",
+      "bytes": 128308
+    },
+    {
+      "name": "NEngine.Kernel.dll",
+      "sha256": "FC99D29B914191FACFCEC379B7C8B1FE971430CBDE143006D06EDE127B9F4C80",
+      "bytes": 131072
+    },
+    {
+      "name": "NEngine.Kernel.pdb",
+      "sha256": "4DFC2FB3B02716F824ED3B8F1C2B8973BF7C211BF7D6B1CAA1E2D094A54CDF96",
+      "bytes": 52300
+    },
+    {
+      "name": "NEngine.Rules.Eve.dll",
+      "sha256": "F8F9C4F1B46AB3F5D67F9BE96EE805418450B1ECD830431ECE29A80043AE4783",
+      "bytes": 413696
+    },
+    {
+      "name": "NEngine.Rules.Eve.pdb",
+      "sha256": "DDB75681F5BC9648AE7114B1ECB0B68CAFD987F45E797EC34834920B8BB76A04",
+      "bytes": 122444
+    },
+    {
+      "name": "NEngine.Rules.Sample.dll",
+      "sha256": "55A2D5466A408DADC1E9110EC4CE7C28A42F9EDB3B77FA890ED30FF9DEA9C685",
+      "bytes": 14336
+    },
+    {
+      "name": "NEngine.Rules.Sample.pdb",
+      "sha256": "D1505A3587CB461ED3CBC5BE9E6E039E83AA983DE248C6314014029A8BC46F58",
+      "bytes": 13856
+    },
+    {
+      "name": "NEngine.ScriptBench.deps.json",
+      "sha256": "A59CE20E76498700278F93800D60367FCE42FD0EAD8B97173C2D81F4490FB40E",
+      "bytes": 8358
+    },
+    {
+      "name": "NEngine.ScriptBench.dll",
+      "sha256": "ECDA36A1F9BB2676B3F56BFA039C773F0D0FC2CF308086556BFFC85D71ED6AED",
+      "bytes": 113152
+    },
+    {
+      "name": "NEngine.ScriptBench.exe",
+      "sha256": "92187FD2858F7540DE2973BBA1D5DDAFC0EC1C6312CA29FAA2B0D9A5C16910E4",
+      "bytes": 162304
+    },
+    {
+      "name": "NEngine.ScriptBench.pdb",
+      "sha256": "DC796A5A76F04CA8D989B6FEB744AB2C76051384C29BBFF1EA42FCED68D011F6",
+      "bytes": 27548
+    },
+    {
+      "name": "NEngine.ScriptBench.runtimeconfig.json",
+      "sha256": "2CA90A18BAC3B48286C20ACD3C1AE4F83FA38DE5ACF4B2F8CDD277BF90DC9BD7",
+      "bytes": 449
+    },
+    {
+      "name": "NEngine.Scripting.dll",
+      "sha256": "44ECE83B9EE6BFADB249FEDAD07F80C10D88BE1C043F8664A763B6A591B11F01",
+      "bytes": 116736
+    },
+    {
+      "name": "NEngine.Scripting.pdb",
+      "sha256": "BA0DF6DCF5C2CF9C0E694D693EDFC6702BC67A71D828FFB672BEC3F48F5E0A49",
+      "bytes": 18196
+    },
+    {
+      "name": "NEngine.World.dll",
+      "sha256": "06E70D59A6F3B0B95219CF8C73F823175B5C7275A10CBB509D76F0EDD1CF8301",
+      "bytes": 51712
+    },
+    {
+      "name": "NEngine.World.pdb",
+      "sha256": "808EE680EA370F8BA6E72584650FA9827AC2647D0403F712A2DA1D60DCF462A0",
+      "bytes": 20388
+    },
+    {
+      "name": "Newtonsoft.Json.dll",
+      "sha256": "22C649F75FCE5BE7C7CCDA8880473B634EF69ECF33F5D1AB8AD892CAF47D5A07",
+      "bytes": 712464
+    },
+    {
+      "name": "runtimes\\linux-x64\\native\\ClearScriptV8.linux-x64.so",
+      "sha256": "9922E919800682DAC39C32B213F5049BD58CA3244BE853F4B80834FF763CC93A",
+      "bytes": 58851096
+    },
+    {
+      "name": "runtimes\\linux-x64\\native\\ClearScriptV8.linux-x64.so.pem",
+      "sha256": "E0D3E2DFC532E8E37BDE69CB047C05EBAE309F2D30D1C6206924FCB53C739DF2",
+      "bytes": 214
+    },
+    {
+      "name": "runtimes\\linux-x64\\native\\ClearScriptV8.linux-x64.so.sig",
+      "sha256": "DDAC86DF0C49A0FF80B1F60C58C7D7C95410264CA6E6D84A987A8D1EC015862D",
+      "bytes": 96
+    },
+    {
+      "name": "runtimes\\win-x64\\native\\ClearScriptV8.win-x64.dll",
+      "sha256": "23F7B297C59CD77E103E5C3E39EB784E7D43D50670D2DD9AE51BDCEFE51A883A",
+      "bytes": 29893768
+    }
+  ],
+  "B": [
+    {
+      "name": "ClearScript.Core.dll",
+      "sha256": "AC5AABF46EA4C8BA5F92F887B974B2B2102E69D954B9B3CBCF5ED54132D4DB91",
+      "bytes": 493192
+    },
+    {
+      "name": "ClearScript.V8.dll",
+      "sha256": "2CF8C4327D1B67A402A7385665872400023297F61507509531569640ADC1D030",
+      "bytes": 470152
+    },
+    {
+      "name": "ClearScript.V8.ICUData.dll",
+      "sha256": "4C4C0D32C1186A3B8955AE5C32A034B2A801BBB6BDDE9947492FC8584DF22A07",
+      "bytes": 10833544
+    },
+    {
+      "name": "NEngine.AttributeBench.deps.json",
+      "sha256": "3B4E50E8A46845EE8C00A3C98B166DE4DDB85FFBD14E7884BAAABC6721976899",
+      "bytes": 8326
+    },
+    {
+      "name": "NEngine.AttributeBench.dll",
+      "sha256": "E2F195FFB823F289119BC4988E454DC647EF0E3AE277DF04F3C9096B4A92141B",
+      "bytes": 34304
+    },
+    {
+      "name": "NEngine.AttributeBench.exe",
+      "sha256": "A14FE5420E3EDD1A83386B3A3F3EC2C37FBCC661206E3F66437984888EDABAF9",
+      "bytes": 162304
+    },
+    {
+      "name": "NEngine.AttributeBench.pdb",
+      "sha256": "7D040FCB7C2B4FDE4C0768C7E30AA39EC125D6124EFA7DD0983F7F20E16DE75E",
+      "bytes": 15040
+    },
+    {
+      "name": "NEngine.AttributeBench.runtimeconfig.json",
+      "sha256": "2CA90A18BAC3B48286C20ACD3C1AE4F83FA38DE5ACF4B2F8CDD277BF90DC9BD7",
+      "bytes": 449
+    },
+    {
+      "name": "NEngine.Data.dll",
+      "sha256": "8E4948F10368EE91F6E0BC690ABDA50A20AAC5D2284210A1E5963B45E94B61A5",
+      "bytes": 74752
+    },
+    {
+      "name": "NEngine.Data.pdb",
+      "sha256": "F44F0660F5488608EEF22C61B5FAB03F5F4EF7E28AF70C8D5E294EF8FFBA78D0",
+      "bytes": 28972
+    },
+    {
+      "name": "NEngine.Dogma.dll",
+      "sha256": "A01769788F505784A9D0F01B8D869ADA9173DBE6F7A72541FB15CC6BA9F75E5D",
+      "bytes": 373760
+    },
+    {
+      "name": "NEngine.Dogma.pdb",
+      "sha256": "3A7E517237415C5F7077123FFE380FD22AF636A2A4AA59484E3ED9B081E14436",
+      "bytes": 60060
+    },
+    {
+      "name": "NEngine.Host.dll",
+      "sha256": "A0B8C32F2D3549D63D60F3524827862FA7EB42FF365B2B3EFE4CB1F593092AE8",
+      "bytes": 608256
+    },
+    {
+      "name": "NEngine.Host.pdb",
+      "sha256": "F44C5D5FD7344C0DA45A6EE2E430D0B514CD9674FCB3A3CEAA802F233B39BBDD",
+      "bytes": 128308
+    },
+    {
+      "name": "NEngine.Kernel.dll",
+      "sha256": "554C7913E4598BB79EE7CB4AE7735AB56477AF65FC16118B906D5568A0FF0965",
+      "bytes": 132096
+    },
+    {
+      "name": "NEngine.Kernel.pdb",
+      "sha256": "8F358443525EAA37A2550586D8A9F7AEBAEA6DF8A6B5C9110B747044AD941549",
+      "bytes": 53112
+    },
+    {
+      "name": "NEngine.Rules.Eve.dll",
+      "sha256": "F8F9C4F1B46AB3F5D67F9BE96EE805418450B1ECD830431ECE29A80043AE4783",
+      "bytes": 413696
+    },
+    {
+      "name": "NEngine.Rules.Eve.pdb",
+      "sha256": "DDB75681F5BC9648AE7114B1ECB0B68CAFD987F45E797EC34834920B8BB76A04",
+      "bytes": 122444
+    },
+    {
+      "name": "NEngine.Rules.Sample.dll",
+      "sha256": "55A2D5466A408DADC1E9110EC4CE7C28A42F9EDB3B77FA890ED30FF9DEA9C685",
+      "bytes": 14336
+    },
+    {
+      "name": "NEngine.Rules.Sample.pdb",
+      "sha256": "D1505A3587CB461ED3CBC5BE9E6E039E83AA983DE248C6314014029A8BC46F58",
+      "bytes": 13856
+    },
+    {
+      "name": "NEngine.ScriptBench.deps.json",
+      "sha256": "A59CE20E76498700278F93800D60367FCE42FD0EAD8B97173C2D81F4490FB40E",
+      "bytes": 8358
+    },
+    {
+      "name": "NEngine.ScriptBench.dll",
+      "sha256": "ECDA36A1F9BB2676B3F56BFA039C773F0D0FC2CF308086556BFFC85D71ED6AED",
+      "bytes": 113152
+    },
+    {
+      "name": "NEngine.ScriptBench.exe",
+      "sha256": "92187FD2858F7540DE2973BBA1D5DDAFC0EC1C6312CA29FAA2B0D9A5C16910E4",
+      "bytes": 162304
+    },
+    {
+      "name": "NEngine.ScriptBench.pdb",
+      "sha256": "DC796A5A76F04CA8D989B6FEB744AB2C76051384C29BBFF1EA42FCED68D011F6",
+      "bytes": 27548
+    },
+    {
+      "name": "NEngine.ScriptBench.runtimeconfig.json",
+      "sha256": "2CA90A18BAC3B48286C20ACD3C1AE4F83FA38DE5ACF4B2F8CDD277BF90DC9BD7",
+      "bytes": 449
+    },
+    {
+      "name": "NEngine.Scripting.dll",
+      "sha256": "44ECE83B9EE6BFADB249FEDAD07F80C10D88BE1C043F8664A763B6A591B11F01",
+      "bytes": 116736
+    },
+    {
+      "name": "NEngine.Scripting.pdb",
+      "sha256": "BA0DF6DCF5C2CF9C0E694D693EDFC6702BC67A71D828FFB672BEC3F48F5E0A49",
+      "bytes": 18196
+    },
+    {
+      "name": "NEngine.World.dll",
+      "sha256": "06E70D59A6F3B0B95219CF8C73F823175B5C7275A10CBB509D76F0EDD1CF8301",
+      "bytes": 51712
+    },
+    {
+      "name": "NEngine.World.pdb",
+      "sha256": "808EE680EA370F8BA6E72584650FA9827AC2647D0403F712A2DA1D60DCF462A0",
+      "bytes": 20388
+    },
+    {
+      "name": "Newtonsoft.Json.dll",
+      "sha256": "22C649F75FCE5BE7C7CCDA8880473B634EF69ECF33F5D1AB8AD892CAF47D5A07",
+      "bytes": 712464
+    },
+    {
+      "name": "runtimes\\linux-x64\\native\\ClearScriptV8.linux-x64.so",
+      "sha256": "9922E919800682DAC39C32B213F5049BD58CA3244BE853F4B80834FF763CC93A",
+      "bytes": 58851096
+    },
+    {
+      "name": "runtimes\\linux-x64\\native\\ClearScriptV8.linux-x64.so.pem",
+      "sha256": "E0D3E2DFC532E8E37BDE69CB047C05EBAE309F2D30D1C6206924FCB53C739DF2",
+      "bytes": 214
+    },
+    {
+      "name": "runtimes\\linux-x64\\native\\ClearScriptV8.linux-x64.so.sig",
+      "sha256": "DDAC86DF0C49A0FF80B1F60C58C7D7C95410264CA6E6D84A987A8D1EC015862D",
+      "bytes": 96
+    },
+    {
+      "name": "runtimes\\win-x64\\native\\ClearScriptV8.win-x64.dll",
+      "sha256": "23F7B297C59CD77E103E5C3E39EB784E7D43D50670D2DD9AE51BDCEFE51A883A",
+      "bytes": 29893768
+    }
+  ],
+  "startedUtc": "2026-10-23T04:25:41.3077526+00:00",
+  "dotnetSha256": "21A46F1E5235CF4E844B9DE5429F0E198B9C97A41F0503A66442F1D639CA3EE6",
+  "baseline": "9fb2b586abe1fe666be8021e7dd18d3b3b074519"
+}
