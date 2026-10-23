@@ -15,6 +15,14 @@ internal sealed record ScriptEvent(long TimeUs, string Kind, string? SourceId, s
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? MemberId = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Reason = null);
 
+internal sealed class ScriptRelative(double distance, double? transversal, double? angular, object? availability)
+{
+    public double Distance { get; } = distance;
+    public double? Transversal { get; } = transversal;
+    public double? Angular { get; } = angular;
+    public object? Availability { get; } = availability;
+}
+
 /// <summary>The only script projection. Debug replay frames and manifest metadata never cross this boundary.</summary>
 internal sealed partial class ScriptObservation(ReplayProjection projection, ReplayWorld world)
 {
@@ -156,7 +164,7 @@ internal sealed partial class ScriptObservation(ReplayProjection projection, Rep
         var cross = new Vec3(p.Y * v.Z - p.Z * v.Y, p.Z * v.X - p.X * v.Z, p.X * v.Y - p.Y * v.X);
         double? transversal = distance > 0 ? cross.Length() / distance : null;
         double? angular = distance > 0 ? transversal / distance : null;
-        return new { distance, transversal, angular,
-            availability = distance > 0 ? null : new { transversal = "notObserved", angular = "notObserved" } };
+        return new ScriptRelative(distance, transversal, angular,
+            distance > 0 ? null : new { transversal = "notObserved", angular = "notObserved" });
     }
 }

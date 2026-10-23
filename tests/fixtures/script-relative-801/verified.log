@@ -1,0 +1,194 @@
+raw_sha256 915b94edb02b611b0564673615b65810e4a2bf2a3de24bf8fd620bf711faab81
+UTC 2026-10-23T08:41:10.4318844+00:00 2026-10-23T08:42:35.1132868+00:00 metadata {'checkoutRevision': '1c1d4a8e3bd8f58425e68e2211efe10dabbba4a0', 'revision': '1c1d4a8e3bd8f58425e68e2211efe10dabbba4a0', 'harnessVersion': '0.1.0', 'hostVersion': '0.1.0', 'hostSha256': '283f435d028002ba8f8090784d9cc24cc81cf1fc626f4f49c11146240f923b5d', 'harnessSha256': '1f6e4278df548bbf55cd54d012adf70d948c96aaa33cbb46d6a440b0bfa0e4ea', 'harnessSourceSha256': '9951f2b22670fbb8c7e9b126601211e7fc0c6b1b118a89473f7a410a809e6291', 'machine': 'TDGOTT', 'cpu': 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel', 'os': 'Microsoft Windows 10.0.22631', 'runtime': '.NET 10.0.12', 'cpus': 20, 'serverGc': False, 'gcLatency': 'Interactive', 'frequency': 10000000, 'sourceLockSha256': '3b807fbcbe8c18923d2b0ddb3e4f5c37f9c9cabcd6eda4f288c3a82be8edc3b3', 'environment': {'DOTNET_ROOT': 'D:\\AI\\GPT6\\N������-ά��-0.201-r45\\.tools\\dotnet', 'NENGINE_DOTNET_ROOT': 'D:\\AI\\GPT6\\N������-ά��-0.201-r45\\.tools\\dotnet', 'NENGINE_STATIC': 'D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-768/.cache/static/current.bin', 'NENGINE_BENCHMARK_DIAGNOSTICS': '1'}, 'localWindow': 'current-thread allocation before timestamp through return/end timestamp', 'stepWindow': 'timestamp immediately before Step through timestamp immediately after Step', 'processAllocation': 'approximate total allocation outside and wider than Step timestamps', 'exclusions': 'setup/calibration reported separately; output hashing, row construction, close, I/O', 'heapScope': 'GetTotalMemory(false) observations, not collected live/retained size or native memory', 'plan': '30 observer;first+10 warmups+30 each Publish/Text/combined;40normal+610burst;no discards'}
+observer_ticks 0.0000/1.0000/1.0000
+observer_bytes 48.0000/48.0000/48.0000
+local publish first n 1 ms 10.8363/10.8363/10.8363 bytes 4922544.0000/4922544.0000/4922544.0000
+local publish warmup n 10 ms 12.3891/18.0323/18.0323 bytes 4921576.0000/4925528.0000/4925528.0000
+local publish measured n 30 ms 10.4154/16.2224/16.8293 bytes 4921576.0000/4921576.0000/4921576.0000
+local text first n 1 ms 44.9613/44.9613/44.9613 bytes 15993088.0000/15993088.0000/15993088.0000
+local text warmup n 10 ms 40.0495/55.6841/55.6841 bytes 15837528.0000/15837936.0000/15837936.0000
+local text measured n 30 ms 40.4776/45.5226/46.1759 bytes 15837528.0000/15837528.0000/15837528.0000
+local combined first n 1 ms 36.7742/36.7742/36.7742 bytes 20763056.0000/20763056.0000/20763056.0000
+local combined warmup n 10 ms 27.5692/43.5017/43.5017 bytes 20568540.0000/20759104.0000/20759104.0000
+local combined measured n 30 ms 17.0913/34.3905/38.5049 bytes 20567664.0000/20571616.0000/20572256.0000
+setup [{'mode': 'data', 'start': 11366288247636, 'end': 11366288601154, 'elapsedTicks': 353518, 'allocatedBytes': 66842760, 'heapBefore': 1477480, 'heapAfter': 67187848}, {'mode': 'local-open', 'start': 11366288924202, 'end': 11366319824488, 'elapsedTicks': 30900286, 'allocatedBytes': 1045057032, 'heapBefore': 76345720, 'heapAfter': 250225600}, {'mode': 'local-before-close', 'heapBytes': 325179152}, {'mode': 'normal-open', 'start': 11366350652365, 'end': 11366366378107, 'elapsedTicks': 15725742, 'allocatedBytes': 1021541040, 'heapBefore': 313228472, 'heapAfter': 259359552}, {'mode': 'normal-before-close', 'heapBytes': 456852280}, {'mode': 'burst-open', 'start': 11366414062674, 'end': 11366426542191, 'elapsedTicks': 12479517, 'allocatedBytes': 1020413456, 'heapBefore': 457864280, 'heapAfter': 259708408}, {'mode': 'burst-before-close', 'heapBytes': 834883528}]
+relative_pairs 10000 eliminated_property_reads 40000 eliminated_numeric_boxes 29800
+burst False all n 40
+wallMs 113.6674/151.9513/173.1432
+scriptMs 79.5944/90.9401/102.1286
+RunMs 75.5517/82.0113/100.0497
+PublishMs 2.2353/11.6696/13.7875
+kernelMs 0.1104/8.5167/14.7803
+processAllocatedBytes 40424628.0000/50022144.0000/50613504.0000
+snapshotAllocatedBytes 15712464.0000/21613224.0000/21623192.0000
+snapshotMs 13.6507/21.6035/42.5357
+violations []
+burst False warmup n 10
+wallMs 117.8122/151.9513/151.9513
+scriptMs 77.5392/92.1319/92.1319
+RunMs 74.8484/90.3632/90.3632
+PublishMs 2.0678/3.7707/3.7707
+kernelMs 0.1174/14.7803/14.7803
+processAllocatedBytes 39778264.0000/47692656.0000/47692656.0000
+snapshotAllocatedBytes 15683484.0000/21548464.0000/21548464.0000
+snapshotMs 13.3130/29.3578/29.3578
+violations []
+burst False postwarmup n 30
+wallMs 109.8952/160.3616/173.1432
+scriptMs 80.9028/90.9401/102.1286
+RunMs 76.0007/82.0113/100.0497
+PublishMs 3.5918/12.1579/13.7875
+kernelMs 0.0955/7.6404/8.5167
+processAllocatedBytes 40526524.0000/50025808.0000/50613504.0000
+snapshotAllocatedBytes 15714708.0000/21619392.0000/21623192.0000
+snapshotMs 13.7436/21.6035/42.5357
+violations []
+burst False focus n 30
+wallMs 109.8952/160.3616/173.1432
+scriptMs 80.9028/90.9401/102.1286
+RunMs 76.0007/82.0113/100.0497
+PublishMs 3.5918/12.1579/13.7875
+kernelMs 0.0955/7.6404/8.5167
+processAllocatedBytes 40526524.0000/50025808.0000/50613504.0000
+snapshotAllocatedBytes 15714708.0000/21619392.0000/21623192.0000
+snapshotMs 13.7436/21.6035/42.5357
+violations []
+burst True all n 610
+wallMs 105.5306/186.4267/303.9156
+scriptMs 77.5705/152.8910/277.6451
+RunMs 74.0696/150.5362/275.7333
+PublishMs 3.5368/10.4271/62.1764
+kernelMs 0.0387/4.2017/7.5788
+processAllocatedBytes 39462140.0000/48546288.0000/53528408.0000
+snapshotAllocatedBytes 15792940.0000/21661200.0000/21710752.0000
+snapshotMs 12.7727/37.4345/158.5885
+violations []
+burst True warmup n 10
+wallMs 102.7381/121.6065/121.6065
+scriptMs 77.5433/87.1326/87.1326
+RunMs 74.9657/81.3399/81.3399
+PublishMs 3.9834/9.7214/9.7214
+kernelMs 0.0606/7.5788/7.5788
+processAllocatedBytes 38340008.0000/41033592.0000/41033592.0000
+snapshotAllocatedBytes 15683484.0000/21548464.0000/21548464.0000
+snapshotMs 13.5968/17.0215/17.0215
+violations []
+burst True postwarmup n 600
+wallMs 105.5521/186.4267/303.9156
+scriptMs 77.5705/152.8910/277.6451
+RunMs 73.9102/150.5362/275.7333
+PublishMs 3.5280/10.4271/62.1764
+kernelMs 0.0387/4.1891/5.9336
+processAllocatedBytes 39462708.0000/48546288.0000/53528408.0000
+snapshotAllocatedBytes 15793032.0000/21661200.0000/21710752.0000
+snapshotMs 12.7535/37.4345/158.5885
+violations []
+burst True focus n 30
+wallMs 179.5083/261.5989/303.9156
+scriptMs 149.3882/238.1558/277.6451
+RunMs 146.6096/231.5961/275.7333
+PublishMs 3.4607/10.1883/10.6816
+kernelMs 0.0383/3.9048/4.1716
+processAllocatedBytes 39462760.0000/43288504.0000/43861304.0000
+snapshotAllocatedBytes 15795676.0000/21658648.0000/21710752.0000
+snapshotMs 11.3360/20.2405/89.9846
+violations []
+outcomes [{'burst': False, 'pass': True, 'focusCount': 30, 'shots': 5400, 'repairs': 300, 'timeouts': 300}, {'burst': True, 'pass': True, 'focusCount': 30, 'shots': 94200, 'repairs': 5400, 'timeouts': 300}] failures [] pass True
+raw_sha256 f6738d6b00509f39a91746e8af17ba9a0d0d8d875719979e3ba8f26f1a061111
+UTC 2026-10-23T08:42:54.2804221+00:00 2026-10-23T08:44:16.7156389+00:00 metadata {'checkoutRevision': '7ceeeb5fb4be7aa6f1bb8a1bab914c314e5c64b8', 'revision': '7ceeeb5fb4be7aa6f1bb8a1bab914c314e5c64b8', 'harnessVersion': '0.1.0', 'hostVersion': '0.1.0', 'hostSha256': '393d0e35af271481ce2a1777996870b75bfd89f2ee0a346d9a36c9bd1ebb8f0d', 'harnessSha256': '1f6e4278df548bbf55cd54d012adf70d948c96aaa33cbb46d6a440b0bfa0e4ea', 'harnessSourceSha256': '9951f2b22670fbb8c7e9b126601211e7fc0c6b1b118a89473f7a410a809e6291', 'machine': 'TDGOTT', 'cpu': 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel', 'os': 'Microsoft Windows 10.0.22631', 'runtime': '.NET 10.0.12', 'cpus': 20, 'serverGc': False, 'gcLatency': 'Interactive', 'frequency': 10000000, 'sourceLockSha256': '3b807fbcbe8c18923d2b0ddb3e4f5c37f9c9cabcd6eda4f288c3a82be8edc3b3', 'environment': {'NENGINE_BENCHMARK_DIAGNOSTICS': '1', 'NENGINE_DOTNET_ROOT': 'D:\\AI\\GPT6\\N������-ά��-0.201-r45\\.tools\\dotnet', 'NENGINE_STATIC': 'D:/AI/Workspaces/OrchestratorPilot/newfitlab/state/worktrees/newfitlab/newfitlab-768/.cache/static/current.bin', 'DOTNET_ROOT': 'D:\\AI\\GPT6\\N������-ά��-0.201-r45\\.tools\\dotnet'}, 'localWindow': 'current-thread allocation before timestamp through return/end timestamp', 'stepWindow': 'timestamp immediately before Step through timestamp immediately after Step', 'processAllocation': 'approximate total allocation outside and wider than Step timestamps', 'exclusions': 'setup/calibration reported separately; output hashing, row construction, close, I/O', 'heapScope': 'GetTotalMemory(false) observations, not collected live/retained size or native memory', 'plan': '30 observer;first+10 warmups+30 each Publish/Text/combined;40normal+610burst;no discards'}
+observer_ticks 0.0000/1.0000/1.0000
+observer_bytes 48.0000/48.0000/48.0000
+local publish first n 1 ms 11.4151/11.4151/11.4151 bytes 4921576.0000/4921576.0000/4921576.0000
+local publish warmup n 10 ms 12.6375/19.7993/19.7993 bytes 4921576.0000/4921576.0000/4921576.0000
+local publish measured n 30 ms 11.1592/17.2611/17.9671 bytes 4921576.0000/4921576.0000/4921576.0000
+local text first n 1 ms 51.8878/51.8878/51.8878 bytes 15266288.0000/15266288.0000/15266288.0000
+local text warmup n 10 ms 36.1814/41.1782/41.1782 bytes 15121608.0000/15127936.0000/15127936.0000
+local text measured n 30 ms 27.7175/39.2294/39.6125 bytes 15121608.0000/15121608.0000/15121608.0000
+local combined first n 1 ms 36.5834/36.5834/36.5834 bytes 20043184.0000/20043184.0000/20043184.0000
+local combined warmup n 10 ms 32.5873/43.8489/43.8489 bytes 20043184.0000/20043184.0000/20043184.0000
+local combined measured n 30 ms 17.1504/33.1601/46.4713 bytes 19851744.0000/19856376.0000/19856384.0000
+setup [{'mode': 'data', 'start': 11367326475784, 'end': 11367327909724, 'elapsedTicks': 1433940, 'allocatedBytes': 66843176, 'heapBefore': 1472008, 'heapAfter': 67189504}, {'mode': 'local-open', 'start': 11367328265527, 'end': 11367362413847, 'elapsedTicks': 34148320, 'allocatedBytes': 1044241624, 'heapBefore': 76348640, 'heapAfter': 253347400}, {'mode': 'local-before-close', 'heapBytes': 319368520}, {'mode': 'normal-open', 'start': 11367390979577, 'end': 11367405788393, 'elapsedTicks': 14808816, 'allocatedBytes': 1020488672, 'heapBefore': 319867864, 'heapAfter': 263179416}, {'mode': 'normal-before-close', 'heapBytes': 459948024}, {'mode': 'burst-open', 'start': 11367452682360, 'end': 11367464151833, 'elapsedTicks': 11469473, 'allocatedBytes': 1019261064, 'heapBefore': 461249304, 'heapAfter': 276935424}, {'mode': 'burst-before-close', 'heapBytes': 944427928}]
+relative_pairs 10000 eliminated_property_reads 40000 eliminated_numeric_boxes 29800
+burst False all n 40
+wallMs 111.6880/138.6940/180.8889
+scriptMs 78.3539/88.1234/107.7813
+RunMs 75.2279/84.6036/104.5158
+PublishMs 3.4302/9.1794/10.8002
+kernelMs 0.1057/8.5321/14.2478
+processAllocatedBytes 38717416.0000/46566384.0000/48928144.0000
+snapshotAllocatedBytes 14996324.0000/20897472.0000/20907144.0000
+snapshotMs 13.7373/21.2493/28.4986
+violations []
+burst False warmup n 10
+wallMs 122.9613/180.8889/180.8889
+scriptMs 79.6434/107.7813/107.7813
+RunMs 76.7065/104.5158/104.5158
+PublishMs 2.6292/10.5095/10.5095
+kernelMs 0.1097/14.2478/14.2478
+processAllocatedBytes 37495120.0000/43072752.0000/43072752.0000
+snapshotAllocatedBytes 14967284.0000/20832824.0000/20832824.0000
+snapshotMs 15.4598/26.5663/26.5663
+violations []
+burst False postwarmup n 30
+wallMs 108.4771/131.7769/143.6037
+scriptMs 78.2117/88.1234/97.1724
+RunMs 74.3270/84.6036/95.0366
+PublishMs 3.5853/9.1794/10.8002
+kernelMs 0.0932/6.1115/8.5321
+processAllocatedBytes 39064800.0000/48899544.0000/48928144.0000
+snapshotAllocatedBytes 14997904.0000/20903456.0000/20907144.0000
+snapshotMs 13.6116/17.9464/28.4986
+violations []
+burst False focus n 30
+wallMs 108.4771/131.7769/143.6037
+scriptMs 78.2117/88.1234/97.1724
+RunMs 74.3270/84.6036/95.0366
+PublishMs 3.5853/9.1794/10.8002
+kernelMs 0.0932/6.1115/8.5321
+processAllocatedBytes 39064800.0000/48899544.0000/48928144.0000
+snapshotAllocatedBytes 14997904.0000/20903456.0000/20907144.0000
+snapshotMs 13.6116/17.9464/28.4986
+violations []
+burst True all n 610
+wallMs 102.0219/183.7706/684.2718
+scriptMs 71.8106/149.8408/645.3320
+RunMs 67.3199/144.8783/309.9457
+PublishMs 3.4854/9.4147/581.4884
+kernelMs 0.0379/4.0339/7.3683
+processAllocatedBytes 38760660.0000/47186256.0000/51966440.0000
+snapshotAllocatedBytes 15076460.0000/20944304.0000/20995088.0000
+snapshotMs 10.7554/19.7274/145.4505
+violations []
+burst True warmup n 10
+wallMs 102.4109/114.9539/114.9539
+scriptMs 71.5414/86.6287/86.6287
+RunMs 68.3092/80.5371/80.5371
+PublishMs 2.0454/7.4522/7.4522
+kernelMs 0.0605/7.3683/7.3683
+processAllocatedBytes 39906376.0000/46965024.0000/46965024.0000
+snapshotAllocatedBytes 14967284.0000/20832824.0000/20832824.0000
+snapshotMs 13.2118/16.5186/16.5186
+violations []
+burst True postwarmup n 600
+wallMs 102.0219/183.7706/684.2718
+scriptMs 71.8106/149.8408/645.3320
+RunMs 67.3010/144.8783/309.9457
+PublishMs 3.4988/9.4147/581.4884
+kernelMs 0.0377/3.9808/5.4320
+processAllocatedBytes 38759072.0000/47186256.0000/51966440.0000
+snapshotAllocatedBytes 15076520.0000/20944304.0000/20995088.0000
+snapshotMs 10.7431/19.7274/145.4505
+violations []
+burst True focus n 30
+wallMs 181.9679/279.9887/289.7385
+scriptMs 148.8979/216.5851/240.9753
+RunMs 144.9935/214.7469/229.6693
+PublishMs 2.0532/7.8405/11.3060
+kernelMs 0.0367/3.9199/3.9319
+processAllocatedBytes 39822224.0000/43551608.0000/51951528.0000
+snapshotAllocatedBytes 15079424.0000/20942808.0000/20995088.0000
+snapshotMs 12.5087/76.9617/97.0661
+violations []
+outcomes [{'burst': False, 'pass': True, 'focusCount': 30, 'shots': 5400, 'repairs': 300, 'timeouts': 300}, {'burst': True, 'pass': True, 'focusCount': 30, 'shots': 94200, 'repairs': 5400, 'timeouts': 300}] failures [] pass True
+PARITY: 3inputs, 10full owner strings, 650world hashes, unchanged harness/dependencies/config.
+ALL_TICK_GATES [True, True]

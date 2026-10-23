@@ -30,6 +30,7 @@ internal static class ScriptObservationJson
         if (value is null) { writer.WriteNullValue(); return; }
         if (value is string text) { writer.WriteStringValue(text); return; }
         if (value is JsonElement element) { element.WriteTo(writer); return; }
+        if (value is ScriptRelative relative) { WriteRelative(writer, relative); return; }
         var type = value.GetType();
         if (type.IsEnum) { JsonSerializer.Serialize(writer, value, type, Options); return; }
         if (WriteNumber(writer, value, type)) return;
@@ -53,6 +54,21 @@ internal static class ScriptObservationJson
         if (type == typeof(ushort)) { WriteUnsigned(writer, (ushort)value); return true; }
         if (type == typeof(byte)) { WriteUnsigned(writer, (byte)value); return true; }
         return false;
+    }
+
+    private static void WriteRelative(Utf8JsonWriter writer, ScriptRelative value)
+    {
+        writer.WriteStartObject();
+        writer.WritePropertyName("angular");
+        if (value.Angular is double angular) writer.WriteNumberValue(angular);
+        else writer.WriteNullValue();
+        writer.WritePropertyName("availability");
+        Write(writer, value.Availability);
+        writer.WriteNumber("distance", value.Distance);
+        writer.WritePropertyName("transversal");
+        if (value.Transversal is double transversal) writer.WriteNumberValue(transversal);
+        else writer.WriteNullValue();
+        writer.WriteEndObject();
     }
 
     private static void WriteSigned(Utf8JsonWriter writer, long value)
