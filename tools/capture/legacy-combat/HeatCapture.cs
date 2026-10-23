@@ -87,6 +87,9 @@ internal static class HeatCapture
                     entry["hull"] = JsonSerializer.SerializeToNode(new { ship.Defense, ship.ShieldRecharge,
                         ship.CapacitorRecharge, ship.Capabilities }, options);
                     entry["durability"] = JsonSerializer.SerializeToNode(ship.ModuleThermal, options);
+                    if (setup.TryGetProperty("lowCapacityAudit", out _))
+                        entry["capacityProbe"] = JsonSerializer.SerializeToNode(
+                            LowCapacityObservations.Read(world, ship), options);
                 }
             frames.Add(frame);
         }

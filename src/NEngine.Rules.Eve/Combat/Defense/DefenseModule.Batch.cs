@@ -65,16 +65,17 @@ internal sealed partial class DefenseModule
         context.Emit((int)EveEvent.LayeredDamageResolved, EntityId.None, target, EntityId.None, appliedHitpoints);
         if (definition.ReplayProjection) ProjectApplied(first, end, before, after, ship, vector, context);
         if (after.Hull == 0)
-        {
-            if (!definition.DestructionLifecycle) throw new EveCapabilityGapException("ship-destruction");
-            var destroyed = context.Emit((int)EveEvent.ShipDestroyed, EntityId.None, target, EntityId.None, 0);
-            if (definition.ReplayProjection)
-            {
-                ProjectionFacts.Position(context, EntityId.None, target, EntityId.None,
-                    destroyed, space.Read(target).Position, 2);
-            }
-            Destruction.Notify(context, target, definition, fitted);
-        }
+            Destroy(target, context);
+    }
+
+    private void Destroy(EntityId target, ModuleContext context)
+    {
+        if (!definition.DestructionLifecycle) throw new EveCapabilityGapException("ship-destruction");
+        var destroyed = context.Emit((int)EveEvent.ShipDestroyed, EntityId.None, target, EntityId.None, 0);
+        if (definition.ReplayProjection)
+            ProjectionFacts.Position(context, EntityId.None, target, EntityId.None,
+                destroyed, space.Read(target).Position, 2);
+        Destruction.Notify(context, target, definition, fitted);
     }
 
     private void ProjectApplied(int first, int end, LayerHitpoints before, LayerHitpoints after,

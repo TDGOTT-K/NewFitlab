@@ -4,6 +4,8 @@ using Microsoft.ClearScript.V8;
 using NEngine.Scripting;
 
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+if (args.Length == 3 && args[0] == "--observation-encoder-compare")
+    return ObservationEncoderBench.Run(args[1], args[2]);
 if (args.Length == 1 && args[0] == "--native-probe")
 {
     using var engine = new V8ScriptEngine { MaxRuntimeStackUsage = (UIntPtr)(512 * 1024) };
@@ -14,6 +16,7 @@ if (args.Length == 1 && args[0] == "--native-probe")
     return 0;
 }
 if (args.Length == 1 && args[0] == "--limits-probe") return EngineBench.Probe() ? 0 : 1;
+if (args.Length == 1 && args[0] == "--scenario-tick-only") return ScenarioTickBench.Run();
 if (args.Length > 3 || (args.Length > 0 && args[0] is not ("--calibration" or "--reference")))
 {
     Console.Error.WriteLine("Usage: ScriptBench [--calibration [referenceMs [otherUsedMs]] | --reference referenceMs]");

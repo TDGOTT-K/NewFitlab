@@ -22,6 +22,9 @@ internal sealed partial class ReplayProjection
     private readonly SpaceApi space;
     private readonly FittedApi fitted;
     private readonly TargetingApi targeting;
+    private readonly ThermalApi thermal;
+    private readonly ModuleProjectionSlot[][] moduleSlots;
+    internal Action<double, long, int>? MeasureModules { get; set; }
     private readonly Dictionary<string, EntityInfo> infos = new(StringComparer.Ordinal);
     private readonly List<MissingField> missing = [];
     internal ReplayManifest Manifest { get; }
@@ -39,7 +42,8 @@ internal sealed partial class ReplayProjection
         this.runtime = runtime; this.setup = setup;
         defense = Api<DefenseApi>(EveModule.Defense); capacitor = Api<CapacitorApi>(EveModule.Capacitor);
         space = Api<SpaceApi>(EveModule.Space); fitted = Api<FittedApi>(EveModule.Fitted);
-        targeting = Api<TargetingApi>(EveModule.Targeting);
+        targeting = Api<TargetingApi>(EveModule.Targeting); thermal = Api<ThermalApi>(EveModule.Fitted);
+        moduleSlots = BuildModuleSlots();
         // Generated child identities must also stay disjoint from the public Station identity.
         if (runtime.HasStation) allocated.Add(runtime.StationName);
 
