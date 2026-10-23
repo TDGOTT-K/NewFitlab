@@ -1,5 +1,4 @@
 using System.Reflection;
-using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json.Nodes;
 using NEngine.Host.CombatReplay;
@@ -216,15 +215,13 @@ public sealed class ReplayVerifierTests
         Assert.Equal(ulong.MaxValue, largeSeed.Read()[0]["manifest"]!["seed"]!.GetValue<ulong>());
         Assert.True(ReplayVerifier.Verify(Shared.Data, largeSeed.Path).Valid);
     }
-
     [Fact]
     public void Hash_matches_the_complete_canonical_bytes()
     {
         var value = new JsonObject { ["padding"] = new string('界', 4096), ["n"] = 1e-7 };
-        var bytes = ReplayJson.Bytes(value);
-        Assert.Equal("sha256:" + Convert.ToHexStringLower(SHA256.HashData(bytes)), ReplayJson.Hash(value));
+        Assert.Equal("sha256:" + Convert.ToHexStringLower(
+            System.Security.Cryptography.SHA256.HashData(ReplayJson.Bytes(value))), ReplayJson.Hash(value));
     }
-
     [Theory, InlineData("null"), InlineData("[]")]
     [InlineData("""{"z":[true,false,null,"λ\\\"\n"],"a":18446744073709551615,"n":1.0,"tiny":1e-7}""")]
     public void Canonical_text_matches_existing_bytes(string json)
