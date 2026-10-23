@@ -58,12 +58,16 @@
 | C12 `activate(s, t?)` | 激活模块/武器组；模块运行槽/组运行槽 | `ERR_NOT_FOUND`、`ERR_GROUPED`、`ERR_INVALID_TARGET`、`ERR_TARGET_NOT_LOCKED`、`ERR_MODULE_OFFLINE`、`ERR_MODULE_BURNED_OUT`、`ERR_NOT_ENOUGH_CAPACITOR`、`ERR_NOT_ENOUGH_RESOURCES`、适用时 `ERR_NOT_IN_RANGE` | #638 已接通单模块槽寻址，以 desiredActive 去重；需要目标时显式传入。活动目标、组和完整错误码仍随 #535。 |
 | C13 `deactivate(s)` | 周期末停止；模块/组运行槽 | `ERR_NOT_FOUND`、`ERR_GROUPED` | #632/#638 已接通已准入模块的周期末停用；缺少模块/机制及未准入组保持 `ERR_UNSUPPORTED`。 |
 | C14 `setAutoRepeat(s, bool)` | 自动重复开关；新增模块/组重复槽 | `ERR_NOT_FOUND`、`ERR_GROUPED` | #632/#638 已接通独立配置槽，激活不改此开关；未准入组保持 `ERR_UNSUPPORTED`。 |
-| C15 `setOverload(s, bool)` | 过载开关；模块/组过载槽 | `ERR_NOT_FOUND`、`ERR_GROUPED`、`ERR_MODULE_OFFLINE`、`ERR_MODULE_BURNED_OUT` | #634/#719 支持普通炮台、导弹、盾甲维修、neut/nos/远程电容和已准入 EWAR；#726 接通甲/结构容量烧毁过渡并移除同架限制，不扩展来源资格。未支持注电源 #725 保持 `ERR_UNSUPPORTED`。 |
+| C15 `setOverload(s, bool)` | 过载开关；模块/组过载槽 | `ERR_NOT_FOUND`、`ERR_GROUPED`、`ERR_MODULE_OFFLINE`、`ERR_MODULE_BURNED_OUT` | #634/#719/#725（#761）支持普通炮台、导弹、盾甲维修、neut/nos/注电/远程电容和已准入 EWAR；含注电的受支持源离线为 `ERR_MODULE_OFFLINE=-103`，烧毁后开/关过载及激活为 `ERR_MODULE_BURNED_OUT=-104`；#726 接通甲/结构容量烧毁过渡并移除同架限制，不扩展来源资格。 |
 | C16 `reload(s, chargeType)` | 装填/换弹；模块/组弹药槽 | `ERR_NOT_FOUND`、`ERR_GROUPED`、`ERR_NOT_ENOUGH_RESOURCES`、`ERR_FULL`、不兼容时 `ERR_INVALID_ARGS`、忙时 `ERR_BUSY` | 同准入弹药的武器装填机制存在；脚本换弹和其他物品种类未接通，#607；装填应暂停运行槽而非额外 deactivate。 |
 | C17 `g.launch()` | 无人机组放出；无人机组槽 | `ERR_FULL`、`ERR_NOT_ENOUGH_RESOURCES` | #690 已接通运行期放出，不隐式攻击。 |
 | C18 `g.engage(t?)` | 无人机组攻击；无人机组槽 | `ERR_INVALID_TARGET`、`ERR_TARGET_NOT_LOCKED`、`ERR_NOT_IN_RANGE` | #690 已接通显式目标；省略目标仍未接通，不自动放出。 |
 | C19 `g.returnToBay()` | 返回无人机舱；无人机组槽 | `ERR_BUSY` | #690 已接通返回入舱。 |
 | C20 `g.returnAndOrbit()` | 返回并在本船周围环绕；无人机组槽 | `ERR_BUSY`、`ERR_NOT_IN_RANGE` | #733 接通 #636 独立 wire 8；仍 deployed，不入舱，无新增到达状态。 |
+
+注电来源资格与拟合过载周期遵循[已接受的 Pyfa/SDE 判定](https://github.com/TDGOTT-K/NewFitlab/issues/725#issuecomment-6333093467)，
+与复用 #634/#719 共享付费周期热生命周期分开。冻结 assembler 仍拒绝 `combat-heat-source-injector` 捕获来源；
+编写的生命周期 fixture 不构成原生捕获证据，不新增原生 fixture、参考或通过信用。
 
 模块还必须分别观察 `desiredActive`、实际 `active/cycling`、`deactivating/blocked`；停用不撤回已支付周期的已发生伤害，也不能一概取消待交付维修。过载意图、实际过载、架热和模块热损伤分开；未模拟热量为不可用而非 0。装填槽记录弹种和数量、开始/完成，运行槽暂停/恢复；同一请求不得每 tick 重开计时器。无人机组使用一条完整 order/target 状态：同 tick 的 `launch` 与 `engage` 最终只保留后者，不视为顺序执行。
 
@@ -88,7 +92,7 @@ Owner 已批准的可见性规则是：实体须在“我的某一艘船”的�
 | O11 | `locks/locking/maxLockedTargets/maxConcurrentLocks/activeTarget` 分开；锁定含 startedAt/completeAt；己方可读。 | #638 提供可见 locks、带 startUs/completeUs 的 locking、真实 maxLockedTargets 和占用数；活动目标仍待 #535。 |
 | O12 | `modules[slot].state/active/target/desiredActive/deactivating/autoRepeat`；目标受可见性限制。 | #632/#638 已接通模块运行/重复观察；目标仍经 #608 过滤。 |
 | O13 | `cycle/charge/reload/blocked` 含周期、弹种/数量、装填时间和最近 `ERR_*`；模拟秒字段显式命名，`Game.time` 仍为 tick。 | Host 原始字段部分有；统一投影 #535/#608。 |
-| O14 | `modules[slot].overload/heat/damage` 与 `ship.heat` 分开；热量未实现为 `null`/不可用而非 0。 | #634/#719 提供己方 requested/applied、损坏比例及高/中/低槽热量；#726 容量消费者已接通。不支持的源过载保持 `null`，模块温度保持 `null`，敌方不观测。余项 #725。 |
+| O14 | `modules[slot].overload/heat/damage` 与 `ship.heat` 分开；热量未实现为 `null`/不可用而非 0。 | #634/#719/#725（#761）提供含注电的己方 requested/applied、损坏比例及高/中/低槽热量；#726 容量消费者已接通。不支持的源过载保持 `null`，模块温度保持 `null`，敌方不观测。 |
 | O15 | `droneGroups/group.members/status/order/target`；己方详细，敌方仅获准可见字段。 | #690/#733 接通己方组详情与独立 returnAndOrbit；敌方组为 null/notObserved，隐藏目标仍清除。 |
 | O16 | `weaponGroups/members/state/memory`；成员可诊断但不能绕过组动作。 | 组语义未接通，#607。 |
 | O17 | 不可用字段稳定为 `null`，附 `availability`（如 `unsupported`/`notObserved`）；0 只表示真实 0，不泄露隐藏对象存在。 | 类型/投影待 #535/#608。 |
@@ -116,6 +120,6 @@ Owner 已批准的可见性规则是：实体须在“我的某一艘船”的�
 
 ## 8. 实现状态与依据
 
-当前已接通的范围包括机动、锁定/解锁、#632/#638 周期末停用、独立 auto-repeat、真实锁定上限和并发获取，以及 #608 字段过滤。模块按槽位表观察，由 ship 级命令写入运行/重复槽。其他设计形状不代表今天可运行：运行期无人机放出/改目标、过载热量、跃迁、return-and-orbit、组运行等分别按 #607/#535 的边界推进；静态 Dogma 属性或局部字段不等于完整 runtime 机制。
+当前已接通的范围包括机动、锁定/解锁、#632/#638 周期末停用、独立 auto-repeat、真实锁定上限和并发获取、#634/#719/#725（#761）的有界过载热量，以及 #608 字段过滤。模块按槽位表观察，由 ship 级命令写入运行/重复/过载槽。其他设计形状不代表今天可运行：运行期无人机放出/改目标、跃迁、return-and-orbit、组运行等分别按 #607/#535 的边界推进；静态 Dogma 属性或局部字段不等于完整 runtime 机制。
 
 这份设计消费 #537 已接受的两条研究评论（42 个旧动作映射、观察/机制/事件/约束审计），不另建 inventory 文档；#537 的研究交付已由 owner 接受，缺口分别跟踪在 #607（机制）、#608（可见性/字段）、#538（C9 停靠会话）和 #535（接线）。
