@@ -1,7 +1,9 @@
+using System.Text;
 using System.Text.Json;
 using NEngine.Dogma.Fit;
 using NEngine.Host.CombatReplay;
 using Xunit;
+using Xunit.Sdk;
 
 namespace NEngine.Engine.Tests;
 
@@ -76,8 +78,9 @@ public sealed class ParallelLockTests
                     + $"Memory.limit=s.maxLockedTargets;Memory.results=[];for(let i=0;i<{count};i++)"
                     + "Memory.results.push(s.lockTarget('t'+i));};") };
         var session = CombatReplaySession.Open(Shared.Data, input);
-        var first = session.Step("start", 0).Frames.Single();
-        Assert.Equal(limit, first.Entities.Single(e => e.Id == "a").Locks.Count);
+        var step = session.Step("start", 0);
+        var first = step.Frames.Single();
+        AssertFirstStepCapacity(skills, limit, step, () => session.Observe("red"));
         using var observed = JsonDocument.Parse(ReplayJson.Bytes(session.Observe("red")));
         using var memory = JsonDocument.Parse(observed.RootElement.GetProperty("memory").GetString()!);
         var own = observed.RootElement.GetProperty("observation").GetProperty("ships").EnumerateArray()
@@ -110,6 +113,49 @@ public sealed class ParallelLockTests
         Assert.Equal(ReplayJson.Hash(new { acquisition = "independent-per-target-v1",
             capacity = "fitted-maxLockedTargets", occupancy = "pending-and-completed" }),
             ReplayJson.Hash(parameters["targeting"]));
+    }
+
+    private static void AssertFirstStepCapacity(int skills, int expected, StepResult step, Func<object> observe)
+    {
+        var actual = step.Frames.Single().Entities.Single(e => e.Id == "a").Locks.Count;
+        try { Assert.Equal(expected, actual); }
+        catch (EqualException failure)
+        {
+            throw new XunitException(failure.Message + "\nfirstStep=" + Encoding.UTF8.GetString(ReplayJson.Bytes(
+                new { skills, expected, actual, step, observed = observe() })), failure);
+        }
+    }
+
+    [Fact]
+    public void First_step_capacity_failure_keeps_exact_equality_and_same_invocation_payload_only_on_failure()
+    {
+        var rejected = new ReplayEvent(2, 1000000, "commandRejected", "a", "t0", null)
+            { Details = new Dictionary<string, object?> { ["reason"] = "LOCK_LIMIT" } };
+        var first = new ReplayFrame(1, 1000000, "synthetic-frame-hash",
+            [new("a", [], [], [], null, null, "active", null, [new("t8", "locking", 0, 9000000)], [],
+                new(null, null, null), new Dictionary<string, double?>())], [],
+            [new(1, 1000000, "commandApplied", "a", "t8", null), rejected]);
+        var step = new StepResult("synthetic-first-step", 1, 1, true, [first],
+            [new(1, [new(0, "red", "input", 0, new("a", "lock", Target: "t8"))],
+                [new { owner = "red", fault = "TIMEOUT", logs = new[] { "synthetic-only" },
+                    memory = new { op = "keep" } }], [])], 123, 536870912, null);
+        var observed = new { owner = "red", tick = 1, revision = 1, memory = "{}",
+            observation = new { ships = new[] { new { id = "a", owner = "red", maxLockedTargets = 8,
+                lockSlotsUsed = 1,
+                locking = new[] { new { targetId = "t8", startUs = 0, completeUs = 9000000 } } } } } };
+        AssertFirstStepCapacity(5, 1, step, () => throw new InvalidOperationException("passing path must stay quiet"));
+        var observedCalls = 0;
+        var failure = Assert.Throws<XunitException>(() => AssertFirstStepCapacity(5, 8, step,
+            () => { observedCalls++; return observed; }));
+        var equality = Assert.Throws<EqualException>(() => Assert.Equal(8, 1));
+        Assert.Equal(equality.Message, Assert.IsType<EqualException>(failure.InnerException).Message);
+        Assert.StartsWith(equality.Message + "\nfirstStep=", failure.Message);
+        using var actual = JsonDocument.Parse(failure.Message[(failure.Message.IndexOf("\nfirstStep=",
+            StringComparison.Ordinal) + "\nfirstStep=".Length)..]);
+        using var expected = JsonDocument.Parse(ReplayJson.Bytes(new { skills = 5, expected = 8, actual = 1,
+            step, observed }));
+        Assert.True(JsonElement.DeepEquals(expected.RootElement, actual.RootElement));
+        Assert.Equal(1, observedCalls);
     }
 
     [Fact]
