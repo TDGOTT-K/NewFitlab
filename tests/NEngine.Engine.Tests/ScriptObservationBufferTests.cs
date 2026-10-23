@@ -22,5 +22,11 @@ public sealed partial class ScenarioScriptTests
             foreach (var buffer in buffers) retained.Add((expected, (string)write.Invoke(buffer, [snapshot])!));
             foreach (var pair in retained) Assert.Equal(pair.Expected, pair.Actual);
         }
+        foreach (var buffer in buffers)
+        {
+            type.GetMethod("Release", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(buffer, null);
+            Assert.Equal(0, type.GetProperty("Capacity", BindingFlags.Instance | BindingFlags.NonPublic)!
+                .GetValue(buffer));
+        }
     }
 }
