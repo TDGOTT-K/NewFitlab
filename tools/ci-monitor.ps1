@@ -42,6 +42,7 @@ if ($PSCmdlet.ParameterSetName -eq 'Prepared') {
     if ($PriorResourceSamples.Count -ne 2) { throw 'Prepared launch requires exactly two prior observations.' }
     $dimensions = @('physical_commit', 'paging', 'cpu', 'disk_storage', 'own_demand')
     $directory = New-Item -ItemType Directory -Path $OutputDirectory -ErrorAction Stop
+    $OutputDirectory = $directory.FullName
     $sampleDirectory = Join-Path $directory.FullName 'final-admission'
     $workload.StartInfo = $WorkloadStartInfo
     $info = [Diagnostics.ProcessStartInfo]::new()
