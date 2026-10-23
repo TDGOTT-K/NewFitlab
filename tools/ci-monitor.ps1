@@ -66,6 +66,7 @@ if ($PSCmdlet.ParameterSetName -eq 'Owned') {
     $executionBudget = $TimeoutSeconds - $ageAtAttach
     $directory = New-Item -ItemType Directory -Force -Path $OutputDirectory
     if (!$directory.PSIsContainer) { throw 'OutputDirectory resolves to an existing non-directory.' }
+    $OutputDirectory = $directory.FullName
     while ($true) {
       # This thread performs no CIM/process enumeration and never waits for the collector to complete.
       if ($WorkloadProcess.HasExited) { $reason = 'workload_completed'; break }
