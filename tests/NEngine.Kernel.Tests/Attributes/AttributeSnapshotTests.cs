@@ -1,5 +1,6 @@
 using NEngine.Kernel.Attributes;
 using NEngine.Kernel.Runtime;
+using System.Security.Cryptography;
 using Xunit;
 
 namespace NEngine.Kernel.Tests.Attributes;
@@ -123,12 +124,60 @@ public sealed class AttributeSnapshotTests
             Assert.Throws<KernelFaultException>(() => second.Restore(first.Capture())).Fault);
     }
 
-    private static AttributeProgram Program()
+    [Fact]
+    public void CanonicalProgramBytesAreCompleteAndStablePerProgram()
+    {
+        var first = Program();
+        var second = Program();
+        Assert.NotSame(first, second);
+        Assert.Equal(Canonical(first), Canonical(second));
+        Assert.NotEqual(Canonical(first), Canonical(Program("different-id")));
+        var bytes = first.CanonicalState.ToArray();
+        Assert.Equal(Expected(first), bytes);
+        using var writer = new StateWriter();
+        writer.Bytes(bytes);
+        Assert.Equal(Convert.ToHexString(SHA256.HashData(bytes)), writer.Finish());
+    }
+
+    private static byte[] Canonical(AttributeProgram program) => program.CanonicalState.ToArray();
+
+    private static byte[] Expected(AttributeProgram program)
+    {
+        using var stream = new MemoryStream();
+        using var writer = new BinaryWriter(stream);
+        writer.Write(1); writer.Write(program.Slots.Length); writer.Write(program.GuardCount);
+        foreach (var slot in program.Slots)
+        {
+            writer.Write(slot.BaseValue); writer.Write(slot.HasBase ? 1 : 0); writer.Write(slot.Stackable ? 1 : 0);
+            writer.Write(slot.LowerBoundSlot); writer.Write(slot.UpperBoundSlot);
+            writer.Write(slot.FirstModifier); writer.Write(slot.ModifierCount);
+        }
+        writer.Write(program.Modifiers.Length);
+        for (var i = 0; i < program.Modifiers.Length; i++)
+        {
+            var modifier = program.Modifiers[i];
+            writer.Write(program.ModifierIds[i].Length);
+            foreach (var character in program.ModifierIds[i]) writer.Write((int)character);
+            writer.Write((int)modifier.Operation); writer.Write(modifier.PenaltyEligible ? 1 : 0);
+            writer.Write(modifier.PenaltyGroup); writer.Write(modifier.Order); writer.Write((int)modifier.SourceKind);
+            writer.Write(modifier.Source); writer.Write(modifier.SourceLength); writer.Write(modifier.Constant);
+            writer.Write(modifier.Guard);
+        }
+        writer.Write(program.FormulaNodes.Length);
+        foreach (var formula in program.FormulaNodes)
+        {
+            writer.Write((int)formula.Op); writer.Write(formula.Constant); writer.Write(formula.Slot);
+            writer.Write(formula.RequirePositive ? 1 : 0);
+        }
+        return stream.ToArray();
+    }
+
+    private static AttributeProgram Program(string modifierId = "a")
     {
         var builder = new AttributeProgramBuilder();
         builder.AddSlot(10, true, true);
         builder.AddSlot(2, true, true);
-        builder.AddSlotModifier(0, "a", ModifierOperation.ModAdd, false, 0, 1, 1);
+        builder.AddSlotModifier(0, modifierId, ModifierOperation.ModAdd, false, 0, 1, 1);
         return builder.Build().Program!;
     }
 

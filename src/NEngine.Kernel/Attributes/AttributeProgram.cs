@@ -1,3 +1,4 @@
+using System.Buffers.Binary;
 using NEngine.Kernel.Diagnostics;
 
 namespace NEngine.Kernel.Attributes;
@@ -9,6 +10,7 @@ namespace NEngine.Kernel.Attributes;
 /// </summary>
 public sealed partial class AttributeProgram
 {
+    private readonly byte[] canonicalState;
     internal AttributeProgram(
         SlotDefinition[] slots,
         CompiledModifier[] modifiers,
@@ -39,6 +41,7 @@ public sealed partial class AttributeProgram
         MaxModifiersPerSlot = maxModifiersPerSlot;
         TopologicalPosition = new int[slots.Length];
         for (var i = 0; i < topologicalOrder.Length; i++) TopologicalPosition[topologicalOrder[i]] = i;
+        canonicalState = EncodeCanonicalState();
     }
 
     public int SlotCount => Slots.Length;
@@ -96,5 +99,49 @@ public sealed partial class AttributeProgram
             else hi = mid;
         }
         return lo;
+    }
+
+    internal ReadOnlySpan<byte> CanonicalState => canonicalState;
+
+    private byte[] EncodeCanonicalState()
+    {
+        var length = 12 + Slots.Length * 32 + 4 + FormulaNodes.Length * 20 + 4;
+        for (var i = 0; i < ModifierIds.Length; i++)
+            length += 48 + 4 * ModifierIds[i].Length;
+        var bytes = new byte[length];
+        var offset = 0;
+        void Int32(int value) { BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(offset, 4), value); offset += 4; }
+        void Int64(long value) { BinaryPrimitives.WriteInt64LittleEndian(bytes.AsSpan(offset, 8), value); offset += 8; }
+        void Double(double value) => Int64(BitConverter.DoubleToInt64Bits(value));
+        void Text(string value)
+        {
+            Int32(value.Length);
+            for (var i = 0; i < value.Length; i++) Int32(value[i]);
+        }
+        Int32(1); Int32(Slots.Length); Int32(GuardCount);
+        for (var i = 0; i < Slots.Length; i++)
+        {
+            var slot = Slots[i];
+            Double(slot.BaseValue); Int32(slot.HasBase ? 1 : 0); Int32(slot.Stackable ? 1 : 0);
+            Int32(slot.LowerBoundSlot); Int32(slot.UpperBoundSlot);
+            Int32(slot.FirstModifier); Int32(slot.ModifierCount);
+        }
+        Int32(Modifiers.Length);
+        for (var i = 0; i < Modifiers.Length; i++)
+        {
+            var modifier = Modifiers[i];
+            Text(ModifierIds[i]); Int32((int)modifier.Operation); Int32(modifier.PenaltyEligible ? 1 : 0);
+            Int32(modifier.PenaltyGroup); Int64(modifier.Order); Int32((int)modifier.SourceKind);
+            Int32(modifier.Source); Int32(modifier.SourceLength); Double(modifier.Constant); Int32(modifier.Guard);
+        }
+        Int32(FormulaNodes.Length);
+        for (var i = 0; i < FormulaNodes.Length; i++)
+        {
+            var formula = FormulaNodes[i];
+            Int32((int)formula.Op); Double(formula.Constant); Int32(formula.Slot);
+            Int32(formula.RequirePositive ? 1 : 0);
+        }
+        Invariant.Check(offset == bytes.Length, "attribute program canonical encoding length");
+        return bytes;
     }
 }
