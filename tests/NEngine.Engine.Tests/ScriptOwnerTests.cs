@@ -7,6 +7,23 @@ namespace NEngine.Engine.Tests;
 public sealed class ScriptOwnerTests
 {
     [Fact]
+    public void Prepared_entry_is_inside_the_existing_deadline_and_interrupt_resets_before_next_tick()
+    {
+        using var owner = new ScriptOwner("let memory={n:0};function loop(){memory.n++;}", new(30));
+        owner.PrepareEntry("(()=>{let calls=0;return ()=>{if(calls++===0)while(true){}};})()");
+        var first = owner.Tick(30, Array.Empty<object>());
+        Assert.True(first.Limited);
+        Assert.True(first.WatchdogExpired);
+        Assert.Equal("prepare", first.Execution.ExceptionPhase);
+        Assert.Equal(30, first.UsedMs);
+        Assert.Null(first.Serialized);
+        var next = owner.Tick(30, Array.Empty<object>());
+        Assert.False(next.Limited);
+        Assert.Equal("{\"n\":1}", next.Serialized);
+        Assert.Equal(next.WallMs, next.UsedMs);
+    }
+
+    [Fact]
     public void StackLimitResetSurvivesGarbageCollection()
     {
         // ClearScript 7.5.1 aborts natively here (upstream #718); 7.5.1.1 fixes ResetStackLimit.

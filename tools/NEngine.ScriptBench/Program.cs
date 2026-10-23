@@ -4,6 +4,8 @@ using Microsoft.ClearScript.V8;
 using NEngine.Scripting;
 
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+if (args.Length == 2 && args[0] == "--entry-pilot") return EntryPilot.Run(args[1]);
+if (args.Length == 3 && args[0] == "--entry-compare") return EntryComparison.Run(args[1], args[2]);
 if (args.Length == 3 && args[0] == "--projection-bench")
     return ProjectionBench.Run(args[1], args[2]);
 if (args.Length == 3 && args[0] == "--observation-encoder-compare")

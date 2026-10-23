@@ -11,6 +11,7 @@ internal sealed partial class ScenarioScript : IDisposable
         runtime = new("", new(Speed: speed), "__scenario.run()", "__scenario.finish()");
         runtime.Prepare(Bootstrap);
         runtime.Prepare($"__scenario.install({bundleJson}, {seed});");
+        runtime.PrepareEntry("__scenario.begin");
     }
 
     internal ScriptTick Tick(string observationJson, bool captureDiagnostics = false)
@@ -19,11 +20,9 @@ internal sealed partial class ScenarioScript : IDisposable
         var prepareCpuBefore = captureDiagnostics ? ScriptThreadCpu.Capture() : null;
         var prepareAllocatedBefore = captureDiagnostics ? GC.GetAllocatedBytesForCurrentThread() : 0;
         var quoteEntered = captureDiagnostics ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
-        var quoted = Quote(Memory);
         var quoteReturned = captureDiagnostics ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
         var formatEntered = captureDiagnostics ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
-        var prepare = FormattableString.Invariant(
-            $"__scenario.begin({observationJson}, {quoted}, {quota}, {Bucket});");
+        object[] arguments = [observationJson, Memory, quota, Bucket];
         var formatReturned = captureDiagnostics ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
         var prepareAllocated = captureDiagnostics
             ? GC.GetAllocatedBytesForCurrentThread() - prepareAllocatedBefore : 0;
@@ -32,7 +31,7 @@ internal sealed partial class ScenarioScript : IDisposable
         var executionCpuBefore = captureDiagnostics ? ScriptThreadCpu.Capture() : null;
         var executionAllocatedBefore = captureDiagnostics ? GC.GetAllocatedBytesForCurrentThread() : 0;
         var entered = captureDiagnostics ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
-        var result = runtime.Tick(quota, prepare);
+        var result = runtime.Tick(quota, arguments);
         var returned = captureDiagnostics ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
         var executionAllocated = captureDiagnostics
             ? GC.GetAllocatedBytesForCurrentThread() - executionAllocatedBefore : 0;
@@ -43,7 +42,7 @@ internal sealed partial class ScenarioScript : IDisposable
             RuntimeCall = new(entered, returned, thread)
             {
                 Prepare = new(quoteEntered, quoteReturned, formatEntered, formatReturned,
-                    Memory.Length, observationJson.Length, quoted.Length, prepare.Length)
+                    Memory.Length, observationJson.Length, 0, 0)
                 {
                     Counters = new(prepareAllocated, prepareCpuBefore, prepareCpuAfter)
                 },
@@ -55,20 +54,10 @@ internal sealed partial class ScenarioScript : IDisposable
     internal void Commit(string memory) => Memory = memory;
     public void Dispose() => runtime.Dispose();
 
-    // RawMemory is a string, not JSON; escape it without parsing or exposing a host object to player code.
-    private static string Quote(string value)
-    {
-        var result = new System.Text.StringBuilder("\"");
-        foreach (var c in value)
-            if (c is '"' or '\\') result.Append('\\').Append(c);
-            else if (c < 32) result.Append("\\u").Append(((int)c).ToString("x4"));
-            else result.Append(c);
-        return result.Append('"').ToString();
-    }
-
     private const string Bootstrap = """
         (() => {
           const clock = getUsed, stringify = JSON.stringify, parse = JSON.parse, NativeDate = Date;
+          const evaluate = eval, includes = Function.call.bind(String.prototype.includes);
           let bundle, random, cache = Object.create(null), raw, parsed, touched, explicit, intents, logs, fault;
           let observation, objects, own, quota, bucket, calls;
           const freeze = value => {
@@ -200,8 +189,11 @@ internal sealed partial class ScenarioScript : IDisposable
           };
           Object.defineProperty(globalThis,'__scenario',{value:Object.freeze({
             install:(sources,seed) => {bundle=freeze(sources); random=seed || 1;},
-            begin:(snapshot,memoryString,tickLimit,cpuBucket) => {
-              observation=snapshot; raw=memoryString; quota=tickLimit; bucket=cpuBucket;
+            begin:(snapshotJson,memoryString,tickLimit,cpuBucket) => {
+              // JSON object literals treat __proto__ as a prototype setter, unlike JSON.parse.
+              // Keep that pre-existing behavior for this rare input; both paths remain inside the watchdog.
+              observation=includes(snapshotJson,'"__proto__":') ? evaluate('('+snapshotJson+')') : parse(snapshotJson);
+              raw=memoryString; quota=tickLimit; bucket=cpuBucket;
               for (const name of Object.keys(cache)) if (cache[name].loading) delete cache[name];
               touched=false; explicit=false; parsed=undefined; intents=new Map(); logs=[]; fault=null; calls=0;
               makeGame();

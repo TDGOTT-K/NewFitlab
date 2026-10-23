@@ -1,0 +1,167 @@
+tests/fixtures/script-entry-533/A.json 049f58667719793b21f698cbf2f6b76821f26637 2026-10-23T03:57:31.6400006+00:00 2026-10-23T03:59:04.6210891+00:00
+outcomes [{'burst': False, 'pass': True, 'focusCount': 30, 'shots': 5400, 'repairs': 300, 'timeouts': 300}, {'burst': True, 'pass': True, 'focusCount': 30, 'shots': 94200, 'repairs': 5400, 'timeouts': 300}] failures [] pass True
+setup {'stage': 'ScenarioScript-constructor', 'elapsedTicks': 231850, 'allocatedBytes': 25256}
+setup {'stage': 'open', 'burst': False, 'elapsedTicks': 16659943, 'openAllocated': 1006349784}
+setup {'stage': 'open', 'burst': True, 'elapsedTicks': 14742944, 'openAllocated': 1005325736}
+timestamp-only floor ticks 0.0000/1.0000/1.0000 bytes 48.0000/48.0000/48.0000
+local totalMs 7.1621/10.5556/11.3963
+local allocatedBytes 532608.0000/588696.0000/597776.0000
+local prepareMs NOT_CAPTURED
+local prepareBytes NOT_CAPTURED
+local runtimeMs 6.8840/10.4005/10.8873
+local runtimeBytes NOT_CAPTURED
+local sourceChars NOT_CAPTURED
+local quotedChars NOT_CAPTURED
+local prepareCpuMs NOT_CAPTURED
+local runtimeCpuMs NOT_CAPTURED
+local observationChars 264185.0000/264185.0000/264185.0000
+Original harness omitted internal diagnostic properties during JSON serialization;
+prep/runtime counters/CPU and explicit calibration factors are NOT captured, not zero.
+first local tick ms 15.425
+burst False full n 40
+wallMs 139.5809/230.1051/256.5927
+scriptMs 98.5721/125.1571/153.1293
+RunMs 85.0061/111.6962/114.9104
+PublishMs 8.4074/21.3161/53.3800
+kernelMs 0.1165/11.2876/13.9008
+processAllocatedBytes 42906880.0000/51381496.0000/51788224.0000
+snapshotAllocatedBytes 17430832.0000/23330824.0000/23340760.0000
+snapshotMs 30.0813/50.0028/52.5370
+violations []
+burst False postwarmup n 30
+wallMs 130.7559/204.1216/207.4892
+scriptMs 90.2025/121.1423/153.1293
+RunMs 81.7254/101.9585/102.5071
+PublishMs 5.7933/20.9751/53.3800
+kernelMs 0.1165/11.0141/11.2876
+processAllocatedBytes 42906880.0000/51382776.0000/51788224.0000
+snapshotAllocatedBytes 17432416.0000/23336992.0000/23340760.0000
+snapshotMs 19.2579/39.3257/40.1513
+violations []
+burst False focus n 30
+wallMs 130.7559/204.1216/207.4892
+scriptMs 90.2025/121.1423/153.1293
+RunMs 81.7254/101.9585/102.5071
+PublishMs 5.7933/20.9751/53.3800
+kernelMs 0.1165/11.0141/11.2876
+processAllocatedBytes 42906880.0000/51382776.0000/51788224.0000
+snapshotAllocatedBytes 17432416.0000/23336992.0000/23340760.0000
+snapshotMs 19.2579/39.3257/40.1513
+violations []
+nonlimited UsedMs/WallMs ratios NOT_INFERABLE
+burst True full n 610
+wallMs 115.4148/205.1357/639.2183
+scriptMs 80.8743/161.1477/605.6932
+RunMs 75.9293/154.8169/603.3965
+PublishMs 3.6176/12.4246/92.2975
+kernelMs 0.0450/4.5611/20.9219
+processAllocatedBytes 41279944.0000/51097952.0000/55417848.0000
+snapshotAllocatedBytes 17510624.0000/23378160.0000/23428352.0000
+snapshotMs 15.9883/64.1911/534.9199
+violations []
+burst True postwarmup n 600
+wallMs 115.4143/205.1357/639.2183
+scriptMs 80.8743/161.1477/605.6932
+RunMs 75.9111/154.8169/603.3965
+PublishMs 3.6256/12.3955/92.2975
+kernelMs 0.0442/4.5327/20.9219
+processAllocatedBytes 41280288.0000/51043952.0000/55417848.0000
+snapshotAllocatedBytes 17510736.0000/23378160.0000/23428352.0000
+snapshotMs 15.9537/64.1911/534.9199
+violations []
+burst True focus n 30
+wallMs 193.6048/255.3472/279.1390
+scriptMs 158.3463/227.7877/251.2897
+RunMs 153.5728/225.9003/242.6448
+PublishMs 3.5714/11.6949/13.3522
+kernelMs 0.0394/4.3936/4.4184
+processAllocatedBytes 41424088.0000/47150760.0000/51749400.0000
+snapshotAllocatedBytes 17513376.0000/23376248.0000/23428352.0000
+snapshotMs 15.8755/85.2833/98.2012
+violations []
+nonlimited UsedMs/WallMs ratios 1.0068/1.0068/1.0068
+tests/fixtures/script-entry-533/B.json b3b243f94c5ae938ebb362b4df9d7a0942edc8db 2026-10-23T03:59:04.9459434+00:00 2026-10-23T04:00:29.9990581+00:00
+outcomes [{'burst': False, 'pass': True, 'focusCount': 30, 'shots': 5400, 'repairs': 300, 'timeouts': 300}, {'burst': True, 'pass': True, 'focusCount': 30, 'shots': 94200, 'repairs': 5400, 'timeouts': 300}] failures [] pass True
+setup {'stage': 'ScenarioScript-constructor', 'elapsedTicks': 217837, 'allocatedBytes': 25816}
+setup {'stage': 'open', 'burst': False, 'elapsedTicks': 17832873, 'openAllocated': 1004276048}
+setup {'stage': 'open', 'burst': True, 'elapsedTicks': 11121796, 'openAllocated': 1004934856}
+timestamp-only floor ticks 0.0000/1.0000/1.0000 bytes 48.0000/48.0000/48.0000
+local totalMs 2.1860/4.5157/5.5313
+local allocatedBytes 3256.0000/15944.0000/16456.0000
+local prepareMs NOT_CAPTURED
+local prepareBytes NOT_CAPTURED
+local runtimeMs 2.1733/4.5084/5.5222
+local runtimeBytes NOT_CAPTURED
+local sourceChars NOT_CAPTURED
+local quotedChars NOT_CAPTURED
+local prepareCpuMs NOT_CAPTURED
+local runtimeCpuMs NOT_CAPTURED
+local observationChars 264185.0000/264185.0000/264185.0000
+Original harness omitted internal diagnostic properties during JSON serialization;
+prep/runtime counters/CPU and explicit calibration factors are NOT captured, not zero.
+first local tick ms 15.7741
+burst False full n 40
+wallMs 141.6680/202.3293/239.2738
+scriptMs 97.0178/124.7121/133.3202
+RunMs 86.9032/108.6701/119.1456
+PublishMs 10.4127/20.2178/38.6356
+kernelMs 0.1578/10.4475/14.7842
+processAllocatedBytes 35667096.0000/39825144.0000/40867280.0000
+snapshotAllocatedBytes 17430832.0000/23331840.0000/23340760.0000
+snapshotMs 30.7014/45.7926/47.7068
+violations []
+burst False postwarmup n 30
+wallMs 130.1115/191.7973/195.4209
+scriptMs 94.6124/124.7121/133.3202
+RunMs 83.6135/104.4943/108.6701
+PublishMs 7.7976/24.7226/38.6356
+kernelMs 0.1049/10.4475/14.7842
+processAllocatedBytes 35667496.0000/39825144.0000/40867280.0000
+snapshotAllocatedBytes 17432416.0000/23336992.0000/23340760.0000
+snapshotMs 20.1883/40.4458/45.7926
+violations []
+burst False focus n 30
+wallMs 130.1115/191.7973/195.4209
+scriptMs 94.6124/124.7121/133.3202
+RunMs 83.6135/104.4943/108.6701
+PublishMs 7.7976/24.7226/38.6356
+kernelMs 0.1049/10.4475/14.7842
+processAllocatedBytes 35667496.0000/39825144.0000/40867280.0000
+snapshotAllocatedBytes 17432416.0000/23336992.0000/23340760.0000
+snapshotMs 20.1883/40.4458/45.7926
+violations []
+nonlimited UsedMs/WallMs ratios NOT_INFERABLE
+burst True full n 610
+wallMs 111.1464/180.3144/269.6853
+scriptMs 78.7855/147.4086/209.3260
+RunMs 74.7605/139.7880/183.9152
+PublishMs 3.4927/11.4687/75.1282
+kernelMs 0.0408/4.2479/7.5531
+processAllocatedBytes 35688848.0000/39883440.0000/41720560.0000
+snapshotAllocatedBytes 17510592.0000/23378160.0000/23428352.0000
+snapshotMs 13.8334/27.4790/128.7087
+violations []
+burst True postwarmup n 600
+wallMs 111.2272/180.3144/269.6853
+scriptMs 78.7892/147.4086/209.3260
+RunMs 74.7711/139.7880/183.9152
+PublishMs 3.5182/11.1349/75.1282
+kernelMs 0.0405/4.2357/6.0631
+processAllocatedBytes 35691848.0000/39883176.0000/41720560.0000
+snapshotAllocatedBytes 17510640.0000/23378160.0000/23428352.0000
+snapshotMs 13.8479/27.4790/128.7087
+violations []
+burst True focus n 30
+wallMs 187.9081/241.9405/269.6853
+scriptMs 152.8179/166.4112/209.3260
+RunMs 148.9459/157.3174/158.3462
+PublishMs 3.3401/10.6894/61.6476
+kernelMs 0.0426/3.9660/4.0293
+processAllocatedBytes 35736568.0000/39886368.0000/39908160.0000
+snapshotAllocatedBytes 17513376.0000/23376248.0000/23428352.0000
+snapshotMs 12.1488/17.8807/21.3454
+violations []
+nonlimited UsedMs/WallMs ratios 1.0369/1.0369/1.0369
+Exact inputs, ten full canonical strings,650world hashes and40local serialized results MATCH.
+Identical harness/all dependency DLL hashes EXCEPT Scripting confirmed; full manifest also retained.
+Timestamp floor excludes counters/hooks; diagnostics/native/JIT/host costs unknown, not subtracted.

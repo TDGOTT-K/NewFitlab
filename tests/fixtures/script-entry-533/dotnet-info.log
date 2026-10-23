@@ -1,0 +1,69 @@
+.NET SDK:
+ Version:           10.0.401
+ Commit:            e34a38d2ae
+ Workload version:  10.0.400-manifests.63b36e85
+ MSBuild version:   18.9.11+e34a38d2a
+
+运行时环境:
+ OS Name:     Windows
+ OS Version:  10.0.22631
+ OS Platform: Windows
+ RID:         win-x64
+ Base Path:   D:\AI\GPT6\N号引擎-维护-0.201-r45\.tools\dotnet\sdk\10.0.401\
+
+已安装 .NET 工作负载:
+ [ios]
+   安装源文件: VS 17.14.36915.13
+   清单版本:    26.0.11017/10.0.100
+   清单路径:       D:\AI\GPT6\N号引擎-维护-0.201-r45\.tools\dotnet\sdk-manifests\10.0.100\microsoft.net.sdk.ios\26.0.11017\WorkloadManifest.json
+   安装类型:        FileBased
+
+ [maui-windows]
+   安装源文件: VS 17.14.36915.13
+   清单版本:    10.0.0/10.0.100
+   清单路径:       D:\AI\GPT6\N号引擎-维护-0.201-r45\.tools\dotnet\sdk-manifests\10.0.100\microsoft.net.sdk.maui\10.0.0\WorkloadManifest.json
+   安装类型:        FileBased
+
+ [maccatalyst]
+   安装源文件: VS 17.14.36915.13
+   清单版本:    26.0.11017/10.0.100
+   清单路径:       D:\AI\GPT6\N号引擎-维护-0.201-r45\.tools\dotnet\sdk-manifests\10.0.100\microsoft.net.sdk.maccatalyst\26.0.11017\WorkloadManifest.json
+   安装类型:        FileBased
+
+ [android]
+   安装源文件: VS 17.14.36915.13
+   清单版本:    36.1.2/10.0.100
+   清单路径:       D:\AI\GPT6\N号引擎-维护-0.201-r45\.tools\dotnet\sdk-manifests\10.0.100\microsoft.net.sdk.android\36.1.2\WorkloadManifest.json
+   安装类型:        FileBased
+
+已配置为在安装新清单时使用 workload sets。
+未安装任何 workload sets。运行 “dotnet workload restore” 以安装工作负载集。
+
+Host:
+  Version:      10.0.12
+  Architecture: x64
+  Commit:       95017c711e
+
+.NET SDKs installed:
+  10.0.401 [D:\AI\GPT6\N号引擎-维护-0.201-r45\.tools\dotnet\sdk]
+
+.NET runtimes installed:
+  Microsoft.AspNetCore.App 10.0.12 [D:\AI\GPT6\N号引擎-维护-0.201-r45\.tools\dotnet\shared\Microsoft.AspNetCore.App]
+  Microsoft.NETCore.App 10.0.12 [D:\AI\GPT6\N号引擎-维护-0.201-r45\.tools\dotnet\shared\Microsoft.NETCore.App]
+  Microsoft.WindowsDesktop.App 10.0.12 [D:\AI\GPT6\N号引擎-维护-0.201-r45\.tools\dotnet\shared\Microsoft.WindowsDesktop.App]
+
+Other architectures found:
+  x86   [C:\Program Files (x86)\dotnet]
+    registered at [HKLM\SOFTWARE\dotnet\Setup\InstalledVersions\x86\InstallLocation]
+
+Environment variables:
+  Not set
+
+global.json file:
+  D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\global.json
+
+Learn more:
+  https://aka.ms/dotnet/info
+
+Download .NET:
+  https://aka.ms/dotnet/download
