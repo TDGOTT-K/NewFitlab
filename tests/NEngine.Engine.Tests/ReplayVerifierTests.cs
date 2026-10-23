@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Text;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using NEngine.Host.CombatReplay;
 using NEngine.Rules.Eve.Combat;
@@ -227,6 +228,9 @@ public sealed class ReplayVerifierTests
             .MakeGenericMethod(typeof(JsonNode)).Invoke(null, [value])!;
         Assert.Equal(Encoding.UTF8.GetString(ReplayJson.Bytes(value)), text);
         Assert.Equal(ReplayJson.Bytes(value), Encoding.UTF8.GetBytes(text));
+        using var duplicate = JsonDocument.Parse("{\"z\":1,\"z\":2,\"escaped\\u03bb\":\"界\\n\"}");
+        Assert.Equal(ReplayJson.Bytes(duplicate.RootElement).LongLength + 1,
+            ReplayJson.Size(duplicate.RootElement));
     }
 
     [Theory]
