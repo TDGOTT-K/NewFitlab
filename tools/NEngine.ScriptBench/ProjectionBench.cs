@@ -112,9 +112,9 @@ internal static class ProjectionBench
                 snapshots.Add(new { team.Id, text, sha256 = Hash(Encoding.UTF8.GetBytes(text)),
                     visible = observation.Ships.Count, own = own.Length,
                     aliveObservers = own.Count(s => (string)s["state"]! == "alive"),
-                    modules = own.Sum(s => ((IReadOnlyDictionary<string, object>)s["modules"]!).Count),
+                    modules = own.Sum(s => ((System.Collections.IDictionary)s["modules"]!).Count),
                     relativePairs = observation.Ships.Sum(s =>
-                        ((IReadOnlyDictionary<string, object>)s["relative"]!).Count) });
+                        ((System.Collections.IDictionary)s["relative"]!).Count) });
             }
         }
         finally { session.CloseAsync().GetAwaiter().GetResult(); }
