@@ -9519,3 +9519,6 @@ D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab
    at NEngine.Engine.Tests.ScenarioScriptTests.Source_admission_preserves_owner_limit_and_ship_names_atomically(Int32 initial, Boolean useMcp, Boolean forceTimeout) in D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\tests\NEngine.Engine.Tests\ScenarioScriptReplacementTests.cs:line 164
    at NEngine.Engine.Tests.ScenarioScriptTests.Source_admission_preserves_owner_limit_and_ship_names_atomically(Int32 initial, Boolean useMcp, Boolean forceTimeout) in D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\tests\NEngine.Engine.Tests\ScenarioScriptReplacementTests.cs:line 164
 --- End of stack trace from previous location ---
+结果文件: D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\artifacts\entry-targeted-method\23779_TDGOTT_2026-10-23_12_07_32_net10.0.trx
+
+失败!  - 失败:     1，通过:    11，已跳过:     0，总计:    12，持续时间: 58 s - NEngine.Engine.Tests.dll (net10.0)
