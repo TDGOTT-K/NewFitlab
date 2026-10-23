@@ -248,6 +248,19 @@ public sealed class ReplayVerifierTests
         Assert.Equal(bytes, ReplayJson.Bytes(value));
     }
 
+    [Theory]
+    [InlineData("{\"z\":1,\"a\":{},\"z\":[{\"b\":2.0,\"a\":true}]}",
+        "{\"a\":{},\"z\":1,\"z\":[{\"a\":true,\"b\":2}]}")]
+    [InlineData("{\"\\u0062\":null,\"a\":[{}, {\"z\":false,\"a\":0}]}",
+        "{\"a\":[{},{\"a\":0,\"z\":false}],\"b\":null}")]
+    public void Count_enumeration_preserves_exact_record_bytes(string json, string canonical)
+    {
+        using var document = JsonDocument.Parse(json);
+        var bytes = Encoding.UTF8.GetBytes(canonical);
+        Assert.Equal(bytes.LongLength + 1, ReplayJson.Size(document.RootElement));
+        Assert.Equal(bytes, ReplayJson.Bytes(document.RootElement));
+    }
+
     internal static ScenarioInput Guns()
     {
         var fit = CombatReplaySessionTests.Fit("[Rifter, gun]\n\n\n200mm AutoCannon II, EMP S\n", true);
