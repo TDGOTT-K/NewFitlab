@@ -7,6 +7,212 @@
   ],
   "historical_parity": true,
   "distribution_definition": "median conventional; nearest-rank p95; no discarded samples",
+  "exploratory_not_comparable_to_final_pair": {
+    "baseline-probe-9fb2b586.jsonl/build/dominix/allocated": {
+      "n": 21,
+      "median": 1184304,
+      "p95": 1201432,
+      "max": 1207776
+    },
+    "baseline-probe-9fb2b586.jsonl/build/dominix/ms": {
+      "n": 21,
+      "median": 3.4626,
+      "p95": 41.3439,
+      "max": 42.4635
+    },
+    "baseline-probe-9fb2b586.jsonl/build/unicode-formula/allocated": {
+      "n": 21,
+      "median": 2064,
+      "p95": 2064,
+      "max": 2176
+    },
+    "baseline-probe-9fb2b586.jsonl/build/unicode-formula/ms": {
+      "n": 21,
+      "median": 0.0013,
+      "p95": 0.0179,
+      "max": 6.1127
+    },
+    "baseline-probe-9fb2b586.jsonl/observer/observer/allocated": {
+      "n": 21,
+      "median": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "baseline-probe-9fb2b586.jsonl/program-write/dominix/allocated": {
+      "n": 21,
+      "median": 4504,
+      "p95": 4504,
+      "max": 4504
+    },
+    "baseline-probe-9fb2b586.jsonl/program-write/dominix/ms": {
+      "n": 21,
+      "median": 0.4774,
+      "p95": 0.5485,
+      "max": 0.5636
+    },
+    "baseline-probe-9fb2b586.jsonl/program-write/unicode-formula/allocated": {
+      "n": 21,
+      "median": 4504,
+      "p95": 4504,
+      "max": 4504
+    },
+    "baseline-probe-9fb2b586.jsonl/program-write/unicode-formula/ms": {
+      "n": 21,
+      "median": 0.0057,
+      "p95": 0.0114,
+      "max": 0.0145
+    },
+    "baseline-probe-9fb2b586.jsonl/state-hash/dominix/allocated": {
+      "n": 21,
+      "median": 4504,
+      "p95": 4504,
+      "max": 4504
+    },
+    "baseline-probe-9fb2b586.jsonl/state-hash/dominix/ms": {
+      "n": 21,
+      "median": 0.5648,
+      "p95": 0.6002,
+      "max": 0.6567
+    },
+    "baseline-probe-9fb2b586.jsonl/state-hash/unicode-formula/allocated": {
+      "n": 21,
+      "median": 4504,
+      "p95": 4504,
+      "max": 4504
+    },
+    "baseline-probe-9fb2b586.jsonl/state-hash/unicode-formula/ms": {
+      "n": 21,
+      "median": 0.0051,
+      "p95": 0.0085,
+      "max": 0.0095
+    },
+    "baseline-scriptbench-9fb2b586.jsonl/scenario_tick_10x20/measured/script_ms": {
+      "n": 30,
+      "median": 83.56405000000001,
+      "p95": 125.4906,
+      "max": 140.6353
+    },
+    "baseline-scriptbench-9fb2b586.jsonl/scenario_tick_10x20/measured/wall_ms": {
+      "n": 30,
+      "median": 120.43799999999999,
+      "p95": 192.7407,
+      "max": 201.6114
+    },
+    "baseline-scriptbench-9fb2b586.jsonl/scenario_tick_9x20_plus_100/measured/script_ms": {
+      "n": 600,
+      "median": 80.46270000000001,
+      "p95": 160.0769,
+      "max": 975.5231
+    },
+    "baseline-scriptbench-9fb2b586.jsonl/scenario_tick_9x20_plus_100/measured/wall_ms": {
+      "n": 600,
+      "median": 114.59105,
+      "p95": 202.7289,
+      "max": 1009.1487
+    },
+    "changed-probe-9fb2-worktree.jsonl/build/dominix/allocated": {
+      "n": 21,
+      "median": 1345880,
+      "p95": 1363008,
+      "max": 1369352
+    },
+    "changed-probe-9fb2-worktree.jsonl/build/dominix/ms": {
+      "n": 21,
+      "median": 3.5469,
+      "p95": 36.6784,
+      "max": 42.2304
+    },
+    "changed-probe-9fb2-worktree.jsonl/build/unicode-formula/allocated": {
+      "n": 21,
+      "median": 2408,
+      "p95": 2408,
+      "max": 2520
+    },
+    "changed-probe-9fb2-worktree.jsonl/build/unicode-formula/ms": {
+      "n": 21,
+      "median": 0.0025,
+      "p95": 0.0218,
+      "max": 5.8847
+    },
+    "changed-probe-9fb2-worktree.jsonl/observer/observer/allocated": {
+      "n": 21,
+      "median": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "changed-probe-9fb2-worktree.jsonl/program-write/dominix/allocated": {
+      "n": 21,
+      "median": 4504,
+      "p95": 4504,
+      "max": 4504
+    },
+    "changed-probe-9fb2-worktree.jsonl/program-write/dominix/ms": {
+      "n": 21,
+      "median": 0.0903,
+      "p95": 0.173,
+      "max": 0.2522
+    },
+    "changed-probe-9fb2-worktree.jsonl/program-write/unicode-formula/allocated": {
+      "n": 21,
+      "median": 4504,
+      "p95": 4504,
+      "max": 4504
+    },
+    "changed-probe-9fb2-worktree.jsonl/program-write/unicode-formula/ms": {
+      "n": 21,
+      "median": 0.0083,
+      "p95": 0.0168,
+      "max": 0.0257
+    },
+    "changed-probe-9fb2-worktree.jsonl/state-hash/dominix/allocated": {
+      "n": 21,
+      "median": 4504,
+      "p95": 4504,
+      "max": 4504
+    },
+    "changed-probe-9fb2-worktree.jsonl/state-hash/dominix/ms": {
+      "n": 21,
+      "median": 0.1716,
+      "p95": 0.1753,
+      "max": 0.1971
+    },
+    "changed-probe-9fb2-worktree.jsonl/state-hash/unicode-formula/allocated": {
+      "n": 21,
+      "median": 4504,
+      "p95": 4504,
+      "max": 4504
+    },
+    "changed-probe-9fb2-worktree.jsonl/state-hash/unicode-formula/ms": {
+      "n": 21,
+      "median": 0.0053,
+      "p95": 0.0066,
+      "max": 0.008
+    },
+    "changed-scriptbench-head.jsonl/scenario_tick_10x20/measured/script_ms": {
+      "n": 30,
+      "median": 101.3823,
+      "p95": 121.3672,
+      "max": 124.6926
+    },
+    "changed-scriptbench-head.jsonl/scenario_tick_10x20/measured/wall_ms": {
+      "n": 30,
+      "median": 148.6625,
+      "p95": 207.6696,
+      "max": 242.5533
+    },
+    "changed-scriptbench-head.jsonl/scenario_tick_9x20_plus_100/measured/script_ms": {
+      "n": 600,
+      "median": 79.6377,
+      "p95": 155.2984,
+      "max": 627.1488
+    },
+    "changed-scriptbench-head.jsonl/scenario_tick_9x20_plus_100/measured/wall_ms": {
+      "n": 600,
+      "median": 107.34365,
+      "p95": 190.1622,
+      "max": 656.8355
+    }
+  },
   "distributions": {
     "A/console/scenario_tick_10x20/focus/modules_alloc_bytes": {
       "n": 30,

@@ -18,6 +18,23 @@ def distribution(values):
             "p95": ordered[math.ceil(len(ordered) * .95) - 1], "max": ordered[-1]}
 
 
+def exploratory(root):
+    groups = defaultdict(list)
+    for path in sorted(root.glob("*probe*.jsonl")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            row = json.loads(line)
+            for metric in ("ms", "allocated"):
+                if metric in row:
+                    groups[(path.name, row["kind"], row.get("name", "observer"), metric)].append(row[metric])
+    for path in sorted(root.glob("*scriptbench*.jsonl")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            row = fields(line)
+            if "raw_tick" in row:
+                for metric in ("wall_ms", "script_ms"):
+                    groups[(path.name, row["scenario"], "measured", metric)].append(float(row[metric]))
+    return {"/".join(key): distribution(values) for key, values in sorted(groups.items())}
+
+
 def main(root):
     groups = defaultdict(list)
     parity = {}
@@ -84,6 +101,7 @@ def main(root):
               "different_files": [k for k in sorted(a.keys() | b.keys()) if a.get(k) != b.get(k)],
               "historical_parity": parity["A"] == parity["B"],
               "distribution_definition": "median conventional; nearest-rank p95; no discarded samples",
+              "exploratory_not_comparable_to_final_pair": exploratory(root.parent),
               "distributions": {"/".join(key): distribution(values) for key, values in sorted(groups.items())}}
     print(json.dumps(result, indent=2))
 

@@ -1,0 +1,59 @@
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.049s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.680s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 4.287s
+
+OK
+.usage: test_burst_capture.py [-h] [--legacy-root LEGACY_ROOT] [--data DATA]
+                             [--cli CLI] [--commit COMMIT]
+                             [--reuse-capture REUSE_CAPTURE]
+                             [--work-root WORK_ROOT] [--assume-self-reception]
+                             [--output OUTPUT]
+                             [--preserve-stats-from PRESERVE_STATS_FROM]
+                             [--case CASE] [--warp-speed] [--cargo-capacity]
+                             [--holds] [--lock-times] [--defense-mode]
+                             [--workers WORKERS]
+test_burst_capture.py: error: output directory must be empty; preserve earlier captures in a separate directory
+.
+----------------------------------------------------------------------
+Ran 2 tests in 7.893s
+
+OK
+All three effect audits reject changed, extra and unpinned Pyfa source before imports.
+Legacy file-path/overload imports and direct/combat/overload help passed (isolated Python).
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 1.550s
+
+OK
+Retention safety regressions passed (old/fresh/live/refresh/unknown/source/junction).
+...
+----------------------------------------------------------------------
+Ran 3 tests in 17.618s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.474s
+
+OK
+Editable source gates passed.
