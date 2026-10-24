@@ -121,7 +121,7 @@ internal static class FixedWorkBench
                     timing.PublishMs, scriptMs = timing.TotalMs, kernelMs = kernel,
                     processCpuTicks, allocatedBytes = bytes, gc, pauseMs, step.Completed, step.StopReason,
                     frame.Hash, step.RecordBytes, commands = step.Records.Single().Commands, snapshots,
-                    owners = ownerRows, valid,
+                    owners = ownerRows, records, valid,
                     snapshotMs = session.ScriptRunMeasurements is { } run
                         ? Stopwatch.GetElapsedTime(run.RunEnteredAt, run.SnapshotDoneAt).TotalMilliseconds
                         : (double?)null,

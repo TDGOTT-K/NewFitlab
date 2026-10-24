@@ -37,7 +37,7 @@ internal static class FixedWorkFleet
               for(const ship of Object.values(Game.ships)){
                 const nearby=ship.pos.findInRange(FIND_HOSTILE_SHIPS,50000);
                 const target=nearby.sort((a,b)=>ship.pos.getRangeTo(a)-ship.pos.getRangeTo(b)
-                  || a.id.localeCompare(b.id))[0];
+                  || (a.id<b.id?-1:a.id>b.id?1:0))[0];
                 if(!target)throw Error('missing opponent');
                 checksum+=ship.pos.getRangeTo(target);
                 if(ship.lockTarget(target)!==OK)throw Error('lock result');
