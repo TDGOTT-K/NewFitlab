@@ -9,6 +9,7 @@ namespace NEngine.Engine.Tests;
 internal sealed class ScenarioStdioClient : IAsyncDisposable
 {
     private readonly Process? process;
+    private readonly Task<string>? stderr;
     private readonly TextWriter input;
     private readonly Task? server;
     private readonly ChannelReader<string>? lines;
@@ -46,6 +47,13 @@ internal sealed class ScenarioStdioClient : IAsyncDisposable
         if (admissionDiagnostics is not null)
             start.Environment["NENGINE_ADMISSION_DIAGNOSTICS_FILE"] = admissionDiagnostics;
         process = Process.Start(start)!; input = process.StandardInput;
+        stderr = process.StandardError.ReadToEndAsync();
+    }
+
+    internal ScenarioStdioClient(Process child)
+    {
+        process = child; input = process.StandardInput;
+        stderr = process.StandardError.ReadToEndAsync();
     }
 
     internal async Task<int> Send(string method, object parameters)
@@ -82,8 +90,9 @@ internal sealed class ScenarioStdioClient : IAsyncDisposable
         try
         {
             await process.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(30));
-            Xunit.Assert.Equal(0, process.ExitCode);
-            Xunit.Assert.Equal("", await process.StandardError.ReadToEndAsync());
+            var error = await stderr!;
+            Xunit.Assert.True(process.ExitCode == 0, $"Child exit code: {process.ExitCode}\nstderr:\n{error}");
+            Xunit.Assert.Equal("", error);
         }
         finally { if (!process.HasExited) process.Kill(true); process.Dispose(); }
     }
