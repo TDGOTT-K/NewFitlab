@@ -5,6 +5,8 @@ using NEngine.Host.Fitting;
 using NEngine.Host.CombatReplay;
 using NEngine.Mcp;
 
+OwnProvenance.Register();
+
 if (args.Length == 2 && args[0] == "serve" && args[1] == "--stdio")
 {
     Console.InputEncoding = System.Text.Encoding.UTF8;
