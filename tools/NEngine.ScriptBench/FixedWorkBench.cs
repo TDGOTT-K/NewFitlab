@@ -104,23 +104,16 @@ internal static class FixedWorkBench
                 if (measured && (wall > ScenarioTickDiagnostics.TickGateMs
                     || timing.TotalMs > ScenarioTickDiagnostics.ScriptGateMs))
                     failures.Add($"{workload} tick={tick}: original wall/script gate exceeded");
-                var snapshots = input.Teams.Select(t => new { owner = t.Id,
-                    observation = ReplayJson.Hash(Snapshot(session, t.Id)),
-                    memory = session.Observe(t.Id).GetType().GetProperty("memory")!
-                        .GetValue(session.Observe(t.Id)) }).ToArray();
-                // Check both encoders and retained history outside timing; fail, never repair/retry a sample.
-                foreach (var team in input.Teams)
+                var memories = input.Teams.Select(t =>
                 {
-                    var snapshot = Snapshot(session, team.Id);
-                    if (!ReplayJson.Bytes(snapshot).AsSpan().SequenceEqual(
-                        Encoding.UTF8.GetBytes(ScriptObservationJson.Text(snapshot))))
-                        failures.Add($"{workload} tick={tick} owner={team.Id}: encoder parity");
-                }
+                    var observed = session.Observe(t.Id);
+                    return new { owner = t.Id, memory = observed.GetType().GetProperty("memory")!.GetValue(observed) };
+                }).ToArray();
                 var ownerRows = owners.Select((o, i) => FixedWorkOwner.Capture(input.Teams[i].Id, o)).ToArray();
                 ticks.Add(new { workload, tick, measured, start, end, wallMs = wall, timing.RunMs,
                     timing.PublishMs, scriptMs = timing.TotalMs, kernelMs = kernel,
                     processCpuTicks, allocatedBytes = bytes, gc, pauseMs, step.Completed, step.StopReason,
-                    frame.Hash, step.RecordBytes, commands = step.Records.Single().Commands, snapshots,
+                    frame.Hash, step.RecordBytes, commands = step.Records.Single().Commands, memories,
                     owners = ownerRows, records, valid,
                     snapshotMs = session.ScriptRunMeasurements is { } run
                         ? Stopwatch.GetElapsedTime(run.RunEnteredAt, run.SnapshotDoneAt).TotalMilliseconds
@@ -133,6 +126,12 @@ internal static class FixedWorkBench
             for (var i = 0; i < retained.Length; i++)
                 if (!retainedBytes[i].AsSpan().SequenceEqual(ReplayJson.Bytes(retained[i])))
                     failures.Add(workload + ": historical published snapshot changed");
+            // Avoid a second full projection/encoding allocation load between measured Steps.
+            var final = input.Teams.Select(t => Snapshot(session, t.Id)).ToArray();
+            foreach (var snapshot in retained.Concat(final))
+                if (!ReplayJson.Bytes(snapshot).AsSpan().SequenceEqual(
+                    Encoding.UTF8.GetBytes(ScriptObservationJson.Text(snapshot))))
+                    failures.Add($"{workload} tick={snapshot.Time} owner={snapshot.Owner}: encoder parity");
             if (walls.Count != ScenarioTickFleet.SampleTicks) failures.Add(workload + ": sample count");
             ScenarioTickSummary.Write(summaries, workload, "tick", walls, "ms", "F6");
             ScenarioTickSummary.Write(summaries, workload, "script", scripts, "ms", "F6");
@@ -140,7 +139,8 @@ internal static class FixedWorkBench
             ScenarioTickSummary.Write(summaries, workload, "base_headroom", headrooms, "ms", "F6");
             outcomes.Add(new { workload, inputHash = ReplayJson.Hash(input), data.Build, session.RuleSet.Id,
                 ticks = walls.Count, finalFrameHash = session.Frames(session.Tick, session.Tick).Frames.Single().Hash,
-                initialObservations = retained.Select(ReplayJson.Hash).ToArray() });
+                initialObservations = retained.Select(ReplayJson.Hash).ToArray(),
+                finalObservations = final.Select(ReplayJson.Hash).ToArray() });
         }
         finally { session.CloseAsync().GetAwaiter().GetResult(); }
     }
