@@ -54,23 +54,33 @@ internal sealed partial class ScriptObservation(ReplayProjection projection, Rep
             var mine = info.Team == owner;
             var locked = lockedIds.Contains(e.Id);
             var signature = mine ? Attribute(e, info, "signatureRadius") : null;
-            return (IReadOnlyDictionary<string, object?>)new ScriptShip(e.Id, info.Name, info.Team, info.TypeId,
-                info.Kind, index, e.State, Vector(e.Pos), Vector(e.Vel),
-                Frozen(alive.ToDictionary(s => s.Id, s => Relative(s, e), StringComparer.Ordinal)),
-                mine ? e.Hp : null, e.Hp is not null && (mine || locked) ? Percent(e, info) : null,
-                mine ? e.Cap : null, signature,
-                mine ? Frozen(info.Base.Keys.ToDictionary(name => name,
+            var fields = new Dictionary<string, object?>(StringComparer.Ordinal)
+            {
+                ["id"] = e.Id, ["name"] = info.Name, ["owner"] = info.Team, ["typeId"] = info.TypeId,
+                ["kind"] = info.Kind, ["index"] = index, ["state"] = e.State,
+                ["pos"] = Vector(e.Pos), ["vel"] = Vector(e.Vel),
+                ["relative"] = Frozen(alive.ToDictionary(s => s.Id, s => Relative(s, e), StringComparer.Ordinal)),
+                ["hp"] = mine ? e.Hp : null,
+                ["hpPercent"] = e.Hp is not null && (mine || locked) ? Percent(e, info) : null,
+                ["cap"] = mine ? e.Cap : null,
+                ["signatureRadius"] = signature,
+                ["attributes"] = mine ? Frozen(info.Base.Keys.ToDictionary(name => name,
                     name => Attribute(e, info, name), StringComparer.Ordinal)) : null,
-                mine && e.Nav is { } nav ? new { action = nav.Mode,
+                ["maneuver"] = mine && e.Nav is { } nav ? new { action = nav.Mode,
                     target = Target(nav.TargetId), range = nav.Distance } : null,
-                mine ? Frozen(e.Locks.Where(l => l.State == "locked" && ids.Contains(l.TargetId))
+                ["locks"] = mine ? Frozen(e.Locks.Where(l => l.State == "locked" && ids.Contains(l.TargetId))
                     .Select(l => l.TargetId).ToArray()) : null,
-                mine ? Frozen(e.Locks.Where(l => l.State == "locking" && ids.Contains(l.TargetId))
+                ["locking"] = mine ? Frozen(e.Locks.Where(l => l.State == "locking" && ids.Contains(l.TargetId))
                     .Select(l => new { l.TargetId, l.StartUs, l.CompleteUs }).ToArray()) : null,
-                mine && info.Kind == "ship" ? projection.MaxLockedTargets(e.Id) : null,
-                mine && info.Kind == "ship" ? e.Locks.Count : null, mine ? Modules(e, ids) : null,
-                mine ? e.Heat : null, null, mine && info.Kind == "ship" ? DroneGroups(e, ids) : null,
-                Frozen(drones[e.Id].Select(d => d.Id).ToArray()), Availability(e, mine, locked, signature));
+                ["maxLockedTargets"] = mine && info.Kind == "ship" ? projection.MaxLockedTargets(e.Id) : (int?)null,
+                ["lockSlotsUsed"] = mine && info.Kind == "ship" ? e.Locks.Count : (int?)null,
+                ["modules"] = mine ? Modules(e, ids) : null,
+                ["heat"] = mine ? e.Heat : null, ["weaponGroups"] = null,
+                ["droneGroups"] = mine && info.Kind == "ship" ? DroneGroups(e, ids) : null,
+                ["drones"] = Frozen(drones[e.Id].Select(d => d.Id).ToArray()),
+                ["availability"] = Availability(e, mine, locked, signature),
+            };
+            return new ReadOnlyDictionary<string, object?>(fields);
         }).ToArray();
     }
 
