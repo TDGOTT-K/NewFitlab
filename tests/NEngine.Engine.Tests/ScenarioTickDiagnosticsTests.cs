@@ -24,7 +24,8 @@ public sealed class ScenarioTickDiagnosticsTests
         NEngine.Scripting.ScriptTick[] results = [new(24.25, 20, true, null, "one\ntwo")
             { WatchdogLimitMs = 40, WatchdogInterruptMs = 42,
                 Execution = new(0, 1, 2, 3, 4, 0.5, true, "interrupted", null, 1, "invoke")
-                    { NativeReturns = new() { PrepareReturnedAt = 11, BeforeEndAt = 80 } } },
+                    { NativeReturns = new() { PrepareReturnedAt = 11, BeforeEndAt = 80,
+                        InvokeCycles = new(17, 123, 0, 12, 14), SerializeCycles = new(17, null, 5, 20, 21) } } },
             new(5, 2, false, "{}", null)];
         results[0] = results[0] with { RuntimeCall = new(1, 2, 3)
             { Prepare = new(4, 5, 6, 7, 8, 9, 0, 0), Counters = new(123, null, null) } };
@@ -49,6 +50,13 @@ public sealed class ScenarioTickDiagnosticsTests
         Assert.Equal(0.5, owners[0]!["execution"]!["speed"]!.GetValue<double>());
         Assert.Equal(11, owners[0]!["execution"]!["nativeReturns"]!["prepareReturnedAt"]!.GetValue<long>());
         Assert.Null(owners[0]!["execution"]!["nativeReturns"]!["serializeReturnedAt"]);
+        var returns = owners[0]!["execution"]!["nativeReturns"]!;
+        Assert.True(returns["sameCycleThread"]!.GetValue<bool>());
+        Assert.Equal(123UL, returns["invokeCycles"]!["cycles"]!.GetValue<ulong>());
+        Assert.Equal("CAPTURED", returns["invokeCycles"]!["status"]!.GetValue<string>());
+        Assert.Equal("ERROR", returns["serializeCycles"]!["status"]!.GetValue<string>());
+        Assert.Null(returns["serializeCycles"]!["cycles"]);
+        Assert.Equal(5, returns["serializeCycles"]!["error"]!.GetValue<int>());
         Assert.Null(owners[1]!["execution"]!["nativeReturns"]);
         Assert.Equal("one\ntwo", owners[0]!["error"]!.GetValue<string>());
         Assert.Null(owners[1]!["watchdogInterruptMs"]);

@@ -44,7 +44,7 @@ internal readonly record struct ScriptExecutionDiagnostics(
     public ScriptNativeReturns? NativeReturns { get; init; }
 }
 
-// Opt-in managed observations after successful native calls, not JS subphase or CPU measurements.
+// Opt-in managed observations after successful native calls, not JS subphase or CPU-time measurements.
 // Null means skipped/unreached; BeforeEndAt precedes End's gate acquisition, not just its clock read.
 internal sealed class ScriptNativeReturns
 {
@@ -53,4 +53,8 @@ internal sealed class ScriptNativeReturns
     public long? InvokeReturnedAt { get; set; }
     public long? SerializeReturnedAt { get; set; }
     public long? BeforeEndAt { get; set; }
+    public ScriptThreadCycles? InvokeCycles { get; set; }
+    public ScriptThreadCycles? SerializeCycles { get; set; }
+    public bool? SameCycleThread => InvokeCycles is { } before && SerializeCycles is { } after
+        ? before.OsThreadId == after.OsThreadId : null;
 }

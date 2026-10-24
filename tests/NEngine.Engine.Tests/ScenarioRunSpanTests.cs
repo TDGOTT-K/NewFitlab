@@ -203,6 +203,7 @@ public sealed class ScenarioRunSpanTests
         Assert.Contains("runtime_exception_type=none runtime_exception_fatal=none " +
             "runtime_exception_at=none runtime_exception_phase=none", line);
         Assert.Contains("native_returns_status=NOTCAPTURED", line);
+        Assert.DoesNotContain("invoke_cycle_", line); Assert.DoesNotContain("serialize_cycle_", line);
         tick = tick with { Execution = execution with { NativeReturns = new()
             { PrepareReturnedAt = 11, ModuleReturnedAt = 12, BeforeEndAt = 70 } } };
         line = BenchmarkDiagnostics.RunLines("burst", 3, run, [tick], 42, 10000000).Last();
@@ -212,6 +213,40 @@ public sealed class ScenarioRunSpanTests
         tick.Execution.NativeReturns!.InvokeReturnedAt = 13; tick.Execution.NativeReturns.SerializeReturnedAt = 14;
         line = BenchmarkDiagnostics.RunLines("burst", 3, run, [tick], 42, 10000000).Last();
         Assert.Contains("native_invoke_returned_at=13 native_serialize_returned_at=14", line);
+    }
+
+    [Theory]
+    [InlineData(0, "NOTCAPTURED", "NOTCAPTURED", "unavailable")]
+    [InlineData(1, "CAPTURED", "NOTCAPTURED", "unavailable")]
+    [InlineData(2, "ERROR", "CAPTURED", "True")]
+    [InlineData(3, "CAPTURED", "ERROR", "True")]
+    [InlineData(4, "CAPTURED", "CAPTURED", "False")]
+    [InlineData(5, "CAPTURED", "CAPTURED", "True")]
+    public void CycleFormatterRetainsRawSuccessErrorMissingAndThreadIdentity(
+        int mode, string invokeStatus, string serializeStatus, string sameThread)
+    {
+        var run = new ScriptRunDiagnostics(1); run.Owners[0] = new("a", 1, 100, 7);
+        var returns = new ScriptNativeReturns
+        {
+            InvokeCycles = mode == 0 ? null : new(17, mode == 2 ? null : 0UL, mode == 2 ? 5 : 0, 12, 14),
+            SerializeCycles = mode < 2 ? null : new(mode == 4 ? 18U : 17U,
+                mode == 3 ? null : 456UL, mode == 3 ? 6 : 0, 19, 20)
+        };
+        var tick = new ScriptTick(1, 1, false, "{}", null)
+            { Execution = new() { NativeReturns = returns } };
+        var line = BenchmarkDiagnostics.RunLines("session", 3, run, [tick], 42, 10000000).Last();
+        Assert.Contains("scenario=session tick=3 pid=42 timestamp_frequency=10000000 owner=0 owner_id=a", line);
+        Assert.Contains($"invoke_cycle_status={invokeStatus}", line);
+        Assert.Contains($"serialize_cycle_status={serializeStatus}", line);
+        Assert.EndsWith($"native_cycles_same_os_thread={sameThread} prepare_status=NOTCAPTURED", line);
+        if (mode != 0) Assert.Contains($"invoke_cycles={(mode == 2 ? "unavailable" : "0")} " +
+            $"invoke_cycle_error={(mode == 2 ? 5 : 0)} invoke_cycle_os_thread=17 " +
+            "invoke_cycle_read_started_at=12 invoke_cycle_read_ended_at=14", line);
+        if (mode >= 2) Assert.Contains($"serialize_cycles={(mode == 3 ? "unavailable" : "456")} " +
+            $"serialize_cycle_error={(mode == 3 ? 6 : 0)} serialize_cycle_os_thread={(mode == 4 ? 18 : 17)} " +
+            "serialize_cycle_read_started_at=19 serialize_cycle_read_ended_at=20", line);
+        Assert.Contains("thread_cycles_are_own_execution_not_cpu_ms_stack_or_wait=True",
+            BenchmarkDiagnostics.SpanLimits);
     }
 
     [Theory]

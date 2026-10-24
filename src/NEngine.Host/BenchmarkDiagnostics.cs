@@ -74,6 +74,7 @@ internal static class BenchmarkDiagnostics
         "snapshot_thread_cpu_excludes_other_threads=True snapshot_cpu_read_brackets_are_not_exact_wall_window=True " +
         "cpu_deltas_do_not_identify_gc_deschedule_or_wait=True " +
         "native_returns_are_managed_success_observations_not_js_subphases=True " +
+        "thread_cycles_are_own_execution_not_cpu_ms_stack_or_wait=True cycle_observer_cost_included=True " +
         "before_end_precedes_gate_acquisition_not_proof_of_wait=True";
     internal static bool Enabled => Environment.GetEnvironmentVariable("NENGINE_BENCHMARK_DIAGNOSTICS") == "1";
 
@@ -173,7 +174,16 @@ internal static class BenchmarkDiagnostics
             $"native_module_returned_at={ReturnStamp(returns.ModuleReturnedAt)} " +
             $"native_invoke_returned_at={ReturnStamp(returns.InvokeReturnedAt)} " +
             $"native_serialize_returned_at={ReturnStamp(returns.SerializeReturnedAt)} " +
-            $"before_watchdog_end_at={ReturnStamp(returns.BeforeEndAt)}";
+            $"before_watchdog_end_at={ReturnStamp(returns.BeforeEndAt)} " +
+            CycleBoundary("invoke", returns.InvokeCycles) + " " + CycleBoundary("serialize", returns.SerializeCycles) +
+            $" native_cycles_same_os_thread={returns.SameCycleThread?.ToString() ?? "unavailable"}";
+
+    private static string CycleBoundary(string phase, ScriptThreadCycles? cycles) => cycles is { } read
+        ? $"{phase}_cycle_status={read.Status} " +
+            $"{phase}_cycles={read.Cycles?.ToString(CultureInfo.InvariantCulture) ?? "unavailable"} " +
+            $"{phase}_cycle_error={read.Error} {phase}_cycle_os_thread={read.OsThreadId} " +
+            $"{phase}_cycle_read_started_at={read.ReadStartedAt} {phase}_cycle_read_ended_at={read.ReadEndedAt}"
+        : $"{phase}_cycle_status=NOTCAPTURED";
 
     private static string ReturnStamp(long? stamp) => stamp?.ToString(CultureInfo.InvariantCulture) ?? "unavailable";
 

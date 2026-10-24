@@ -96,10 +96,18 @@ internal sealed class ScriptOwner : IDisposable
             }
             phase = "invoke";
             _engine.Execute(_invoke);
-            if (nativeReturns is not null) nativeReturns.InvokeReturnedAt = Stopwatch.GetTimestamp();
+            if (nativeReturns is not null)
+            {
+                nativeReturns.InvokeReturnedAt = Stopwatch.GetTimestamp();
+                nativeReturns.InvokeCycles = ScriptThreadCycles.Capture();
+            }
             phase = "serialize";
             serialized = (string)_engine.Evaluate(_serialize);
-            if (nativeReturns is not null) nativeReturns.SerializeReturnedAt = Stopwatch.GetTimestamp();
+            if (nativeReturns is not null)
+            {
+                nativeReturns.SerializeReturnedAt = Stopwatch.GetTimestamp();
+                nativeReturns.SerializeCycles = ScriptThreadCycles.Capture();
+            }
         }
         catch (ScriptInterruptedException exception)
         {
