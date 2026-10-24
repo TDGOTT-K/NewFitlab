@@ -35,6 +35,12 @@ internal sealed partial class ReplayWorld : IPartitionRules, IPartitionSimulatio
     internal GlobalId Station { get; }
     internal string StationName { get; }
 
+    internal EntityId ShipEntity(string id)
+    {
+        _ = partition.TryLocal(ships[id], out var entity);
+        return entity;
+    }
+
     internal ReplayWorld(ScenarioSetup setup)
     {
         this.setup = setup;

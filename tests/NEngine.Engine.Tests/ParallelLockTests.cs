@@ -117,13 +117,16 @@ public sealed class ParallelLockTests
     {
         var input = Fleet(9);
         input = input with { Ships = input.Ships.Select(s => s.Id == "a" ? s with
-            { Fit = CombatReplaySessionTests.Fit("[Rifter, eight]\nSignal Amplifier II\nSignal Amplifier II\n") }
+            { Id = "z", Fit = CombatReplaySessionTests.Fit("[Rifter, 8]\nSignal Amplifier II\nSignal Amplifier II\n") }
             : s).ToArray(), Setup = input.Setup + string.Concat(Enumerable.Range(0, 8)
-                .Select(t => "setup.lock('a','t" + t + "');")) };
+                .Select(t => "setup.lock('z','t" + t + "');")) };
         var session = CombatReplaySession.Open(Shared.Data, input);
-        Assert.Equal(8, session.InitialFrame.Entities.Single(e => e.Id == "a").Locks.Count);
+        Assert.Equal(8, session.InitialFrame.Entities.Single(e => e.Id == "z").Locks.Count);
+        using var observed = JsonDocument.Parse(ReplayJson.Bytes(session.Observe("red")));
+        Assert.Equal(8, observed.RootElement.GetProperty("observation").GetProperty("ships").EnumerateArray()
+            .Single(s => s.GetProperty("id").GetString() == "z").GetProperty("maxLockedTargets").GetInt32());
         Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data,
-            input with { Setup = input.Setup + "setup.lock('a','t8');" }));
+            input with { Setup = input.Setup + "setup.lock('z','t8');" }));
     }
 
     [Fact]
