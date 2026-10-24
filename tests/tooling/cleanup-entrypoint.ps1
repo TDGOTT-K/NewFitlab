@@ -2,7 +2,8 @@
 param(
   [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$FixtureRoot,
   [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$FixtureEndpoint,
-  [switch]$Apply
+  [switch]$Apply,
+  [switch]$WorkerTempOnly
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '../../tools/cleanup-paths.ps1')
@@ -27,5 +28,13 @@ function Get-CimInstance {
   if ($ClassName -ne 'Win32_Process') { throw 'Unexpected fixture CIM query.' }
   $global:CleanupFixtureInventory788.Processes
 }
+function python {
+  if ([IO.Path]::GetFileName($args[0]) -eq 'cleanup-evidence.py') {
+    $global:LASTEXITCODE = 0
+    $global:CleanupFixtureInventory788.Admission | ConvertTo-Json -Compress
+  } else {
+    & (Get-Command python -CommandType Application | Select-Object -First 1).Source @args
+  }
+}
 & (Join-Path $PSScriptRoot '../../tools/cleanup-pilot.ps1') `
-  -FixtureRoot $fixture -FixtureEndpoint $FixtureEndpoint -Apply:$Apply
+  -FixtureRoot $fixture -FixtureEndpoint $FixtureEndpoint -Apply:$Apply -WorkerTempOnly:$WorkerTempOnly

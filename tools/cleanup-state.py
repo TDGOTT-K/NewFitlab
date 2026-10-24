@@ -5,11 +5,31 @@ also retaining paths mentioned in other live sessions' stored context. No sessio
 """
 import argparse
 from contextlib import closing
+import hashlib
 import json
 from pathlib import Path
 import re
 import sqlite3
+import sys
 import urllib.request
+
+
+# Attested in #831 comment6378061667. A changed field/content/path is an unresolved hold again.
+SCOPE_ONLY_REFERENCES = (("newfitlab-780", "latest_user_prompt",
+                          "ef8f338a579e496b985f2f5d1f1bf10f14f020aba480ef9177be9c3a1edbe7fd", "d:/ai/temp"),)
+
+
+def context_references(session, column):
+    text = session[column]
+    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    found = re.findall(r"(?<![A-Za-z0-9:])[A-Za-z]:[/\\](?![/\\])[^\s`\"'<>|]+", text)
+    references = set()
+    for value in found:
+        path = value.rstrip(".,;:)]}")
+        identity = (session["id"], column, digest, path.replace("\\", "/").rstrip("/").casefold())
+        if identity not in SCOPE_ONLY_REFERENCES:
+            references.add(path)
+    return references
 
 
 def snapshot(state, endpoint, cleanup_session=""):
@@ -37,12 +57,21 @@ def snapshot(state, endpoint, cleanup_session=""):
             # The maintenance worker's task lists its deletion targets; these are not dependencies.
             if session["id"] != cleanup_session:
                 for column in ("prompt", "latest_user_prompt", "latest_assistant_update"):
-                    found = re.findall(r"(?<![A-Za-z0-9:])[A-Za-z]:[/\\](?![/\\])[^\s`\"'<>|]+",
-                                       session[column])
-                    references.update(p.rstrip(".,;:)]}") for p in found)
-        paths.update(r[0] for r in db.execute(
-            "SELECT w.worktree_path FROM session_worktrees w JOIN sessions s ON s.id=w.session_id "
-            "WHERE s.is_terminated=0"))
+                    references.update(context_references(session, column))
+        # Historical workspaces are retained evidence too; termination never authorizes their deletion.
+        paths.update(s[column] for s in rows for column in ("workspace_path", "workspace_repo_path") if s[column])
+        paths.update(r[0] for r in db.execute("SELECT worktree_path FROM session_worktrees"))
+    # Resolve dependency links for exclusions only; retention inventory never traverses their targets.
+    dependencies = set()
+    for workspace in tuple(paths):
+        root = Path(workspace)
+        for relative in (".cache", ".cache/static", ".cache/oracle", ".tools", "tools/capture/native"):
+            link = root / relative
+            if link.is_symlink() or (hasattr(link, "is_junction") and link.is_junction()):
+                dependencies.add(str(link.resolve(strict=False)))
+            elif sys.platform == "win32" and link.exists() and link.lstat().st_file_attributes & 0x400:
+                dependencies.add(str(link.resolve(strict=False)))
+    paths.update(dependencies)
     # Explicit unresolved evidence holds, including the paused integration session's entire workspace.
     paths.update([
         str(Path(state) / "worktrees/newfitlab/newfitlab-731"),
@@ -55,6 +84,9 @@ def snapshot(state, endpoint, cleanup_session=""):
         "D:/AI/Temp/newfitlabgui-42-issue87-validation-20261021",
         "D:/AI/ar-gui/_work/NewFitLabGui/NewFitLabGui",
     ])
+    # Stopped is not disposable. Preserve this session's entire raw/prototype/evidence namespace.
+    references.add("D:/AI/Temp/newfitlab-763-")
+    references.add("D:/AI/Temp/newfitlab-780-")
     workspaces = [{"id": r["id"], "Path": r["workspace_path"]} for r in rows if r["workspace_path"]]
     return {"Available": True, "ProtectedPaths": sorted(paths | references), "Sessions": sessions,
             "Workspaces": workspaces, "ReferencePrefixes": sorted(references)}

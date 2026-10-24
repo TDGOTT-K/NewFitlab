@@ -1,5 +1,6 @@
 """Bounded cleanup checks; all writes/deletes are confined to temporary fixtures."""
 import contextlib
+import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
@@ -14,13 +15,14 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 state = runpy.run_path(str(ROOT / "tools/cleanup-state.py"))
+evidence = runpy.run_path(str(ROOT / "tools/cleanup-evidence.py"))
 
 
 class CleanupTests(unittest.TestCase):
-    def test_actual_entrypoint_both_roots_without_cleanup_session(self):
+    def test_actual_entrypoint_three_roots_without_cleanup_session(self):
         with tempfile.TemporaryDirectory(prefix="cleanup720-entry-") as directory:
             fixture = Path(directory)
-            roots = [fixture / "diagnostics", fixture / "state/validation"]
+            roots = [fixture / "diagnostics", fixture / "state/validation", fixture / "worker-temp"]
             for root in roots:
                 for number in (901, 902, 903):
                     candidate = root / f"newfitlab-{number}"
@@ -57,13 +59,15 @@ class CleanupTests(unittest.TestCase):
             with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
                 worker = threading.Thread(target=server.serve_forever, daemon=True)
                 worker.start()
-                def invoke(apply=False, worktrees=(), processes=()):
-                    inventory = {"Worktrees": list(worktrees), "Processes": list(processes)}
+                def invoke(apply=False, worktrees=(), processes=(), admission="closed-owner", temp_only=False):
+                    inventory = {"Worktrees": list(worktrees), "Processes": list(processes),
+                                 "Admission": {"State": admission}}
                     (fixture / "inventory.json").write_text(json.dumps(inventory), encoding="utf-8")
                     command = ["pwsh", "-NoProfile", "-File", str(ROOT / "tests/tooling/cleanup-entrypoint.ps1"),
                                "-FixtureRoot", directory, "-FixtureEndpoint",
                                f"http://127.0.0.1:{server.server_port}"]
-                    result = subprocess.run(command + (["-Apply"] if apply else []),
+                    result = subprocess.run(command + (["-Apply"] if apply else []) +
+                                            (["-WorkerTempOnly"] if temp_only else []),
                                             capture_output=True, text=True, timeout=120)
                     self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                     self.protection_evidence = result.stdout + result.stderr
@@ -71,7 +75,7 @@ class CleanupTests(unittest.TestCase):
                 try:
                     protected = invoke(apply=True)
                     summaries = [r for r in protected if r["State"] == "summary"]
-                    self.assertEqual([r["Counts"] for r in summaries], [{"protected": 3}] * 2)
+                    self.assertEqual([r["Counts"] for r in summaries], [{"protected": 3}] * len(roots))
                     with contextlib.closing(sqlite3.connect(database)) as db:
                         db.execute("UPDATE sessions SET prompt=''")
                         db.commit()
@@ -80,8 +84,8 @@ class CleanupTests(unittest.TestCase):
                     inventories = [
                         {"worktrees": [str(root / "newfitlab-901/dump.txt") for root in roots]},
                         {"processes": [{"ProcessId": -1, "CommandLine": 'reader "' + path + ' suffix"'}
-                                       for path in (roots[0].as_posix()[:-1],
-                                                    (roots[1] / "newfitlab-901/dump.txt").as_posix())]},
+                                       for path in [roots[0].as_posix()[:-1]] +
+                                       [(root / "newfitlab-901/dump.txt").as_posix() for root in roots[1:]]]},
                     ]
                     for inventory in inventories:
                         referenced = invoke(apply=True, **inventory)
@@ -97,11 +101,19 @@ class CleanupTests(unittest.TestCase):
                                                      "newfitlab-903": "protected"}, self.protection_evidence)
                     sessions[-1]["isTerminated"] = True
                     failed = invoke(apply=True)
-                    self.assertEqual(sum(r["State"] == "skipped-error" for r in failed), 6)
+                    self.assertEqual(sum(r["State"] == "skipped-error" for r in failed), 9)
                     self.assertTrue(all((root / "newfitlab-901").exists() for root in roots))
                     sessions[-1]["isTerminated"] = False
+                    held = invoke(admission="protected")
+                    self.assertEqual(next(r["State"] for r in held
+                                          if Path(r["Path"]) == roots[-1] / "newfitlab-901"), "protected")
+                    isolated = invoke(apply=True, temp_only=True)
+                    self.assertEqual(sum(r["State"] == "removed" for r in isolated), 1)
+                    self.assertTrue(all((root / "newfitlab-901").exists() for root in roots[:-1]))
+                    summary = next(r for r in isolated if r["State"] == "summary")
+                    self.assertEqual((summary["Candidates"], summary["RemovedBytes"]), (3, 7))
                     applied = invoke(apply=True)
-                    self.assertEqual(sum(r["State"] == "removed" for r in applied), 2)
+                    self.assertEqual(sum(r["State"] == "removed" for r in applied), len(roots) - 1)
                     for root in roots:
                         self.assertFalse((root / "newfitlab-901").exists())
                         self.assertTrue((root / "newfitlab-902/dump.txt").exists())
@@ -143,6 +155,8 @@ class CleanupTests(unittest.TestCase):
                     self.assertIn(path, paths)
                 self.assertNotIn("C:/ci-diag/delete", paths)
                 self.assertIn(str(Path(directory) / "worktrees/newfitlab/newfitlab-726"), paths)
+                self.assertIn("D:/closed", paths)
+                self.assertIn("D:/AI/Temp/newfitlab-763-", result["ReferencePrefixes"])
                 self.assertFalse(any(p.startswith("s:") for p in paths))
                 sessions.append({"id": "new-live", "isTerminated": False})
                 with self.assertRaises(ValueError):
@@ -150,6 +164,89 @@ class CleanupTests(unittest.TestCase):
             with patch("urllib.request.urlopen", side_effect=OSError("daemon unavailable")):
                 with self.assertRaises(OSError):
                     state["snapshot"](directory, "http://local")
+
+    def test_provider_requires_closed_owner_and_all_project_open_references(self):
+        candidate = "D:/AI/Temp/newfitlabgui-42-issue81-validation"
+        sessions = {"Sessions": [{"id": "newfitlabgui-42", "isTerminated": True,
+                                  "projectId": "gui", "issueId": "79"}]}
+        repos = {"engine": "owner/engine", "gui": "owner/gui"}
+        calls = []
+        def fetch(route):
+            calls.append(route)
+            return {"state": "closed"}
+        def references(repo):
+            return ["Retain newfitlabgui-42-issue81-validation for an unrelated open PR"]
+        namespace = evidence["admission"].__globals__
+        with patch.dict(namespace, gh=fetch, open_references=lambda _repo: []):
+            self.assertEqual(evidence["admission"](candidate, sessions, repos)["State"], "closed-owner")
+            self.assertEqual(set(calls), {"repos/owner/gui/issues/79", "repos/owner/gui/issues/81"})
+            with patch.dict(namespace, open_references=references):
+                self.assertEqual(evidence["admission"](candidate, sessions, repos)["State"], "protected")
+            with patch.dict(namespace, gh=lambda _route: {"state": "open"}):
+                self.assertEqual(evidence["admission"](candidate, sessions, repos)["State"], "open-issue")
+            with patch.dict(namespace, gh=lambda _route: (_ for _ in ()).throw(OSError("offline"))):
+                with self.assertRaises(OSError):
+                    evidence["admission"](candidate, sessions, repos)
+            for name, expected in (("unknown", "unknown-owner"), ("newfitlabgui-42-pr90", "unknown-owner"),
+                                   ("newfitlabgui-42-retained", "retained-evidence")):
+                self.assertEqual(evidence["admission"]("D:/AI/Temp/" + name, sessions, repos)["State"], expected)
+
+    def test_scope_reference_is_exact_not_a_session_or_dependency_exemption(self):
+        text = "Cleanup scope D:/AI/Temp; retain D:/AI/Temp/worker/raw."
+        session = {"id": "worker", "prompt": text, "latest_user_prompt": text}
+        proof = ("worker", "prompt", hashlib.sha256(text.encode()).hexdigest(), "d:/ai/temp")
+        namespace = state["context_references"].__globals__
+        with patch.dict(namespace, SCOPE_ONLY_REFERENCES=(proof,)):
+            self.assertEqual(state["context_references"](session, "prompt"), {"D:/AI/Temp/worker/raw"})
+            self.assertIn("D:/AI/Temp", state["context_references"](session, "latest_user_prompt"))
+            session["prompt"] += " Ambiguous new instruction."
+            self.assertIn("D:/AI/Temp", state["context_references"](session, "prompt"))
+        # Without an external attestation even maintenance wording remains a blanket hold.
+        self.assertIn("D:/AI/Temp", state["context_references"](session, "prompt"))
+        source = "https://example/cleanup-comment"
+        proof = (source, hashlib.sha256(text.encode()).hexdigest(), "d:\\ai\\temp")
+        namespace = evidence["referenced"].__globals__
+        with patch.dict(namespace, SCOPE_ONLY_ROOTS=(proof,)):
+            entry = {"Source": source, "Text": text}
+            self.assertFalse(evidence["referenced"]("D:/AI/Temp/unrelated-closed", [entry]))
+            self.assertTrue(evidence["referenced"]("D:/AI/Temp/worker", [entry]))
+            entry["Text"] += " Unknown new root requirement."
+            self.assertTrue(evidence["referenced"]("D:/AI/Temp/unrelated-closed", [entry]))
+            entry["Text"] = text
+            entry["Source"] += "-different"
+            self.assertTrue(evidence["referenced"]("D:/AI/Temp/unrelated-closed", [entry]))
+
+    def test_incomplete_provider_discussion_fails_closed(self):
+        def fetch(*_args):
+            return {"data": {"repository": {"issues": {"nodes": [], "pageInfo": {"hasNextPage": False}},
+                    "pullRequests": {"nodes": [{"number": 1, "url": "pr", "title": "", "body": "",
+                                               "comments": {"nodes": [], "pageInfo": {"hasNextPage": False}}}],
+                                     "pageInfo": {"hasNextPage": False}}}}}
+        with patch.dict(evidence["open_references"].__globals__, gh=fetch):
+            with self.assertRaises(KeyError):
+                list(evidence["open_references"]("owner/repo"))
+
+    def test_provider_paginates_comments_reviews_and_discussions(self):
+        calls = []
+        def fetch(*args):
+            calls.append(args)
+            if args[0] != "graphql":
+                text = "retained-on-page-two" if "page=2" in args[0] else "first"
+                return [{"body": text, "html_url": "comment"}] * (1 if "page=2" in args[0] else 100)
+            kind = "pullRequests" if "pullRequests(" in args[2] else "issues"
+            second = "after=cursor" in args
+            record = {"number": 42, "url": "issue", "title": "title", "body": "body",
+                      "comments": {"nodes": [], "pageInfo": {"hasNextPage": kind == "pullRequests"}}}
+            if kind == "pullRequests":
+                record["reviews"] = {"nodes": [], "pageInfo": {"hasNextPage": True}}
+            connection = {"nodes": [record], "pageInfo": {"hasNextPage": not second, "endCursor": "cursor"}}
+            return {"data": {"repository": {kind: connection}}}
+        with patch.dict(evidence["open_references"].__globals__, gh=fetch):
+            entries = list(evidence["open_references"]("owner/repo"))
+            self.assertTrue(any(e["Text"] == "retained-on-page-two" for e in entries))
+        for endpoint in ("issues/42/comments", "pulls/42/reviews", "pulls/42/comments"):
+            self.assertTrue(any(endpoint + "?per_page=100&page=2" in call[0] for call in calls))
+        self.assertEqual(sum("after=cursor" in call for call in calls), 2)
 
 
 if __name__ == "__main__":

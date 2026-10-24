@@ -35,7 +35,7 @@ function Assert-CleanupPath([string]$Root, [string]$Path) {
   return $fullPath
 }
 
-function Get-CleanupTree([string]$Root, [string]$Path) {
+function Get-CleanupTree([string]$Root, [string]$Path, [switch]$RetentionAdmission) {
   $fullPath = Assert-CleanupPath $Root $Path
   $pending = [Collections.Generic.Stack[string]]::new()
   $pending.Push($fullPath)
@@ -47,6 +47,10 @@ function Get-CleanupTree([string]$Root, [string]$Path) {
     $null = Assert-CleanupPath $Root $current
     $item = Get-Item -LiteralPath $current -Force -ErrorAction Stop
     $items.Add($item)
+    # A retention veto is conclusive: do not enumerate the rest of a known-retained evidence tree.
+    if ($RetentionAdmission -and (Test-CleanupRetainedName $item.Name)) {
+      return @{ Path=$fullPath; Retained=$true }
+    }
     # Creation catches new children copied with old write timestamps. Access time changes on inventory.
     foreach ($stamp in @($item.LastWriteTimeUtc, $item.CreationTimeUtc)) {
       if ($stamp -gt $newest) { $newest = $stamp }
@@ -82,20 +86,44 @@ function Test-CleanupProtected([string]$Path, $Snapshot) {
   return $false
 }
 
+function Test-CleanupRetainedName([string]$Name) {
+  return $Name -match '^(\.git|\.cache|\.tools|cache|static|oracle|native|sde|sdk|dotnet|src|source|cases)$' -or
+    $Name -match '^(raw|evidence|retained)$' -or
+    $Name -match '^source\.tar' -or
+    $Name -match 'eve-online-static-data|\.(dll|exe|so|dylib|cs|csproj|slnx?|py|ps1)$'
+}
+
 function Remove-CleanupTree {
   param([string]$Root, [string]$Path, [scriptblock]$GetSnapshot,
-    [datetime]$OlderThanUtc = [datetime]::MaxValue, [switch]$Apply, [switch]$BuildOutput)
+    [datetime]$OlderThanUtc = [datetime]::MaxValue, [switch]$Apply, [switch]$BuildOutput,
+    [scriptblock]$GetAdmission)
   $fullPath = Assert-CleanupPath $Root $Path
-  if (Test-CleanupProtected $fullPath (& $GetSnapshot)) { return @{ Path=$fullPath; State='protected' } }
+  $snapshot = & $GetSnapshot
+  if (Test-CleanupProtected $fullPath $snapshot) { return @{ Path=$fullPath; State='protected' } }
   $tree = Get-CleanupTree $Root $fullPath
   $evidence = @($tree.Items | Where-Object {
     $_.Name -eq '.git' -or ($BuildOutput -and $_.Name -in @('cases', 'raw', 'src', 'source', '.cache', '.tools'))
   })
   if ($evidence.Count) { return @{ Path=$fullPath; State='retained-evidence' } }
   if ($tree.NewestUtc -ge $OlderThanUtc) { return @{ Path=$fullPath; State='fresh' } }
+  if ($GetAdmission) {
+    $proof = & $GetAdmission $fullPath $snapshot
+    if ($proof.State -ne 'closed-owner') { return @{ Path=$fullPath; State=$proof.State } }
+  }
   if (!$Apply) { return @{ Path=$fullPath; State='eligible'; Bytes=$tree.Bytes } }
   # Refresh authoritative liveness immediately before the first destructive operation, not once per pass.
-  if (Test-CleanupProtected $fullPath (& $GetSnapshot)) { return @{ Path=$fullPath; State='protected' } }
+  $snapshot = & $GetSnapshot
+  if (Test-CleanupProtected $fullPath $snapshot) { return @{ Path=$fullPath; State='protected' } }
+  if ($GetAdmission) {
+    $proof = & $GetAdmission $fullPath $snapshot
+    if ($proof.State -ne 'closed-owner') { return @{ Path=$fullPath; State=$proof.State } }
+    # Provider pagination may take time; refresh local liveness once more after that read completes.
+    if (Test-CleanupProtected $fullPath (& $GetSnapshot)) { return @{ Path=$fullPath; State='protected' } }
+    # Never delete from the tree captured before the provider read; new evidence/writes veto admission.
+    $tree = Get-CleanupTree $Root $fullPath -RetentionAdmission
+    if ($tree.Retained) { return @{ Path=$fullPath; State='retained-source-cache' } }
+    if ($tree.NewestUtc -ge $OlderThanUtc) { return @{ Path=$fullPath; State='fresh' } }
+  }
   $links = @($tree.Items | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint })
   foreach ($link in $links) {
     $null = Assert-CleanupPath $Root $link.FullName
@@ -122,7 +150,8 @@ function Remove-CleanupTree {
 
 function Invoke-CleanupRetention {
   [CmdletBinding()]
-  param([string[]]$Roots, [scriptblock]$GetSnapshot, [datetime]$NowUtc = [datetime]::UtcNow, [switch]$Apply)
+  param([string[]]$Roots, [scriptblock]$GetSnapshot, [datetime]$NowUtc = [datetime]::UtcNow, [switch]$Apply,
+    [scriptblock]$GetAdmission)
   foreach ($root in $Roots) {
     try {
       $null = Assert-CleanupPath $root (Join-Path $root '_cleanup_root_check')
@@ -140,6 +169,11 @@ function Invoke-CleanupRetention {
           $decision.State = 'protected'
           continue
         }
+        # Only exact direct children are retention candidates, never a nested path or linked root.
+        $path = Assert-CleanupPath $root $candidate.FullName
+        if ([IO.Path]::GetDirectoryName($path) -ne (Get-CleanupAbsolutePath $root)) {
+          throw 'Retention target is not an exact direct child.'
+        }
         # Unowned names, unresolved evidence and live sessions are deliberately not guessed disposable.
         $owner = @($snapshot.Sessions | Where-Object {
           $candidate.Name -eq $_.id -or $candidate.Name.StartsWith($_.id + '-', 'OrdinalIgnoreCase')
@@ -149,16 +183,19 @@ function Invoke-CleanupRetention {
           $decision.State = 'open-pr'
           continue
         }
-        $tree = Get-CleanupTree $root $candidate.FullName
-        $retained = @($tree.Items | Where-Object {
-          $_.Name -match '^(\.git|\.cache|\.tools|cache|static|sde|sdk|dotnet|src|source|cases|source\.tar.*)$' -or
-          $_.Name -match 'eve-online-static-data|\.(dll|exe|so|dylib|cs|csproj|slnx?|py|ps1)$'
-        })
-        if ($retained.Count) {
+        # A fresh directory already fails age admission; old roots still require every descendant timestamp.
+        if ($candidate.CreationTimeUtc -ge $NowUtc.AddDays(-3) -or
+          $candidate.LastWriteTimeUtc -ge $NowUtc.AddDays(-3)) {
+          $decision.State = 'fresh'
+          continue
+        }
+        $tree = Get-CleanupTree $root $candidate.FullName -RetentionAdmission
+        if ($tree.Retained) {
           $decision.State = 'retained-source-cache'
           continue
         }
-        $decision = Remove-CleanupTree $root $candidate.FullName $GetSnapshot $NowUtc.AddDays(-3) -Apply:$Apply
+        $decision = Remove-CleanupTree $root $candidate.FullName $GetSnapshot $NowUtc.AddDays(-3) `
+          -GetAdmission $GetAdmission -Apply:$Apply
       } catch {
         $decision = @{ Path=$candidate.FullName; State='skipped-error'; Detail="$_" }
         Write-Warning "Cleanup skipped $($candidate.FullName): $_"
@@ -169,6 +206,13 @@ function Invoke-CleanupRetention {
     }
     $counts = @{}
     foreach ($group in $decisions | Group-Object State) { $counts[$group.Name] = $group.Count }
-    @{ Path=$root; State='summary'; Candidates=$decisions.Count; Counts=$counts; Apply=[bool]$Apply }
+    [long]$removedBytes = 0
+    [long]$eligibleBytes = 0
+    foreach ($decision in $decisions) {
+      if ($decision.State -eq 'removed') { $removedBytes += $decision.Bytes }
+      if ($decision.State -eq 'eligible') { $eligibleBytes += $decision.Bytes }
+    }
+    @{ Path=$root; State='summary'; Candidates=$decisions.Count; Counts=$counts; Apply=[bool]$Apply;
+      RemovedBytes=$removedBytes; EligibleBytes=$eligibleBytes }
   }
 }

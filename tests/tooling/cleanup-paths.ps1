@@ -65,6 +65,24 @@ $null = Remove-CleanupTree $dump $refresh {
   return $state
 } -Apply
 Assert (Test-Path -LiteralPath $refresh) 'Restored owner was not protected immediately before deletion'
+$script:calls = 0
+$result = Remove-CleanupTree $dump $refresh ${function:State} -Apply -GetAdmission {
+  param($path, $snapshot)
+  $script:calls++
+  @{ State=if ($script:calls -eq 1) {'closed-owner'} else {'protected'} }
+}
+Assert ($result.State -eq 'protected' -and (Test-Path -LiteralPath $refresh)) 'Provider proof was not refreshed'
+$result = Remove-CleanupTree $dump $refresh ${function:State} -Apply `
+  -OlderThanUtc ([datetime]::UtcNow.AddDays(-3)) -GetAdmission {
+    [IO.File]::WriteAllText((Join-Path $refresh 'dump.txt'), 'new write during provider read')
+    @{ State='closed-owner' }
+  }
+Assert ($result.State -eq 'fresh' -and (Test-Path -LiteralPath $refresh)) 'Provider-time write was removed'
+$result = Remove-CleanupTree $dump $refresh ${function:State} -Apply -GetAdmission {
+  $null = New-Item -ItemType Directory -Path (Join-Path $refresh 'raw') -Force
+  @{ State='closed-owner' }
+}
+Assert ($result.State -eq 'retained-source-cache') 'Provider-time retained evidence was removed'
 $failed = $false
 try { $null = Remove-CleanupTree $dump $refresh { throw 'AO unavailable' } -Apply } catch { $failed=$true }
 Assert ($failed -and (Test-Path -LiteralPath $refresh)) 'Unavailable AO did not fail closed'
@@ -101,6 +119,23 @@ Assert (!(Test-Path -LiteralPath $oldValidation)) 'Second retention root was omi
 $prefixSnapshot = State
 $prefixSnapshot.ReferencePrefixes = @((Join-Path $dump 'newfitlab-'))
 Assert (Test-CleanupProtected $refresh $prefixSnapshot) 'Ambiguous context prefix was not protected'
+$rootDependency = State
+$rootDependency.ProtectedPaths = @($dump)
+$rootDependency.ReferencePrefixes = @()
+Assert (Test-CleanupProtected $refresh $rootDependency) 'True root workspace/dependency lost blanket protection'
+$descendantDependency = State
+$descendantDependency.ProtectedPaths = @((Join-Path $refresh 'dump.txt'))
+$descendantDependency.ReferencePrefixes = @()
+Assert (Test-CleanupProtected $refresh $descendantDependency) 'Descendant retained evidence lost protection'
+$nestedSource = Fixture 'newfitlab-14'
+$null = New-Item -ItemType Directory -Path (Join-Path $nestedSource 'nested')
+[IO.File]::WriteAllText((Join-Path $nestedSource 'nested/retained.ps1'), '# keep')
+foreach ($item in (Get-CleanupTree $dump $nestedSource).Items) {
+  $item.CreationTimeUtc = [datetime]::UtcNow.AddDays(-4)
+  $item.LastWriteTimeUtc = [datetime]::UtcNow.AddDays(-4)
+}
+$decision = Invoke-CleanupRetention @($dump) ${function:State} -Apply | Where-Object Path -eq $nestedSource
+Assert ($decision.State -eq 'retained-source-cache') 'Nested source veto lost retention protection'
 $evidence = Fixture 'newfitlab-13'
 $null = New-Item -ItemType Directory -Path (Join-Path $evidence 'raw')
 [IO.File]::WriteAllText((Join-Path $evidence 'raw/original.json'), '{}')

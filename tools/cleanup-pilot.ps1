@@ -1,9 +1,11 @@
 # Called only by the existing external pilot heartbeat. Dry-run is the default.
-param([switch]$Apply, [string]$CleanupSession = '', [string]$FixtureRoot = '', [string]$FixtureEndpoint = '')
+param([switch]$Apply, [string]$CleanupSession = '', [string]$FixtureRoot = '', [string]$FixtureEndpoint = '',
+  [switch]$WorkerTempOnly)
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'cleanup-paths.ps1')
 $state = 'D:/AI/Workspaces/OrchestratorPilot/newfitlab/state'
 $roots = @('C:/ci-diag', (Join-Path $state 'validation'))
+$tempRoot = 'D:/AI/Temp'
 $endpoint = 'http://127.0.0.1:43172'
 # Confined integration fixtures exercise this exact entrypoint without production data or a second hook.
 if ($FixtureRoot) {
@@ -16,6 +18,7 @@ if ($FixtureRoot) {
   $endpoint = $FixtureEndpoint
   $state = Join-Path $fixture 'state'
   $roots = @((Join-Path $fixture 'diagnostics'), (Join-Path $state 'validation'))
+  $tempRoot = Join-Path $fixture 'worker-temp'
 } elseif ($FixtureEndpoint) { throw 'Fixture endpoint requires confined fixture root.' }
 $snapshot = {
   $json = & python (Join-Path $PSScriptRoot 'cleanup-state.py') --state $state `
@@ -35,5 +38,16 @@ $snapshot = {
   }
   return $current
 }
-Invoke-CleanupRetention -Roots $roots `
-  -GetSnapshot $snapshot -Apply:$Apply | ForEach-Object { $_ | ConvertTo-Json -Compress }
+if (!$WorkerTempOnly) {
+  Invoke-CleanupRetention -Roots $roots `
+    -GetSnapshot $snapshot -Apply:$Apply | ForEach-Object { $_ | ConvertTo-Json -Compress }
+}
+$admission = {
+  param($path, $current)
+  $proof = $current | ConvertTo-Json -Depth 30 -Compress |
+    & python (Join-Path $PSScriptRoot 'cleanup-evidence.py') --state $state --candidate $path
+  if ($LASTEXITCODE -ne 0) { throw 'Closed-owner/open-evidence proof unavailable; no Temp deletion.' }
+  return $proof | ConvertFrom-Json
+}
+Invoke-CleanupRetention -Roots @($tempRoot) -GetSnapshot $snapshot -GetAdmission $admission `
+  -Apply:$Apply | ForEach-Object { $_ | ConvertTo-Json -Compress }
