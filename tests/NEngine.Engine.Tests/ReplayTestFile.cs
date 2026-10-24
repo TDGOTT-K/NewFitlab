@@ -53,5 +53,5 @@ internal sealed class ReplayTestFile : IDisposable
         Xunit.Assert.Equal("", stderr.GetAwaiter().GetResult());
         return (process.ExitCode, stdout.GetAwaiter().GetResult());
     }
-    public void Dispose() => File.Delete(Path);
+    public void Dispose() => Console.WriteLine($"probe_retained_replay={Path}");
 }

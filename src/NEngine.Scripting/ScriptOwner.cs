@@ -16,6 +16,8 @@ internal sealed class ScriptOwner : IDisposable
     private ScriptObject? _entry;
     private bool _initialized;
     private long _started;
+    private readonly bool _captureThreadCycles =
+        Environment.GetEnvironmentVariable("NENGINE_THREAD_CYCLE_PROBE") == "1";
 
     internal ScriptOwner(string module, ScriptParameters parameters,
         string invoke = "loop();", string serialize = "JSON.stringify(memory)")
@@ -97,9 +99,13 @@ internal sealed class ScriptOwner : IDisposable
             phase = "invoke";
             _engine.Execute(_invoke);
             if (nativeReturns is not null) nativeReturns.InvokeReturnedAt = Stopwatch.GetTimestamp();
+            if (nativeReturns is not null && _captureThreadCycles)
+                nativeReturns.InvokeCycles = ScriptThreadCycles.Capture();
             phase = "serialize";
             serialized = (string)_engine.Evaluate(_serialize);
             if (nativeReturns is not null) nativeReturns.SerializeReturnedAt = Stopwatch.GetTimestamp();
+            if (nativeReturns is not null && _captureThreadCycles)
+                nativeReturns.SerializeCycles = ScriptThreadCycles.Capture();
         }
         catch (ScriptInterruptedException exception)
         {

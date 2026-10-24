@@ -110,5 +110,5 @@ internal sealed class ChildAdmissionFile : IDisposable
         .Select(line => JsonNode.Parse(line)!).LastOrDefault(n => n["sessionId"]!.GetValue<string>() == sessionId
             && new[] { "opId", "revision", "tick" }.All(key => JsonNode.DeepEquals(n[key], step[key]))) : null)
         ?? new JsonObject { ["status"] = "NOTCAPTURED", ["reason"] = "no-matching-child-export" };
-    public void Dispose() => File.Delete(Path);
+    public void Dispose() => Console.WriteLine($"probe_retained_admission={Path}");
 }
