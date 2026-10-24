@@ -62,6 +62,12 @@ internal static class AdmissionDiagnostics
             owners,
             runLines,
             spanLimits = captured ? BenchmarkDiagnostics.SpanLimits : null,
+            threadCycleProbeRuntime = Environment.GetEnvironmentVariable("NENGINE_THREAD_CYCLE_PROBE") == "1"
+                ? new { process = Environment.ProcessId, runtime = Environment.Version.ToString(),
+                    observedAfterStepAt = System.Diagnostics.Stopwatch.GetTimestamp(),
+                    serverGc = System.Runtime.GCSettings.IsServerGC,
+                    gcLatency = System.Runtime.GCSettings.LatencyMode.ToString(),
+                    gcConfiguration = GC.GetConfigurationVariables() } : null,
         };
         File.AppendAllText(path, Encoding.UTF8.GetString(ReplayJson.Bytes(payload)) + "\n");
     }

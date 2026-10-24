@@ -53,4 +53,6 @@ internal sealed class ScriptNativeReturns
     public long? InvokeReturnedAt { get; set; }
     public long? SerializeReturnedAt { get; set; }
     public long? BeforeEndAt { get; set; }
+    public ScriptThreadCycles? InvokeCycles { get; set; }
+    public ScriptThreadCycles? SerializeCycles { get; set; }
 }

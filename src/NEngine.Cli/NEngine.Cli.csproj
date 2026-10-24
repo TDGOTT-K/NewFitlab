@@ -4,6 +4,7 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../.cache/issue842/OwnProvenance.cs" Link="OwnProvenance.cs" />
     <ProjectReference Include="../NEngine.Host/NEngine.Host.csproj" />
     <ProjectReference Include="../NEngine.Mcp/NEngine.Mcp.csproj" />
   </ItemGroup>
