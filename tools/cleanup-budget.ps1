@@ -14,6 +14,14 @@ function Get-CleanupRemainingSeconds {
     $script:CleanupBudget831.Reason = 'Cleanup elapsed-time budget exhausted.'
     throw [OperationCanceledException]::new($script:CleanupBudget831.Reason)
   }
+  if ($script:CleanupBudget831.RootDeadline) {
+    $remaining = [Math]::Min($remaining,
+      $script:CleanupBudget831.RootDeadline - $script:CleanupBudget831.Clock.Elapsed.TotalSeconds)
+    if ($remaining -le 0) {
+      $script:CleanupBudget831.RootReason = 'Root time slice exhausted; continue with next root.'
+      throw [OperationCanceledException]::new($script:CleanupBudget831.RootReason)
+    }
+  }
   return [Math]::Min(15, $remaining)
 }
 
@@ -23,6 +31,11 @@ function Assert-CleanupBudget {
   if (!$budget) { return }
   $null = Get-CleanupRemainingSeconds
   if ($budget.Reason) { throw [OperationCanceledException]::new($budget.Reason) }
+  if ($budget.RootReason) { throw [OperationCanceledException]::new($budget.RootReason) }
+  if ($Kind -eq 'Entries' -and $budget.RootMaxEntries -and $budget.Entries -ge $budget.RootMaxEntries) {
+    $budget.RootReason = 'Root scan slice exhausted; continue with next root.'
+    throw [OperationCanceledException]::new($budget.RootReason)
+  }
   if ($Kind -ne 'Check') {
     if ($budget[$Kind] -ge $budget["Max$Kind"]) {
       $budget.Reason = "Cleanup $Kind budget exhausted."

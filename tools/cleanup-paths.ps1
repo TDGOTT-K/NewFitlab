@@ -1,5 +1,6 @@
 # Shared by the pilot retention hook and explicit, owner-scoped maintenance.
 . (Join-Path $PSScriptRoot 'cleanup-budget.ps1')
+. (Join-Path $PSScriptRoot 'cleanup-progress.ps1')
 
 function Get-CleanupAbsolutePath([string]$Path) {
   if (![IO.Path]::IsPathFullyQualified($Path)) { throw "Cleanup requires an absolute path: $Path" }
@@ -190,10 +191,18 @@ function Remove-CleanupTree {
 function Invoke-CleanupRetention {
   [CmdletBinding()]
   param([string[]]$Roots, [scriptblock]$GetSnapshot, [datetime]$NowUtc = [datetime]::UtcNow, [switch]$Apply,
-    [scriptblock]$GetAdmission)
-  foreach ($root in $Roots) {
+    [scriptblock]$GetAdmission, [string]$AdmissionRoot = '', $Progress = (New-CleanupProgress))
+  $start = [int]$Progress.NextRoot % $Roots.Count
+  $Progress.NextRoot = ($start + 1) % $Roots.Count
+  for ($slot = 0; $slot -lt $Roots.Count; $slot++) {
+    $root = $Roots[($start + $slot) % $Roots.Count]
+    Stop-CleanupRootSlice
     try {
+      $limit = Start-CleanupRootSlice ($Roots.Count - $slot)
       $null = Assert-CleanupPath $root (Join-Path $root '_cleanup_root_check')
+    } catch [OperationCanceledException] {
+      @{ Path=$root; State='budget-exhausted'; Detail="$($_.Exception.Message)" }
+      continue
     } catch {
       Write-Warning "Cleanup root unavailable or linked, skipped $root : $_"
       @{ Path=$root; State='root-unavailable'; Detail="$_" }
@@ -202,27 +211,18 @@ function Invoke-CleanupRetention {
     $decisions = [Collections.Generic.List[object]]::new()
     $plans = [Collections.Generic.List[object]]::new()
     $snapshot = $null
-    # Lazy and capped even when a root has many direct children. Never materialize an unbounded root.
-    $candidates = [Collections.Generic.List[object]]::new()
     try {
-      foreach ($entry in [IO.Directory]::EnumerateFileSystemEntries($root)) {
-        Assert-CleanupBudget Entries
-        $item = Get-Item -LiteralPath $entry -Force -ErrorAction Stop
-        if (!$item.PSIsContainer) { continue }
-        $candidates.Add($item)
-        if ($script:CleanupBudget831 -and
-          $candidates.Count -ge $script:CleanupBudget831.MaxCandidates - $script:CleanupBudget831.Candidates) {
-          break
-        }
-      }
+      $candidates = @(Get-CleanupCandidatePage $root $limit $Progress)
     } catch [OperationCanceledException] {
       @{ Path=$root; State='budget-exhausted'; Detail="$($_.Exception.Message)" }
-      return
+      continue
     }
     foreach ($candidate in $candidates) {
       $decision = @{ Path=$candidate.FullName; State='unknown-owner' }
       try {
         Assert-CleanupBudget Candidates
+        # Persist only a scheduling hint, including vetoed children; this never grants admission.
+        $Progress.After[(Get-CleanupAbsolutePath $root)] = $candidate.Name
         if (Test-CleanupSpaceTarget) { break }
         if (!$snapshot) { $snapshot = & $GetSnapshot }
         if (Test-CleanupProtected $candidate.FullName $snapshot) {
@@ -272,15 +272,17 @@ function Invoke-CleanupRetention {
       try {
         Assert-CleanupBudget
         if (Test-CleanupSpaceTarget) { break }
+        $proof = if (!$AdmissionRoot -or (Get-CleanupAbsolutePath $AdmissionRoot) -eq
+          (Get-CleanupAbsolutePath $root)) { $GetAdmission } else { $null }
         $decision = Remove-CleanupTree $root $plan.Path $GetSnapshot $NowUtc.AddDays(-3) `
-          -GetAdmission $GetAdmission -Apply:$Apply
+          -GetAdmission $proof -Apply:$Apply
       } catch {
         $removed = if ($script:CleanupBudget831) { $script:CleanupBudget831.RemovedBytes - $before } else { 0 }
         $decision = @{ Path=$plan.Path; State='stopped'; RemovedBytes=$removed; Detail="$($_.Exception.Message)" }
       }
       $decisions.Add($decision)
       $decision
-      if ($script:CleanupBudget831.Reason) { break }
+      if ($script:CleanupBudget831.Reason -or $script:CleanupBudget831.RootReason) { break }
     }
     $counts = @{}
     foreach ($group in $decisions | Group-Object State) { $counts[$group.Name] = $group.Count }
@@ -292,6 +294,8 @@ function Invoke-CleanupRetention {
       if ($decision.State -eq 'eligible') { $eligibleBytes += $decision.Bytes }
     }
     @{ Path=$root; State='summary'; Candidates=$decisions.Count; Counts=$counts; Apply=[bool]$Apply;
-      RemovedBytes=$removedBytes; EligibleBytes=$eligibleBytes }
+      RemovedBytes=$removedBytes; EligibleBytes=$eligibleBytes;
+      NextAfter=$Progress.After[(Get-CleanupAbsolutePath $root)]; SliceStop=$script:CleanupBudget831.RootReason }
   }
+  Stop-CleanupRootSlice
 }

@@ -20,6 +20,11 @@ evidence = runpy.run_path(str(ROOT / "tools/cleanup-evidence.py"))
 
 
 class CleanupTests(unittest.TestCase):
+    def test_bounded_cursor_and_fair_roots(self):
+        with tempfile.TemporaryDirectory(prefix="cleanup720-progress-") as directory:
+            subprocess.run(["pwsh", "-NoProfile", "-File", str(ROOT / "tests/tooling/cleanup-progress.ps1"),
+                            "-Directory", directory], check=True, timeout=60)
+
     def test_provider_and_liveness_deadlines_fail_closed(self):
         namespace = evidence["gh"].__globals__
         with patch.dict(namespace, DEADLINE=time.monotonic() - 1, API_CALLS=0):

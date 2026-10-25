@@ -56,6 +56,8 @@ if (!$mutex) {
   return
 }
 $script:CleanupBudget831 = New-CleanupBudget
+$progress = $null
+$cursorPath = Join-Path $state 'cleanup-retention-cursor-v1.json'
 try {
   # Immutable historical platform exclusions are additional holds, never deletion candidates.
   $script:CleanupDeniedPaths831 = if ($FixtureRoot) {
@@ -76,22 +78,26 @@ try {
     }
     $script:CleanupBudget831.SpaceRecovery = $true
   }
-  # D recovery gets the newly covered D Temp root before spending the pass on old C diagnostics.
-  Invoke-CleanupRetention -Roots @($tempRoot) -GetSnapshot $snapshot -GetAdmission $admission `
-    -Apply:$Apply | ForEach-Object { $_ | ConvertTo-Json -Compress }
-  if (!$WorkerTempOnly) {
-    Invoke-CleanupRetention -Roots $roots `
-      -GetSnapshot $snapshot -Apply:$Apply | ForEach-Object { $_ | ConvertTo-Json -Compress }
-  }
+  $allRoots = @($tempRoot) + $roots
+  $progress = Read-CleanupProgress $cursorPath $allRoots
+  $selectedRoots = if ($WorkerTempOnly) { @($tempRoot) } else { $allRoots }
+  Invoke-CleanupRetention -Roots $selectedRoots -GetSnapshot $snapshot -GetAdmission $admission `
+    -AdmissionRoot $tempRoot -Progress $progress -Apply:$Apply |
+    ForEach-Object { $_ | ConvertTo-Json -Compress }
 } finally {
-  @{ State='pass-summary'; Path=$PSCommandPath; ElapsedMs=$script:CleanupBudget831.Clock.ElapsedMilliseconds;
-    Entries=$script:CleanupBudget831.Entries; Candidates=$script:CleanupBudget831.Candidates;
-    DeleteAttempts=$script:CleanupBudget831.Deletes; DeletedEntries=$script:CleanupBudget831.DeletedEntries;
-    RemovedLogicalBytes=$script:CleanupBudget831.RemovedBytes;
-    StopReason=$(if ($script:CleanupBudget831.Reason) { $script:CleanupBudget831.Reason } else {
-      'Qualified bounded inventory exhausted; recovery target not guaranteed.' }) } | ConvertTo-Json -Compress
-  $script:CleanupBudget831 = $null
-  $script:CleanupDeniedPaths831 = @()
-  $mutex.ReleaseMutex()
-  $mutex.Dispose()
+  try {
+    if ($Apply -and $progress) { Save-CleanupProgress $cursorPath $progress }
+    @{ State='pass-summary'; Path=$PSCommandPath; ElapsedMs=$script:CleanupBudget831.Clock.ElapsedMilliseconds;
+      Entries=$script:CleanupBudget831.Entries; Candidates=$script:CleanupBudget831.Candidates;
+      DeleteAttempts=$script:CleanupBudget831.Deletes; DeletedEntries=$script:CleanupBudget831.DeletedEntries;
+      RemovedLogicalBytes=$script:CleanupBudget831.RemovedBytes;
+      StopReason=$(if ($script:CleanupBudget831.Reason) { $script:CleanupBudget831.Reason } else {
+        'Bounded pass complete; cursor coverage continues, not proof of inventory exhaustion.' }) } |
+      ConvertTo-Json -Compress
+  } finally {
+    $script:CleanupBudget831 = $null
+    $script:CleanupDeniedPaths831 = @()
+    $mutex.ReleaseMutex()
+    $mutex.Dispose()
+  }
 }
