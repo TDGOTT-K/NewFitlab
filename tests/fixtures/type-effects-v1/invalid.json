@@ -1,0 +1,20 @@
+[
+  "{}",
+  "null",
+  "[]",
+  "{\"schemaVersion\":\"wrong\",\"typeId\":587}",
+  "{\"schemaVersion\":\"type-effects-v1\"}",
+  "{\"typeId\":587}",
+  "{\"schemaVersion\":null,\"typeId\":587}",
+  "{\"schemaVersion\":1,\"typeId\":587}",
+  "{\"schemaVersion\":\"type-effects-v1\",\"typeId\":null}",
+  "{\"schemaVersion\":\"type-effects-v1\",\"typeId\":\"587\"}",
+  "{\"schemaVersion\":\"type-effects-v1\",\"typeId\":true}",
+  "{\"schemaVersion\":\"type-effects-v1\",\"typeId\":-1}",
+  "{\"schemaVersion\":\"type-effects-v1\",\"typeId\":1.5}",
+  "{\"schemaVersion\":\"type-effects-v1\",\"typeId\":2147483648}",
+  "{\"schemaVersion\":\"type-effects-v1\",\"typeId\":2147483647}",
+  "{\"schemaVersion\":\"type-effects-v1\",\"typeId\":587,\"extra\":true}",
+  "{\"schemaVersion\":\"type-effects-v1\",\"TypeId\":587}",
+  "{\"schemaVersion\":\"type-effects-v1\",\"typeId\":587,\"typeId\":438}"
+]

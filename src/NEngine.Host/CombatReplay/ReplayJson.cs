@@ -36,7 +36,7 @@ public static class ReplayJson
         var output = new CountingJsonOutput();
         using (var writer = new Utf8JsonWriter(output))
         {
-            Write(writer, JsonSerializer.SerializeToElement(value, OutputJson));
+            Write(writer, JsonSerializer.SerializeToElement(value, OutputJson), false);
             writer.Flush();
         }
         return output.Count + 1; // JSONL newline
@@ -49,22 +49,33 @@ public static class ReplayJson
         Write(writer, element);
     }
 
-    private static void Write(Utf8JsonWriter writer, JsonElement element)
+    private static void Write(Utf8JsonWriter writer, JsonElement element, bool sortObjects = true)
     {
         switch (element.ValueKind)
         {
             case JsonValueKind.Object:
                 writer.WriteStartObject();
-                foreach (var property in element.EnumerateObject().OrderBy(p => p.Name, StringComparer.Ordinal))
+                if (sortObjects)
                 {
-                    writer.WritePropertyName(property.Name);
-                    Write(writer, property.Value);
+                    foreach (var property in element.EnumerateObject().OrderBy(p => p.Name, StringComparer.Ordinal))
+                    {
+                        writer.WritePropertyName(property.Name);
+                        Write(writer, property.Value);
+                    }
+                }
+                else
+                {
+                    foreach (var property in element.EnumerateObject())
+                    {
+                        writer.WritePropertyName(property.Name);
+                        Write(writer, property.Value, false);
+                    }
                 }
                 writer.WriteEndObject();
                 break;
             case JsonValueKind.Array:
                 writer.WriteStartArray();
-                foreach (var item in element.EnumerateArray()) Write(writer, item);
+                foreach (var item in element.EnumerateArray()) Write(writer, item, sortObjects);
                 writer.WriteEndArray();
                 break;
             case JsonValueKind.Number:

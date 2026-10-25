@@ -31,7 +31,7 @@ internal sealed partial class ScenarioScript : IDisposable
         var executionCpuBefore = captureDiagnostics ? ScriptThreadCpu.Capture() : null;
         var executionAllocatedBefore = captureDiagnostics ? GC.GetAllocatedBytesForCurrentThread() : 0;
         var entered = captureDiagnostics ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
-        var result = runtime.Tick(quota, arguments);
+        var result = runtime.Tick(quota, arguments, captureDiagnostics);
         var returned = captureDiagnostics ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
         var executionAllocated = captureDiagnostics
             ? GC.GetAllocatedBytesForCurrentThread() - executionAllocatedBefore : 0;

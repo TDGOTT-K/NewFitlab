@@ -17,7 +17,9 @@ internal static class ScenarioTickBench
         Console.WriteLine("scenario_tick_scope=CombatReplaySession.Step(single_tick) includes observations, " +
             "production ScenarioScript/watchdog, command merge, World.AdvanceTo, projection/hash and recording; " +
             "excludes open/admission/calibration, close and reporting; workers=8 limit_ms=20 burst_limit_ms=100 " +
-            "warmup_ticks=10 measured_ticks=30 discarded_samples=0 tick_gate_ms=1000 script_gate_ms=800");
+            "warmup_ticks=10 measured_ticks=30 discarded_samples=0 " +
+            $"tick_gate_ms={ScenarioTickDiagnostics.TickGateMs} " +
+            $"script_gate_ms={ScenarioTickDiagnostics.ScriptGateMs}");
         var pass = Load(data, rules, false);
         pass &= Load(data, rules, true);
         Console.WriteLine($"scenario_tick_gate_pass={pass}");
@@ -175,7 +177,7 @@ internal static class ScenarioTickBench
             $"burst_min_used_ms={(burst ? burstMin.ToString("F6") : "not_applicable")} " +
             $"watchdog_timeouts={timeoutCount} window_turret_shots={shots} window_repairs={repairs} " +
             $"all_ticks_max_ms={allTickMax:F6} all_scripts_max_ms={allScriptMax:F6} " +
-            $"all_ticks_gate_ms=1000 pass={pass}");
+            $"all_ticks_gate_ms={ScenarioTickDiagnostics.TickGateMs} pass={pass}");
         return pass;
     }
 

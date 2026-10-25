@@ -7,16 +7,41 @@ internal static class McpToolCatalog
     private static readonly JsonObject[] tools =
     [
         Tool("fit.evaluate", "Evaluate a fit with fit-eval-v1.", FitSchema()),
+        Tool("fit.capacitorUsage", "Initial-cycle own activation consumption; NOT net balance or stability.",
+            Required(["schemaVersion", "fit"],
+                ("schemaVersion", new JsonObject { ["const"] = "capacitor-usage-v1" }), ("fit", FitSchema()))),
         Tool("catalog.search", "Search published types by name, group, or category.", Shape(
-            ("query", String()), ("prefix", Boolean()), ("groupId", IntegerOrNull()),
-            ("categoryId", IntegerOrNull()), ("publishedOnly", Boolean()), ("offset", Integer()),
+            ("query", String()), ("prefix", Boolean()), ("groupId", CatalogFilterId()),
+            ("categoryId", CatalogFilterId()), ("publishedOnly", Boolean()), ("offset", Integer()),
             ("limit", Integer(1, 500)))),
         Tool("catalog.type", "Read static type details by type ID.",
             Required(["typeId"], ("typeId", Integer()))),
+        Tool("catalog.effects", "Read imported static Dogma declarations; not executed effects or game support.",
+            Required(["schemaVersion", "typeId"],
+                ("schemaVersion", new JsonObject { ["const"] = "type-effects-v1" }),
+                ("typeId", Integer(0, int.MaxValue)))),
+        Tool("catalog.description", "Read verbatim official localized EVE markup; not trusted HTML or fitting rules.",
+            Required(["schemaVersion", "typeId"],
+                ("schemaVersion", new JsonObject { ["const"] = "type-description-v1" }),
+                ("typeId", Integer(0, int.MaxValue)))),
+        Tool("catalog.traits", "Read official bonus display declarations; not trusted HTML or executed game bonuses.",
+            Required(["schemaVersion", "typeId"],
+                ("schemaVersion", new JsonObject { ["const"] = "type-traits-v1" }),
+                ("typeId", Integer(0, int.MaxValue)))),
         Tool("catalog.charges", "List compatible charges by module type.",
             Required(["moduleTypeId"], ("moduleTypeId", Integer()), ("publishedOnly", Boolean()),
                 ("offset", Integer()), ("limit", Integer(1, 500)))),
         Tool("engine.info", "Read engine and static-data identity.", Shape()),
+        Tool("catalog.marketGroups", "Read the complete official market graph, not GUI canonical paths.",
+            Required(["schemaVersion"], ("schemaVersion", MarketVersion()))),
+        Tool("catalog.marketMembership", "Read explicit SDE membership, no-market and unknown-type status.",
+            MarketMembershipSchema()),
+        Tool("skills.describe", "Inspect effective levels and direct SDE prerequisites; SP is not derived.",
+            CharacterDescribeSchema()),
+        Tool("skills.admitSnapshot", "Admit a caller-reported complete snapshot into a default-zero SkillProfile.",
+            CharacterSnapshotSchema()),
+        Tool("skills.projectPoints", "Project sourced minimum SP for explicit local levels; not account progress.",
+            SkillPointsSchema()),
         Tool("scenario.open", "Admit and open a combat scenario.", ScenarioOpenSchema()),
         Tool("scenario.step", "Advance a scenario by up to the requested ticks.", Required(
             ["sessionId", "opId", "expectedRevision"], ("sessionId", String()), ("opId", Uuid()),
@@ -42,6 +67,56 @@ internal static class McpToolCatalog
 
     internal static bool Contains(string name)
         => tools.Any(tool => tool["name"]!.GetValue<string>() == name);
+
+    private static JsonObject CharacterDescribeSchema()
+    {
+        var profile = ProfileSchema();
+        profile["properties"]!["levels"]!["propertyNames"] = new JsonObject { ["pattern"] = "^(0|[1-9][0-9]*)$" };
+        var ids = Array(Integer(1, int.MaxValue)); ids["uniqueItems"] = true;
+        return Required(["schemaVersion", "typeIds", "profile"],
+            ("schemaVersion", CharacterVersion()), ("typeIds", ids), ("profile", profile));
+    }
+
+    private static JsonObject CharacterSnapshotSchema()
+    {
+        const long safe = 9_007_199_254_740_991;
+        var character = Required(["characterId"], ("characterId", Integer(1, safe)),
+            ("name", Nullable(new JsonObject { ["type"] = "string", ["pattern"] = @"\S" })));
+        var provenance = Required(["source", "observedAt"], ("source", Enum("esi", "file", "external")),
+            ("observedAt", new JsonObject { ["type"] = "string", ["format"] = "date-time",
+                ["pattern"] = @"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,7})?(?:Z|[+-]\d{2}:\d{2})$" }));
+        var skill = Required(["typeId", "trainedLevel", "effectiveLevel"], ("typeId", Integer(1, int.MaxValue)),
+            ("trainedLevel", Integer(0, 5)), ("effectiveLevel", Integer(0, 5)),
+            ("skillPoints", Nullable(Integer(0, safe))));
+        return Required(["schemaVersion", "character", "provenance", "complete", "skills"],
+            ("schemaVersion", CharacterVersion()), ("character", character), ("provenance", provenance),
+            ("complete", new JsonObject { ["const"] = true }), ("skills", Array(skill)));
+    }
+
+    private static JsonObject CharacterVersion() => new() { ["const"] = "character-skills-v1" };
+
+    private static JsonObject MarketVersion() => new() { ["const"] = "market-taxonomy-v1" };
+
+    private static JsonObject MarketMembershipSchema()
+    {
+        var ids = Array(Integer(0, int.MaxValue));
+        ids["maxItems"] = 500; ids["uniqueItems"] = true;
+        return Required(["schemaVersion", "typeIds"], ("schemaVersion", MarketVersion()), ("typeIds", ids));
+    }
+
+    private static JsonObject SkillPointsSchema()
+    {
+        var row = Required(["typeId", "level"], ("typeId", Integer(1, int.MaxValue)), ("level", Integer(0, 5)),
+            ("reportedSkillPoints", Nullable(Integer(0, 9_007_199_254_740_991))));
+        var skills = Array(row); skills["maxItems"] = 2000;
+        var version = new JsonObject { ["const"] = "skill-points-v1" };
+        return Required(["schemaVersion", "skills"], ("schemaVersion", version),
+            ("skills", skills));
+    }
+
+    private static JsonObject ProfileSchema() => Required(["defaultLevel", "levels"],
+        ("defaultLevel", Integer(0, 5)),
+        ("levels", new JsonObject { ["type"] = "object", ["additionalProperties"] = Integer(0, 5) }));
 
     private static JsonObject ScenarioOpenSchema()
     {
@@ -79,16 +154,30 @@ internal static class McpToolCatalog
         var module = Required(["rack", "index", "typeId", "state"],
             ("rack", Enum("low", "med", "high", "rig", "sub")), ("index", Integer()),
             ("typeId", Integer(1)), ("state", Enum("offline", "online", "active", "overload")),
-            ("chargeTypeId", IntegerOrNull()));
+            ("chargeTypeId", IntegerOrNull()), ("mutation", Nullable(MutationSchema())));
         var drone = Required(["index", "typeId", "count"], ("index", Integer()),
-            ("typeId", Integer(1)), ("count", Integer()), ("active", Integer()));
-        var skill = Required(["defaultLevel", "levels"], ("defaultLevel", Integer(0, 5)),
-            ("levels", new JsonObject { ["type"] = "object", ["additionalProperties"] = Integer(0, 5) }));
+            ("typeId", Integer(1)), ("count", Integer()), ("active", Integer()),
+            ("mutation", Nullable(MutationSchema())));
         var cargoItem = Required(["typeId", "quantity"], ("typeId", Integer(1)), ("quantity", Integer(1)));
         return Required(["schemaVersion", "hullTypeId", "modules", "drones", "implants", "boosters", "skills"],
             ("schemaVersion", new JsonObject { ["const"] = "fit-eval-v1" }), ("hullTypeId", Integer(1)),
             ("modules", Array(module)), ("drones", Array(drone)), ("implants", Array(Integer(1))),
-            ("boosters", Array(Integer(1))), ("skills", skill), ("cargo", Nullable(Array(cargoItem))));
+            ("boosters", Array(Integer(1))), ("skills", ProfileSchema()), ("cargo", Nullable(Array(cargoItem))),
+            ("includeStatInfo", Boolean()));
+    }
+
+    private static JsonObject MutationSchema()
+    {
+        var roll = Required(["attributeId", "value"], ("attributeId", Integer(0, int.MaxValue)),
+            ("value", Number()));
+        var result = Required(["baseTypeId", "mutaplasmidTypeId", "rolls"],
+            ("baseTypeId", Integer(1, int.MaxValue)), ("mutaplasmidTypeId", Integer(1, int.MaxValue)),
+            ("rolls", Array(roll)));
+        result["description"] = "Complete native absolute rolls; item typeId must equal the SDE result type. "
+            + "Duplicate attributes, missing/extra, non-finite/out-of-range rolls rejected; no defaults/clamping. "
+            + "Requires upgraded Host/schema/DTO; mapped result types require this object, even offline/in bay. "
+            + "Null or omitted is accepted only for types outside SDE mutation result mappings (MUTATION_REQUIRED).";
+        return result;
     }
 
     private static JsonObject ReplayCommandSchema() => Required(["ship", "action"],
@@ -149,5 +238,11 @@ internal static class McpToolCatalog
         { ["oneOf"] = new JsonArray(value, new JsonObject { ["type"] = "null" }) };
 
     private static JsonObject IntegerOrNull() => Nullable(Integer(1));
+    private static JsonObject CatalogFilterId()
+    {
+        var result = Nullable(Integer(int.MinValue, int.MaxValue));
+        result["description"] = "Int32 equality filter; null omits this dimension. Unmatched IDs yield an empty page.";
+        return result;
+    }
     private static JsonObject Array(JsonObject value) => new() { ["type"] = "array", ["items"] = value };
 }

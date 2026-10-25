@@ -6,6 +6,39 @@ namespace NEngine.Engine.Tests;
 [Collection(typeof(ScriptTimingCollection))]
 public sealed class ScriptOwnerTests
 {
+    [Theory]
+    [InlineData("prepare", true), InlineData("module", true), InlineData("invoke", true)]
+    [InlineData("serialize", true), InlineData("complete", true), InlineData("complete", false)]
+    public void NativeReturnCaptureIsOptInAndRecordsOnlySuccessfulCalls(string failure, bool enabled)
+    {
+        const string error = "throw new Error('diagnostic');";
+        using var owner = new ScriptOwner(failure == "module" ? error
+            : "let memory={n:0};function loop(){memory.n++;}", new(),
+            failure == "invoke" ? error : "loop();",
+            failure == "serialize" ? "(()=>{" + error + "})()" : "JSON.stringify(memory)");
+        owner.PrepareEntry(failure == "prepare" ? "()=>{" + error + "}" : "()=>{}");
+        var tick = owner.Tick(100, Array.Empty<object>(), enabled);
+        Assert.False(tick.Limited); Assert.Equal(failure == "complete" ? null : failure, tick.Execution.ExceptionPhase);
+        Assert.Equal(failure == "complete" ? "{\"n\":1}" : null, tick.Serialized);
+        if (!enabled) { Assert.Null(tick.Execution.NativeReturns); return; }
+        var captured = Assert.IsType<ScriptNativeReturns>(tick.Execution.NativeReturns);
+        long?[] returns = [captured.PrepareReturnedAt, captured.ModuleReturnedAt,
+            captured.InvokeReturnedAt, captured.SerializeReturnedAt];
+        var successful = Array.IndexOf(new[] { "prepare", "module", "invoke", "serialize", "complete" }, failure);
+        for (var i = 0; i < returns.Length; i++) Assert.Equal(i < successful, returns[i].HasValue);
+        Assert.NotNull(captured.BeforeEndAt);
+        var ordered = new[] { (long?)tick.Execution.StartedAt }.Concat(returns.Where(t => t.HasValue))
+            .Append(captured.BeforeEndAt).Append(tick.Execution.CheckedAt).Append(tick.Execution.EndedAt).ToArray();
+        Assert.Equal(ordered.Order(), ordered);
+        if (failure != "complete") return;
+        var next = owner.Tick(100, captureDiagnostics: true);
+        Assert.NotSame(captured, next.Execution.NativeReturns);
+        Assert.Null(next.Execution.NativeReturns!.PrepareReturnedAt);
+        Assert.Null(next.Execution.NativeReturns.ModuleReturnedAt);
+        Assert.Equal("{\"n\":2}", next.Serialized);
+        Assert.NotNull(owner.Tick(100, "memory.n++;", true).Execution.NativeReturns!.PrepareReturnedAt);
+    }
+
     [Fact]
     public void Prepared_entry_is_inside_the_existing_deadline_and_interrupt_resets_before_next_tick()
     {
