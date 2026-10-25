@@ -381,9 +381,14 @@ EOF 正常退出；通知不响应；非空 batch 在一行内处理，全部为
 `name` / `groupName` 或原生数值。三个语言映射分别来自 SDE types/groups/categories 的 `name`，
 仅含官方 `en/zh/ja/de/ru/fr`，文本原样保留；缺语言就省略键，不跨语言回退，不合成 zh-TW。
 没有 `locale` 参数，全部六种语言一并返回；GUI 可自行用 OpenCC 从 zh 转换繁体。
-搜索只匹配类型的 `names` 中所有语言（不匹配组或分类名），忽略大小写，默认前缀匹配，
+搜索匹配类型的 `names` 中所有语言（不匹配组或分类名），以及实际存在的 `names.zh` 经 GUI 内容锁定
+OpenCC cn→tw 生成的内部繁体 alias（#857；来源/配置/字典指纹见 Host `Fitting/OpenCc/README.md`）。
+缺 zh 不生成 alias，空 zh 转换仍为空；不转换其他语言 fallback，不新增顶层 `name` 搜索候选。
+原始官方名称/ID/响应字段不变，不传 alias 或新增 locale。直接调用方的 query 不 trim，
+使用 `OrdinalIgnoreCase`，默认前缀匹配，
 `prefix=false` 为子串匹配；按英文名称（忽略大小写）、typeId 排序。分页 limit 为 1–500，
 offset 非负，total 是分页前数量。空搜索可以枚举；默认只返回已发布类型。
+alias 与原名按类型做 OR，在 total/分页前参与匹配；同类型只出现一次，过滤和原英文排序不变。
 `catalog.search` 的 `groupId` / `categoryId` 各自接受 Int32（-2147483648–2147483647）或 null；
 省略/null 不筛该维度，非 null 按 ID 相等筛选，两个维度同时提供时取交集。
 负数、0、不存在的正值都是合法过滤值，无匹配则正常空页（保留请求 offset，total=0）；

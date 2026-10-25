@@ -21,7 +21,10 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "query": { "type": "string", "default": "", "description": "Matches any returned type language." },
+        "query": {
+          "type": "string", "default": "",
+          "description": "OrdinalIgnoreCase match of raw type names or cn-to-tw alias of present zh; no trim/fallback."
+        },
         "prefix": { "type": "boolean", "default": true },
         "groupId": {
           "type": ["integer", "null"], "minimum": -2147483648, "maximum": 2147483647,
