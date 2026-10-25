@@ -22,9 +22,6 @@ public sealed class FighterPrimary(FittingSession session)
         if (request.FighterIndex < 0) throw RpcFault.InvalidParams("fighterIndex must be nonnegative.");
         var input = new FitEvaluator(session).Admit(request.Fit);
         var result = session.EvaluateFit(input, out var compiled);
-        foreach (var issue in result.Issues)
-            if (issue.Severity == IssueSeverity.Error)
-                throw RpcFault.InvalidParams($"Fit admission failed: {issue.Code} at {issue.Path}.");
         var primary = FitFighterPrimary.Compute(compiled, result, request.FighterIndex);
         var reason = primary.Error is { } error ? JsonNamingPolicy.CamelCase.ConvertName(error.ToString()) : null;
         if (primary.Error is FighterPrimaryError.SourceNotFound or FighterPrimaryError.InvalidMemberCount

@@ -44,9 +44,6 @@ public static class FitFighterPrimary
         // Active is an ordinary-drone launch count, not a fighter ability selection.
         if (source.ActiveDrones != 0) return Failure(FighterPrimaryError.ActiveStateNotSupported);
         if (source.DroneCount <= 0) return Failure(FighterPrimaryError.InvalidMemberCount);
-        foreach (var issue in result.Issues)
-            if (issue.Severity == IssueSeverity.Error || issue.Code is "UNSUPPORTED" or "ATTRIBUTE_FAULT")
-                return Failure(FighterPrimaryError.UnresolvedFit);
         if (!result.Items.TryGetValue(path, out var values))
             return Failure(FighterPrimaryError.MissingFinalAttribute);
         ReadOnlySpan<(int Id, int Unit)> attributes =
@@ -64,6 +61,10 @@ public static class FitFighterPrimary
         if (maximum is < 1 or > 12 || maximum != Math.Truncate(maximum) || values[2233] <= 0)
             return Failure(FighterPrimaryError.InvalidFinalAttribute);
         if (source.DroneCount > maximum) return Failure(FighterPrimaryError.InvalidMemberCount);
+        // Fitting-result issues cannot mask an invalid explicit member selection.
+        foreach (var issue in result.Issues)
+            if (issue.Severity == IssueSeverity.Error || issue.Code is "UNSUPPORTED" or "ATTRIBUTE_FAULT")
+                return Failure(FighterPrimaryError.UnresolvedFit);
         var multiplier = values[2226];
         var damage = new FitFighterDamage(values[2227] * multiplier, values[2228] * multiplier,
             values[2229] * multiplier, values[2230] * multiplier);

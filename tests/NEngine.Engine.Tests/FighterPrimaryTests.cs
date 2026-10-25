@@ -19,9 +19,7 @@ public sealed class FighterPrimaryTests
             [], [], fit.Skills), 0);
     }
 
-    [Theory]
-    [InlineData(0)]
-    [InlineData(5)]
+    [Theory, InlineData(0), InlineData(5)]
     public void CapabilityReadsFinalSlotsWithoutChangingOrdinaryResults(int level)
     {
         var request = Request(level: level);
@@ -48,10 +46,7 @@ public sealed class FighterPrimaryTests
         Assert.Equal(before, JsonSerializer.Serialize(ordinary, FitEvalContract.Json));
     }
 
-    [Theory]
-    [InlineData("Hobgoblin II")]
-    [InlineData("Ametat II")]
-    [InlineData("Dromi I")]
+    [Theory, InlineData("Hobgoblin II"), InlineData("Ametat II"), InlineData("Dromi I")]
     public void OtherFamiliesAreExplicitlyUnsupportedNotZeroDamage(string name)
     {
         var response = new FighterPrimary(new(Shared.Data)).Project(Request(name));
@@ -60,13 +55,30 @@ public sealed class FighterPrimaryTests
         Assert.Null(response.Source);
     }
 
-    [Fact]
-    public void ExactCountAndExplicitSelectorNeverClampOrSelectByOrdinal()
+    [Theory, InlineData(false), InlineData(true)]
+    public void FitIssuesStayResultsWithoutMaskingTransportFaults(bool rackError)
     {
-        var producer = new FighterPrimary(new(Shared.Data));
+        var session = new FittingSession(Shared.Data);
+        var producer = new FighterPrimary(session);
         var request = Request();
         var maximum = producer.Project(request).Source!.MaximumMembers;
-        foreach (var count in new[] { 0, maximum + 1 })
+        var sparse = request with { FighterIndex = 7, Fit = request.Fit with
+            { Drones = [request.Fit.Drones[0] with { Index = 7 }] } };
+        Assert.Equal("drone:7", producer.Project(sparse).Source!.Path);
+        if (rackError)
+        {
+            request = request with { Fit = request.Fit with
+                { Modules = [request.Fit.Modules[0] with { Rack = Rack.Med }, request.Fit.Modules[1]] } };
+            var ordinary = new FitEvaluator(session).Evaluate(request.Fit);
+            var response = producer.Project(request);
+            Assert.Contains(ordinary.Issues,
+                i => i.Code == "MODULE_RACK_MISMATCH" && i.Severity == IssueSeverity.Error);
+            Assert.False(ordinary.Items.ContainsKey("med:0"));
+            Assert.Equal(ordinary.Issues, response.Issues);
+            Assert.Equal(("unavailable", "unresolvedFit"), (response.Status, response.Reason));
+            Assert.Null(response.Source);
+        }
+        foreach (var count in new[] { -1, 0, maximum + 1 })
             Invalid(request with { Fit = request.Fit with
                 { Drones = [request.Fit.Drones[0] with { Count = count }] } });
         Invalid(request with { Fit = request.Fit with
@@ -74,17 +86,16 @@ public sealed class FighterPrimaryTests
         Invalid(request with { FighterIndex = -1 });
         Invalid(request with { FighterIndex = 7 });
         Invalid(request with { SchemaVersion = "bad" });
-        var sparse = request with { FighterIndex = 7, Fit = request.Fit with
-            { Drones = [request.Fit.Drones[0] with { Index = 7 }] } };
-        Assert.Equal("drone:7", producer.Project(sparse).Source!.Path);
+        Invalid(request with { Fit = request.Fit with { SchemaVersion = "bad" } });
+        Invalid(request with { Fit = request.Fit with
+            { Drones = [request.Fit.Drones[0] with { TypeId = int.MaxValue }] } });
+        Invalid(request with { Fit = request.Fit with
+            { Drones = [request.Fit.Drones[0] with { TypeId = request.Fit.HullTypeId }] } });
         void Invalid(FighterPrimaryRequest value)
             => Assert.Equal(-32602, Assert.Throws<RpcFault>(() => producer.Project(value)).Code);
     }
 
-    [Theory]
-    [InlineData(2233, 0)]
-    [InlineData(2215, 0.5)]
-    [InlineData(2226, double.PositiveInfinity)]
+    [Theory, InlineData(2233, 0), InlineData(2215, 0.5), InlineData(2226, double.PositiveInfinity)]
     public void UnavailableFinalParametersNeverProduceNumbers(int attribute, double value)
     {
         var request = Request();
