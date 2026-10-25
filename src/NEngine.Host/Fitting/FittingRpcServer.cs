@@ -15,12 +15,14 @@ public sealed class FittingRpcServer
 {
     private readonly FitEvaluator evaluator;
     private readonly FittingCatalog catalog;
+    private readonly CharacterSkills skills;
     private readonly ScenarioRpc scenarios;
     private readonly object outputGate = new();
 
     public FittingRpcServer(FittingSession session, CombatRuleSet? rules = null)
     {
-        evaluator = new(session); catalog = new(session.Data); scenarios = new(session.Data, rules);
+        evaluator = new(session); catalog = new(session.Data); skills = new(session.Data);
+        scenarios = new(session.Data, rules);
     }
 
     public async Task RunAsync(TextReader input, TextWriter output, CancellationToken cancellationToken = default)
@@ -118,6 +120,8 @@ public sealed class FittingRpcServer
         "catalog.search" => catalog.Search(Read<CatalogSearchRequest>(parameters, optional: true)),
         "catalog.type" => catalog.Type(Read<CatalogTypeRequest>(parameters).TypeId),
         "catalog.charges" => catalog.Charges(Read<CatalogChargesRequest>(parameters)),
+        "skills.describe" => skills.Describe(CharacterSkillContract.Read<SkillDescribeRequest>(parameters)),
+        "skills.admitSnapshot" => skills.AdmitSnapshot(CharacterSkillContract.Read<SkillSnapshotRequest>(parameters)),
         "engine.info" => Info(parameters),
         _ => throw new RpcFault(-32601, "Method not found."),
     };

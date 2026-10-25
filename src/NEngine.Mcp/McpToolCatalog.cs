@@ -17,6 +17,10 @@ internal static class McpToolCatalog
             Required(["moduleTypeId"], ("moduleTypeId", Integer()), ("publishedOnly", Boolean()),
                 ("offset", Integer()), ("limit", Integer(1, 500)))),
         Tool("engine.info", "Read engine and static-data identity.", Shape()),
+        Tool("skills.describe", "Inspect effective levels and direct SDE prerequisites; SP is not derived.",
+            CharacterDescribeSchema()),
+        Tool("skills.admitSnapshot", "Admit a caller-reported complete snapshot into a default-zero SkillProfile.",
+            CharacterSnapshotSchema()),
         Tool("scenario.open", "Admit and open a combat scenario.", ScenarioOpenSchema()),
         Tool("scenario.step", "Advance a scenario by up to the requested ticks.", Required(
             ["sessionId", "opId", "expectedRevision"], ("sessionId", String()), ("opId", Uuid()),
@@ -42,6 +46,37 @@ internal static class McpToolCatalog
 
     internal static bool Contains(string name)
         => tools.Any(tool => tool["name"]!.GetValue<string>() == name);
+
+    private static JsonObject CharacterDescribeSchema()
+    {
+        var profile = ProfileSchema();
+        profile["properties"]!["levels"]!["propertyNames"] = new JsonObject { ["pattern"] = "^(0|[1-9][0-9]*)$" };
+        var ids = Array(Integer(1, int.MaxValue)); ids["uniqueItems"] = true;
+        return Required(["schemaVersion", "typeIds", "profile"],
+            ("schemaVersion", CharacterVersion()), ("typeIds", ids), ("profile", profile));
+    }
+
+    private static JsonObject CharacterSnapshotSchema()
+    {
+        const long safe = 9_007_199_254_740_991;
+        var character = Required(["characterId"], ("characterId", Integer(1, safe)),
+            ("name", Nullable(new JsonObject { ["type"] = "string", ["pattern"] = @"\S" })));
+        var provenance = Required(["source", "observedAt"], ("source", Enum("esi", "file", "external")),
+            ("observedAt", new JsonObject { ["type"] = "string", ["format"] = "date-time",
+                ["pattern"] = @"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,7})?(?:Z|[+-]\d{2}:\d{2})$" }));
+        var skill = Required(["typeId", "trainedLevel", "effectiveLevel"], ("typeId", Integer(1, int.MaxValue)),
+            ("trainedLevel", Integer(0, 5)), ("effectiveLevel", Integer(0, 5)),
+            ("skillPoints", Nullable(Integer(0, safe))));
+        return Required(["schemaVersion", "character", "provenance", "complete", "skills"],
+            ("schemaVersion", CharacterVersion()), ("character", character), ("provenance", provenance),
+            ("complete", new JsonObject { ["const"] = true }), ("skills", Array(skill)));
+    }
+
+    private static JsonObject CharacterVersion() => new() { ["const"] = "character-skills-v1" };
+
+    private static JsonObject ProfileSchema() => Required(["defaultLevel", "levels"],
+        ("defaultLevel", Integer(0, 5)),
+        ("levels", new JsonObject { ["type"] = "object", ["additionalProperties"] = Integer(0, 5) }));
 
     private static JsonObject ScenarioOpenSchema()
     {
@@ -82,13 +117,11 @@ internal static class McpToolCatalog
             ("chargeTypeId", IntegerOrNull()));
         var drone = Required(["index", "typeId", "count"], ("index", Integer()),
             ("typeId", Integer(1)), ("count", Integer()), ("active", Integer()));
-        var skill = Required(["defaultLevel", "levels"], ("defaultLevel", Integer(0, 5)),
-            ("levels", new JsonObject { ["type"] = "object", ["additionalProperties"] = Integer(0, 5) }));
         var cargoItem = Required(["typeId", "quantity"], ("typeId", Integer(1)), ("quantity", Integer(1)));
         return Required(["schemaVersion", "hullTypeId", "modules", "drones", "implants", "boosters", "skills"],
             ("schemaVersion", new JsonObject { ["const"] = "fit-eval-v1" }), ("hullTypeId", Integer(1)),
             ("modules", Array(module)), ("drones", Array(drone)), ("implants", Array(Integer(1))),
-            ("boosters", Array(Integer(1))), ("skills", skill), ("cargo", Nullable(Array(cargoItem))));
+            ("boosters", Array(Integer(1))), ("skills", ProfileSchema()), ("cargo", Nullable(Array(cargoItem))));
     }
 
     private static JsonObject ReplayCommandSchema() => Required(["ship", "action"],
