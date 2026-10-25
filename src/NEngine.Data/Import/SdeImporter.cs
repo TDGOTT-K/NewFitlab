@@ -126,7 +126,7 @@ public static partial class SdeImporter
         var (mutas, ranges, maps) = Mutaplasmids(zip);
         var marketGroups = MarketGroups(zip, names, localized);
         ValidateMarket(marketGroups, typeMarkets);
-        return new StaticTables
+        var tables = new StaticTables
         {
             Build = build, SourceSha256 = sha, Types = [.. types], TypeAttributes = [.. typeAttributes],
             TypeEffects = [.. typeEffects], Skills = [.. skills], Groups = [.. groups], Attributes = [.. attributes],
@@ -137,6 +137,8 @@ public static partial class SdeImporter
             DescriptionBytes = descriptions.Bytes(),
             LocalizedNames = localized.OrderBy(n => n.Kind).ThenBy(n => n.Id).ThenBy(n => n.Language).ToArray(),
         };
+        AddTraits(tables, zip, typeIds);
+        return tables;
     }
 
     private static (MutaplasmidRow[], MutaRange[], MutaMapping[]) Mutaplasmids(ZipArchive zip)

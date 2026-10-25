@@ -17,6 +17,8 @@ internal static class StaticFormat
     private const int MarketVersion = 1;
     private const uint DescriptionMagic = 0x4454464E; // "NFTD"
     private const int DescriptionVersion = 1;
+    private const uint TraitsMagic = 0x5454464E; // "NFTT"
+    private const int TraitsVersion = 1;
 
     public static void Write(StaticTables t, Stream stream)
     {
@@ -49,6 +51,13 @@ internal static class StaticFormat
         Table(w, t.TypeDescriptions);
         Table(w, t.DescriptionTranslations);
         Table(w, t.DescriptionBytes);
+        w.Write(TraitsMagic);
+        w.Write(TraitsVersion);
+        Table(w, t.TypeTraits);
+        Table(w, t.TraitSkills);
+        Table(w, t.TraitBonuses);
+        Table(w, t.TraitTranslations);
+        Table(w, t.TraitBytes);
     }
 
     public static StaticTables Read(ReadOnlySpan<byte> bytes)
@@ -79,6 +88,13 @@ internal static class StaticFormat
         tables.TypeDescriptions = r.Table<TypeDescriptionRow>();
         tables.DescriptionTranslations = r.Table<DescriptionTranslationRow>();
         tables.DescriptionBytes = r.Table<byte>();
+        if (r.Remaining < 8 || r.UInt32() != TraitsMagic || r.Int32() != TraitsVersion)
+            throw new InvalidDataException("Static data needs traits extension v1. Re-run import.");
+        tables.TypeTraits = r.Table<TypeTraitsRow>();
+        tables.TraitSkills = r.Table<TraitSkillRow>();
+        tables.TraitBonuses = r.Table<TraitBonusRow>();
+        tables.TraitTranslations = r.Table<TraitTranslationRow>();
+        tables.TraitBytes = r.Table<byte>();
         return tables;
     }
 

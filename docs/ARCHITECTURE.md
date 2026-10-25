@@ -602,6 +602,30 @@ filter 无声明为 null，否则 `{kind,id}`：groupId、skillTypeId 或被停�
 这只是静态声明/来源，不表示已执行、已激活或全部 traits/bonus/战斗已支持；不新增推测性实现状态。
 数值仍由 fit.evaluate 给出，GUI 不重算 Dogma。GUI#134 的固定 Host/native/E2E 验收另行完成。
 
+#### 8.1.6 官方特性展示声明 `type-traits-v1`
+
+独立 additive Host stdio/MCP 方法 `catalog.traits({schemaVersion:"type-traits-v1",typeId:587})`，
+精确 schema 为 `src/NEngine.Host/Fitting/type-traits-v1.schema.json` 的 request/response definitions。
+不改变旧 catalog/type/description/effects 或 evaluate 默认形状和计算；只展示官方 `typeBonus`，
+不执行、推断或声明已支持任何加成。旧 Host 不认识此方法，消费者须先更新固定 Host/schema/DTO。
+结果含 schemaVersion、engineVersion、dataBuild、dataSourceSha256、typeId、
+`source:"official-sde:typeBonus"`、`semantics:"display-declarations"`、`textFormat:"eve-markup"`、traits。
+已知类型无 typeBonus 行为 traits=null，包括未发布类型；存在空行为对象，不混同无行。
+traits 为 `{iconId,roleBonuses,types,miscBonuses}`，源 iconID 缺失为 null；集合缺失为 null，显式空为 []。
+types 按源数组顺序为 `{declarationIndex,skillTypeId,bonuses}`，映射 `_key/_value`，空技能组保留。
+每条 bonus 为 `{declarationIndex,importance,bonus,unitId,unit,isPositive,bonusText}`；index 在所属源数组内
+从零起，不按 importance、技能 ID 或名称排序。可选原生数值/整数/布尔缺失为 null，0、负值、false 原样保留。
+unitId 与数值分离；unit 仅复用官方 dogmaUnits 的既有六语 `{displayName}`，不换算或推断标签。
+缺 unitID 时两者 null；有 ID 无显示名时 `{displayName:{}}`，不以文案、内部名或翻译补齐。
+bonusText 缺失为 null，显式空对象为 {}，缺语言省略键，空字符串保留；全部实际语言均原样返回，
+固定源含 de/en/es/fr/ja/ko/ru/zh。markup、实体、链接、空白与换行不解码，不当作可信 HTML，GUI 安全渲染。
+未知类型、负数/非整数/越界 ID、畸形参数、重复/未知成员、缺/null 必填参数、未知版本均 -32602，无 result。
+保持原 v1/localization-v1/market-v1/description-v1 字节布局，尾部追加必需 traits-v1 typed CSR 与独立 UTF-8 池；
+旧 reader 忽略尾部，新 reader 缺/错版本明确要求正常重新导入。只重建本工作树 pinned 缓存，无运行期 ZIP/网络。
+`tools/type_traits_schema.py` 对比全部 652 行、3924 条声明及真实 Host/MCP/schema 与严格旧契约；
+合成空/缺失控制明确标记，不冒充官方样本。GUI#134 的最终 squash 交接由 coordinator 通知，
+此后端切片不声明 GUI 固定 Host/native/E2E 已完成。
+
 ### 8.2 战斗会话与回放协议 `combat-replay-v1`
 
 GUI（NewFitLabGui）渲染战斗只用本协议的数据，不计算任何战斗规则，也不补算轨迹；
