@@ -178,7 +178,7 @@
       }
     },
     "mutation": {
-      "description": "Opt-in complete SDE rolls; item typeId must equal the mapped result. Null/omitted: no mutation.",
+      "description": "Complete SDE rolls; item typeId must equal the mapped result. Mapped result types require mutation even offline/in bay; null/omitted is rejected with MUTATION_REQUIRED. Other types retain ordinary fitting.",
       "type": ["object", "null"], "additionalProperties": false,
       "required": ["baseTypeId", "mutaplasmidTypeId", "rolls"],
       "properties": {

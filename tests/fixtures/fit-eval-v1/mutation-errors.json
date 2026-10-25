@@ -1,4 +1,8 @@
 [
+  {"field":"mutation","omit":true},
+  {"field":"mutation","value":null},
+  {"field":"mutation","value":null,"state":"offline","active":0},
+  {"field":"mutation","omit":true,"state":"overload","active":0},
   {"field":"baseTypeId","value":0},
   {"field":"baseTypeId","value":587},
   {"field":"baseTypeId","value":null},
