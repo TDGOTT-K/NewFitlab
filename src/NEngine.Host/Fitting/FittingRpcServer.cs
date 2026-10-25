@@ -14,6 +14,7 @@ public sealed class RpcFault(int code, string message) : Exception(message)
 public sealed class FittingRpcServer
 {
     private readonly FitEvaluator evaluator;
+    private readonly CapacitorUsage capacitorUsage;
     private readonly FittingCatalog catalog;
     private readonly CharacterSkills skills;
     private readonly SkillPointProjection skillPoints;
@@ -25,6 +26,7 @@ public sealed class FittingRpcServer
     public FittingRpcServer(FittingSession session, CombatRuleSet? rules = null)
     {
         evaluator = new(session); catalog = new(session.Data); skills = new(session.Data);
+        capacitorUsage = new(session);
         skillPoints = new(session.Data);
         market = new(session.Data);
         descriptions = new(session.Data);
@@ -123,6 +125,8 @@ public sealed class FittingRpcServer
     private object Dispatch(string method, JsonElement parameters) => method switch
     {
         "fit.evaluate" => evaluator.Evaluate(Read<FitEvalRequest>(parameters)),
+        "fit.capacitorUsage" => capacitorUsage.Project(
+            CharacterSkillContract.Read<CapacitorUsageRequest>(parameters)),
         "catalog.search" => catalog.Search(Read<CatalogSearchRequest>(parameters, optional: true)),
         "catalog.type" => catalog.Type(Read<CatalogTypeRequest>(parameters).TypeId),
         "catalog.description" => descriptions.Describe(CharacterSkillContract.Read<TypeDescriptionRequest>(parameters)),
