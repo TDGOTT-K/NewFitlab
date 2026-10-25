@@ -571,6 +571,31 @@ markup、实体、链接、换行和空白均原样保留，不执行、不解�
 文本池）；旧 reader 忽略尾部，新 reader 缺/错版本提示正常重新导入。工作树本地 pinned import 不改共享历史缓存。
 GUI#134 的固定 Host 集成、最终 squash 版本及真实 GUI/native/E2E 验收仍为独立交付。
 
+#### 8.1.5 原生效果声明 `type-effects-v1`
+
+独立 additive Host stdio/MCP 方法 `catalog.effects({schemaVersion:"type-effects-v1",typeId:587})`，
+schema 在 `src/NEngine.Host/Fitting/type-effects-v1.schema.json`；不改变旧 catalog/evaluate 形状或数值。
+结果带 schemaVersion、engineVersion、dataBuild、dataSourceSha256、typeId、
+`source:"official-sde:typeDogma.dogmaEffects+dogmaEffects"`、`semantics:"static-declarations"` 和 effects。
+效果来自已有 TypeEffect/EffectDef/Modifier，不改导入或缓存格式。effects 按 effectId 升序，含 isDefault、
+内部 name、category、isOffensive/isAssistance 及六个 Attribute 引用；无声明为 []。
+category 为原始 0 passive/1 active/2 target/3 area/4 online/5 overload/6 dungeon/7 system；
+缺失布尔标志沿用导入 false，不声称保留字段存在性。name 不是本地化效果说明。
+duration/discharge/range/falloff/trackingSpeed/resistanceAttribute 对应同名官方 *AttributeID。
+引用缺失（导入 -1）为 null；存在时为 `{attributeId,info}`，info 复用 catalog 的属性名称/显示名/单位，
+正 ID 无定义则保留 ID、info=null。缺单位为 unitId/unit=null，缺语言省略键，空映射/字符串保留，不回退翻译。
+modifiers 按原 modifierInfo 顺序，包含零基 declarationIndex、func、domain、operation、
+modifiedAttribute（目标）、modifyingAttribute（来源）及 filter。source、effectId、declarationIndex 定位原始声明。
+func 保留 ItemModifier/LocationModifier/LocationGroupModifier/LocationRequiredSkillModifier/
+OwnerRequiredSkillModifier/EffectStopper；domain 从导入枚举规范化为
+shipID/charID/itemID/otherID/targetID/structureID（原 target 别名已在导入时归一）。
+operation 保留有符号原始整数，包括合法 -1；固定源 EffectStopper 无属性运算，输出 null。
+filter 无声明为 null，否则 `{kind,id}`：groupId、skillTypeId 或被停止的 effectId；不解析实际目标集合。
+无 modifiers 为 []，与缺属性引用不同。已知内部/未发布类型可查；未知类型、畸形参数、重复/未知成员、
+缺/null 必填字段、负数/非整数/越界 ID、未知版本均 -32602，无 result。
+这只是静态声明/来源，不表示已执行、已激活或全部 traits/bonus/战斗已支持；不新增推测性实现状态。
+数值仍由 fit.evaluate 给出，GUI 不重算 Dogma。GUI#134 的固定 Host/native/E2E 验收另行完成。
+
 ### 8.2 战斗会话与回放协议 `combat-replay-v1`
 
 GUI（NewFitLabGui）渲染战斗只用本协议的数据，不计算任何战斗规则，也不补算轨迹；
