@@ -17,6 +17,10 @@ internal static class McpToolCatalog
             Required(["moduleTypeId"], ("moduleTypeId", Integer()), ("publishedOnly", Boolean()),
                 ("offset", Integer()), ("limit", Integer(1, 500)))),
         Tool("engine.info", "Read engine and static-data identity.", Shape()),
+        Tool("catalog.marketGroups", "Read the complete official market graph, not GUI canonical paths.",
+            Required(["schemaVersion"], ("schemaVersion", MarketVersion()))),
+        Tool("catalog.marketMembership", "Read explicit SDE membership, no-market and unknown-type status.",
+            MarketMembershipSchema()),
         Tool("skills.describe", "Inspect effective levels and direct SDE prerequisites; SP is not derived.",
             CharacterDescribeSchema()),
         Tool("skills.admitSnapshot", "Admit a caller-reported complete snapshot into a default-zero SkillProfile.",
@@ -75,6 +79,15 @@ internal static class McpToolCatalog
     }
 
     private static JsonObject CharacterVersion() => new() { ["const"] = "character-skills-v1" };
+
+    private static JsonObject MarketVersion() => new() { ["const"] = "market-taxonomy-v1" };
+
+    private static JsonObject MarketMembershipSchema()
+    {
+        var ids = Array(Integer(0, int.MaxValue));
+        ids["maxItems"] = 500; ids["uniqueItems"] = true;
+        return Required(["schemaVersion", "typeIds"], ("schemaVersion", MarketVersion()), ("typeIds", ids));
+    }
 
     private static JsonObject SkillPointsSchema()
     {

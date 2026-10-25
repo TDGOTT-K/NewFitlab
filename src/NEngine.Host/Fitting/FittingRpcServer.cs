@@ -17,6 +17,7 @@ public sealed class FittingRpcServer
     private readonly FittingCatalog catalog;
     private readonly CharacterSkills skills;
     private readonly SkillPointProjection skillPoints;
+    private readonly MarketTaxonomy market;
     private readonly ScenarioRpc scenarios;
     private readonly object outputGate = new();
 
@@ -24,6 +25,7 @@ public sealed class FittingRpcServer
     {
         evaluator = new(session); catalog = new(session.Data); skills = new(session.Data);
         skillPoints = new(session.Data);
+        market = new(session.Data);
         scenarios = new(session.Data, rules);
     }
 
@@ -122,6 +124,9 @@ public sealed class FittingRpcServer
         "catalog.search" => catalog.Search(Read<CatalogSearchRequest>(parameters, optional: true)),
         "catalog.type" => catalog.Type(Read<CatalogTypeRequest>(parameters).TypeId),
         "catalog.charges" => catalog.Charges(Read<CatalogChargesRequest>(parameters)),
+        "catalog.marketGroups" => market.Groups(CharacterSkillContract.Read<MarketGroupsRequest>(parameters)),
+        "catalog.marketMembership" => market.Membership(
+            CharacterSkillContract.Read<MarketMembershipRequest>(parameters)),
         "skills.describe" => skills.Describe(CharacterSkillContract.Read<SkillDescribeRequest>(parameters)),
         "skills.admitSnapshot" => skills.AdmitSnapshot(CharacterSkillContract.Read<SkillSnapshotRequest>(parameters)),
         "skills.projectPoints" => skillPoints.Project(CharacterSkillContract.Read<SkillPointRequest>(parameters)),

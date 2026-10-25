@@ -6,13 +6,15 @@ using System.Text;
 
 namespace NEngine.Data;
 
-/// <summary>V1 table prefix, followed by a versioned localization extension. V1 readers ignore the tail.</summary>
+/// <summary>V1 table prefix, then versioned localization and market extensions. Old readers ignore the tail.</summary>
 internal static class StaticFormat
 {
     public const int Version = 1;
     private const uint Magic = 0x4453464E; // "NFSD"
     private const uint LocalizedMagic = 0x4E4C464E; // "NFLN"
     private const int LocalizedVersion = 1;
+    private const uint MarketMagic = 0x4B4D464E; // "NFMK"
+    private const int MarketVersion = 1;
 
     public static void Write(StaticTables t, Stream stream)
     {
@@ -36,6 +38,10 @@ internal static class StaticFormat
         w.Write(LocalizedMagic);
         w.Write(LocalizedVersion);
         Table(w, t.LocalizedNames);
+        w.Write(MarketMagic);
+        w.Write(MarketVersion);
+        Table(w, t.MarketGroups);
+        Table(w, t.TypeMarkets);
     }
 
     public static StaticTables Read(ReadOnlySpan<byte> bytes)
@@ -57,6 +63,10 @@ internal static class StaticFormat
         if (r.Remaining < 8 || r.UInt32() != LocalizedMagic || r.Int32() != LocalizedVersion)
             throw new InvalidDataException("Static data needs localization extension v1. Re-run import.");
         tables.LocalizedNames = r.Table<LocalizedNameRow>();
+        if (r.Remaining < 8 || r.UInt32() != MarketMagic || r.Int32() != MarketVersion)
+            throw new InvalidDataException("Static data needs market extension v1. Re-run import.");
+        tables.MarketGroups = r.Table<MarketGroupRow>();
+        tables.TypeMarkets = r.Table<TypeMarketRow>();
         return tables;
     }
 
