@@ -10,6 +10,13 @@ internal static class McpToolCatalog
         Tool("fit.capacitorUsage", "Initial-cycle own activation consumption; NOT net balance or stability.",
             Required(["schemaVersion", "fit"],
                 ("schemaVersion", new JsonObject { ["const"] = "capacitor-usage-v1" }), ("fit", FitSchema()))),
+        Tool("fit.missileApplication", "One light-missile source, assumed impact before resists; NOT whole-fit DPS.",
+            Required(["schemaVersion", "fit", "modulePath", "target"],
+                ("schemaVersion", new JsonObject { ["const"] = "missile-application-v1" }), ("fit", FitSchema()),
+                ("modulePath", new JsonObject { ["type"] = "string", ["pattern"] = "^(high|med|low|rig|sub):[0-9]+$" }),
+                ("target", Required(["signatureRadiusMeters", "speedMetersPerSecond"],
+                    ("signatureRadiusMeters", new JsonObject { ["type"] = "number", ["exclusiveMinimum"] = 0 }),
+                    ("speedMetersPerSecond", new JsonObject { ["type"] = "number", ["minimum"] = 0 }))))),
         Tool("catalog.search", "Search published types by name, group, or category.", Shape(
             ("query", String()), ("prefix", Boolean()), ("groupId", CatalogFilterId()),
             ("categoryId", CatalogFilterId()), ("publishedOnly", Boolean()), ("offset", Integer()),
