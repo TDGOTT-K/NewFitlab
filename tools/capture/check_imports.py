@@ -7,6 +7,7 @@ import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 import zipfile
 
 
@@ -21,7 +22,49 @@ def load(name, path):
     return module
 
 
+def check_capacitor_source():
+    collector = load("capacitor_usage", CAPTURE / "capacitor_usage.py")
+    checks = unittest.TestCase()
+    with tempfile.TemporaryDirectory() as directory:
+        source = Path(directory) / "Pyfa-2.68.0"
+        files = ("eos/saveddata/module.py", "eos/saveddata/fit.py", "eos/effects.py",
+                 "eos/saveddata/character.py")
+        archive = source.parent / "pyfa-v2.68.0.zip"
+        with zipfile.ZipFile(archive, "w") as pinned:
+            for name in files:
+                pinned.writestr("Pyfa-2.68.0/" + name, b"# pinned source\n")
+                path = source / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"# pinned source\n")
+        digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+        dependency = source / files[-1]
+        extra = source / "unexpected.py"
+        for scenario, error in (("clean", None), ("modified", "Modified Pyfa: eos/saveddata/character.py"),
+                                ("missing", "Missing Pyfa: eos/saveddata/character.py"),
+                                ("extra", "Unexpected additional Pyfa source files"),
+                                ("archive", "Pinned Pyfa source archive")):
+            with checks.subTest(scenario=scenario):
+                dependency.write_bytes(b"# modified source\n" if scenario == "modified" else b"# pinned source\n")
+                if scenario == "missing":
+                    dependency.unlink()
+                if scenario == "extra":
+                    extra.write_bytes(b"# unexpected source\n")
+                with patch.object(collector.pyfa_source, "PYFA_SHA", "wrong" if scenario == "archive" else digest), \
+                        patch.object(collector.importlib.util, "spec_from_file_location",
+                                     side_effect=RuntimeError("native importer boundary")) as importer:
+                    with checks.assertRaisesRegex(ValueError if error else RuntimeError,
+                                                  error or "native importer boundary"):
+                        collector.capture(SimpleNamespace(pyfa=source))
+                    if error:
+                        importer.assert_not_called()
+                    else:
+                        importer.assert_called_once()
+                extra.unlink(missing_ok=True)
+    print("Capacitor collector verifies the complete pinned tree before native import/bootstrap.")
+
+
 if __name__ == "__main__":
+    check_capacitor_source()
     with tempfile.TemporaryDirectory() as directory:
         source = Path(directory) / "Pyfa-2.68.0"
         source.mkdir()

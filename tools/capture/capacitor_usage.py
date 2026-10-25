@@ -12,8 +12,10 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
+spec = importlib.util.spec_from_file_location("pyfa_source_audit", Path(__file__).with_name("pyfa_source_audit.py"))
+pyfa_source = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(pyfa_source)
 REVISION = "075d5c4585b48de6401cb52f74c679c6f994cf19"
-ARCHIVE_SHA = "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944"
 FIXTURE = ROOT / "tests/fixtures/capacitor-usage-v1/pyfa.json"
 
 
@@ -46,16 +48,9 @@ def cases():
 
 
 def capture(args):
-    archive_path = args.pyfa.parent / "pyfa-v2.68.0.zip"
-    if hashlib.sha256(archive_path.read_bytes()).hexdigest() != ARCHIVE_SHA:
-        raise ValueError("Pinned Pyfa archive hash mismatch")
-    source_hashes = {}
-    with zipfile.ZipFile(archive_path) as archive:
-        for path in ("eos/saveddata/module.py", "eos/saveddata/fit.py", "eos/effects.py"):
-            source = (args.pyfa / path).read_bytes()
-            if source != archive.read("Pyfa-2.68.0/" + path):
-                raise ValueError("Modified upstream source: " + path)
-            source_hashes[path] = hashlib.sha256(source).hexdigest()
+    pyfa_source.verify(args.pyfa)
+    source_hashes = {path: hashlib.sha256((args.pyfa / path).read_bytes()).hexdigest()
+                     for path in ("eos/saveddata/module.py", "eos/saveddata/fit.py", "eos/effects.py")}
     sys.path.insert(0, str(Path(__file__).parent / "pyfa"))
     spec = importlib.util.spec_from_file_location("pyfa_capture", Path(__file__).parent / "pyfa/capture.py")
     native = importlib.util.module_from_spec(spec)
@@ -67,7 +62,7 @@ def capture(args):
         dogma = {r["_key"]: r for r in map(json.loads, archive.open("typeDogma.jsonl"))}
         effects = {r["_key"]: r for r in map(json.loads, archive.open("dogmaEffects.jsonl"))}
     output = {"generator": "unchanged-pyfa-native-capUse", "revision": REVISION,
-              "sourceArchiveSha256": ARCHIVE_SHA, "sources": source_hashes,
+              "sourceArchiveSha256": pyfa_source.PYFA_SHA, "sources": source_hashes,
               "dataBuild": lock["buildNumber"], "dataSourceSha256": lock["sha256"], "samples": []}
     for case in cases():
         fit, paths, _, _ = native._parse_fit(case, args.sde)
