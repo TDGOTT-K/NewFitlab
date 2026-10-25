@@ -150,15 +150,29 @@ internal static class McpToolCatalog
         var module = Required(["rack", "index", "typeId", "state"],
             ("rack", Enum("low", "med", "high", "rig", "sub")), ("index", Integer()),
             ("typeId", Integer(1)), ("state", Enum("offline", "online", "active", "overload")),
-            ("chargeTypeId", IntegerOrNull()));
+            ("chargeTypeId", IntegerOrNull()), ("mutation", Nullable(MutationSchema())));
         var drone = Required(["index", "typeId", "count"], ("index", Integer()),
-            ("typeId", Integer(1)), ("count", Integer()), ("active", Integer()));
+            ("typeId", Integer(1)), ("count", Integer()), ("active", Integer()),
+            ("mutation", Nullable(MutationSchema())));
         var cargoItem = Required(["typeId", "quantity"], ("typeId", Integer(1)), ("quantity", Integer(1)));
         return Required(["schemaVersion", "hullTypeId", "modules", "drones", "implants", "boosters", "skills"],
             ("schemaVersion", new JsonObject { ["const"] = "fit-eval-v1" }), ("hullTypeId", Integer(1)),
             ("modules", Array(module)), ("drones", Array(drone)), ("implants", Array(Integer(1))),
             ("boosters", Array(Integer(1))), ("skills", ProfileSchema()), ("cargo", Nullable(Array(cargoItem))),
             ("includeStatInfo", Boolean()));
+    }
+
+    private static JsonObject MutationSchema()
+    {
+        var roll = Required(["attributeId", "value"], ("attributeId", Integer(0, int.MaxValue)),
+            ("value", Number()));
+        var result = Required(["baseTypeId", "mutaplasmidTypeId", "rolls"],
+            ("baseTypeId", Integer(1, int.MaxValue)), ("mutaplasmidTypeId", Integer(1, int.MaxValue)),
+            ("rolls", Array(roll)));
+        result["description"] = "Complete native absolute rolls; item typeId must equal the SDE result type. "
+            + "Duplicate attributes, missing/extra, non-finite/out-of-range rolls rejected; no defaults/clamping. "
+            + "Requires upgraded Host/schema/DTO; null or omitted means no mutation.";
+        return result;
     }
 
     private static JsonObject ReplayCommandSchema() => Required(["ship", "action"],
