@@ -206,11 +206,36 @@ function Get-ArtifactRetentionRecord {
   return $result + @{ScanEntries=$context.usage.scans; ReadBytes=$context.usage.readBytes}
 }
 
+function Invoke-ArtifactProducerUpdate {
+  param([hashtable]$Request, [hashtable]$Admission)
+  if (!$Admission) { return $null }
+  # Use the reviewed #834 export; never create a replacement producer mutex or cleanup budget.
+  $mutex = & $Admission.Enter
+  if (!$mutex) { return $null }
+  try {
+    $path=if ($Request.operation -eq 'create') { $Request.registration.path } else { $Request.path }
+    $null = & $Admission.Assert 'E:/AO-Scratch-NewFitlab' $path
+    $record=Invoke-ArtifactStore -Request $Request -Seconds 15
+    if (!$record) { throw 'Missing producer update receipt; retain unknown registration.' }
+    return $record
+  } finally {
+    $mutex.ReleaseMutex()
+    $mutex.Dispose()
+  }
+}
+
 function Start-ArtifactProducer {
-  param([string]$Temporary, [string]$Repository, [string]$Command, [string[]]$References = @())
+  param([string]$Temporary, [string]$Repository, [string]$Command, [string[]]$References = @(),
+    [hashtable]$ReviewedDependency)
   $root = 'E:/AO-Scratch-NewFitlab/engine/temp'
   $full = [IO.Path]::GetFullPath($Temporary).Replace('\', '/').TrimEnd('/')
   if (!$full.StartsWith($root + '/', 'OrdinalIgnoreCase')) { return $null }
+  $admission=Resolve-ArtifactCleanupDependency -ReviewedDependency $ReviewedDependency -Producer
+  if (!$admission) {
+    Write-Warning 'Reviewed #834 producer exports unavailable; registration skipped (unregistered).' `
+      -WarningAction Continue
+    return $null
+  }
   $segments = $full.Substring($root.Length + 1).Split('/')
   if ($segments.Count -lt 2) { throw 'Artifact producer requires an existing owner/run temporary namespace.' }
   $owner = $segments[0]
@@ -226,19 +251,26 @@ function Start-ArtifactProducer {
   $now = [DateTimeOffset]::UtcNow
   $writer = @{ lease=[guid]::NewGuid().ToString('N'); pid=$PID;
     startedUtcTicks=(Get-Process -Id $PID).StartTime.ToUniversalTime().Ticks }
-  $record = Invoke-ArtifactRetentionLocked -Request @{ operation='create'; registration=@{
+  $record = Invoke-ArtifactProducerUpdate -Admission $admission -Request @{ operation='create'; registration=@{
     owner=$owner; run=$run; artifact_id=$id; path="$root/$owner/$run/$id"; category='temporary';
     regeneration="Process-local temporary files: $Repository at $revision; rerun ne.ps1 $Command.";
     created_utc=$now.ToUnixTimeSeconds(); retain_until_utc=$now.AddDays(1).ToUnixTimeSeconds();
     writer=$writer; references=@($References) } }
-  if (!$record) { Write-Warning 'Artifact registration busy; preserve existing temporary path.' }
+  if (!$record) {
+    Write-Warning 'Artifact registration busy; preserve existing temporary path.' -WarningAction Continue
+  }
   return $record
 }
 
 function Complete-ArtifactProducer {
-  param([hashtable]$Handle, [bool]$Success)
+  param([hashtable]$Handle, [bool]$Success, [hashtable]$ReviewedDependency)
+  $admission=Resolve-ArtifactCleanupDependency -ReviewedDependency $ReviewedDependency -Producer
+  if (!$admission) {
+    Write-Warning 'Reviewed #834 producer exports unavailable; keep lease, close skipped.' -WarningAction Continue
+    return $null
+  }
   $outcome = if ($Success) { 'success' } else { 'failed' }
-  Invoke-ArtifactRetentionLocked -Request @{ operation='close'; path=$Handle.path;
+  Invoke-ArtifactProducerUpdate -Admission $admission -Request @{ operation='close'; path=$Handle.path;
     lease=$Handle.writer.lease; outcome=$outcome }
 }
 
@@ -250,9 +282,11 @@ function Invoke-ArtifactStableEntry {
 
 function Resolve-ArtifactCleanupDependency {
   # Final #890 integration supplies REVIEWED commit/blob pins after #834 ships. Never infer them from disk.
-  param([hashtable]$ReviewedDependency)
+  param([hashtable]$ReviewedDependency, [switch]$Producer)
   if (!$ReviewedDependency) { return $null }
-  foreach ($field in @('commit','entryBlob','budgetBlob')) {
+  $fields=@('commit','entryBlob','budgetBlob')
+  if ($Producer) { $fields+='pathsBlob' }
+  foreach ($field in $fields) {
     if ($ReviewedDependency[$field] -notmatch '^[0-9a-f]{40}$') { return $null }
   }
   $repository='D:/AI/Workspaces/NewFitlab'
@@ -263,13 +297,35 @@ function Resolve-ArtifactCleanupDependency {
     if ($LASTEXITCODE -ne 0 -or $head -ne $ReviewedDependency.commit) { return $null }
     & git -C $repository diff --quiet HEAD -- 'tools/cleanup-*'
     if ($LASTEXITCODE -ne 0) { return $null }
-    foreach ($pair in @(@('tools/cleanup-pilot.ps1','entryBlob'), @('tools/cleanup-budget.ps1','budgetBlob'))) {
+    $pairs=@(@('tools/cleanup-pilot.ps1','entryBlob'), @('tools/cleanup-budget.ps1','budgetBlob'))
+    if ($Producer) { $pairs+=,@('tools/cleanup-paths.ps1','pathsBlob') }
+    foreach ($pair in $pairs) {
       $blob=& git -C $repository rev-parse --verify "HEAD:$($pair[0])"
       if ($LASTEXITCODE -ne 0 -or $blob -ne $ReviewedDependency[$pair[1]]) { return $null }
       $actual=& git -C $repository hash-object -- $pair[0]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $blob) { return $null }
     }
-    return @{Entry=$entry; Commit=$head}
+    $admission=@{Entry=$entry; Commit=$head}
+    if ($Producer) {
+      foreach ($export in @(@('Enter-CleanupPass','cleanup-budget.ps1','Enter'),
+          @('Assert-CleanupPath','cleanup-paths.ps1','Assert'))) {
+        $command=Get-Command $export[0] -CommandType Function -ErrorAction SilentlyContinue
+        if (!$command -or !$command.ScriptBlock.File -or
+            [IO.Path]::GetFullPath($command.ScriptBlock.File) -ne
+            [IO.Path]::GetFullPath("$repository/tools/$($export[1])")) { return $null }
+        # An older definition loaded from the same filename is not the reviewed deployed export.
+        $tokens=$null; $errors=$null
+        $source=Get-Content -LiteralPath $command.ScriptBlock.File -Raw
+        $ast=[Management.Automation.Language.Parser]::ParseInput($source, [ref]$tokens, [ref]$errors)
+        $definition=$ast.Find({param($node)
+          $node -is [Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq $export[0]
+        }, $false)
+        if ($errors -or !$definition -or
+            $definition.Body.Extent.Text -cne $command.ScriptBlock.Ast.Extent.Text) { return $null }
+        $admission[$export[2]]=$command
+      }
+    }
+    return $admission
   } catch { return $null }
   finally { $global:LASTEXITCODE=$savedExitCode }
 }
@@ -298,7 +354,7 @@ function Invoke-ArtifactRunEnd {
       Write-Warning 'Reviewed #834 dependency unavailable; keep active lease, cleanup skipped.' -WarningAction Continue
       return
     }
-    $closed = Complete-ArtifactProducer -Handle $Handle -Success $Success
+    $closed = Complete-ArtifactProducer -Handle $Handle -Success $Success -ReviewedDependency $ReviewedDependency
     if (!$closed) {
       Write-Warning 'Artifact close busy; keep active lease and defer to existing heartbeat.' -WarningAction Continue
       return

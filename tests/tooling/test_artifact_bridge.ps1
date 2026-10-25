@@ -6,6 +6,7 @@ $locked = ${function:Invoke-ArtifactRetentionLocked}
 $complete = ${function:Complete-ArtifactProducer}
 $shared = ${function:Invoke-ArtifactSharedCleanup}
 $resolve = ${function:Resolve-ArtifactCleanupDependency}
+$update = ${function:Invoke-ArtifactProducerUpdate}
 $originalExit = $LASTEXITCODE
 $originalTemp=$env:TEMP
 $originalTmp=$env:TMP
@@ -38,7 +39,25 @@ try {
   try { $null = & $locked -Request @{} -RemainingSeconds 0.5; throw 'Null response treated as busy' }
   catch { Assert ($_.ToString() -like '*Missing store response*') 'Lost response refunded as busy.' }
 
+  $script:producerWrites=0
+  function Invoke-ArtifactStore { param($Request, $Seconds)
+    $script:producerWrites++; if ($script:producerThrows) { throw 'Mock producer write failure' }; @{state='active'} }
+  $producerAdmission=@{Enter={ if ($lock.Acquired) { $lock } };
+    Assert={ param($Root,$Path) $script:assertedProducerPath=$Path; $Path }}
+  $request=@{operation='create';registration=@{path='E:/mock-only/new-artifact'}}
+  $beforeRelease=$lock.Released; $lock.Acquired=$false
+  Assert ($null -eq (& $update -Request $request -Admission $producerAdmission)) 'Busy producer did I/O.'
+  Assert ($producerWrites -eq 0 -and $lock.Released -eq $beforeRelease) 'Producer released unowned mutex.'
+  $lock.Acquired=$true
+  $null=& $update -Request $request -Admission $producerAdmission
+  Assert ($assertedProducerPath -eq $request.registration.path -and $producerWrites -eq 1) '834 assert skipped.'
+  $script:producerThrows=$true
+  try { $null=& $update -Request $request -Admission $producerAdmission; throw 'Failure hidden' }
+  catch { Assert ($_.ToString() -like '*Mock producer write failure*') 'Producer failure changed.' }
+  Assert ($lock.Released -eq $beforeRelease+2) 'Producer update retained its short lock.'
+
   $script:events = [Collections.Generic.List[string]]::new()
+  function Invoke-ArtifactProducerUpdate { param($Request,$Admission) Invoke-ArtifactRetentionLocked -Request $Request }
   function Invoke-ArtifactSharedCleanup { $events.Add('cleanup'); $global:LASTEXITCODE=81 }
   function Invoke-ArtifactRetentionLocked { $null }
   $script:dependencyReady=$true
@@ -113,6 +132,10 @@ try {
   Invoke-ArtifactRunEnd -Handle $handle -Success $true 3>$null
   $script:dependencyReady=$false
   Invoke-ArtifactRunEnd -Handle $handle -Success $true -WritersQuiescent $true 3>$null
+  $unregistered=Start-ArtifactProducer -Temporary 'E:/AO-Scratch-NewFitlab/engine/temp/mock/run' `
+    -Repository 'D:/must-not-query' -Command test 3>$null
+  $notClosed=& $complete -Handle $handle -Success $true 3>$null
+  Assert ($null -eq $unregistered -and $null -eq $notClosed) 'Missing dependency registered or closed.'
   $priorWarningPreference=$WarningPreference
   try {
     $WarningPreference='Stop'
@@ -140,6 +163,26 @@ try {
   $script:dependencyMode='valid'
   $admission=& $resolve -ReviewedDependency $pins
   Assert ($admission.Commit -eq $pins.commit -and $LASTEXITCODE -eq 7) 'Dependency pin/exit changed.'
+  Assert ($null -eq (& $resolve -ReviewedDependency $pins -Producer)) 'Producer inferred missing paths pin.'
+  $pins.pathsBlob=$pins.entryBlob
+  Assert ($null -eq (& $resolve -ReviewedDependency $pins -Producer)) 'Absent/stale producer exports accepted.'
+  function Get-Content { param($LiteralPath, [switch]$Raw)
+    if ($LiteralPath -like '*cleanup-budget.ps1') { 'function Enter-CleanupPass { return $null }' }
+    else { 'function Assert-CleanupPath { return $null }' } }
+  function Get-Command { param($Name,$CommandType,$ErrorAction)
+    $file=if ($Name -eq 'Enter-CleanupPass') { 'cleanup-budget.ps1' } else { 'cleanup-paths.ps1' }
+    $path="D:/AI/Workspaces/NewFitlab/tools/$file"
+    if ($script:exportMode -eq 'wrong-path') { $path="D:/unreviewed/$file" }
+    $body=if ($script:exportMode -eq 'stale') { '{ return 1 }' } else { '{ return $null }' }
+    $tokens=$null; $errors=$null
+    $ast=[Management.Automation.Language.Parser]::ParseInput("function $Name $body", $path,
+      [ref]$tokens, [ref]$errors)
+    @{ScriptBlock=$ast.EndBlock.Statements[0].Body.GetScriptBlock()} }
+  foreach ($mode in @('wrong-path','stale','valid')) {
+    $script:exportMode=$mode
+    $exports=& $resolve -ReviewedDependency $pins -Producer
+    Assert (($null -ne $exports) -eq ($mode -eq 'valid')) 'Producer accepted unreviewed/stale export definition.'
+  }
   $script:stableEntryCalls=0
   $sameThread=[Threading.Thread]::CurrentThread.ManagedThreadId
   function Invoke-ArtifactStableEntry { param($Entry)
@@ -156,6 +199,7 @@ try {
     $script:lastRequest=$Request
     @{path=$Request.registration.path; writer=$Request.registration.writer} }
   function git { $global:LASTEXITCODE=0; '1234567890123456789012345678901234567890' }
+  $script:dependencyReady=$true
   $beforeTemp=$env:TEMP
   $started = Start-ArtifactProducer -Temporary 'E:/AO-Scratch-NewFitlab/engine/temp/mock/run' `
     -Repository 'D:/source-only' -Command test -References @('PR890')
