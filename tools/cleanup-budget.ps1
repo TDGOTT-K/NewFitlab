@@ -95,14 +95,36 @@ function Read-CleanupExclusions {
   foreach ($path in $paths) { Get-CleanupAbsolutePath $path }
 }
 
+function Get-CleanupReadMilliseconds([double]$Deadline) {
+  $remaining = $Deadline - [Diagnostics.Stopwatch]::GetTimestamp() / [Diagnostics.Stopwatch]::Frequency
+  return [int][Math]::Max(0, [Math]::Floor(1000 * $remaining))
+}
+
+function Wait-CleanupReadTask($Task, [double]$Deadline) {
+  $remaining = Get-CleanupReadMilliseconds $Deadline
+  if ($remaining -eq 0 -or !$Task.Wait($remaining)) {
+    throw [OperationCanceledException]::new('Cleanup read-only stream exceeded deadline; no deletion.')
+  }
+  # Wait completed successfully; GetResult cannot wait for an unfinished pipe here.
+  return $Task.GetAwaiter().GetResult()
+}
+
+function Start-CleanupReadProcess([Diagnostics.ProcessStartInfo]$Start) {
+  return [Diagnostics.Process]::Start($Start)
+}
+
 function Invoke-CleanupReadProcess {
   param([string]$File, [string[]]$Arguments, [string]$InputText = '')
+  Assert-CleanupBudget
   # Confined entrypoint tests replace only the external command boundary.
   if ((Get-Command $File).CommandType -eq 'Function') {
     $output = if ($InputText) { $InputText | & $File @Arguments } else { & $File @Arguments }
     if ($LASTEXITCODE -ne 0) { throw 'Cleanup read-only fixture command failed; no deletion.' }
     return $output
   }
+  # Freeze this caller's current allowance, including its root slice; never refresh it per wait or on stop.
+  $deadline = [Diagnostics.Stopwatch]::GetTimestamp() / [Diagnostics.Stopwatch]::Frequency +
+    (Get-CleanupRemainingSeconds)
   $start = [Diagnostics.ProcessStartInfo]::new($File)
   $start.UseShellExecute = $false
   $start.CreateNoWindow = $true
@@ -114,26 +136,58 @@ function Invoke-CleanupReadProcess {
   $start.StandardInputEncoding = [Text.UTF8Encoding]::new($false)
   $start.Environment['PYTHONUTF8'] = '1'
   foreach ($arg in $Arguments) { $start.ArgumentList.Add($arg) }
-  $process = [Diagnostics.Process]::Start($start)
+  $process = $null
+  $complete = $false
+  $exitObserved = $false
+  $cancellation = [Threading.CancellationTokenSource]::new()
   try {
-    $output = $process.StandardOutput.ReadToEndAsync()
-    $errors = $process.StandardError.ReadToEndAsync()
+    if ((Get-CleanupReadMilliseconds $deadline) -eq 0) {
+      throw [OperationCanceledException]::new('Cleanup read-only deadline expired before start; no deletion.')
+    }
+    $process = Start-CleanupReadProcess $start
+    $output = $process.StandardOutput.ReadToEndAsync($cancellation.Token)
+    $errors = $process.StandardError.ReadToEndAsync($cancellation.Token)
     if ($InputText) {
-      $inputWrite = $process.StandardInput.WriteLineAsync($InputText)
-      if (!$inputWrite.Wait([int](1000 * (Get-CleanupRemainingSeconds)))) {
-        throw 'Cleanup read-only input exceeded deadline; no deletion.'
-      }
+      # Write the pipe directly; buffered stdin disposal is separately awaited within the same deadline.
+      $bytes = [Text.Encoding]::UTF8.GetBytes($InputText + [Environment]::NewLine)
+      $inputWrite = $process.StandardInput.BaseStream.WriteAsync($bytes, 0, $bytes.Length, $cancellation.Token)
+      $null = Wait-CleanupReadTask $inputWrite $deadline
     }
-    $process.StandardInput.Close()
-    if (!$process.WaitForExit([int](1000 * (Get-CleanupRemainingSeconds)))) {
-      throw 'Cleanup read-only process exceeded deadline; no deletion.'
+    $null = Wait-CleanupReadTask ($process.StandardInput.DisposeAsync().AsTask()) $deadline
+    $remaining = Get-CleanupReadMilliseconds $deadline
+    if ($remaining -eq 0 -or !$process.WaitForExit($remaining)) {
+      throw [OperationCanceledException]::new('Cleanup read-only process exceeded deadline; no deletion.')
     }
-    if ($process.ExitCode -ne 0) { throw "Cleanup read-only query failed: $($errors.GetAwaiter().GetResult())" }
-    $output.GetAwaiter().GetResult()
+    $exitObserved = $true
+    $result = Wait-CleanupReadTask $output $deadline
+    $errorText = Wait-CleanupReadTask $errors $deadline
+    $exitCode = $process.ExitCode
+    $complete = $true
   } finally {
-    if (!$process.HasExited) { $process.Kill($true) }
-    $process.Dispose()
+    try {
+      if ($process -and !$exitObserved) {
+        if (!$process.HasExited) { $process.Kill($true) }
+        # A zero-ms observation is allowed, but no grace period after the caller deadline.
+        $exitObserved = $process.WaitForExit((Get-CleanupReadMilliseconds $deadline))
+      }
+    } catch { $exitObserved = $false } finally {
+      if ((!$complete -or !$exitObserved) -and $script:CleanupBudget831) {
+        $script:CleanupBudget831.Reason = 'Read-only helper exit or stream completion unconfirmed; stop parent pass.'
+      }
+      try {
+        $cancellation.Cancel()
+        if ($process) { $process.Dispose() }
+      } catch {
+        if ($script:CleanupBudget831) {
+          $script:CleanupBudget831.Reason = 'Read-only helper disposal unconfirmed; stop parent pass.'
+        }
+        throw
+      } finally { $cancellation.Dispose() }
+    }
   }
+  Assert-CleanupBudget
+  if ($exitCode -ne 0) { throw "Cleanup read-only query failed: $errorText" }
+  return $result
 }
 
 function Get-CleanupGitWorktrees {

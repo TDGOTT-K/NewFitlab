@@ -20,6 +20,10 @@ evidence = runpy.run_path(str(ROOT / "tools/cleanup-evidence.py"))
 
 
 class CleanupTests(unittest.TestCase):
+    def test_write_free_helper_deadline_and_exit(self):
+        subprocess.run(["pwsh", "-NoProfile", "-File", str(ROOT / "tests/tooling/cleanup-read-memory.ps1")],
+                       check=True, timeout=30)
+
     def test_write_free_discovery_continuation(self):
         subprocess.run(["pwsh", "-NoProfile", "-File", str(ROOT / "tests/tooling/cleanup-discovery-memory.ps1")],
                        check=True, timeout=30)

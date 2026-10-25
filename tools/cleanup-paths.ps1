@@ -195,6 +195,7 @@ function Invoke-CleanupRetention {
   $start = [int]$Progress.NextRoot % $Roots.Count
   $Progress.NextRoot = ($start + 1) % $Roots.Count
   for ($slot = 0; $slot -lt $Roots.Count; $slot++) {
+    if ($script:CleanupBudget831.Reason) { break }
     $root = $Roots[($start + $slot) % $Roots.Count]
     Stop-CleanupRootSlice
     try {
