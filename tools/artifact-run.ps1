@@ -1,9 +1,27 @@
 # Producer/reader bridge only. No deletion or scheduler; cleanup-* remains the sole cleanup entry.
+function Start-ArtifactStoreProcess {
+  param($StartInfo)
+  [Diagnostics.Process]::Start($StartInfo)
+}
+
+function Stop-ArtifactStoreProcess {
+  param($Process, [Diagnostics.Stopwatch]$Clock, [double]$Seconds)
+  if ($Process.HasExited) { return }
+  # Only this invocation's owned helper. Kill is asynchronous; confirmation must also be bounded.
+  try { $Process.Kill($true) } catch { } # A concurrent exit is confirmed by the wait below.
+  $remaining = [int][Math]::Max(0, [Math]::Floor(1000 * ($Seconds - $Clock.Elapsed.TotalSeconds)))
+  if (!$Process.WaitForExit($remaining)) {
+    throw 'Owned artifact helper exit unconfirmed; retain state and stop parent pass.'
+  }
+}
+
 function Invoke-ArtifactStore {
   param([hashtable]$Request, [double]$Seconds)
   if ($Seconds -le 0 -or $Seconds -gt 15) { throw 'Artifact operation budget unavailable.' }
   $clock = [Diagnostics.Stopwatch]::StartNew()
-  if ($Request.operation -eq 'decide') { $Request.remaining.seconds=$Seconds }
+  # Leave a termination-confirmation slice INSIDE the caller's time allowance, never a fresh timeout.
+  $operationSeconds = $Seconds - [Math]::Min([double]0.5, $Seconds / 4)
+  if ($Request.operation -in @('decide','record')) { $Request.remaining.seconds=$operationSeconds }
   $payload = $Request | ConvertTo-Json -Depth 12 -Compress
   if ([Text.Encoding]::UTF8.GetByteCount($payload) -gt 32768) { throw 'Artifact request exceeds byte limit.' }
   $start = [Diagnostics.ProcessStartInfo]::new('python')
@@ -19,24 +37,28 @@ function Invoke-ArtifactStore {
   $start.Environment['PYTHONUTF8'] = '1'
   $start.ArgumentList.Add('-B')
   $start.ArgumentList.Add((Join-Path $PSScriptRoot 'artifact-store.py'))
-  $process = [Diagnostics.Process]::Start($start)
+  $process = Start-ArtifactStoreProcess -StartInfo $start
   try {
     $output = $process.StandardOutput.ReadToEndAsync()
     $errors = $process.StandardError.ReadToEndAsync()
-    if ($clock.Elapsed.TotalSeconds -ge $Seconds) { throw 'Artifact deadline passed before request delivery.' }
+    if ($clock.Elapsed.TotalSeconds -ge $operationSeconds) { throw 'Artifact deadline passed before request delivery.' }
     $written = $process.StandardInput.WriteLineAsync($payload)
-    $remaining = [int][Math]::Max(0, [Math]::Floor(1000 * ($Seconds - $clock.Elapsed.TotalSeconds)))
+    $remaining = [int][Math]::Max(0, [Math]::Floor(1000 * ($operationSeconds - $clock.Elapsed.TotalSeconds)))
     if (!$written.Wait($remaining)) { throw 'Artifact input deadline exceeded; retain incomplete registration.' }
     $process.StandardInput.Close()
-    $remaining = [int][Math]::Max(0, [Math]::Floor(1000 * ($Seconds - $clock.Elapsed.TotalSeconds)))
+    $remaining = [int][Math]::Max(0, [Math]::Floor(1000 * ($operationSeconds - $clock.Elapsed.TotalSeconds)))
     if (!$process.WaitForExit($remaining)) { throw 'Artifact I/O deadline exceeded; retain incomplete registration.' }
+    foreach ($task in @($output,$errors)) {
+      $remaining = [int][Math]::Max(0, [Math]::Floor(1000 * ($operationSeconds - $clock.Elapsed.TotalSeconds)))
+      if (!$task.Wait($remaining)) { throw 'Artifact output deadline exceeded; retain incomplete registration.' }
+    }
     if ($process.ExitCode) { throw "Artifact store rejected operation: $($errors.GetAwaiter().GetResult())" }
     $text = $output.GetAwaiter().GetResult()
     if ([Text.Encoding]::UTF8.GetByteCount($text) -gt 32768) { throw 'Oversized artifact response.' }
     return $text | ConvertFrom-Json -AsHashtable
   } finally {
-    if (!$process.HasExited) { $process.Kill($true) }
-    $process.Dispose()
+    try { Stop-ArtifactStoreProcess -Process $process -Clock $clock -Seconds $Seconds }
+    finally { $process.Dispose() }
   }
 }
 
@@ -65,13 +87,16 @@ function Invoke-ArtifactRetentionLocked {
   }
 }
 
-function Get-ArtifactRetentionCandidate {
+function Invoke-ArtifactRetentionReader {
   # Context is a debit-only side ledger supplied by the parent pass, NOT a pass-budget factory.
   # Usage is cumulative for this context. Caller debits its DELTA (or uses one context per lookup).
   # stopPass forbids continuing on lost usage, even if other parent allowances remain.
-  param([string]$Path, [Parameter(Mandatory)][hashtable]$Context)
-  $retained = @{ schemaVersion='artifact-retention-v1'; artifactId=$null; path=$Path;
-    candidate=$false; reason='registration-unavailable-or-budget'; deletionAuthority=$false }
+  param([string]$Path, [Parameter(Mandatory)][hashtable]$Context,
+    [ValidateSet('decide','record')][string]$Operation = 'decide')
+  $retained = if ($Operation -eq 'decide') {
+    @{ schemaVersion='artifact-retention-v1'; artifactId=$null; path=$Path;
+      candidate=$false; reason='registration-unavailable-or-budget'; deletionAuthority=$false }
+  } else { @{Status='unknown'; Record=$null; Detail='registration-unavailable-or-budget'} }
   $clock = [Diagnostics.Stopwatch]::StartNew()
   if (!$Context.ContainsKey('usage')) { $Context.usage=@{scans=0L; readBytes=0L; seconds=[double]0} }
   $timeValidated=$false
@@ -101,7 +126,7 @@ function Get-ArtifactRetentionCandidate {
     if ($available -gt 0) {
       $deadline=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()+[long][Math]::Floor(1000*$available)
       $response = Invoke-ArtifactRetentionLocked -RemainingSeconds $available -Request @{
-        operation='decide'; path=$Path; nowUtc=[DateTimeOffset]::UtcNow.ToUnixTimeSeconds();
+        operation=$Operation; path=$Path; nowUtc=[DateTimeOffset]::UtcNow.ToUnixTimeSeconds();
         remaining=@{seconds=[Math]::Min([double]15,$available); scans=$reservedScans;
           readBytes=$reservedBytes; deadlineUtcMilliseconds=$deadline} }
     }
@@ -122,13 +147,24 @@ function Get-ArtifactRetentionCandidate {
           [double]::IsNaN($used.seconds) -or [double]::IsInfinity($used.seconds)) {
         throw 'Reader usage exceeded its parent reservation.'
       }
-      $fields=@('schemaVersion','artifactId','path','candidate','reason','deletionAuthority')
-      if ($result -isnot [hashtable] -or $result.Count -ne 6 -or
+      $fields=if ($Operation -eq 'decide') {
+        @('schemaVersion','artifactId','path','candidate','reason','deletionAuthority')
+      } else { @('Status','Record','Detail') }
+      if ($result -isnot [hashtable] -or $result.Count -ne $fields.Count -or
           @($fields | Where-Object { !$result.ContainsKey($_) }).Count -ne 0 -or
+          ($Operation -eq 'decide' -and (
           $result.schemaVersion -ne 'artifact-retention-v1' -or $result.candidate -isnot [bool] -or
           $result.deletionAuthority -isnot [bool] -or $result.deletionAuthority -or
-          [IO.Path]::GetFullPath($result.path) -ne [IO.Path]::GetFullPath($Path)) {
+          [IO.Path]::GetFullPath($result.path) -ne [IO.Path]::GetFullPath($Path)))) {
         throw 'Invalid reader decision receipt.'
+      }
+      if ($Operation -eq 'record' -and ($result.Status -cnotin @('record','missing','invalid','unknown') -or
+          $result.Detail -isnot [string] -or
+          ($result.Status -ne 'record' -and $null -ne $result.Record) -or
+          ($result.Status -eq 'record' -and ($result.Record -isnot [hashtable] -or
+          $result.Record.schemaVersion -ne 'artifact-retention-v1' -or
+          [IO.Path]::GetFullPath($result.Record.path) -ne [IO.Path]::GetDirectoryName($Path))))) {
+        throw 'Invalid record reader receipt.'
       }
     }
     $refundScans=$reservedScans-$used.scans; $refundBytes=$reservedBytes-$used.readBytes
@@ -137,13 +173,37 @@ function Get-ArtifactRetentionCandidate {
     return $result
   } catch {
     $Context.stopPass=$true
-    Write-Warning "Artifact candidate retained; reserved I/O remains charged, stop parent pass: $_"
+    Write-Warning "Artifact retained; reserved I/O remains charged, stop parent pass: $_" -WarningAction Continue
   } finally {
     $elapsed=$clock.Elapsed.TotalSeconds
     if ($timeValidated) { $Context.remainingSeconds=[Math]::Max([double]0, $seconds-$elapsed) }
     $Context.usage.seconds+=$elapsed
   }
   return $retained
+}
+
+function Get-ArtifactRetentionCandidate {
+  param([string]$Path, [Parameter(Mandatory)][hashtable]$Context)
+  Invoke-ArtifactRetentionReader -Path $Path -Context $Context
+}
+
+function Get-ArtifactRetentionRecord {
+  # No allowance defaults. Incomplete receipts deliberately return null counters: STOP the parent pass.
+  param([Parameter(Mandatory)][string]$LiteralPath, [Parameter(Mandatory)][double]$RemainingSeconds,
+    [Parameter(Mandatory)][long]$RemainingScanEntries, [Parameter(Mandatory)][long]$RemainingReadBytes)
+  $invalid=@{Status='invalid'; Record=$null; Detail='expected-absolute-registration-file';
+    ScanEntries=0L; ReadBytes=0L}
+  if (![IO.Path]::IsPathFullyQualified($LiteralPath) -or
+      [IO.Path]::GetFileName($LiteralPath) -ne 'artifact-retention.v1.json') { return $invalid }
+  $context=@{remainingSeconds=$RemainingSeconds; remainingScans=$RemainingScanEntries;
+    remainingReadBytes=$RemainingReadBytes}
+  $result=Invoke-ArtifactRetentionReader -Path ([IO.Path]::GetFullPath($LiteralPath)) -Context $context `
+    -Operation record
+  if ($context.stopPass) {
+    return @{Status='unknown'; Record=$null; Detail='incomplete-reader-ledger; stop-parent-pass';
+      ScanEntries=$null; ReadBytes=$null}
+  }
+  return $result + @{ScanEntries=$context.usage.scans; ReadBytes=$context.usage.readBytes}
 }
 
 function Start-ArtifactProducer {

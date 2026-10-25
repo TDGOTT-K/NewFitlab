@@ -196,16 +196,31 @@ def request(command):
     if operation == "create":
         return create_record(command["registration"])
     path = command["path"]
-    if operation == "decide":
+    if operation in ("decide", "record"):
         budget = ReaderBudget(command["remaining"])
         try:
-            record = read_record(path, budget)
+            directory = path
+            if operation == "record":
+                marker = PureWindowsPath(path)
+                if not marker.is_absolute() or marker.name != MARKER:
+                    raise ValueError("Expected absolute registration file")
+                directory = str(marker.parent)
+            record = read_record(directory, budget)
             budget.take()
-            result = model.decision(record, command["nowUtc"])
-        except ReaderBudgetExhausted:
-            result = retained(path, "parent-reader-budget-exhausted")
-        except (OSError, ValueError, KeyError, TypeError):
-            result = retained(path, "missing-unknown-or-identity-mismatch")
+            result = (model.decision(record, command["nowUtc"]) if operation == "decide" else
+                      {"Status": "record", "Record": record, "Detail": "identity-bound-registration"})
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            status = "unknown"
+            if isinstance(error, ReaderBudgetExhausted):
+                detail = "parent-reader-budget-exhausted"
+            else:
+                detail = "missing-unknown-or-identity-mismatch"
+                if isinstance(error, FileNotFoundError):
+                    status = "missing"
+                elif isinstance(error, (ValueError, KeyError, TypeError)):
+                    status = "invalid"
+            result = (retained(path, detail) if operation == "decide" else
+                      {"Status": status, "Record": None, "Detail": detail})
         return {"result": result, "usage": budget.usage()}
     record = read_record(path, budget=None)
     updated = model.transition(record, command["lease"], operation,

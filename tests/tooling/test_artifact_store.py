@@ -110,6 +110,35 @@ class MemoryStore:
 
 
 class ArtifactStoreTests(unittest.TestCase):
+    def test_frozen_reader_and_owned_helper_boundaries_with_in_memory_mocks(self):
+        script = Path(__file__).with_name("test_artifact_reader.ps1")
+        result = subprocess.run(["pwsh", "-NoProfile", "-NonInteractive", "-File", str(script)],
+                                text=True, capture_output=True, timeout=15)
+        self.assertEqual(0, result.returncode, result.stderr + result.stdout)
+        self.assertIn("no physical I/O", result.stdout)
+
+    def test_record_reader_status_identity_and_ledger_without_decision_or_writes(self):
+        for variant in ("record", "missing", "invalid", "unknown", "no-budget"):
+            with self.subTest(variant=variant), MemoryStore().patched() as fs:
+                fs.seed()
+                marker = fs.key(fs.path / store.MARKER)
+                if variant == "missing":
+                    del fs.files[marker]
+                elif variant == "invalid":
+                    fs.files[marker] = b"{}"
+                elif variant == "unknown":
+                    fs.open_mock.side_effect = OSError("Read denied")
+                result = store.request({"operation": "record", "path": str(fs.path / store.MARKER),
+                                        "remaining": {"seconds": 15, "scans": 0 if variant == "no-budget" else 32,
+                                                      "readBytes": 16385,
+                                                      "deadlineUtcMilliseconds": int(time.time() * 1000) + 15000}})
+                self.assertEqual("unknown" if variant == "no-budget" else variant, result["result"]["Status"])
+                self.assertEqual({"Status", "Record", "Detail"}, result["result"].keys())
+                self.assertEqual(fs.stat_mock.call_count + fs.open_mock.call_count, result["usage"]["scans"])
+                self.assertEqual(fs.record if variant == "record" else None, result["result"]["Record"])
+                self.assertNotIn("candidate", result["result"])
+                fs.guard.assert_not_called()
+
     def test_powershell_bridge_and_ne_hook_with_in_memory_mocks(self):
         script = Path(__file__).with_name("test_artifact_bridge.ps1")
         result = subprocess.run(["pwsh", "-NoProfile", "-NonInteractive", "-File", str(script)],
