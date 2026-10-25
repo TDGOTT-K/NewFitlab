@@ -25,6 +25,8 @@ $priorTemp=$env:TEMP
 $priorTmp=$env:TMP
 $priorCiMode=$env:NENGINE_CI_PATH_MODE
 . (Join-Path $PSScriptRoot 'tools/ci-output-paths.ps1')
+. (Join-Path $PSScriptRoot 'tools/artifact-run.ps1')
+$artifactRun=$null
 $diagnosticCommands=@('ci', 'test', 'bench', 'script-bench')
 $commandFailed=$false
 $diagnosticMonitor=$null
@@ -87,6 +89,15 @@ try {
     Set-RunStorageArguments
     Assert-RunStorage 'preflight'
     $storageAdmitted=$true
+  }
+  if ($storageAdmitted -and $env:NENGINE_CI_SCRATCH_ROOT -and
+      $env:NENGINE_CI_PATH_MODE -ne 'performance' -and $Command -in @('ci', 'test', 'check')) {
+    $artifactRun=Start-ArtifactProducer -Temporary $env:TEMP -Repository $PSScriptRoot -Command $Command
+    if ($artifactRun) {
+      $env:TEMP=$artifactRun.path
+      $env:TMP=$artifactRun.path
+      Set-RunStorageArguments
+    }
   }
   if ($Command -in $diagnosticCommands -and $priorMonitor -ne 'disabled') {
     try {
@@ -299,6 +310,9 @@ try {
     try {
       Stop-RunMonitor
     } catch { Write-Warning "Failure diagnostic monitor cleanup failed: $_" }
+  }
+  if ($artifactRun) {
+    Invoke-ArtifactRunEnd -Handle $artifactRun -Success:(!$commandFailed -and $commandExitCode -eq 0)
   }
   $LASTEXITCODE=$commandExitCode
   $env:NENGINE_DIAGNOSTICS_DIR=$priorDiagnostics

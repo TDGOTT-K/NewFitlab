@@ -11,8 +11,9 @@ import sys
 
 SCHEMA = "artifact-retention-v1"
 MAX_BYTES = 16384
+MAX_REQUEST_BYTES = 2 * MAX_BYTES
 FIELDS = {"schemaVersion", "owner", "run", "artifactId", "path", "category", "regeneration",
-          "createdUtc", "retainUntilUtc", "writer", "references", "state", "outcome"}
+          "createdUtc", "retainUntilUtc", "writer", "references", "state", "outcome", "identity"}
 
 
 def text(value, name, maximum=512):
@@ -36,6 +37,14 @@ def validate(record):
     path = PureWindowsPath(text(record["path"], "path", 1024))
     if not path.is_absolute() or ".." in path.parts:
         raise ValueError("Artifact path must be an absolute, non-traversing Windows path")
+    identity = record["identity"]
+    if not isinstance(identity, dict) or identity.keys() != {"device", "fileId"}:
+        raise ValueError("Invalid directory identity")
+    for name in ("device", "fileId"):
+        if not re.fullmatch(r"[0-9a-f]{1,32}", text(identity[name], name, 32)):
+            raise ValueError("Invalid directory identity")
+    if int(identity["fileId"], 16) == 0:
+        raise ValueError("Directory file identity unavailable")
     if record["category"] not in ("temporary", "regenerable-cache"):
         raise ValueError("Only explicit regenerable artifacts may be registered")
     text(record["regeneration"], "regeneration", 2048)
@@ -65,12 +74,12 @@ def validate(record):
 
 
 def create(*, owner, run, artifact_id, path, category, regeneration, created_utc, retain_until_utc,
-           writer, references):
+           writer, references, identity):
     """Called only after exclusive new-directory creation; never adopts an existing artifact."""
     return validate({"schemaVersion": SCHEMA, "owner": owner, "run": run, "artifactId": artifact_id,
                      "path": path, "category": category, "regeneration": regeneration,
                      "createdUtc": created_utc, "retainUntilUtc": retain_until_utc, "writer": writer,
-                     "references": references, "state": "active", "outcome": None})
+                     "references": references, "state": "active", "outcome": None, "identity": identity})
 
 
 def transition(record, lease, operation, *, reference=None, outcome=None):
@@ -125,8 +134,8 @@ def request(command):
 
 if __name__ == "__main__":
     try:
-        payload = sys.stdin.buffer.read(MAX_BYTES + 1)
-        if len(payload) > MAX_BYTES:
+        payload = sys.stdin.buffer.read(MAX_REQUEST_BYTES + 1)
+        if len(payload) > MAX_REQUEST_BYTES:
             raise ValueError("Lifecycle request exceeds byte limit")
         result = request(json.loads(payload))
         print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))

@@ -34,6 +34,8 @@ if __name__ == "__main__":
     violations = check(ROOT)
     print("\n".join(violations) if violations else "Editable source gates passed.")
     if not violations:
+        subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", str(ROOT / "tests/tooling"),
+                        "-p", "test_artifact*.py"], check=True)
         subprocess.run([sys.executable, "-I", str(ROOT / "tools/capture/check_imports.py")], check=True)
         subprocess.run([sys.executable, "-I", str(ROOT / "tests/tooling/test_budget.py")], check=True)
         subprocess.run([sys.executable, "-I", str(ROOT / "tests/tooling/test_cleanup.py")], check=True)

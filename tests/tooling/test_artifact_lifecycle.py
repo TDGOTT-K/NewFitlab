@@ -15,7 +15,8 @@ def registration(**overrides):
                   path="E:/AO-Scratch-NewFitlab/engine/temp/newfitlab-808/issue890-model/new-artifact-1",
                   category="temporary", regeneration="Recreate from the pinned disposable producer input",
                   created_utc=100, retain_until_utc=200,
-                  writer={"lease": "owned-lease", "pid": 123, "startedUtcTicks": 456}, references=[])
+                  writer={"lease": "owned-lease", "pid": 123, "startedUtcTicks": 456}, references=[],
+                  identity={"device": "e", "fileId": "1234"})
     return MODEL["create"](**(values | overrides))
 
 
@@ -85,7 +86,7 @@ class ArtifactLifecycleTests(unittest.TestCase):
         result = subprocess.run(command, input=payload, text=True, capture_output=True, timeout=10)
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertEqual("active-writer", json.loads(result.stdout)["reason"])
-        for payload in ("{}", "null", "{" + " " * MODEL["MAX_BYTES"],
+        for payload in ("{}", "null", "{" + " " * MODEL["MAX_REQUEST_BYTES"],
                         json.dumps({"operation": "decide", "record": {}, "nowUtc": 999})):
             result = subprocess.run(command, input=payload, text=True, capture_output=True, timeout=10)
             self.assertEqual(2, result.returncode)
