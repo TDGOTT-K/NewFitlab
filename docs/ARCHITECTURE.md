@@ -436,7 +436,20 @@ index 从 0 起，保留空槽。无人机组是 `{index,typeId,count,active?}`�
 implants/boosters 是按输入顺序的 typeId 数组；skills 显式等级以技能 typeId 的十进制字符串为键，
 默认和显式等级均为 0–5。cargo 可省略或为 null，非空时是 `{typeId,quantity}` 数组（quantity 正整数），
 保持顺序和重复堆叠；传入 `FitInput.Cargo`，不创建 Dogma 实例、不影响统计量。
-结果不回显 fit。当前 v1 不接收深渊 roll、舰队加成、投射效果或战斗配置。
+结果不回显 fit。当前 v1 不接收舰队加成、投射效果或战斗配置。
+
+#870 对模块和无人机选择加入 `mutation:{baseTypeId,mutaplasmidTypeId,rolls:[{attributeId,value}]}`；
+省略或 null 表示无变异，普通 DTO 序列化省略 null，默认响应及所有普通数值保持不变。
+mutation 三个字段及 roll 两个字段必填；rolls 为显式列表，不是字典。value 为技能前原生绝对值，
+不是倍率或最终属性；准入直接调用既有 `FitMutation.TryCreate`，要求完整属性集，
+拒绝重复/多余/缺失/非有限/越界值，包含端点，不夹紧、不补默认值、不猜基础装备。
+`typeId` 仍为实际装配类型，必须等于 SDE base/mutaplasmid 映射的结果类型，不是基础类型别名；
+不接收额外 resultTypeId。配对/结果身份、属性集、区间失败分别沿用 MUTATION_PAIR/ATTRIBUTE/RANGE，
+均返回 -32602；合法输入后的物理装配问题仍是正常 Dogma issues。
+实例效果及属性优先级仍按第 5 节，Host/MCP 不重算。cargo 不增加 mutation 输入或 Dogma 用途。
+MCP discovery 与 schema 同步；共享 FitEvalRequest 的 capacitorUsage、scenario 准入保留 roll，
+但不扩大各自 stability/receipt/complete 或战斗支持范围。旧 Host/严格客户端会拒绝新字段，
+GUI 必须先升级固定 Host/schema/DTO；本切片不是完整 GUI 深渊编辑器或 native/E2E 验收。
 
 结果包含 `schemaVersion="fit-eval-v1"`、程序集 informational `engineVersion`、StaticData 的
 `dataBuild`、`items`、`stats`、`issues`、`unsupported`。items 是路径 → 属性 ID 字符串 → 最终数值，
@@ -476,6 +489,33 @@ speed.max 采用 Speed10（原始37引用 Acceleration11，但数值是速度）
 其他装配问题交给现有 Dogma；意外引擎故障不吞掉。通知的参数/方法错误不响应。
 一行请求例如 `{"jsonrpc":"2.0","id":1,"method":"catalog.search","params":{"query":"Rifter"}}`。
 黄金 JSON 与客户端集成测试位于 `tests/fixtures/fit-eval-v1` 和 Engine.Tests 的 FittingRpcTests。
+
+#### 8.1.0 自身电容耗用 `capacitor-usage-v1`
+
+#866 新增独立 `fit.capacitorUsage`，参数为 `{schemaVersion:"capacitor-usage-v1",fit:<fit-eval-v1请求>}`。
+Host/MCP 共用同一次准入、编译和最终属性，严格 schema 为 `Fitting/capacitor-usage-v1.schema.json`；
+引用原 `urn:newfitlab:fit-eval-v1` 的 request/issue 定义。默认 fit.evaluate、catalog、engine.info 不变。
+返回 engineVersion/dataBuild/dataSourceSha256，单位为 GJ/activation、s/activation、GJ/s；
+modules 每行含 path/typeId/state/status、source 的 effectId/dischargeAttributeId/durationAttributeId、
+costGjPerActivation/cycleSeconds/ownUsageGjPerSecond/unavailableReason，以及 issues/unavailableReasons。
+`scope=ownModuleActivationOnly`、`cyclePolicy=initialCycleIgnoreReload`，
+`activationAssumption=successfulActivationWithSelectedCharge`：假设当前选定弹药下成功激活，
+忽略装填时间，不代表有限弹药、支付能力、目标条件、运行期调度或可持续工作。
+
+offline/online 行为 inactive、耗用 0；active/overload 从最终模块属性读取效果声明的耗电与毫秒周期，
+周期除 1000 后相除。按冻结 53ac `EveFitting.cs:937-987` 选择唯一 isDefault 效果并只支付一次；
+同绑定的非默认效果（如 projectile34/barrage263）不重复计费，不同耗电/周期绑定明确 unavailable。
+首批支持效果 4/9/10/27/34/6184/6197/6731；武器需选定弹药，非零再激活延迟、缺失属性/单位、
+特殊或未知主动机制明确 unavailable，不猜测、不以 0 填缺口。畸形输入及 Dogma Error 返回 -32602。
+UNSUPPORTED/ATTRIBUTE_FAULT 或 unavailable 行使 complete=false，totalOwnUsageGjPerSecond=null；
+knownOwnUsageSubtotalGjPerSecond 仅累加已知行，不冒充完整负载；完整时总量等于逐模块之和。
+
+效果48为 receiptExcluded，不读注入量为负消耗；NOS 只读本模块最终自身支付，不减目标吸电，
+远程传电只计发送者自身支付，不减接收量。Pyfa Effect6197/48 的负 capacitorNeed 是收电建模，
+不是本契约的自身支付。固定 Pyfa 初周期对照由 `tools/capture/capacitor_usage.py` 正常采集到
+`tests/fixtures/capacitor-usage-v1/pyfa.json`，含技能/舰体/晶体/改装件、状态及收电边界；
+合成损坏/歧义测试不是独立参考。此方法没有净回充、稳定百分比、耗尽时间或持续维修结论，
+`cap.stability` 仍 unsupported。消费者须显式采用新方法/schema，不将耗用率标成稳定性。
 
 #### 8.1.1 角色技能适配 `character-skills-v1`
 

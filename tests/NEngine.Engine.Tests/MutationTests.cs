@@ -1,6 +1,10 @@
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using NEngine.Check;
 using NEngine.Data;
 using NEngine.Dogma.Fit;
+using NEngine.Host;
+using NEngine.Host.Fitting;
 using Xunit;
 
 namespace NEngine.Engine.Tests;
@@ -11,12 +15,22 @@ public sealed class MutationTests
     private static string EftOf(string id) => CaseFiles.ReadCase(Path.Combine(Root, "cases/fits", id + ".json")).Eft;
     private static Eft.Result Parse(string eft) => Eft.Parse(Shared.Data, eft, SkillProfile.AllFive);
 
+    private static FitMutationRequest? Mutation(FitMutation? m) => m is null ? null
+        : new(m.BaseTypeId, m.MutaplasmidTypeId,
+            m.Values.Select(v => new FitMutationRollRequest(v.Key, v.Value)).ToArray());
+    private static FitEvalRequest Request(FitInput f) => new(FitEvalContract.Version, f.HullTypeId,
+        f.Modules.Select(m => new FitModuleRequest(m.Rack, m.Index, m.TypeId, m.State, m.ChargeTypeId,
+            Mutation(m.Mutation))).ToArray(), f.Drones.Select(d => new FitDroneRequest(d.Index, d.TypeId,
+                d.Count, d.Active, Mutation(d.Mutation))).ToArray(), f.Implants, f.Boosters, f.Skills);
+
     [Theory]
     [InlineData("mut-webifier-min")]
     [InlineData("mut-webifier-max")]
     [InlineData("mut-webifier-mixed")]
     [InlineData("mut-light-drone-max")]
-    public void CompleteRollsSurviveNativeSyntaxAndResultNameAliases(string id)
+    [InlineData("mut-light-drone-min")]
+    [InlineData("mut-armor-repairer-mixed")]
+    public async Task CompleteRollsSurviveNativeSyntaxAndResultNameAliases(string id)
     {
         var eft = EftOf(id);
         var parsed = Parse(eft);
@@ -31,6 +45,34 @@ public sealed class MutationTests
         var first = FitCompiler.Compile(Shared.Data, fit).Evaluate();
         var second = FitCompiler.Compile(Shared.Data, Parse(alias).Fit!).Evaluate();
         foreach (var (path, values) in first.Items) Assert.Equal(values, second.Items[path]);
+        var source = CaseFiles.ReadCase(Path.Combine(Root, "cases/fits", id + ".json"));
+        fit = CaseFiles.WithStates(fit, source.States, source.DroneActive);
+        var direct = FitCompiler.Compile(Shared.Data, fit).Evaluate();
+        await using var host = new ScenarioStdioClient();
+        await using var mcp = new McpStdioClient();
+        await mcp.Query("initialize", new { protocolVersion = "2025-06-18" });
+        var request = Request(fit);
+        var actual = (await host.Query("fit.evaluate", request))["result"]!;
+        var tool = await mcp.Tool("fit.evaluate", request);
+        Assert.True(JsonNode.DeepEquals(actual, tool["structuredContent"]));
+        Assert.True(JsonNode.DeepEquals(actual, JsonNode.Parse((string)tool["content"]![0]!["text"]!)));
+        var response = actual.Deserialize<FitEvalResponse>(FitEvalContract.Json)!;
+        Assert.Equal(direct.Stats, response.Stats); Assert.Equal(direct.Issues, response.Issues);
+        foreach (var (path, values) in direct.Items) Assert.Equal(values, response.Items[path]);
+        Assert.Null(response.StatInfo); Assert.Contains("cap.stability", response.Unsupported);
+        var mutatedPath = fit.Drones.Count > 0 ? "drone:0"
+            : FitInput.Path(fit.Modules.Single(m => m.Mutation is not null));
+        foreach (var (attribute, value) in CaseFiles.ReadReference(Root, "pyfa", id)!.Items[mutatedPath])
+            Assert.True(CaseFiles.ReadTolerance(Root).Close(attribute.ToString(), value,
+                response.Items[mutatedPath][attribute]));
+        var cap = new CapacitorUsageRequest(CapacitorUsage.Version, request);
+        var usage = (await host.Query("fit.capacitorUsage", cap))["result"]!;
+        Assert.True(JsonNode.DeepEquals(usage, (await mcp.Tool("fit.capacitorUsage", cap))["structuredContent"]));
+        Assert.True(JsonNode.DeepEquals(usage, JsonSerializer.SerializeToNode(
+            new CapacitorUsage(new(Shared.Data)).Project(cap), FitEvalContract.Json)));
+        foreach (var row in usage["modules"]!.Deserialize<CapacitorUsageModule[]>(FitEvalContract.Json)!
+            .Where(r => r.Status == "available"))
+            Assert.Equal(direct.Items[row.Path][row.Source!.DischargeAttributeId!.Value], row.CostGjPerActivation);
     }
 
     [Theory]
@@ -41,6 +83,7 @@ public sealed class MutationTests
     [InlineData("missing")]
     [InlineData("duplicate")]
     [InlineData("unknown")]
+    [InlineData("extra")]
     public void AdmissionRejectsInvalidRollsWithoutClamping(string invalid)
     {
         var parsed = Parse(EftOf("mut-webifier-min")).Fit!;
@@ -58,11 +101,46 @@ public sealed class MutationTests
         else if (invalid == "Infinity") values[index] = new(20, double.PositiveInfinity);
         else if (invalid == "missing") values.RemoveAt(index);
         else if (invalid == "duplicate") values.Add(values[index]);
+        else if (invalid == "extra") values.Add(new(999999, current));
         else values[index] = new(999999, current);
         Assert.False(FitMutation.TryCreate(Shared.Data, mutation.BaseTypeId, mutation.MutaplasmidTypeId,
             values, out var rejected, out var error));
         Assert.Null(rejected);
         Assert.StartsWith("MUTATION_", error);
+        var request = Request(parsed);
+        var bad = Mutation(mutation)! with
+            { Rolls = values.Select(v => new FitMutationRollRequest(v.AttributeId, v.Value)).ToArray() };
+        request = request with { Modules = request.Modules.Select(m => m.Mutation is null ? m
+            : m with { Mutation = bad }).ToArray() };
+        var fault = Assert.Throws<RpcFault>(() => new FitEvaluator(new(Shared.Data)).Evaluate(request));
+        Assert.Equal(-32602, fault.Code); Assert.Equal(error, fault.Message);
+    }
+
+    [Fact]
+    public async Task StructuredMutationAdmissionAndDiscoveryStayStrictForBothItemRoles()
+    {
+        await using var host = new ScenarioStdioClient();
+        await using var mcp = new McpStdioClient();
+        await mcp.Query("initialize", new { protocolVersion = "2025-06-18" });
+        var tools = (await mcp.Query("tools/list", new { }))["result"]!["tools"]!.AsArray();
+        var schema = tools.Single(t => (string?)t!["name"] == "fit.evaluate")!["inputSchema"]!;
+        Assert.True(JsonNode.DeepEquals(schema["properties"]!["modules"]!["items"]!["properties"]!["mutation"],
+            schema["properties"]!["drones"]!["items"]!["properties"]!["mutation"]));
+        var bad = JsonNode.Parse(File.ReadAllText(
+            Path.Join(Root, "tests/fixtures/fit-eval-v1/mutation-errors.json")))!;
+        foreach (var id in new[] { "mut-webifier-min", "mut-light-drone-min" })
+        foreach (var row in bad.AsArray())
+        {
+            var request = JsonSerializer.SerializeToNode(Request(Parse(EftOf(id)).Fit!), FitEvalContract.Json)!;
+            var item = request[id.Contains("drone", StringComparison.Ordinal) ? "drones" : "modules"]!
+                .AsArray().Single(n => n!["mutation"] is not null)!;
+            if ((string?)row!["field"] == "typeId") item["typeId"] = row["value"]!.DeepClone();
+            else item["mutation"]![row!["field"]!.GetValue<string>()] = row["value"]?.DeepClone();
+            Assert.Equal(-32602, (int)(await host.Query("fit.evaluate", request))["error"]!["code"]!);
+            Assert.True((await mcp.Tool("fit.evaluate", request))["isError"]!.GetValue<bool>());
+            Assert.Equal(-32602, (int)(await host.Query("fit.capacitorUsage",
+                new { schemaVersion = CapacitorUsage.Version, fit = request }))["error"]!["code"]!);
+        }
     }
 
     [Theory]

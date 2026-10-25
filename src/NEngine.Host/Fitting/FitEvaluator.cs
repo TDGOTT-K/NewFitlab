@@ -31,7 +31,10 @@ public sealed class FitEvaluator(FittingSession session)
             if (module is null) throw RpcFault.InvalidParams("modules cannot contain null.");
             RequireRole(module.TypeId, ItemKind.Module);
             if (module.ChargeTypeId is { } charge) RequireRole(charge, ItemKind.Charge);
-            modules[i] = new(module.Rack, module.Index, module.TypeId, module.State, module.ChargeTypeId);
+            modules[i] = new(module.Rack, module.Index, module.TypeId, module.State, module.ChargeTypeId)
+            {
+                Mutation = module.Mutation?.Admit(session.Data, module.TypeId),
+            };
         }
         var drones = new FitDrone[request.Drones.Count];
         for (var i = 0; i < drones.Length; i++)
@@ -39,7 +42,10 @@ public sealed class FitEvaluator(FittingSession session)
             var drone = request.Drones[i];
             if (drone is null) throw RpcFault.InvalidParams("drones cannot contain null.");
             RequireRole(drone.TypeId, ItemKind.Drone);
-            drones[i] = new(drone.Index, drone.TypeId, drone.Count, drone.Active);
+            drones[i] = new(drone.Index, drone.TypeId, drone.Count, drone.Active)
+            {
+                Mutation = drone.Mutation?.Admit(session.Data, drone.TypeId),
+            };
         }
         foreach (var id in request.Implants) RequireRole(id, ItemKind.Implant);
         foreach (var id in request.Boosters) RequireRole(id, ItemKind.Booster);
