@@ -26,11 +26,9 @@ public sealed class ScenarioRunSpanTests
             var fit = CombatReplaySessionTests.Fit("[Rifter, spans]\n");
             IReadOnlyDictionary<string, string> bundle = new Dictionary<string, string>
                 { ["main.js"] = "module.exports.loop=()=>{RawMemory.set('spans');console.log('retained');};" };
-            // Private #846 functional headroom; preserve first-Step capture, not calibration timing.
             var session = CombatReplaySession.Open(Shared.Data, new(17, 1, teams,
                 teams.Select(t => new ScenarioShip(t.Id, t.Id, t.Id, fit)).ToArray(),
-                Scripts: teams.ToDictionary(t => t.Id, _ => bundle)),
-                new(Shared.Data) { ScriptSpeed = 0.01 });
+                Scripts: teams.ToDictionary(t => t.Id, _ => bundle)), new(Shared.Data) { ScriptSpeed = 0.01 });
             try
             {
                 var snapshot = Read<object>(session.Observe("a"), "observation");
