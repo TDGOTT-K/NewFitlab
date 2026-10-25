@@ -99,8 +99,11 @@ def main():
                 rejected = raw_call(METHOD if mode == "serve" else "tools/call", params)
                 if mode == "serve":
                     assert rejected["error"]["code"] == -32602 and "result" not in rejected
+                elif not isinstance(bad, dict):
+                    assert rejected["error"]["code"] == -32602 and "result" not in rejected
                 else:
-                    assert rejected["result"]["isError"] and "structuredContent" not in rejected["result"]
+                    assert rejected["result"]["isError"]
+                    assert rejected["result"]["structuredContent"]["code"] == -32602
             for golden in goldens:
                 result = invoke("catalog.type", golden["request"])
                 strict_type.validate(result)

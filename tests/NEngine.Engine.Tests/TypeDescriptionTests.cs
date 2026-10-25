@@ -82,15 +82,24 @@ public sealed class TypeDescriptionTests
         await using var host = new ScenarioStdioClient();
         await using var mcp = new McpStdioClient();
         await mcp.Query("initialize", new { protocolVersion = "2025-06-18" });
+        var server = new FittingRpcServer(new FittingSession(Shared.Data));
         foreach (var json in JsonNode.Parse(File.ReadAllText(Path.Join(ScenarioStdioClient.Root,
             "tests/fixtures/type-description-v1/invalid.json")))!.AsArray())
         {
             using var document = JsonDocument.Parse(json!.GetValue<string>());
             var rejected = await host.Query("catalog.description", document.RootElement);
             Assert.Null(rejected["result"]); Assert.Equal(-32602, rejected["error"]!["code"]!.GetValue<int>());
-            Assert.True((await mcp.Tool("catalog.description", document.RootElement))["isError"]!.GetValue<bool>());
+            var mcpReply = await mcp.Query("tools/call", new { name = "catalog.description",
+                arguments = document.RootElement });
+            if (document.RootElement.ValueKind != JsonValueKind.Object)
+                Assert.Equal(-32602, mcpReply["error"]!["code"]!.GetValue<int>());
+            else
+            {
+                Assert.True(mcpReply["result"]!["isError"]!.GetValue<bool>());
+                Assert.Equal(-32602, mcpReply["result"]!["structuredContent"]!["code"]!.GetValue<int>());
+            }
             // JsonNode serialization cannot retain duplicate keys: also check the original Host line.
-            var raw = new FittingRpcServer(new FittingSession(Shared.Data)).ProcessLine(
+            var raw = server.ProcessLine(
                 "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"catalog.description\",\"params\":"
                 + document.RootElement.GetRawText() + "}");
             Assert.Equal(-32602, JsonNode.Parse(raw!)!["error"]!["code"]!.GetValue<int>());
