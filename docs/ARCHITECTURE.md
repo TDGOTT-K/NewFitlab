@@ -316,8 +316,14 @@ CPU 与安全：
 | 加载静态库 | 1 s | 0.3 s |
 | 稳态单个配装编译 + 求值 | 严格 <10 ms | 2 ms |
 | 默认运行时首次配装编译 + 求值 | 严格 <170 ms | — |
-| 100 舰战斗，每个 1 s tick | 1 s | 0.2 s（给脚本留余量） |
+| 100 舰战斗，每个 1 s tick | 场景回归墙钟 3 s / 脚本合计 2.4 s | 0.2 s（1 s/tick 目标不变） |
 | 战斗热路径每 tick 分配 | 0 | 0 |
+
+按 [#846 的 owner decision](https://github.com/TDGOTT-K/NewFitlab/issues/846)，场景墙钟/脚本合计采用
+3000/2400 ms 宽松回归上限，仍保留每个原始值和 median/p95/max，超限仍失败；不再把偶发冷尾延迟当作 1 s 硬门槛。
+这是场景回归策略，不改变 native 基准、逐位/确定性检查或玩家 20 ms、watchdog 与 CPU/bucket 记账规则。
+准入/所有者上限/舰名功能夹具使用私有 speed=0.01 墙钟余量（初始 20 单位配额对应 2 s），不增加 Step，
+不改变首 Step 状态、Memory/回放断言或无限循环的真实超时覆盖；默认 CLI 校准和公共协议不提供该选项。
 
 配装性能按 [#454 的 operator decision](https://github.com/TDGOTT-K/NewFitlab/issues/454) 分为两个硬门槛。
 两者都完整计时 `FitCompiler.Compile(...).Evaluate()`；静态库加载、EFT 解析和进程启动不在计时内。
@@ -367,6 +373,8 @@ EOF 正常退出；通知不响应；非空 batch 在一行内处理，全部为
 | `catalog.type` | `typeId` | `{type:TypeSummary,groupName,rack,attributes,requiredSkills,attributeInfo,slots,hardpoints,metadataStates,acceptedStates,unsupported}` |
 | `catalog.charges` | `moduleTypeId`, `publishedOnly=true`, `offset=0`, `limit=50` | 同 search 的分页形状 |
 | `engine.info` | 省略或 `{}` | `{schemaVersion,engineVersion,dataBuild,dataSourceSha256,unsupported,categories}` |
+| `skills.describe` | `character-skills-v1` 下述等级查询 | 等级、直接先修满足情况；不推导技能点 |
+| `skills.admitSnapshot` | `character-skills-v1` 下述完整外部快照 | 调用方来源、原始技能行和可直接作为 `fit.evaluate.skills` 的 `profile` |
 
 `TypeSummary` 为 `{typeId,name,groupId,categoryId,published,names,groupNames,categoryNames}`。
 #379 的 additive v1 决定保留 `schemaVersion="fit-eval-v1"` 与所有既有字段；新增字段不替换英文
@@ -457,6 +465,36 @@ speed.max 采用 Speed10（原始37引用 Acceleration11，但数值是速度）
 其他装配问题交给现有 Dogma；意外引擎故障不吞掉。通知的参数/方法错误不响应。
 一行请求例如 `{"jsonrpc":"2.0","id":1,"method":"catalog.search","params":{"query":"Rifter"}}`。
 黄金 JSON 与客户端集成测试位于 `tests/fixtures/fit-eval-v1` 和 Engine.Tests 的 FittingRpcTests。
+
+#### 8.1.1 角色技能适配 `character-skills-v1`
+
+#851 增加独立方法及 `Fitting/character-skills-v1.schema.json`，不改既有 fit/catalog 响应。
+技能目录仍用 `catalog.search(categoryId=16)`；名称、原始属性（包括 275 skillTimeConstant）和
+`requiredSkills` 仍用 `catalog.type`，不新增目录或复制先修树。CLI stdio 与 MCP 使用同一准入。
+
+`skills.describe` 参数 `{schemaVersion:"character-skills-v1",typeIds:[3301],
+profile:{levels:{"3301":3},defaultLevel:0}}`。结果含 schemaVersion/engineVersion/dataBuild/dataSourceSha256，
+`minLevel:0,maxLevel:5,skillPointSemantics:"notDerived"`，以及按请求顺序的
+`skills:[{typeId,level,explicit,skillPoints:null,prerequisites:[{skillTypeId,requiredLevel,actualLevel,met}]}]`。
+level/actualLevel 使用原 `SkillProfile.Level`（显式覆盖默认值），explicit 表示该技能有显式键。
+prerequisites 仅 SDE 直接需求，未满足不拒绝、不递归、不补齐或降级；本地等级不伪造技能点。
+
+`skills.admitSnapshot` 参数 `{schemaVersion:"character-skills-v1",character:{characterId:90000001,
+name:"Synthetic pilot"},provenance:{source:"esi",observedAt:"2026-10-25T00:00:00Z"},complete:true,
+skills:[{typeId:3300,trainedLevel:3,effectiveLevel:2,skillPoints:8000}]}`。name 可省略/null，非 null 不得空白；
+source 为 esi/file/external，observedAt 必须为有效 ISO8601 秒级时间（可有 1–7 位小数），显式 Z 或时区偏移。
+完整性是调用方声明，complete 必须显式 true；空技能数组可表示完整零技能角色，不表示未同步。
+结果含同一版本/SDE 身份、原样 character/provenance/skills、verification:"callerReported"、
+skillPointSemantics:"reportedOnly" 和 profile（显式等级取 effectiveLevel，defaultLevel 固定 0）。
+trained/effective 均为 0–5 整数，effective 不得大于 trained；SP 可省略/null，非 null 为非负 JSON 安全整数。
+characterId 是正 JSON 安全整数（上限 9007199254740991）。不从 SP 推等级、不推导 SP、
+不声称校验等级-SP 阈值一致性；效果 132 的既有数值处理不变，训练计划/阈值转换不属于此契约。
+
+两方法未知版本/字段、缺必填、必填 null、重复 JSON 成员/技能 ID、非技能/未知类型、越界或错误数值
+确定返回 -32602 且没有 result/profile；profile 的键只接受规范十进制 typeId，拒绝 03300/+3300 等别名。
+新方法无状态，不读取个人账号、不联网、不接收凭据、不生成当前时间或声称登录/同步成功。
+身份、来源和时间仅原样保留调用方声明，不验证账号归属、scope、真实性、完整性或新鲜度；GUI 承担认证、
+身份匹配和成功同步记录。失败不替换既有档案。GUI #135 的本地档案继续独立使用原 skills，不依赖本适配。
 
 ### 8.2 战斗会话与回放协议 `combat-replay-v1`
 

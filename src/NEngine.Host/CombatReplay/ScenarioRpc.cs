@@ -56,7 +56,8 @@ internal sealed class ScenarioRpc(StaticData data, CombatRuleSet? rules = null)
                 request.Ticks, request.BudgetMs, token);
             // Not part of Step timing, replies, recordings or accounting. Serialize opt-in file writes
             // across this server's session workers without introducing a collector or another buffer.
-            var path = Environment.GetEnvironmentVariable(AdmissionDiagnostics.FileVariable);
+            var path = defaultRules?.AdmissionDiagnosticsPath
+                ?? Environment.GetEnvironmentVariable(AdmissionDiagnostics.FileVariable);
             if (path is not null)
             {
                 var buffer = session.ScriptMeasurementRun;
