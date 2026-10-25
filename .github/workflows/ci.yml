@@ -146,9 +146,16 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: newfitlab-ci-diagnostics-${{ github.run_id }}
-          path: |
-            ${{ env.NENGINE_DIAGNOSTICS_DIR }}/
-            ${{ env.NENGINE_CI_PERFORMANCE_DIR }}/
+          path: ${{ env.NENGINE_DIAGNOSTICS_DIR }}/
+          if-no-files-found: warn
+
+      # Artifact roots cannot span volumes, including when the performance directory was never created.
+      - name: Upload failure performance diagnostics
+        if: failure() && steps.output_paths.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: newfitlab-ci-performance-${{ github.run_id }}
+          path: ${{ env.NENGINE_CI_PERFORMANCE_DIR }}/
           if-no-files-found: warn
 
       - name: Clean base worktree after success or failure

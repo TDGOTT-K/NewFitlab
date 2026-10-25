@@ -101,6 +101,28 @@ class StorageTests(unittest.TestCase):
         for output in ("$env:NENGINE_DIAGNOSTICS_DIR/tests", "$env:NENGINE_DIAGNOSTICS_DIR/check-head.json",
                        "$env:NENGINE_DIAGNOSTICS_DIR/check-base.json", "${{ env.NENGINE_CI_PERFORMANCE_DIR }}/"):
             self.assertIn(output, workflow)
+        uploads = [step for step in workflow.split("      - ") if "uses: actions/upload-artifact@v4" in step]
+        self.assertEqual(2, len(uploads))
+        for upload, variable in zip(uploads, ("NENGINE_DIAGNOSTICS_DIR", "NENGINE_CI_PERFORMANCE_DIR")):
+            self.assertIn("path: ${{ env." + variable + " }}/", upload)
+
+    def test_standalone_runtime_diagnostics_loads_scratch_guard_and_fails_closed(self):
+        script = r"""
+        $ErrorActionPreference='Stop'
+        . ./tools/runtime-diagnostics.ps1
+        $env:NENGINE_CI_SCRATCH_ROOT=$args[0]
+        $env:NENGINE_DIAGNOSTICS_DIR=Join-Path $args[0] 'rejected-diagnostics'
+        $env:NENGINE_BENCHMARK_DIAGNOSTICS='1'
+        function python { $global:LASTEXITCODE=1 }
+        try { Invoke-RuntimeDiagnostics 'denied' { throw 'Action ran.' }; throw 'Unexpected admission.' } catch {
+          if ($_.ToString() -ne 'CI scratch admission failed; no D fallback.') { throw }
+        }
+        if (Test-Path -LiteralPath $env:NENGINE_DIAGNOSTICS_DIR) { throw 'Failed gate wrote diagnostics.' }
+        """
+        with tempfile.TemporaryDirectory() as root:
+            result = subprocess.run(["pwsh", "-NoProfile", "-Command", "& {" + script + "}", root],
+                                    cwd=ROOT, capture_output=True, text=True, check=False)
+            self.assertEqual((0, ""), (result.returncode, result.stderr))
 
     def test_unavailable_volume_fails_instead_of_looping_at_root(self):
         with patch.object(storage.Path, "exists", return_value=False):

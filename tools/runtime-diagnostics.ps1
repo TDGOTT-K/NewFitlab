@@ -1,6 +1,8 @@
 # Startup EventPipe includes short-lived FitBench and the actual xUnit child, not just VSTest's testhost.
 # Streaming retains the full event sequence rather than overwriting a circular tail. No CPU/stack sampling.
 # .NET 10 expands {pid} in EventPipeOutputPath before enabling the startup session.
+. (Join-Path $PSScriptRoot 'ci-output-paths.ps1')
+
 function Invoke-RuntimeDiagnostics {
   param([string]$Name, [scriptblock]$Action)
 
