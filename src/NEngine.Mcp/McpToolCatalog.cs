@@ -133,7 +133,8 @@ internal static class McpToolCatalog
         return Required(["schemaVersion", "hullTypeId", "modules", "drones", "implants", "boosters", "skills"],
             ("schemaVersion", new JsonObject { ["const"] = "fit-eval-v1" }), ("hullTypeId", Integer(1)),
             ("modules", Array(module)), ("drones", Array(drone)), ("implants", Array(Integer(1))),
-            ("boosters", Array(Integer(1))), ("skills", ProfileSchema()), ("cargo", Nullable(Array(cargoItem))));
+            ("boosters", Array(Integer(1))), ("skills", ProfileSchema()), ("cargo", Nullable(Array(cargoItem))),
+            ("includeStatInfo", Boolean()));
     }
 
     private static JsonObject ReplayCommandSchema() => Required(["ship", "action"],

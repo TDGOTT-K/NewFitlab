@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:newfitlab:fit-eval-v1",
   "title": "NewFitlab static fitting v1",
-  "description": "fit.evaluate and catalog definitions; additive localization (#379) and capabilities (#376). JSON-RPC: ARCHITECTURE 8.1.",
+  "description": "fit.evaluate and catalog definitions; statInfo is opt-in (#850). JSON-RPC: ARCHITECTURE 8.1.",
   "oneOf": [{ "$ref": "#/$defs/request" }, { "$ref": "#/$defs/response" }],
   "$defs": {
     "typeId": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
@@ -56,6 +56,41 @@
     "catalogUnitInfo": {
       "type": ["object", "null"], "additionalProperties": false, "required": ["displayName"],
       "properties": { "displayName": { "$ref": "#/$defs/names" } }
+    },
+    "statSourceAttribute": {
+      "description": "Producer attribute dependency, NOT a substitute value or an output-unit equivalence claim.",
+      "type": "object", "additionalProperties": false, "required": ["attributeId", "name", "unitId"],
+      "properties": {
+        "attributeId": { "type": "integer", "minimum": 0, "maximum": 2147483647 },
+        "name": { "type": "string", "minLength": 1 },
+        "unitId": { "type": ["integer", "null"], "minimum": 0, "maximum": 2147483647 }
+      }
+    },
+    "statInfo": {
+      "description": "Describes the already-returned number. Missing metadata never changes numeric availability.",
+      "type": "object", "additionalProperties": false, "required": ["scale", "unitId", "unit", "provenance"],
+      "properties": {
+        "scale": {
+          "description": "Engine semantic token, NOT an official localized label or conversion factor. fraction: 1=100%.",
+          "enum": ["tf", "MW", "count", "GJ", "s", "GJ/s", "HP/s", "m/s", "m", "mm", "points",
+                   "m3", "Mbit/s", "AU/s", "HP", "fraction"]
+        },
+        "unitId": {
+          "description": "Equivalent whole-output SDE unit, null if none. Never infer it from sourceAttributes.",
+          "type": ["integer", "null"], "minimum": 0, "maximum": 2147483647
+        },
+        "unit": { "$ref": "#/$defs/catalogUnitInfo" },
+        "provenance": {
+          "type": "object", "additionalProperties": false, "required": ["traits", "sourceAttributes"],
+          "properties": {
+            "traits": {
+              "description": "Overlapping facts: direct/derived/scaled/compound/dimensionless; future tokens opaque.",
+              "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 }
+            },
+            "sourceAttributes": { "type": "array", "items": { "$ref": "#/$defs/statSourceAttribute" } }
+          }
+        }
+      }
     },
     "catalogAttributeInfo": {
       "type": "object", "additionalProperties": false, "required": ["name", "displayName", "unitId", "unit"],
@@ -191,6 +226,10 @@
           "type": "array", "items": { "$ref": "#/$defs/typeId" }
         },
         "skills": { "$ref": "#/$defs/skills" },
+        "includeStatInfo": {
+          "description": "Opt in only after upgrading Host/schema/DTO; old strict consumers reject the new fields.",
+          "type": "boolean", "default": false
+        },
         "cargo": {
           "description": "Optional ordered cargo stacks, duplicates preserved; passed to FitInput.Cargo and has no static effect.",
           "type": ["array", "null"],
@@ -224,6 +263,10 @@
         "dataBuild": { "type": "integer" },
         "items": { "type": "object", "additionalProperties": { "$ref": "#/$defs/attributes" } },
         "stats": { "type": "object", "additionalProperties": { "type": "number" } },
+        "statInfo": {
+          "description": "Omitted unless includeStatInfo=true. Only reviewed joins for present numeric stats; never Unsupported.",
+          "type": "object", "additionalProperties": { "$ref": "#/$defs/statInfo" }
+        },
         "issues": { "type": "array", "items": { "$ref": "#/$defs/issue" } },
         "unsupported": {
           "type": "array",

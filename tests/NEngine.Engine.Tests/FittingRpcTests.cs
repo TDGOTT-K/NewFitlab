@@ -107,6 +107,8 @@ public sealed class FittingRpcTests
     [InlineData("skills", "{\"levels\":null,\"defaultLevel\":5}")]
     [InlineData("cargo", "[{\"typeId\":587,\"quantity\":0}]")]
     [InlineData("outputContributions", "true")]
+    [InlineData("includeStatInfo", "null")]
+    [InlineData("includeStatInfo", "\"true\"")]
     public void MalformedFitIsRejectedBeforeDogmaAndNextRequestStillWorks(string field, string value)
     {
         var request = Fixture("rifter.request.json");
