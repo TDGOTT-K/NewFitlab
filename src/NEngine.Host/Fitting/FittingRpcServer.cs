@@ -21,6 +21,7 @@ public sealed class FittingRpcServer
     private readonly MarketTaxonomy market;
     private readonly TypeDescriptions descriptions;
     private readonly TypeEffects effects;
+    private readonly TypeTraits traits;
     private readonly ScenarioRpc scenarios;
     private readonly object outputGate = new();
 
@@ -32,6 +33,7 @@ public sealed class FittingRpcServer
         market = new(session.Data);
         descriptions = new(session.Data);
         effects = new(session.Data);
+        traits = new(session.Data);
         scenarios = new(session.Data, rules);
     }
 
@@ -133,6 +135,7 @@ public sealed class FittingRpcServer
         "catalog.type" => catalog.Type(Read<CatalogTypeRequest>(parameters).TypeId),
         "catalog.description" => descriptions.Describe(CharacterSkillContract.Read<TypeDescriptionRequest>(parameters)),
         "catalog.effects" => effects.Describe(CharacterSkillContract.Read<TypeEffectsRequest>(parameters)),
+        "catalog.traits" => traits.Describe(CharacterSkillContract.Read<TypeTraitsRequest>(parameters)),
         "catalog.charges" => catalog.Charges(Read<CatalogChargesRequest>(parameters)),
         "catalog.marketGroups" => market.Groups(CharacterSkillContract.Read<MarketGroupsRequest>(parameters)),
         "catalog.marketMembership" => market.Membership(
