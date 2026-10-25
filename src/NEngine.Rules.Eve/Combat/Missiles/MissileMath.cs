@@ -1,3 +1,4 @@
+using NEngine.Dogma.Fit;
 using NEngine.Kernel.Determinism;
 
 namespace NEngine.Rules.Eve.Combat.Missiles;
@@ -16,12 +17,7 @@ public static class MissileMath
         * Math.Min(1, seconds / Math.Min(p.FlightSeconds, p.Mass * p.Agility / 1_000_000));
 
     public static double Application(MissilePayload p, double signature, double speed)
-    {
-        var size = signature / p.ExplosionRadius;
-        var limit = Math.Min(1, size);
-        return speed == 0 ? limit
-            : Math.Min(limit, DetMath.Pow(p.ExplosionVelocity * size / speed, p.ReductionFactor));
-    }
+        => MissileApplicationMath.Factor(p.ExplosionRadius, p.ExplosionVelocity, p.ReductionFactor, signature, speed);
 
     public static double AccelerationSeconds(MissileParameters p) =>
         Math.Min(p.FlightSeconds, p.Mass * p.Agility / 1_000_000);
@@ -41,12 +37,7 @@ public static class MissileMath
         checked(((long)seconds + (sample < seconds - (long)seconds ? 1 : 0)) * 1_000_000);
 
     public static double Application(MissileParameters p, double signature, double speed)
-    {
-        var size = signature / p.ExplosionRadius;
-        var limit = Math.Min(1, size);
-        return speed == 0 ? limit
-            : Math.Min(limit, DetMath.Pow(p.ExplosionVelocity * size / speed, p.ReductionFactor));
-    }
+        => MissileApplicationMath.Factor(p.ExplosionRadius, p.ExplosionVelocity, p.ReductionFactor, signature, speed);
 
     /// <summary>Actual Pyfa module.missileMaxRangeData tuple; radius bonus is static range only.</summary>
     public static (double Lower, double Higher, double HigherChance) MaxRange(MissileParameters p)
