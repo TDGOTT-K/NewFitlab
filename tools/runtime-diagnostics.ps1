@@ -23,6 +23,7 @@ function Invoke-RuntimeDiagnostics {
   foreach ($key in $settings.Keys) { $previous[$key]=[Environment]::GetEnvironmentVariable($key) }
   try {
     try {
+      if ($env:NENGINE_CI_SCRATCH_ROOT) { Assert-CiScratchStorage }
       [IO.Directory]::CreateDirectory($env:NENGINE_DIAGNOSTICS_DIR) | Out-Null
       [ordered]@{
         captured_utc=[DateTime]::UtcNow.ToString('O')
@@ -43,8 +44,9 @@ function Invoke-RuntimeDiagnostics {
       } | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath "$prefix.json"
       foreach ($key in $settings.Keys) { [Environment]::SetEnvironmentVariable($key, $settings[$key]) }
     } catch {
-      # A diagnostic setup failure must not prevent the original command from running.
+      # Legacy/local diagnostics remain best effort; explicitly routed CI must stop without a fallback.
       foreach ($key in $settings.Keys) { [Environment]::SetEnvironmentVariable($key, $previous[$key]) }
+      if ($env:NENGINE_CI_SCRATCH_ROOT) { throw }
       Write-Warning "Runtime trace setup failed: $_"
     }
     & $Action
