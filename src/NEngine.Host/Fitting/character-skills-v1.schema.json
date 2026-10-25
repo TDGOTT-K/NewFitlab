@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:newfitlab:character-skills-v1",
+  "title": "Character skills: direct prerequisites and caller-reported external snapshots",
+  "description": "No OAuth, network, storage, recursive prerequisites or SP/level conversion. Duplicate JSON members and skill IDs reject. Unknown fields reject. Existing fit-eval-v1 is unchanged.",
+  "$defs": {
+    "version": { "const": "character-skills-v1" },
+    "typeId": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
+    "level": { "type": "integer", "minimum": 0, "maximum": 5 },
+    "safeInteger": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+    "profile": {
+      "allOf": [{ "$ref": "urn:newfitlab:fit-eval-v1#/$defs/skills" }],
+      "properties": { "levels": { "propertyNames": { "pattern": "^(0|[1-9][0-9]*)$" } } }
+    },
+    "describeRequest": {
+      "type": "object", "additionalProperties": false, "required": ["schemaVersion", "typeIds", "profile"],
+      "properties": {
+        "schemaVersion": { "$ref": "#/$defs/version" },
+        "typeIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/typeId" } },
+        "profile": { "$ref": "#/$defs/profile" }
+      }
+    },
+    "character": {
+      "type": "object", "additionalProperties": false, "required": ["characterId"],
+      "properties": {
+        "characterId": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "name": { "type": ["string", "null"], "pattern": "\\S" }
+      }
+    },
+    "provenance": {
+      "description": "Preserved caller assertions, NOT authenticated identity, freshness, scope or sync success proof.",
+      "type": "object", "additionalProperties": false, "required": ["source", "observedAt"],
+      "properties": {
+        "source": { "enum": ["esi", "file", "external"] },
+        "observedAt": {
+          "type": "string", "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,7})?(?:Z|[+-]\\d{2}:\\d{2})$"
+        }
+      }
+    },
+    "snapshotSkill": {
+      "description": "Effective <= trained; SP is optional caller-reported nonnegative integer, not checked against level thresholds.",
+      "type": "object", "additionalProperties": false, "required": ["typeId", "trainedLevel", "effectiveLevel"],
+      "properties": {
+        "typeId": { "$ref": "#/$defs/typeId" },
+        "trainedLevel": { "$ref": "#/$defs/level" }, "effectiveLevel": { "$ref": "#/$defs/level" },
+        "skillPoints": { "oneOf": [{ "$ref": "#/$defs/safeInteger" }, { "type": "null" }] }
+      }
+    },
+    "snapshotRequest": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schemaVersion", "character", "provenance", "complete", "skills"],
+      "properties": {
+        "schemaVersion": { "$ref": "#/$defs/version" }, "character": { "$ref": "#/$defs/character" },
+        "provenance": { "$ref": "#/$defs/provenance" }, "complete": { "const": true },
+        "skills": { "type": "array", "items": { "$ref": "#/$defs/snapshotSkill" } }
+      }
+    },
+    "identity": {
+      "type": "object", "required": ["schemaVersion", "engineVersion", "dataBuild", "dataSourceSha256"],
+      "properties": {
+        "schemaVersion": { "$ref": "#/$defs/version" }, "engineVersion": { "type": "string" },
+        "dataBuild": { "type": "integer" }, "dataSourceSha256": { "type": "string" }
+      }
+    },
+    "prerequisite": {
+      "type": "object", "additionalProperties": false,
+      "required": ["skillTypeId", "requiredLevel", "actualLevel", "met"],
+      "properties": {
+        "skillTypeId": { "$ref": "#/$defs/typeId" }, "requiredLevel": { "$ref": "#/$defs/level" },
+        "actualLevel": { "$ref": "#/$defs/level" }, "met": { "type": "boolean" }
+      }
+    },
+    "description": {
+      "type": "object", "additionalProperties": false,
+      "required": ["typeId", "level", "explicit", "skillPoints", "prerequisites"],
+      "properties": {
+        "typeId": { "$ref": "#/$defs/typeId" }, "level": { "$ref": "#/$defs/level" },
+        "explicit": { "type": "boolean" }, "skillPoints": { "type": "null" },
+        "prerequisites": { "type": "array", "items": { "$ref": "#/$defs/prerequisite" } }
+      }
+    },
+    "describeResponse": {
+      "allOf": [{ "$ref": "#/$defs/identity" }], "unevaluatedProperties": false,
+      "type": "object", "required": ["minLevel", "maxLevel", "skillPointSemantics", "skills"],
+      "properties": {
+        "minLevel": { "const": 0 }, "maxLevel": { "const": 5 }, "skillPointSemantics": { "const": "notDerived" },
+        "skills": { "type": "array", "items": { "$ref": "#/$defs/description" } }
+      }
+    },
+    "snapshotResponse": {
+      "allOf": [{ "$ref": "#/$defs/identity" }], "unevaluatedProperties": false,
+      "type": "object",
+      "required": ["character", "provenance", "verification", "skillPointSemantics", "profile", "skills"],
+      "properties": {
+        "character": { "$ref": "#/$defs/character" }, "provenance": { "$ref": "#/$defs/provenance" },
+        "verification": { "const": "callerReported" }, "skillPointSemantics": { "const": "reportedOnly" },
+        "profile": { "$ref": "#/$defs/profile" },
+        "skills": { "type": "array", "items": { "$ref": "#/$defs/snapshotSkill" } }
+      }
+    }
+  }
+}
