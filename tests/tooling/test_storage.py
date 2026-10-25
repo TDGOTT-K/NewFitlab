@@ -51,27 +51,56 @@ class StorageTests(unittest.TestCase):
             with self.assertRaisesRegex(OSError, "reparse point"):
                 storage.scratch_snapshot(root, 0)
 
-    def test_performance_paths_child_inheritance_and_ne_failure_restoration(self):
+    def test_fit_launch_paths_child_inheritance_and_ne_failure_restoration(self):
         script = r"""
         $ErrorActionPreference='Stop'
-        . ./tools/ci-output-paths.ps1
+        . ./tools/runtime-diagnostics.ps1
         $originalTemp=$env:TEMP; $originalTmp=$env:TMP
         $env:NENGINE_CI_SCRATCH_ROOT=$args[0]
         $env:NENGINE_CI_ORIGINAL_TEMP=Join-Path $args[0] 'original-temp'
         $env:NENGINE_CI_ORIGINAL_TMP=Join-Path $args[0] 'original-tmp'
         $env:NENGINE_CI_PERFORMANCE_DIR=Join-Path $args[0] 'original-performance'
         $env:NENGINE_DIAGNOSTICS_DIR=Join-Path $args[0] 'nonperformance'
-        Set-CiPerformancePaths
-        $child=& pwsh -NoProfile -Command `
-          '[ordered]@{temp=$env:TEMP;tmp=$env:TMP;diag=$env:NENGINE_DIAGNOSTICS_DIR}|ConvertTo-Json -Compress'
-        if ($LASTEXITCODE) { throw 'Child failed.' }
-        $paths=$child | ConvertFrom-Json
+        function Stop-RunMonitor {}
+        function Start-RunMonitor {}
+        function Set-RunStorageArguments {}
+        function Assert-RunStorage {}
+        function Invoke-RuntimeDiagnostics { param($Name,$Action)
+          $settings=Get-RuntimeDiagnosticSettings (Join-Path $env:NENGINE_DIAGNOSTICS_DIR "runtime-$Name")
+          foreach ($key in $settings.Keys) { [Environment]::SetEnvironmentVariable($key,$settings[$key]) }
+          try { & $Action } finally { foreach ($key in $settings.Keys) { Remove-Item "Env:$key" } }
+        }
+        function dotnet {
+          if ($args -notcontains '--no-build' -or $args -notcontains '--blame-crash' -or
+              $args -notcontains (Join-Path $results 'fit-performance')) { throw 'Fit options changed.' }
+          $script:selection=$args[[array]::IndexOf($args, '--filter')+1]
+          $script:child=[Diagnostics.ProcessStartInfo]::new('dotnet'); $null=$child.Environment
+          $global:LASTEXITCODE=23
+        }
+        $results=Join-Path $args[0] 'results'
+        Set-CiRunPerformancePaths
+        Invoke-CiFitGateTests dotnet $results -CrashOptions @('--blame-crash')
+        if ($LASTEXITCODE -ne 23) { throw 'Fit failure exit lost.' }
+        $names=@('CompilingAFitIsFast','FirstFitCompilationMeetsStartupLimit') |
+          ForEach-Object { 'FullyQualifiedName=NEngine.Engine.Tests.FitTests.'+$_ }
+        if ($selection -ne ($names -join '|') -or
+            (Get-CiFitTestFilter -Functional) -ne (($names -replace '=', '!=') -join '&') -or
+            (Get-CiFitTestFilter 'X|Y' -Functional) -ne "(X|Y)&($(Get-CiFitTestFilter -Functional))" -or
+            (Get-CiFitTestFilter 'X|Y') -ne "(X|Y)&($selection)") { throw 'Fit partition changed.' }
+        $trace=Join-Path $env:NENGINE_CI_PERFORMANCE_DIR 'runtime-fit-performance-{pid}.nettrace'
+        if ($child.Environment['DOTNET_EventPipeOutputPath'] -ne $trace -or
+            $child.Environment['DOTNET_EventPipeOutputStreaming'] -ne '1') { throw 'Child trace path changed.' }
+        $paths=[pscustomobject]@{temp=$child.Environment['TEMP'];tmp=$child.Environment['TMP']
+          diag=$child.Environment['NENGINE_DIAGNOSTICS_DIR']}
         if ($paths.temp -ne $env:NENGINE_CI_ORIGINAL_TEMP -or $paths.tmp -ne $env:NENGINE_CI_ORIGINAL_TMP -or
             $paths.diag -ne $env:NENGINE_CI_PERFORMANCE_DIR) { throw 'Performance child inheritance changed.' }
         $env:TEMP=$originalTemp; $env:TMP=$originalTmp
         $env:NENGINE_DIAGNOSTICS_DIR=Join-Path $args[0] 'nonperformance'
         $env:NENGINE_CI_PATH_MODE=$null
         $env:NENGINE_DOTNET_ROOT=$args[0]
+        function Test-Path { param($LiteralPath)
+          ($LiteralPath -like '*/dotnet.exe') -or (Microsoft.PowerShell.Management\Test-Path -LiteralPath $LiteralPath)
+        }
         function python { $global:LASTEXITCODE=1 }
         try { & ./ne.ps1 bench; throw 'Unexpected admission.' } catch {
           if ($_.ToString() -notlike '*Storage preflight failed at preflight*') { throw }
@@ -82,17 +111,21 @@ class StorageTests(unittest.TestCase):
         }
         if (Test-Path -LiteralPath $env:NENGINE_CI_PERFORMANCE_DIR) { throw 'Failed gate wrote diagnostics.' }
         """
-        with tempfile.TemporaryDirectory() as root:
-            Path(root, "dotnet.exe").touch()
-            result = subprocess.run(["pwsh", "-NoProfile", "-Command", "& {" + script + "}", root],
-                                    cwd=ROOT, capture_output=True, text=True, check=False)
-            self.assertEqual(0, result.returncode, result.stderr)
+        result = subprocess.run(["pwsh", "-NoProfile", "-Command", "& {" + script + "}",
+                                 str(ROOT / "unused-fit-paths")],
+                                cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=False)
+        self.assertEqual(0, result.returncode, result.stderr)
 
     def test_launch_chain_keeps_gates_and_switches_before_first_measurement(self):
         launcher = (ROOT / "ne.ps1").read_text(encoding="utf-8-sig")
-        transition = launcher.index("Assert-RunStorage 'before-performance-paths'")
+        transition = launcher.index("Set-CiRunPerformancePaths", launcher.index("'ci' {"))
         self.assertLess(launcher.index('Assert-RunStorage "after-test:$project"'), transition)
-        self.assertLess(transition, launcher.index("Invoke-RuntimeDiagnostics 'static-load'"))
+        fit = launcher.index("Invoke-CiFitGateTests", transition)
+        self.assertLess(transition, fit)
+        self.assertLess(fit, launcher.index("Invoke-RuntimeDiagnostics 'static-load'"))
+        child = (ROOT / "tests/NEngine.Engine.Tests/FitTests.cs").read_text(encoding="utf-8")
+        start = child[child.index("var start = new ProcessStartInfo"):child.index("Process.Start(start)")]
+        self.assertNotIn(".Environment", start)  # Fresh first-fit child inherits startup EventPipe and TEMP/TMP.
         for gate in ("& $PSCommandPath bench", "& $PSCommandPath script-bench", "--blame-crash",
                      "--blame-crash-dump-type", "tools/check_trx.py $Results"):
             self.assertIn(gate, launcher)
