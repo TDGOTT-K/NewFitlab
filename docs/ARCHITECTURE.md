@@ -556,6 +556,21 @@ Host stdio 和 MCP 同名方法：
 GUI canonical full path 的确定性绑定/歧义分类归 GUI#108，固定 Host 集成和最终 E2E 归 GUI#134；
 此生产者契约不重写 canonical/filter/storage/faction，也不全局阻塞已有非战斗功能。
 
+#### 8.1.4 官方物品说明 `type-description-v1`
+
+独立 additive Host stdio/MCP 方法 `catalog.description({schemaVersion:"type-description-v1",typeId:587})`，
+schema 在 `src/NEngine.Host/Fitting/type-description-v1.schema.json`。不改变 `catalog.type/search`、
+名称、技能、属性数值或装配规则。结果带 schemaVersion、engineVersion、dataBuild、dataSourceSha256、typeId、
+`source:"official-sde:types.description"`、`textFormat:"eve-markup"` 和 description。
+description 缺属性为 null；有属性则为官方原样语言键到字符串的对象，缺语言省略键，显式空字符串保留为 `""`，
+显式空对象保留 `{}`。返回所有实际语言（固定源含 de/en/es/fr/ja/ko/ru/zh），无 fallback、翻译或繁体转换。
+markup、实体、链接、换行和空白均原样保留，不执行、不解码、不当作可信 HTML；GUI 仍须遵守安全渲染边界。
+已知未发布/内部类型也可查询，缺说明不等于不支持类型。未知类型、负数/非整数/越界 ID、缺/null 必填参数、
+未知版本/字段和重复成员返回 -32602，无 result。只提供说明文本，不声称 traits/bonus/effects 消费者已齐全。
+保持二进制 v1、localization-v1、market-v1，末尾追加必需 description-v1（存在对象的类型行、语言行、独立 UTF-8
+文本池）；旧 reader 忽略尾部，新 reader 缺/错版本提示正常重新导入。工作树本地 pinned import 不改共享历史缓存。
+GUI#134 的固定 Host 集成、最终 squash 版本及真实 GUI/native/E2E 验收仍为独立交付。
+
 ### 8.2 战斗会话与回放协议 `combat-replay-v1`
 
 GUI（NewFitLabGui）渲染战斗只用本协议的数据，不计算任何战斗规则，也不补算轨迹；

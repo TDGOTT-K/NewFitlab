@@ -84,6 +84,7 @@ public static partial class SdeImporter
         var skills = new List<SkillRequirement>();
         var typeMarkets = new List<TypeMarketRow>();
         var typeIds = new HashSet<int>();
+        var descriptions = new DescriptionBuffer();
         foreach (var r in Rows(zip, "types").OrderBy(Id))
         {
             var id = Id(r);
@@ -119,6 +120,7 @@ public static partial class SdeImporter
             types.Add(new(id, group, category, Bool(r, "published"), attributeStart, values.Count,
                 effectStart, flags.Count, skillStart, skills.Count - skillStart, nameStart, nameLength));
             AddLocalized(r, "name", SdeNameKind.Type, names, localized);
+            descriptions.Add(r);
         }
 
         var (mutas, ranges, maps) = Mutaplasmids(zip);
@@ -131,6 +133,8 @@ public static partial class SdeImporter
             Effects = [.. effects], Modifiers = [.. modifiers], Mutaplasmids = mutas, MutaRanges = ranges,
             MutaMappings = maps, Names = names.ToArray(),
             MarketGroups = marketGroups, TypeMarkets = [.. typeMarkets],
+            TypeDescriptions = [.. descriptions.Types], DescriptionTranslations = [.. descriptions.Translations],
+            DescriptionBytes = descriptions.Bytes(),
             LocalizedNames = localized.OrderBy(n => n.Kind).ThenBy(n => n.Id).ThenBy(n => n.Language).ToArray(),
         };
     }

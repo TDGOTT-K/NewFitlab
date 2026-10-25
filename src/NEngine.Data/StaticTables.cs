@@ -19,6 +19,9 @@ internal sealed class StaticTables
     public LocalizedNameRow[] LocalizedNames = [];
     public MarketGroupRow[] MarketGroups = [];
     public TypeMarketRow[] TypeMarkets = [];
+    public TypeDescriptionRow[] TypeDescriptions = [];
+    public DescriptionTranslationRow[] DescriptionTranslations = [];
+    public byte[] DescriptionBytes = [];
     /// <summary>UTF-8 names and localized display text referenced by table rows.</summary>
     public byte[] Names = [];
 }
