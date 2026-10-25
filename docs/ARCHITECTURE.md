@@ -384,6 +384,12 @@ EOF 正常退出；通知不响应；非空 batch 在一行内处理，全部为
 搜索只匹配类型的 `names` 中所有语言（不匹配组或分类名），忽略大小写，默认前缀匹配，
 `prefix=false` 为子串匹配；按英文名称（忽略大小写）、typeId 排序。分页 limit 为 1–500，
 offset 非负，total 是分页前数量。空搜索可以枚举；默认只返回已发布类型。
+`catalog.search` 的 `groupId` / `categoryId` 各自接受 Int32（-2147483648–2147483647）或 null；
+省略/null 不筛该维度，非 null 按 ID 相等筛选，两个维度同时提供时取交集。
+负数、0、不存在的正值都是合法过滤值，无匹配则正常空页（保留请求 offset，total=0）；
+非整数、Int32 越界和错误类型仍按现有 Host 准入返回 -32602，MCP 为 isError 工具结果。
+#859 仅将 discovery 与 schema 元数据对齐已发布的 Host 行为，不扩大后台行为或放宽政策，
+不新增运行时拒绝、不改变 typeId 等其他域、名称匹配/排序/分页或游戏数值规则。
 `catalog.type` 可按 ID 查看未发布类型；rack 为 low/med/high/rig/sub，SDE 无槽位标记时为 null。
 #376 经用户批准沿用 additive `fit-eval-v1`；#393 收紧 Dogma 状态准入，不改变协议形状。
 舰体（category 6/65）的 `slots:{high,med,low,rig,sub}` 直接读取原生 14/13/12/1137/1367，

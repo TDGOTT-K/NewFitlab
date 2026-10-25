@@ -23,8 +23,14 @@
       "properties": {
         "query": { "type": "string", "default": "", "description": "Matches any returned type language." },
         "prefix": { "type": "boolean", "default": true },
-        "groupId": { "type": ["integer", "null"] },
-        "categoryId": { "type": ["integer", "null"] },
+        "groupId": {
+          "type": ["integer", "null"], "minimum": -2147483648, "maximum": 2147483647,
+          "description": "Int32 equality filter; null omits this dimension. Unmatched IDs yield an empty page."
+        },
+        "categoryId": {
+          "type": ["integer", "null"], "minimum": -2147483648, "maximum": 2147483647,
+          "description": "Int32 equality filter; null omits this dimension. Unmatched IDs yield an empty page."
+        },
         "publishedOnly": { "type": "boolean", "default": true },
         "offset": { "type": "integer", "minimum": 0, "default": 0 },
         "limit": { "type": "integer", "minimum": 1, "maximum": 500, "default": 50 }

@@ -8,8 +8,8 @@ internal static class McpToolCatalog
     [
         Tool("fit.evaluate", "Evaluate a fit with fit-eval-v1.", FitSchema()),
         Tool("catalog.search", "Search published types by name, group, or category.", Shape(
-            ("query", String()), ("prefix", Boolean()), ("groupId", IntegerOrNull()),
-            ("categoryId", IntegerOrNull()), ("publishedOnly", Boolean()), ("offset", Integer()),
+            ("query", String()), ("prefix", Boolean()), ("groupId", CatalogFilterId()),
+            ("categoryId", CatalogFilterId()), ("publishedOnly", Boolean()), ("offset", Integer()),
             ("limit", Integer(1, 500)))),
         Tool("catalog.type", "Read static type details by type ID.",
             Required(["typeId"], ("typeId", Integer()))),
@@ -208,5 +208,11 @@ internal static class McpToolCatalog
         { ["oneOf"] = new JsonArray(value, new JsonObject { ["type"] = "null" }) };
 
     private static JsonObject IntegerOrNull() => Nullable(Integer(1));
+    private static JsonObject CatalogFilterId()
+    {
+        var result = Nullable(Integer(int.MinValue, int.MaxValue));
+        result["description"] = "Int32 equality filter; null omits this dimension. Unmatched IDs yield an empty page.";
+        return result;
+    }
     private static JsonObject Array(JsonObject value) => new() { ["type"] = "array", ["items"] = value };
 }
