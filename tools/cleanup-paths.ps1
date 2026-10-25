@@ -223,6 +223,10 @@ function Invoke-CleanupRetention {
         Assert-CleanupBudget Candidates
         # Persist only a scheduling hint, including vetoed children; this never grants admission.
         $Progress.After[(Get-CleanupAbsolutePath $root)] = $candidate.Name
+        $key = Get-CleanupAbsolutePath $root
+        if ($Progress.Retry.Contains($key)) {
+          $Progress.Retry[$key] = @($Progress.Retry[$key] | Where-Object { $_ -ne $candidate.Name })
+        }
         if (Test-CleanupSpaceTarget) { break }
         if (!$snapshot) { $snapshot = & $GetSnapshot }
         if (Test-CleanupProtected $candidate.FullName $snapshot) {

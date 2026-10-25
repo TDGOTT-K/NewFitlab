@@ -20,6 +20,19 @@ evidence = runpy.run_path(str(ROOT / "tools/cleanup-evidence.py"))
 
 
 class CleanupTests(unittest.TestCase):
+    def test_write_free_discovery_continuation(self):
+        subprocess.run(["pwsh", "-NoProfile", "-File", str(ROOT / "tests/tooling/cleanup-discovery-memory.ps1")],
+                       check=True, timeout=30)
+
+    def test_write_free_gui_remaining_ledger(self):
+        subprocess.run(["pwsh", "-NoProfile", "-File", str(ROOT / "tests/tooling/cleanup-gui-memory.ps1")],
+                       check=True, timeout=30)
+
+    def test_pinned_gui_hook_shares_thread_and_remaining_ledger(self):
+        with tempfile.TemporaryDirectory(prefix="cleanup720-gui-") as directory:
+            subprocess.run(["pwsh", "-NoProfile", "-File", str(ROOT / "tests/tooling/cleanup-gui.ps1"),
+                            "-Directory", directory], check=True, timeout=60)
+
     def test_bounded_cursor_and_fair_roots(self):
         with tempfile.TemporaryDirectory(prefix="cleanup720-progress-") as directory:
             subprocess.run(["pwsh", "-NoProfile", "-File", str(ROOT / "tests/tooling/cleanup-progress.ps1"),

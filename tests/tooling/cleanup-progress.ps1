@@ -92,6 +92,32 @@ Assert ($script:CleanupBudget831.Entries -le 20) 'Root slicing expanded the glob
 Assert (Test-Path -LiteralPath $busy) 'Scan-heavy incomplete candidate was deleted'
 Assert (!(Test-Path -LiteralPath $later)) 'Scan-heavy first root consumed the later root scan budget'
 $script:CleanupBudget831 = $null
+# A saved name beyond the scan slice must not require an uncharged/unbounded prefix seek.
+$shortRoot = Join-Path $base 'short-slice'
+$null = New-Item -ItemType Directory -Path $shortRoot
+foreach ($number in 1..25) {
+  $path = Join-Path $shortRoot ('slot-{0:D2}' -f $number)
+  $null = New-Item -ItemType Directory -Path $path
+  $script:protected += $path
+}
+foreach ($initial in @('', 'slot-24')) {
+  $progress = New-CleanupProgress
+  $progress.After[(Get-CleanupAbsolutePath $shortRoot)] = $initial
+  $seen = @()
+  foreach ($pass in 1..160) {
+    $script:CleanupBudget831 = New-CleanupBudget -Entries 20 -Candidates 80
+    $rows = @(Invoke-CleanupRetention @($shortRoot) ${function:State} -Progress $progress -Apply)
+    Assert ($script:CleanupBudget831.Entries -le 20) 'Discovery raised the20entry scan cap'
+    Assert ($script:CleanupBudget831.Candidates -le 80) 'Discovery raised the80candidate cap'
+    Assert (@($rows | Where-Object State -eq 'removed').Count -eq 0) 'Scheduling changed protection'
+    $seen += @($rows | Where-Object State -eq 'protected' | ForEach-Object Path)
+    Save-CleanupProgress $cursor $progress
+    $progress = Read-CleanupProgress $cursor @($shortRoot)
+    if (@($seen | Sort-Object -Unique).Count -eq 25) { break }
+  }
+  Assert (@($seen | Sort-Object -Unique).Count -eq 25) 'Small scan slices froze a buffered page/cursor seek'
+}
+$script:CleanupBudget831 = $null
 # Malformed/torn cursor cannot authorize or silently reset deletion coverage.
 [IO.File]::WriteAllText(($cursor + '.pending'), 'torn')
 $failed = $false

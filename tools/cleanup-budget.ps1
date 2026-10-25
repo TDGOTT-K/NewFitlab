@@ -4,7 +4,19 @@ function New-CleanupBudget {
     [long]$Bytes = 8GB)
   return @{ Clock=[Diagnostics.Stopwatch]::StartNew(); Seconds=$Seconds; MaxEntries=$Entries;
     MaxCandidates=$Candidates; MaxDeletes=$Deletes; MaxBytes=$Bytes;
-    Entries=0; Candidates=0; Deletes=0; DeletedEntries=0; RemovedBytes=[long]0; Reason=$null }
+    Entries=0; Candidates=0; Deletes=0; DeletedEntries=0; RemovedBytes=[long]0;
+    ReadBytes=[long]0; MaxReadBytes=8GB; Reason=$null }
+}
+
+function Register-CleanupReadBytes([long]$Bytes) {
+  $budget = $script:CleanupBudget831
+  if (!$budget) { return }
+  Assert-CleanupBudget
+  if ($Bytes -lt 0 -or $budget.ReadBytes + $Bytes -gt $budget.MaxReadBytes) {
+    $budget.Reason='Cleanup read-byte budget exhausted.'
+    throw [OperationCanceledException]::new($budget.Reason)
+  }
+  $budget.ReadBytes += $Bytes
 }
 
 function Get-CleanupRemainingSeconds {
@@ -73,6 +85,7 @@ function Read-CleanupExclusions {
   if ($item.Length -gt 64KB -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
     throw 'Cleanup exclusion record is oversized or linked; no deletion.'
   }
+  Register-CleanupReadBytes $item.Length
   $bytes = [IO.File]::ReadAllBytes($item.FullName)
   if ([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)) -ne $ExpectedHash) {
     throw 'Cleanup exclusion record identity changed; no deletion.'

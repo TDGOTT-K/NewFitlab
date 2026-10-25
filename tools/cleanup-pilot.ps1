@@ -3,6 +3,7 @@ param([switch]$Apply, [string]$CleanupSession = '', [string]$FixtureRoot = '', [
   [switch]$WorkerTempOnly)
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'cleanup-paths.ps1')
+. (Join-Path $PSScriptRoot 'cleanup-gui.ps1')
 $state = 'D:/AI/Workspaces/OrchestratorPilot/newfitlab/state'
 $roots = @('C:/ci-diag', (Join-Path $state 'validation'))
 $tempRoot = 'D:/AI/Temp'
@@ -80,6 +81,12 @@ try {
   }
   $allRoots = @($tempRoot) + $roots
   $progress = Read-CleanupProgress $cursorPath $allRoots
+  if (!$FixtureRoot) {
+    try { Invoke-CleanupGuiRetention -Apply:$Apply | ConvertTo-Json -Depth 6 -Compress } catch {
+      Write-Warning "GUI component retained: $_"
+      @{ State='gui-stopped'; Detail="$_" } | ConvertTo-Json -Compress
+    }
+  }
   $selectedRoots = if ($WorkerTempOnly) { @($tempRoot) } else { $allRoots }
   Invoke-CleanupRetention -Roots $selectedRoots -GetSnapshot $snapshot -GetAdmission $admission `
     -AdmissionRoot $tempRoot -Progress $progress -Apply:$Apply |
@@ -91,6 +98,7 @@ try {
       Entries=$script:CleanupBudget831.Entries; Candidates=$script:CleanupBudget831.Candidates;
       DeleteAttempts=$script:CleanupBudget831.Deletes; DeletedEntries=$script:CleanupBudget831.DeletedEntries;
       RemovedLogicalBytes=$script:CleanupBudget831.RemovedBytes;
+      ReadBytes=$script:CleanupBudget831.ReadBytes;
       StopReason=$(if ($script:CleanupBudget831.Reason) { $script:CleanupBudget831.Reason } else {
         'Bounded pass complete; cursor coverage continues, not proof of inventory exhaustion.' }) } |
       ConvertTo-Json -Compress
