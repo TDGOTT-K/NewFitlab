@@ -15,4 +15,9 @@
     <InternalsVisibleTo Include="NEngine.ScriptBench" />
     <InternalsVisibleTo Include="NEngine.Engine.Tests" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Fitting/OpenCc/*.txt" Exclude="Fitting/OpenCc/LICENSE.txt" />
+    <None Update="Fitting/OpenCc/LICENSE.txt;Fitting/OpenCc/THIRD-PARTY-LICENSES.md;Fitting/OpenCc/README.md"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
