@@ -7,6 +7,9 @@ internal static class McpToolCatalog
     private static readonly JsonObject[] tools =
     [
         Tool("fit.evaluate", "Evaluate a fit with fit-eval-v1.", FitSchema()),
+        Tool("fit.capacitorUsage", "Initial-cycle own activation consumption; NOT net balance or stability.",
+            Required(["schemaVersion", "fit"],
+                ("schemaVersion", new JsonObject { ["const"] = "capacitor-usage-v1" }), ("fit", FitSchema()))),
         Tool("catalog.search", "Search published types by name, group, or category.", Shape(
             ("query", String()), ("prefix", Boolean()), ("groupId", CatalogFilterId()),
             ("categoryId", CatalogFilterId()), ("publishedOnly", Boolean()), ("offset", Integer()),

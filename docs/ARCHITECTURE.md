@@ -477,6 +477,33 @@ speed.max 采用 Speed10（原始37引用 Acceleration11，但数值是速度）
 一行请求例如 `{"jsonrpc":"2.0","id":1,"method":"catalog.search","params":{"query":"Rifter"}}`。
 黄金 JSON 与客户端集成测试位于 `tests/fixtures/fit-eval-v1` 和 Engine.Tests 的 FittingRpcTests。
 
+#### 8.1.0 自身电容耗用 `capacitor-usage-v1`
+
+#866 新增独立 `fit.capacitorUsage`，参数为 `{schemaVersion:"capacitor-usage-v1",fit:<fit-eval-v1请求>}`。
+Host/MCP 共用同一次准入、编译和最终属性，严格 schema 为 `Fitting/capacitor-usage-v1.schema.json`；
+引用原 `urn:newfitlab:fit-eval-v1` 的 request/issue 定义。默认 fit.evaluate、catalog、engine.info 不变。
+返回 engineVersion/dataBuild/dataSourceSha256，单位为 GJ/activation、s/activation、GJ/s；
+modules 每行含 path/typeId/state/status、source 的 effectId/dischargeAttributeId/durationAttributeId、
+costGjPerActivation/cycleSeconds/ownUsageGjPerSecond/unavailableReason，以及 issues/unavailableReasons。
+`scope=ownModuleActivationOnly`、`cyclePolicy=initialCycleIgnoreReload`，
+`activationAssumption=successfulActivationWithSelectedCharge`：假设当前选定弹药下成功激活，
+忽略装填时间，不代表有限弹药、支付能力、目标条件、运行期调度或可持续工作。
+
+offline/online 行为 inactive、耗用 0；active/overload 从最终模块属性读取效果声明的耗电与毫秒周期，
+周期除 1000 后相除。按冻结 53ac `EveFitting.cs:937-987` 选择唯一 isDefault 效果并只支付一次；
+同绑定的非默认效果（如 projectile34/barrage263）不重复计费，不同耗电/周期绑定明确 unavailable。
+首批支持效果 4/9/10/27/34/6184/6197/6731；武器需选定弹药，非零再激活延迟、缺失属性/单位、
+特殊或未知主动机制明确 unavailable，不猜测、不以 0 填缺口。畸形输入及 Dogma Error 返回 -32602。
+UNSUPPORTED/ATTRIBUTE_FAULT 或 unavailable 行使 complete=false，totalOwnUsageGjPerSecond=null；
+knownOwnUsageSubtotalGjPerSecond 仅累加已知行，不冒充完整负载；完整时总量等于逐模块之和。
+
+效果48为 receiptExcluded，不读注入量为负消耗；NOS 只读本模块最终自身支付，不减目标吸电，
+远程传电只计发送者自身支付，不减接收量。Pyfa Effect6197/48 的负 capacitorNeed 是收电建模，
+不是本契约的自身支付。固定 Pyfa 初周期对照由 `tools/capture/capacitor_usage.py` 正常采集到
+`tests/fixtures/capacitor-usage-v1/pyfa.json`，含技能/舰体/晶体/改装件、状态及收电边界；
+合成损坏/歧义测试不是独立参考。此方法没有净回充、稳定百分比、耗尽时间或持续维修结论，
+`cap.stability` 仍 unsupported。消费者须显式采用新方法/schema，不将耗用率标成稳定性。
+
 #### 8.1.1 角色技能适配 `character-skills-v1`
 
 #851 增加独立方法及 `Fitting/character-skills-v1.schema.json`，不改既有 fit/catalog 响应。
