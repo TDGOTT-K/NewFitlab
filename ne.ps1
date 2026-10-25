@@ -27,6 +27,7 @@ $priorCiMode=$env:NENGINE_CI_PATH_MODE
 . (Join-Path $PSScriptRoot 'tools/ci-output-paths.ps1')
 . (Join-Path $PSScriptRoot 'tools/artifact-run.ps1')
 $artifactRun=$null
+$artifactWritersQuiescent=$true
 $diagnosticCommands=@('ci', 'test', 'bench', 'script-bench')
 $commandFailed=$false
 $diagnosticMonitor=$null
@@ -50,6 +51,7 @@ function Start-RunMonitor {
   $monitorStart.CreateNoWindow=$true
   foreach ($argument in @('-NoProfile', '-File', "$PSScriptRoot/tools/ci-monitor.ps1", '-OutputDirectory',
     $env:NENGINE_DIAGNOSTICS_DIR, '-ParentProcessId', "$PID")) { $monitorStart.ArgumentList.Add($argument) }
+  $script:artifactWritersQuiescent=$false
   $script:diagnosticMonitor=[Diagnostics.Process]::Start($monitorStart)
   $env:NENGINE_DIAGNOSTICS_MONITOR="$($diagnosticMonitor.Id)"
 }
@@ -58,7 +60,11 @@ function Stop-RunMonitor {
   try {
     New-Item -ItemType File -Force -Path (Join-Path $env:NENGINE_DIAGNOSTICS_DIR "monitor-$PID.stop") | Out-Null
   } finally {
-    if (!$diagnosticMonitor.WaitForExit(10000)) { $diagnosticMonitor.Kill() }
+    if (!$diagnosticMonitor.WaitForExit(10000)) {
+      $diagnosticMonitor.Kill()
+      if (!$diagnosticMonitor.WaitForExit(10000)) { throw 'Diagnostic writer exit remains unknown.' }
+    }
+    $script:artifactWritersQuiescent=$true
     $diagnosticMonitor.Dispose()
     $script:diagnosticMonitor=$null
     $env:NENGINE_DIAGNOSTICS_MONITOR=$priorMonitor
@@ -309,10 +315,10 @@ try {
   if ($diagnosticMonitor) {
     try {
       Stop-RunMonitor
-    } catch { Write-Warning "Failure diagnostic monitor cleanup failed: $_" }
-  }
-  if ($artifactRun) {
-    Invoke-ArtifactRunEnd -Handle $artifactRun -Success:(!$commandFailed -and $commandExitCode -eq 0)
+    } catch {
+      $artifactWritersQuiescent=$false
+      Write-Warning "Failure diagnostic monitor cleanup failed: $_" -WarningAction Continue
+    }
   }
   $LASTEXITCODE=$commandExitCode
   $env:NENGINE_DIAGNOSTICS_DIR=$priorDiagnostics
@@ -323,4 +329,9 @@ try {
   $env:TMP=$priorTmp
   $env:NENGINE_CI_PATH_MODE=$priorCiMode
   Pop-Location
+  if ($artifactRun) {
+    # No later child inherits the registered TEMP. Dependency pins bind only in final shipped-834 integration.
+    Invoke-ArtifactRunEnd -Handle $artifactRun -Success:(!$commandFailed -and $commandExitCode -eq 0) `
+      -WritersQuiescent:($artifactWritersQuiescent -and !$commandFailed)
+  }
 }

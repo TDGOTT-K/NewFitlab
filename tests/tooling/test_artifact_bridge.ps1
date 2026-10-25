@@ -5,11 +5,14 @@ function Assert($Value, [string]$Message) { if (!$Value) { throw $Message } }
 $locked = ${function:Invoke-ArtifactRetentionLocked}
 $complete = ${function:Complete-ArtifactProducer}
 $shared = ${function:Invoke-ArtifactSharedCleanup}
+$resolve = ${function:Resolve-ArtifactCleanupDependency}
 $originalExit = $LASTEXITCODE
 $originalTemp=$env:TEMP
 $originalTmp=$env:TMP
 $originalRoot=$env:NENGINE_CI_SCRATCH_ROOT
 $originalMode=$env:NENGINE_CI_PATH_MODE
+$originalDiagnostics=$env:NENGINE_DIAGNOSTICS_DIR
+$originalMonitor=$env:NENGINE_DIAGNOSTICS_MONITOR
 try {
   $script:lock = [pscustomobject]@{ Acquired=$false; Waits=0; Released=0; Disposed=0 }
   $lock | Add-Member ScriptMethod WaitOne { param($Timeout)
@@ -38,6 +41,9 @@ try {
   $script:events = [Collections.Generic.List[string]]::new()
   function Invoke-ArtifactSharedCleanup { $events.Add('cleanup'); $global:LASTEXITCODE=81 }
   function Invoke-ArtifactRetentionLocked { $null }
+  $script:dependencyReady=$true
+  function Resolve-ArtifactCleanupDependency {
+    if ($script:dependencyReady) { @{Entry='D:/AI/Workspaces/NewFitlab/tools/cleanup-pilot.ps1'} } }
   function New-MockReaderContext { @{remainingSeconds=[double]1; remainingScans=100L; remainingReadBytes=20000L} }
   $context=New-MockReaderContext
   $candidate = Get-ArtifactRetentionCandidate -Path 'E:/mock-only' -Context $context
@@ -83,7 +89,7 @@ try {
   function Invoke-ArtifactRetentionLocked { $null }
   $events.Clear()
   $global:LASTEXITCODE=7
-  Invoke-ArtifactRunEnd -Handle @{} -Success $true 3>$null
+  Invoke-ArtifactRunEnd -Handle @{} -Success $true -WritersQuiescent $true 3>$null
   Assert ($events.Count -eq 0 -and $LASTEXITCODE -eq 7) 'Busy close started cleanup or changed exit.'
 
   function Invoke-ArtifactRetentionLocked { param($Request)
@@ -92,22 +98,48 @@ try {
   $null = & $complete -Handle $handle -Success $false
   Assert ($lastRequest.outcome -eq 'failed' -and !$lastRequest.ContainsKey('reference')) 'Close dropped refs.'
   $events.Clear()
-  Invoke-ArtifactRunEnd -Handle $handle -Success $true
+  Invoke-ArtifactRunEnd -Handle $handle -Success $true -WritersQuiescent $true
   Assert (($events -join ',') -eq 'close,cleanup' -and $LASTEXITCODE -eq 7) 'Run-end order/count/exit changed.'
   $events.Clear()
   function Invoke-ArtifactSharedCleanup { $events.Add('cleanup'); throw 'Mock cleanup failure' }
-  Invoke-ArtifactRunEnd -Handle $handle -Success $false 3>$null
+  Invoke-ArtifactRunEnd -Handle $handle -Success $false -WritersQuiescent $true 3>$null
   Assert (($events -join ',') -eq 'close,cleanup' -and $LASTEXITCODE -eq 7) 'Cleanup failure changed command.'
   function Invoke-ArtifactRetentionLocked { throw 'Mock close failure' }
   $events.Clear()
-  Invoke-ArtifactRunEnd -Handle $handle -Success $true 3>$null
+  Invoke-ArtifactRunEnd -Handle $handle -Success $true -WritersQuiescent $true 3>$null
   Assert ($events.Count -eq 0 -and $LASTEXITCODE -eq 7) 'Close failure called cleanup.'
+  $script:holdCloseAttempts=0
+  function Invoke-ArtifactRetentionLocked { $script:holdCloseAttempts++; throw 'Must not close held lease' }
+  Invoke-ArtifactRunEnd -Handle $handle -Success $true 3>$null
+  $script:dependencyReady=$false
+  Invoke-ArtifactRunEnd -Handle $handle -Success $true -WritersQuiescent $true 3>$null
+  $priorWarningPreference=$WarningPreference
+  try {
+    $WarningPreference='Stop'
+    Invoke-ArtifactRunEnd -Handle $handle -Success $true 3>$null
+  } finally { $WarningPreference=$priorWarningPreference }
+  Assert ($holdCloseAttempts -eq 0 -and $LASTEXITCODE -eq 7) 'Unknown writer/dependency closed lease.'
 
-  $script:sharedBudgetAvailable=$false
-  function Test-Path { param($LiteralPath, $PathType)
-    Assert ($LiteralPath.Replace('\','/') -eq 'D:/AI/Workspaces/NewFitlab/tools/cleanup-budget.ps1') 'Local gate.'
-    Assert ($PathType -eq 'Leaf') 'Shared entry capability type lost.'
-    $script:sharedBudgetAvailable }
+  $pins=@{commit=('a'*40); entryBlob=('b'*40); budgetBlob=('c'*40)}
+  $script:dependencyMode='valid'
+  function git {
+    $global:LASTEXITCODE=0
+    if ($args[2] -eq 'diff') { if ($dependencyMode -eq 'dirty') { $global:LASTEXITCODE=1 }; return }
+    if ($args[-1] -eq 'HEAD') { if ($dependencyMode -eq 'old') { return 'd'*40 }; return $pins.commit }
+    if ($dependencyMode -eq 'missing' -and $args[-1] -eq 'HEAD:tools/cleanup-budget.ps1') {
+      $global:LASTEXITCODE=1; return }
+    $value=if ($args[-1] -like '*cleanup-budget.ps1') { $pins.budgetBlob } else { $pins.entryBlob }
+    if ($dependencyMode -eq 'changed' -and $args[2] -eq 'hash-object') { return 'd'*40 }
+    return $value
+  }
+  Assert ($null -eq (& $resolve)) 'Missing pins were inferred from stable disk.'
+  foreach ($mode in @('old','dirty','changed','missing')) {
+    $script:dependencyMode=$mode
+    Assert ($null -eq (& $resolve -ReviewedDependency $pins)) 'Unreviewed/changed dependency accepted.'
+  }
+  $script:dependencyMode='valid'
+  $admission=& $resolve -ReviewedDependency $pins
+  Assert ($admission.Commit -eq $pins.commit -and $LASTEXITCODE -eq 7) 'Dependency pin/exit changed.'
   $script:stableEntryCalls=0
   $sameThread=[Threading.Thread]::CurrentThread.ManagedThreadId
   function Invoke-ArtifactStableEntry { param($Entry)
@@ -118,10 +150,8 @@ try {
   Assert ($pending.State -eq 'run-end-cleanup-pending-shipped-834') 'Called old cleanup fallback.'
   Assert ($pending.Path -eq 'D:/AI/Workspaces/NewFitlab/tools/cleanup-pilot.ps1') 'Pending path is not stable.'
   Assert ($stableEntryCalls -eq 0) 'Pending bridge invoked old entry.'
-  $script:sharedBudgetAvailable=$true
-  $null = & $shared
+  $null = & $shared -Admission $admission
   Assert ($stableEntryCalls -eq 1) 'Shared entry not called exactly once.'
-  Remove-Item Function:Test-Path
   function Invoke-ArtifactRetentionLocked { param($Request)
     $script:lastRequest=$Request
     @{path=$Request.registration.path; writer=$Request.registration.writer} }
@@ -154,10 +184,32 @@ try {
   Assert ($env:TEMP -eq 'E:/mock-only/registered' -and $env:TMP -eq $env:TEMP) 'Overrides not applied together.'
   $finally=$mainTry.Finally.Extent.Text
   Assert ($finally.IndexOf('Stop-RunMonitor') -lt $finally.IndexOf('Invoke-ArtifactRunEnd')) 'Monitor still active.'
-  Assert ($finally.IndexOf('Invoke-ArtifactRunEnd') -lt $finally.IndexOf('$env:TEMP=$priorTemp')) 'Restore moved.'
+  Assert ($finally.IndexOf('Invoke-ArtifactRunEnd') -gt $finally.IndexOf('Pop-Location')) 'Run-end precedes restore.'
+  $monitorDefinition=$ast.EndBlock.Statements | Where-Object {
+    $_ -is [Management.Automation.Language.FunctionDefinitionAst] -and $_.Name -eq 'Stop-RunMonitor' }
+  . ([scriptblock]::Create($monitorDefinition.Extent.Text))
+  function New-Item { $null }
+  $env:NENGINE_DIAGNOSTICS_DIR='E:/mock-only'
+  foreach ($sequence in @(@($true), @($false,$true), @($false,$false))) {
+    $script:diagnosticMonitor=[pscustomobject]@{Waits=[Collections.Generic.Queue[bool]]::new(); Killed=$false}
+    foreach ($value in $sequence) { $diagnosticMonitor.Waits.Enqueue($value) }
+    $diagnosticMonitor | Add-Member ScriptMethod WaitForExit { param($Timeout) $this.Waits.Dequeue() }
+    $diagnosticMonitor | Add-Member ScriptMethod Kill { $this.Killed=$true }
+    $diagnosticMonitor | Add-Member ScriptMethod Dispose { }
+    $script:artifactWritersQuiescent=$false
+    try { Stop-RunMonitor } catch { Assert ($sequence[-1] -eq $false) 'Monitor exit failed unexpectedly.' }
+    Assert ($artifactWritersQuiescent -eq $sequence[-1]) 'Unknown/killed writer treated as quiescent.'
+  }
+  function Stop-RunMonitor { throw 'Mock monitor warning/unknown' }
+  $monitorIf=$mainTry.Finally.Statements | Where-Object {
+    $_ -is [Management.Automation.Language.IfStatementAst] -and $_.Extent.Text -match '^if \(\$diagnosticMonitor\)' }
+  $script:artifactWritersQuiescent=$true
+  . ([scriptblock]::Create($monitorIf.Extent.Text)) 3>$null
+  Assert (!$artifactWritersQuiescent) 'Finally warning failed to retain writer lease.'
   'Artifact bridge mocks passed: short-lock, reader, close, once-only entry, exit, source pin; no physical I/O.'
 } finally {
   $global:LASTEXITCODE=$originalExit
   $env:TEMP=$originalTemp; $env:TMP=$originalTmp
   $env:NENGINE_CI_SCRATCH_ROOT=$originalRoot; $env:NENGINE_CI_PATH_MODE=$originalMode
+  $env:NENGINE_DIAGNOSTICS_DIR=$originalDiagnostics; $env:NENGINE_DIAGNOSTICS_MONITOR=$originalMonitor
 }

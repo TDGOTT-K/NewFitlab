@@ -188,28 +188,63 @@ function Invoke-ArtifactStableEntry {
   & $Entry -Apply
 }
 
-function Invoke-ArtifactSharedCleanup {
-  # Source bridge only until #834 ships. Never call the old unbounded stable entry as a fallback.
+function Resolve-ArtifactCleanupDependency {
+  # Final #890 integration supplies REVIEWED commit/blob pins after #834 ships. Never infer them from disk.
+  param([hashtable]$ReviewedDependency)
+  if (!$ReviewedDependency) { return $null }
+  foreach ($field in @('commit','entryBlob','budgetBlob')) {
+    if ($ReviewedDependency[$field] -notmatch '^[0-9a-f]{40}$') { return $null }
+  }
+  $repository='D:/AI/Workspaces/NewFitlab'
   $entry = 'D:/AI/Workspaces/NewFitlab/tools/cleanup-pilot.ps1'
-  $budget = Join-Path (Split-Path $entry) 'cleanup-budget.ps1'
-  if (!(Test-Path -LiteralPath $budget -PathType Leaf)) {
+  $savedExitCode=$LASTEXITCODE
+  try {
+    $head=& git -C $repository rev-parse --verify HEAD
+    if ($LASTEXITCODE -ne 0 -or $head -ne $ReviewedDependency.commit) { return $null }
+    & git -C $repository diff --quiet HEAD -- 'tools/cleanup-*'
+    if ($LASTEXITCODE -ne 0) { return $null }
+    foreach ($pair in @(@('tools/cleanup-pilot.ps1','entryBlob'), @('tools/cleanup-budget.ps1','budgetBlob'))) {
+      $blob=& git -C $repository rev-parse --verify "HEAD:$($pair[0])"
+      if ($LASTEXITCODE -ne 0 -or $blob -ne $ReviewedDependency[$pair[1]]) { return $null }
+      $actual=& git -C $repository hash-object -- $pair[0]
+      if ($LASTEXITCODE -ne 0 -or $actual -ne $blob) { return $null }
+    }
+    return @{Entry=$entry; Commit=$head}
+  } catch { return $null }
+  finally { $global:LASTEXITCODE=$savedExitCode }
+}
+
+function Invoke-ArtifactSharedCleanup {
+  param([hashtable]$Admission)
+  if (!$Admission) {
+    $entry='D:/AI/Workspaces/NewFitlab/tools/cleanup-pilot.ps1'
     return @{ State='run-end-cleanup-pending-shipped-834'; Path=$entry }
   }
   # Same process/thread. This top-level entry acquires its lock and creates the ONE pass budget.
-  Invoke-ArtifactStableEntry -Entry $entry
+  Invoke-ArtifactStableEntry -Entry $Admission.Entry
 }
 
 function Invoke-ArtifactRunEnd {
-  param([hashtable]$Handle, [bool]$Success)
+  param([hashtable]$Handle, [bool]$Success, [bool]$WritersQuiescent = $false,
+    [hashtable]$ReviewedDependency)
   $exitCode = $LASTEXITCODE
   try {
+    if (!$WritersQuiescent) {
+      Write-Warning 'Writers not confirmed quiescent; keep active lease, cleanup skipped.' -WarningAction Continue
+      return
+    }
+    $admission=Resolve-ArtifactCleanupDependency -ReviewedDependency $ReviewedDependency
+    if (!$admission) {
+      Write-Warning 'Reviewed #834 dependency unavailable; keep active lease, cleanup skipped.' -WarningAction Continue
+      return
+    }
     $closed = Complete-ArtifactProducer -Handle $Handle -Success $Success
     if (!$closed) {
-      Write-Warning 'Artifact close busy; keep active lease and defer to existing heartbeat.'
+      Write-Warning 'Artifact close busy; keep active lease and defer to existing heartbeat.' -WarningAction Continue
       return
     }
     # Close's short lock has been released. No producer budget, nested pass or automatic dereference.
-    Invoke-ArtifactSharedCleanup
-  } catch { Write-Warning "Artifact run-end retained without cleanup: $_" }
+    Invoke-ArtifactSharedCleanup -Admission $admission
+  } catch { Write-Warning "Artifact run-end retained without cleanup: $_" -WarningAction Continue }
   finally { $global:LASTEXITCODE = $exitCode }
 }
