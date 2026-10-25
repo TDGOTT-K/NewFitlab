@@ -21,6 +21,8 @@ internal static class McpToolCatalog
             CharacterDescribeSchema()),
         Tool("skills.admitSnapshot", "Admit a caller-reported complete snapshot into a default-zero SkillProfile.",
             CharacterSnapshotSchema()),
+        Tool("skills.projectPoints", "Project sourced minimum SP for explicit local levels; not account progress.",
+            SkillPointsSchema()),
         Tool("scenario.open", "Admit and open a combat scenario.", ScenarioOpenSchema()),
         Tool("scenario.step", "Advance a scenario by up to the requested ticks.", Required(
             ["sessionId", "opId", "expectedRevision"], ("sessionId", String()), ("opId", Uuid()),
@@ -73,6 +75,16 @@ internal static class McpToolCatalog
     }
 
     private static JsonObject CharacterVersion() => new() { ["const"] = "character-skills-v1" };
+
+    private static JsonObject SkillPointsSchema()
+    {
+        var row = Required(["typeId", "level"], ("typeId", Integer(1, int.MaxValue)), ("level", Integer(0, 5)),
+            ("reportedSkillPoints", Nullable(Integer(0, 9_007_199_254_740_991))));
+        var skills = Array(row); skills["maxItems"] = 2000;
+        var version = new JsonObject { ["const"] = "skill-points-v1" };
+        return Required(["schemaVersion", "skills"], ("schemaVersion", version),
+            ("skills", skills));
+    }
 
     private static JsonObject ProfileSchema() => Required(["defaultLevel", "levels"],
         ("defaultLevel", Integer(0, 5)),

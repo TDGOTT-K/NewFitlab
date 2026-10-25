@@ -476,6 +476,37 @@ characterId 是正 JSON 安全整数（上限 9007199254740991）。不从 SP �
 身份、来源和时间仅原样保留调用方声明，不验证账号归属、scope、真实性、完整性或新鲜度；GUI 承担认证、
 身份匹配和成功同步记录。失败不替换既有档案。GUI #135 的本地档案继续独立使用原 skills，不依赖本适配。
 
+#### 8.1.2 本地技能点投影 `skill-points-v1`
+
+#854 增加独立 `skills.projectPoints` 及 `Fitting/skill-points-v1.schema.json`，CLI/MCP 共用 Host。
+不改 `character-skills-v1`、原 SkillProfile/default/trained/effective、直接先修或 Dogma132。
+参数 `{schemaVersion:"skill-points-v1",skills:[{typeId:3300,level:3,reportedSkillPoints:8001}]}`，
+skills 必填，最多 2000 个唯一正整数 typeId；level 为 0–5；reportedSkillPoints 可省略/null，
+非 null 为非负 JSON 安全整数。只计算显式行，不展开默认等级或先修；不复制 catalog 的名称、rank 或原始属性。
+
+结果含 schema/engine/SDE build+sha 身份、rule 和 `skillPointSemantics:"minimumAtRequestedLevels"`。
+rule 显式声明 version=`skill-level-sp-v1`、implementation=`legacy`、revision=`53ac75391ce1673a2fb591e676a351d10ef51c26`、
+sourcePath=`src/NEngine.Core/Data/EveSkillPoints.cs` 及原文件 sourceSha256，
+sourceUrl=`https://wiki.eveuniversity.org/Skills_and_learning`（原生结果所引规则）、confidence=`medium`、rankAttributeId=275、
+rounding=`nearestMidpointAwayFromZero`。依未改 12.1(3) 采用唯一实现（判定 #854）；
+Pyfa v2.68.0/075d5c45 的 Skill 只有等级处理，没有 SP 阈值实现，不声称双参考一致或服务器训练认证。
+`tools/capture/skill_points.py` 调用未改冻结 CLI，`tests/fixtures/skill-points-v1/legacy.json` 保留
+六个等级的真实输出与源/DLL/SDE 指纹；冻结 legacy 仅本地 Git 保留，不伪造 GitHub 源码链接。
+已知技能 level0=0；level1..5 取显式 SDE275 的有限 `0<rank<=1000`，按原实现
+`Round(250*rank*Pow(2,2.5*(level-1)),AwayFromZero)` 对完整 rank 缩放值取最近整数，非先取整 rank1。
+
+按请求顺序返回 `{typeId,level,thresholds,minimumSkillPoints,unavailableReason,reportedSkillPoints,projectedLevel}`。
+thresholds 是按等级索引的六项数组，rank1 为 `[0,250,1414,8000,45255,256000]`；minimumSkillPoints 为选中等级值。
+reportedSkillPoints 原样保留；projectedLevel 仅为该 SP 达到的最高阈值等级，不等于 trained/effective，
+不校验与所选本地等级一致性；SP 缺失或阈值表不全则 null，超过 level5 的 SP 保留且投影为5。
+未知/非技能正 ID：table/minimum/projectedLevel 均 null，原因 unknownSkillType/notASkill；
+已知技能缺失/无效275：数组 `[0,null,null,null,null,null]`，原因 missingSkillTimeConstant/invalidSkillTimeConstant，
+仅选中 level0 的 minimum 已知为0。不存在用默认值、0 或 rank1 补齐未知阈值。
+complete 仅表示选中 minima 全部已知；minimumTotal 为其和，否则 null；knownMinimumSubtotal 仅加已知项。
+空选择的和为0，不代表未同步账户为0；这些总计不是账号 SP、实际训练进度或未分配 SP。
+未知版本/字段、缺必填、必填 null、重复 JSON 成员/技能 ID、非整数/越界/超过2000行均返回 -32602，无 result。
+无状态、无 OAuth/网络/训练队列/时长，不改变 reportedOnly 快照来源，不要求 GUI 实现公式。
+
 ### 8.2 战斗会话与回放协议 `combat-replay-v1`
 
 GUI（NewFitLabGui）渲染战斗只用本协议的数据，不计算任何战斗规则，也不补算轨迹；
