@@ -17,6 +17,8 @@ internal sealed class StaticTables
     public MutaRange[] MutaRanges = [];
     public MutaMapping[] MutaMappings = [];
     public LocalizedNameRow[] LocalizedNames = [];
+    public MarketGroupRow[] MarketGroups = [];
+    public TypeMarketRow[] TypeMarkets = [];
     /// <summary>UTF-8 names and localized display text referenced by table rows.</summary>
     public byte[] Names = [];
 }

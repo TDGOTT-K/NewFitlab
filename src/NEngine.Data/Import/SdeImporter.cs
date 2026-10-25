@@ -82,9 +82,14 @@ public static partial class SdeImporter
         var typeAttributes = new List<TypeAttribute>();
         var typeEffects = new List<TypeEffect>();
         var skills = new List<SkillRequirement>();
+        var typeMarkets = new List<TypeMarketRow>();
+        var typeIds = new HashSet<int>();
         foreach (var r in Rows(zip, "types").OrderBy(Id))
         {
             var id = Id(r);
+            if (!typeIds.Add(id)) throw Bad("types", id, "duplicate type ID");
+            if (r.TryGetProperty("marketGroupID", out var market))
+                typeMarkets.Add(new(id, market.GetInt32()));
             var group = r.GetProperty("groupID").GetInt32();
             if (!groupCategory.TryGetValue(group, out var category)) throw Bad("types", id, "unknown groupID");
             var values = new SortedDictionary<int, double>();
@@ -117,12 +122,15 @@ public static partial class SdeImporter
         }
 
         var (mutas, ranges, maps) = Mutaplasmids(zip);
+        var marketGroups = MarketGroups(zip, names, localized);
+        ValidateMarket(marketGroups, typeMarkets);
         return new StaticTables
         {
             Build = build, SourceSha256 = sha, Types = [.. types], TypeAttributes = [.. typeAttributes],
             TypeEffects = [.. typeEffects], Skills = [.. skills], Groups = [.. groups], Attributes = [.. attributes],
             Effects = [.. effects], Modifiers = [.. modifiers], Mutaplasmids = mutas, MutaRanges = ranges,
             MutaMappings = maps, Names = names.ToArray(),
+            MarketGroups = marketGroups, TypeMarkets = [.. typeMarkets],
             LocalizedNames = localized.OrderBy(n => n.Kind).ThenBy(n => n.Id).ThenBy(n => n.Language).ToArray(),
         };
     }

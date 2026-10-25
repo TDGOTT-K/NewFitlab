@@ -507,6 +507,30 @@ complete 仅表示选中 minima 全部已知；minimumTotal 为其和，否则 n
 未知版本/字段、缺必填、必填 null、重复 JSON 成员/技能 ID、非整数/越界/超过2000行均返回 -32602，无 result。
 无状态、无 OAuth/网络/训练队列/时长，不改变 reportedOnly 快照来源，不要求 GUI 实现公式。
 
+#### 8.1.3 官方市场分类 `market-taxonomy-v1`
+
+独立 additive 契约，schema 为 `src/NEngine.Host/Fitting/market-taxonomy-v1.schema.json`，
+不改变既有 catalog 返回形状、group/category、名称、requiredSkills 或配装数值。
+Host stdio 和 MCP 同名方法：
+
+- `catalog.marketGroups({schemaVersion:"market-taxonomy-v1"})` 返回完整官方 graph，无分页，
+  `nodes:[{marketGroupId,parentGroupId,names}]` 按市场 ID 升序，包含无成员节点；根 parent 为 null。
+  parent 链仅表达 SDE `marketGroups._key/parentGroupID`，names 为原样 en/zh/ja/de/ru/fr，缺语言省略，
+  不做 fallback、繁体转换或 faction/图标/GUI 路径推断。
+- `catalog.marketMembership({schemaVersion:"market-taxonomy-v1",typeIds:[587,0,2147483647]})`
+  返回输入顺序的 `types:[{typeId,status,marketGroupId}]`。`member` 仅来自 `types.marketGroupID`；
+  已知无归属为 `noMarketGroup`，不存在类型为 `unknownType`，后两者 marketGroupId 为 null。
+  支持全部类型（包括未发布）；0–500 个不重复非负 Int32 ID，空批次返回空数组，无分页。
+  超限、重复、负数、非整数、缺字段、null、未知字段/版本按 -32602 拒绝。
+
+两种结果都带 schemaVersion、engineVersion、dataBuild、dataSourceSha256，绑定固定 SDE。
+导入准入拒绝重复 ID、孤儿父/成员和环，不在请求路径修补数据。保留原二进制 v1 行布局及 localization v1，
+追加必需 market extension v1；旧 reader 忽略尾部，新 reader 缺/错版本明确要求重新导入。
+正常 preparation 在本工作树重建缓存，不改写共享旧缓存。
+完整 graph 中不存在的 ID 不是官方节点；synthetic GUI 分支无隐含官方身份。
+GUI canonical full path 的确定性绑定/歧义分类归 GUI#108，固定 Host 集成和最终 E2E 归 GUI#134；
+此生产者契约不重写 canonical/filter/storage/faction，也不全局阻塞已有非战斗功能。
+
 ### 8.2 战斗会话与回放协议 `combat-replay-v1`
 
 GUI（NewFitLabGui）渲染战斗只用本协议的数据，不计算任何战斗规则，也不补算轨迹；
