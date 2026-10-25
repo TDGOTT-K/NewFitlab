@@ -182,14 +182,21 @@ function Complete-ArtifactProducer {
     lease=$Handle.writer.lease; outcome=$outcome }
 }
 
+function Invoke-ArtifactStableEntry {
+  param([string]$Entry)
+  # Same-thread call, not a second scheduler or a locked-parent child process.
+  & $Entry -Apply
+}
+
 function Invoke-ArtifactSharedCleanup {
   # Source bridge only until #834 ships. Never call the old unbounded stable entry as a fallback.
-  $entry = Join-Path $PSScriptRoot 'cleanup-pilot.ps1'
-  if (!(Test-Path -LiteralPath (Join-Path $PSScriptRoot 'cleanup-budget.ps1') -PathType Leaf)) {
+  $entry = 'D:/AI/Workspaces/NewFitlab/tools/cleanup-pilot.ps1'
+  $budget = Join-Path (Split-Path $entry) 'cleanup-budget.ps1'
+  if (!(Test-Path -LiteralPath $budget -PathType Leaf)) {
     return @{ State='run-end-cleanup-pending-shipped-834'; Path=$entry }
   }
   # Same process/thread. This top-level entry acquires its lock and creates the ONE pass budget.
-  & $entry -Apply
+  Invoke-ArtifactStableEntry -Entry $entry
 }
 
 function Invoke-ArtifactRunEnd {

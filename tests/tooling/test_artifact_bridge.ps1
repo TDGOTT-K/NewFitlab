@@ -103,9 +103,24 @@ try {
   Invoke-ArtifactRunEnd -Handle $handle -Success $true 3>$null
   Assert ($events.Count -eq 0 -and $LASTEXITCODE -eq 7) 'Close failure called cleanup.'
 
-  function Test-Path { $false }
+  $script:sharedBudgetAvailable=$false
+  function Test-Path { param($LiteralPath, $PathType)
+    Assert ($LiteralPath.Replace('\','/') -eq 'D:/AI/Workspaces/NewFitlab/tools/cleanup-budget.ps1') 'Local gate.'
+    Assert ($PathType -eq 'Leaf') 'Shared entry capability type lost.'
+    $script:sharedBudgetAvailable }
+  $script:stableEntryCalls=0
+  $sameThread=[Threading.Thread]::CurrentThread.ManagedThreadId
+  function Invoke-ArtifactStableEntry { param($Entry)
+    Assert ($Entry -eq 'D:/AI/Workspaces/NewFitlab/tools/cleanup-pilot.ps1') 'Not the real stable entry.'
+    Assert ([Threading.Thread]::CurrentThread.ManagedThreadId -eq $sameThread) 'Spawned component thread.'
+    $script:stableEntryCalls++ }
   $pending = & $shared
   Assert ($pending.State -eq 'run-end-cleanup-pending-shipped-834') 'Called old cleanup fallback.'
+  Assert ($pending.Path -eq 'D:/AI/Workspaces/NewFitlab/tools/cleanup-pilot.ps1') 'Pending path is not stable.'
+  Assert ($stableEntryCalls -eq 0) 'Pending bridge invoked old entry.'
+  $script:sharedBudgetAvailable=$true
+  $null = & $shared
+  Assert ($stableEntryCalls -eq 1) 'Shared entry not called exactly once.'
   Remove-Item Function:Test-Path
   function Invoke-ArtifactRetentionLocked { param($Request)
     $script:lastRequest=$Request
