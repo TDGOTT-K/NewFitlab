@@ -33,7 +33,7 @@ internal static class McpToolCatalog
                 ("offset", Integer()), ("limit", Integer(1, 500)))),
         Tool("catalog.mutations", "Read explicit official mutation pairs and complete native raw-roll metadata.",
             Required(["schemaVersion", "baseTypeId"],
-                ("schemaVersion", new JsonObject { ["const"] = "mutation-catalog-v1" }),
+                ("schemaVersion", Enum("mutation-catalog-v1", "mutation-catalog-v2")),
                 ("baseTypeId", Integer(0, int.MaxValue)))),
         Tool("engine.info", "Read engine and static-data identity.", Shape()),
         Tool("catalog.marketGroups", "Read the complete official market graph, not GUI canonical paths.",
