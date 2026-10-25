@@ -12,10 +12,6 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="../../src/NEngine.Host/AllocationMeasurement.cs" Link="Host/AllocationMeasurement.cs" />
-    <Compile Include="../../src/NEngine.Host/BenchmarkDiagnostics.cs" Link="Host/BenchmarkDiagnostics.cs" />
-    <Compile Include="../../src/NEngine.Host/FirstFitDiagnostics.cs" Link="Host/FirstFitDiagnostics.cs" />
-    <Compile Include="../../src/NEngine.Host/CombatReplay/AdmissionDiagnostics.cs" Link="Host/AdmissionDiagnostics.cs" />
     <Compile Include="../../tools/NEngine.ScriptBench/ScenarioTickDiagnostics.cs"
              Link="ScriptBench/ScenarioTickDiagnostics.cs" />
     <Compile Include="../../tools/NEngine.ScriptBench/CalibrationBench.cs" Link="ScriptBench/CalibrationBench.cs" />

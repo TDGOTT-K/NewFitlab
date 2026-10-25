@@ -316,8 +316,14 @@ CPU 与安全：
 | 加载静态库 | 1 s | 0.3 s |
 | 稳态单个配装编译 + 求值 | 严格 <10 ms | 2 ms |
 | 默认运行时首次配装编译 + 求值 | 严格 <170 ms | — |
-| 100 舰战斗，每个 1 s tick | 1 s | 0.2 s（给脚本留余量） |
+| 100 舰战斗，每个 1 s tick | 场景回归墙钟 3 s / 脚本合计 2.4 s | 0.2 s（1 s/tick 目标不变） |
 | 战斗热路径每 tick 分配 | 0 | 0 |
+
+按 [#846 的 owner decision](https://github.com/TDGOTT-K/NewFitlab/issues/846)，场景墙钟/脚本合计采用
+3000/2400 ms 宽松回归上限，仍保留每个原始值和 median/p95/max，超限仍失败；不再把偶发冷尾延迟当作 1 s 硬门槛。
+这是场景回归策略，不改变 native 基准、逐位/确定性检查或玩家 20 ms、watchdog 与 CPU/bucket 记账规则。
+准入/所有者上限/舰名功能夹具使用私有 speed=0.01 墙钟余量（初始 20 单位配额对应 2 s），不增加 Step，
+不改变首 Step 状态、Memory/回放断言或无限循环的真实超时覆盖；默认 CLI 校准和公共协议不提供该选项。
 
 配装性能按 [#454 的 operator decision](https://github.com/TDGOTT-K/NewFitlab/issues/454) 分为两个硬门槛。
 两者都完整计时 `FitCompiler.Compile(...).Evaluate()`；静态库加载、EFT 解析和进程启动不在计时内。

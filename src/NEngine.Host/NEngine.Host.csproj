@@ -13,5 +13,6 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="NEngine.ScriptBench" />
+    <InternalsVisibleTo Include="NEngine.Engine.Tests" />
   </ItemGroup>
 </Project>
