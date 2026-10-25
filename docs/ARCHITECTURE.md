@@ -439,7 +439,12 @@ implants/boosters 是按输入顺序的 typeId 数组；skills 显式等级以�
 结果不回显 fit。当前 v1 不接收舰队加成、投射效果或战斗配置。
 
 #870 对模块和无人机选择加入 `mutation:{baseTypeId,mutaplasmidTypeId,rolls:[{attributeId,value}]}`；
-省略或 null 表示无变异，普通 DTO 序列化省略 null，默认响应及所有普通数值保持不变。
+普通 DTO 序列化省略 null，默认响应及所有普通数值保持不变。#873 对 SDE
+`dynamicItemAttributes.inputOutputMapping.resultingType` 明确列出的结果类型要求完整 mutation；
+模块/无人机省略或 null 返回 -32602 `MUTATION_REQUIRED`（含 typeId），offline/在舱也不例外。
+不按名称、类别或缺失属性猜测结果类型；其他类型省略/null 仍为普通输入，cargo 不受此限制。
+角色/未知类型错误先于此检查；完整对象沿用下述准入，同样适用于共享 FitEvalRequest 的
+capacitorUsage/scenario 和 MCP（isError 工具结果的 structuredContent.code 为 -32602）。
 mutation 三个字段及 roll 两个字段必填；rolls 为显式列表，不是字典。value 为技能前原生绝对值，
 不是倍率或最终属性；准入直接调用既有 `FitMutation.TryCreate`，要求完整属性集，
 拒绝重复/多余/缺失/非有限/越界值，包含端点，不夹紧、不补默认值、不猜基础装备。

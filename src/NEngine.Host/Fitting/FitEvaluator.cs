@@ -33,7 +33,7 @@ public sealed class FitEvaluator(FittingSession session)
             if (module.ChargeTypeId is { } charge) RequireRole(charge, ItemKind.Charge);
             modules[i] = new(module.Rack, module.Index, module.TypeId, module.State, module.ChargeTypeId)
             {
-                Mutation = module.Mutation?.Admit(session.Data, module.TypeId),
+                Mutation = AdmitMutation(module.TypeId, module.Mutation),
             };
         }
         var drones = new FitDrone[request.Drones.Count];
@@ -44,7 +44,7 @@ public sealed class FitEvaluator(FittingSession session)
             RequireRole(drone.TypeId, ItemKind.Drone);
             drones[i] = new(drone.Index, drone.TypeId, drone.Count, drone.Active)
             {
-                Mutation = drone.Mutation?.Admit(session.Data, drone.TypeId),
+                Mutation = AdmitMutation(drone.TypeId, drone.Mutation),
             };
         }
         foreach (var id in request.Implants) RequireRole(id, ItemKind.Implant);
@@ -69,6 +69,17 @@ public sealed class FitEvaluator(FittingSession session)
         {
             Cargo = cargoStacks,
         };
+    }
+
+    // Shared by fitting, capacitor usage and scenario admission; cargo remains a type-only stack.
+    private FitMutation? AdmitMutation(int typeId, FitMutationRequest? request)
+    {
+        if (request is not null) return request.Admit(session.Data, typeId);
+        // A mapped result cannot identify its inherited base or the player's complete rolls,
+        // even when offline or in the drone bay. Do not evaluate an incomplete instance.
+        if (session.Data.IsMutationResultType(typeId))
+            throw RpcFault.InvalidParams($"MUTATION_REQUIRED: typeId {typeId} requires a complete mutation.");
+        return null;
     }
 
     private TypeRow Type(int id)

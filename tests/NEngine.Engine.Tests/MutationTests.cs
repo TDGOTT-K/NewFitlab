@@ -38,6 +38,8 @@ public sealed class MutationTests
         var fit = parsed.Fit!;
         var mutation = id.Contains("drone", StringComparison.Ordinal)
             ? Assert.Single(fit.Drones).Mutation! : Assert.Single(fit.Modules, m => m.Mutation is not null).Mutation!;
+        Assert.True(Shared.Data.IsMutationResultType(mutation.ResultTypeId));
+        Assert.False(Shared.Data.IsMutationResultType(mutation.BaseTypeId));
         var basis = Shared.Data.Name(Shared.Data.Type(mutation.BaseTypeId));
         var result = Shared.Data.Name(Shared.Data.Type(mutation.ResultTypeId));
         var header = eft.IndexOf("\n[1]", StringComparison.Ordinal);
@@ -131,15 +133,34 @@ public sealed class MutationTests
         foreach (var id in new[] { "mut-webifier-min", "mut-light-drone-min" })
         foreach (var row in bad.AsArray())
         {
-            var request = JsonSerializer.SerializeToNode(Request(Parse(EftOf(id)).Fit!), FitEvalContract.Json)!;
+            var source = CaseFiles.ReadCase(Path.Combine(Root, "cases/fits", id + ".json"));
+            var fit = CaseFiles.WithStates(Parse(source.Eft).Fit!, source.States, source.DroneActive);
+            var request = JsonSerializer.SerializeToNode(Request(fit), FitEvalContract.Json)!;
             var item = request[id.Contains("drone", StringComparison.Ordinal) ? "drones" : "modules"]!
                 .AsArray().Single(n => n!["mutation"] is not null)!;
             if ((string?)row!["field"] == "typeId") item["typeId"] = row["value"]!.DeepClone();
+            else if ((string?)row["field"] == "mutation")
+            {
+                if ((bool?)row["omit"] == true) item.AsObject().Remove("mutation"); else item["mutation"] = null;
+                var key = id.Contains("drone", StringComparison.Ordinal) ? "active" : "state";
+                if (row[key] is { } state) item[key] = state.DeepClone();
+            }
             else item["mutation"]![row!["field"]!.GetValue<string>()] = row["value"]?.DeepClone();
             Assert.Equal(-32602, (int)(await host.Query("fit.evaluate", request))["error"]!["code"]!);
             Assert.True((await mcp.Tool("fit.evaluate", request))["isError"]!.GetValue<bool>());
             Assert.Equal(-32602, (int)(await host.Query("fit.capacitorUsage",
                 new { schemaVersion = CapacitorUsage.Version, fit = request }))["error"]!["code"]!);
+            if ((string?)row["field"] != "mutation") continue;
+            var scenario = JsonNode.Parse(File.ReadAllText(Path.Join(Root,
+                "tests/fixtures/combat-replay-v1/rifter.request.json")))!;
+            scenario["ships"]![0]!["fit"] = request.DeepClone();
+            var error = (await host.Query("scenario.open", scenario))["error"]!;
+            Assert.Equal(-32602, (int)error["code"]!);
+            Assert.StartsWith($"MUTATION_REQUIRED: typeId {item["typeId"]}", (string)error["message"]!);
+            var ordinary = Request(Parse(source.Eft[..source.Eft.IndexOf("\n[1]", StringComparison.Ordinal)]
+                .Replace(" [1]", "", StringComparison.Ordinal)).Fit!);
+            Assert.NotNull((await host.Query("fit.evaluate", ordinary))["result"]);
+            Assert.Null((await mcp.Tool("fit.evaluate", ordinary))["isError"]);
         }
     }
 

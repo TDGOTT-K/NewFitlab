@@ -11,7 +11,8 @@ public sealed record FitMutationRollRequest(int AttributeId, double Value);
 /// <summary>
 /// Opt-in structured input. The containing item's typeId remains the actual result type.
 /// Base and mutaplasmid identify an official SDE mapping; no separate caller result ID is accepted.
-/// Rolls must be complete. Endpoint values are accepted; null/omitted on an item means ordinary fitting.
+/// Rolls must be complete. Endpoint values are accepted; null/omitted means ordinary fitting only
+/// for types outside the SDE mutation result mappings. Mapped results require the full object.
 /// Admission failures are invalid params, not fitting issues or substituted default values.
 /// </summary>
 public sealed record FitMutationRequest(int BaseTypeId, int MutaplasmidTypeId,

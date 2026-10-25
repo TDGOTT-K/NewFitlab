@@ -171,7 +171,8 @@ internal static class McpToolCatalog
             ("rolls", Array(roll)));
         result["description"] = "Complete native absolute rolls; item typeId must equal the SDE result type. "
             + "Duplicate attributes, missing/extra, non-finite/out-of-range rolls rejected; no defaults/clamping. "
-            + "Requires upgraded Host/schema/DTO; null or omitted means no mutation.";
+            + "Requires upgraded Host/schema/DTO; mapped result types require this object, even offline/in bay. "
+            + "Null or omitted is accepted only for types outside SDE mutation result mappings (MUTATION_REQUIRED).";
         return result;
     }
 
