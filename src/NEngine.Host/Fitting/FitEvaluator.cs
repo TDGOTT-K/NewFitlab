@@ -15,7 +15,8 @@ public sealed class FitEvaluator(FittingSession session)
                 RequireFinite(value, path, id);
         foreach (var (name, value) in result.Stats) RequireFinite(value, name);
         return new(FitEvalContract.Version, FitEvalContract.EngineVersion, session.Data.Build,
-            result.Items, result.Stats, result.Issues, FitEvalContract.Unsupported);
+            result.Items, result.Stats, result.Issues, FitEvalContract.Unsupported,
+            request.IncludeStatInfo ? new FitStatMetadata(session.Data).Describe(result.Stats.Keys) : null);
     }
 
     internal FitInput Admit(FitEvalRequest request)

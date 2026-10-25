@@ -428,6 +428,26 @@ severity 是 warning/error，path 可为 null；物理装配错误仍是正常�
 无电容稳定性、应用伤害或铁骑统计量，unsupported 固定包含 `cap.stability`、`damage.applied`、`fighters`，
 不以 0 代替不支持。缺失属性/统计量就是缺失，不推断值；非有限数值确定地返回求值错误。
 
+#850 增加选择加入的 `includeStatInfo:boolean=false`；默认请求不变，响应仍只有原字段。
+仅 true 时附加 `statInfo:{statKey:{scale,unitId,unit,provenance:{traits,sourceAttributes}}}`。
+MCP `fit.evaluate` 原样投影同一契约。旧 Host 拒绝新参数，旧严格 schema/DTO 拒绝新响应；
+消费者必须先升级经过验证的固定 Host/schema/DTO，再选择加入，不是无条件前向兼容。
+`scale` 是现有数值的机器尺度 token，不是官方标签或换算因子：tf、MW、count、GJ、s、GJ/s、
+HP/s、m/s、m、mm、points、m3、Mbit/s、AU/s、HP、fraction（1=100%，不是百分数100）。
+不转换 stats；不把原始属性值交给 GUI 重算。`unitId` 仅声明等价的整个输出 SDE 单位；
+`unit` 为上述官方六语 `{displayName}` 或 null。缺少整个单位权威时二者 null（如 HP/s、GJ/s）；
+已知单位但缺显示名为 `{displayName:{}}`，官方显式空字符串原样保留，均不伪造翻译。
+`traits` 可叠加 direct/derived/scaled/compound/dimensionless；未来非空 token 是不影响数值的注解。
+`sourceAttributes:[{attributeId,name,unitId}]` 只是生产者依赖，名称/单位身份来自加载的 SDE，
+不是输出单位等价声明或 base 数值替代。复杂总量可为空；来源无单位时 unitId=null。
+完整逐键映射在 Host `FitStatMetadata`，对应 Dogma `FitStats/FitHoldStats/FitRepairStats`：
+秒输出采用 trueTime123，不用原始毫秒101；抗性输出绝对比例127，不用共振的逆比例108；
+speed.max 采用 Speed10（原始37引用 Acceleration11，但数值是速度）；HP 各层对应263/265/9。
+校准/最大目标数为无量纲 count，unit=null；传感器为 points120。不存在官方 HP/s/GJ/s 整体标签。
+只对实际存在且有已审查映射的 stats 键输出 metadata；未来未知键的数字仍保留，metadata 省略。
+整个 statInfo 缺失、缺失键、unit=null、缺语言标签、显式空标签是不同元数据状态，
+都不改变原有数字/缺失/Unsupported 语义，也不添加统计量或 GUI 计算公式。
+
 错误遵守 JSON-RPC：解析失败 -32700，无效请求 -32600，未知方法 -32601，无效参数 -32602，
 非有限求值 -32000。错误为 `{jsonrpc:"2.0",id,error:{code,message}}`，没有 result。
 未知版本、未知字段、缺少必填字段、null 必填值、数字枚举、未知类型 ID 和越界技能等级拒绝。
