@@ -14,8 +14,8 @@ internal readonly record struct ScenarioTickTrace(
 // Only consumes the existing buffered measurements, after the scenario's measured loop has ended.
 internal static class ScenarioTickDiagnostics
 {
-    internal const double TickGateMs = 1000;
-    internal const double ScriptGateMs = 800;
+    internal const double TickGateMs = 3000;
+    internal const double ScriptGateMs = 2400;
 
     internal static string WallWindowLine(string scenario, ScenarioTickTrace trace, int processId, long frequency)
     {

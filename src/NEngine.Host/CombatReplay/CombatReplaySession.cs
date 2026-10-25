@@ -42,7 +42,6 @@ public sealed partial class CombatReplaySession
     public ReplayInitialState InitialState { get; }
     public JsonElement ReplayHeader => replayHeader;
     private JsonElement replayHeader;
-
     private sealed record PendingReplacement(string Owner, string BundleHash, long Reserved);
     // Benchmark observer only; timings never enter frames, hashes, recording or quota accounting.
     internal Action<ScriptPhaseTiming, double>? MeasureTick { get; set; }
@@ -56,7 +55,7 @@ public sealed partial class CombatReplaySession
         OriginalInput = JsonSerializer.SerializeToElement(input with { Setup = null }, Fitting.FitEvalContract.Json);
         InitialState = setup.InitialState;
         runtime = new(setup); projection = new(runtime, setup, rules);
-        scripts = new(input, projection, runtime);
+        scripts = new(input, projection, runtime, rules.ScriptSpeed);
         runtime.World.AdvanceTo(0);
         var frame = projection.Frame(0, runtime.Kernel.DrainEvents(), [], []);
         bundles = new(ScenarioScripts.Bundles(input), StringComparer.Ordinal);
@@ -205,7 +204,8 @@ public sealed partial class CombatReplaySession
                 var scriptStart = MeasureTick is null ? 0 : Stopwatch.GetTimestamp();
                 var scripted = scripts.Run();
                 var runMs = MeasureTick is null ? 0 : Stopwatch.GetElapsedTime(scriptStart).TotalMilliseconds;
-                if (Environment.GetEnvironmentVariable(AdmissionDiagnostics.FileVariable) is not null)
+                if (RuleSet.AdmissionDiagnosticsPath is not null
+                    || Environment.GetEnvironmentVariable(AdmissionDiagnostics.FileVariable) is not null)
                     ScriptMeasurementRun = (opId, acceptedRevision, tick);
                 double publishMs = 0;
                 var scheduled = input.Commands?.Where(c => c.Tick == tick) ?? [];
