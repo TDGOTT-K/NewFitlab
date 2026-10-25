@@ -49,7 +49,9 @@ public sealed class MutationTests
         foreach (var (path, values) in first.Items) Assert.Equal(values, second.Items[path]);
         var source = CaseFiles.ReadCase(Path.Combine(Root, "cases/fits", id + ".json"));
         fit = CaseFiles.WithStates(fit, source.States, source.DroneActive);
-        var direct = FitCompiler.Compile(Shared.Data, fit).Evaluate();
+        var compiled = FitCompiler.Compile(Shared.Data, fit);
+        var direct = compiled.Evaluate();
+        var capacitor = FitCapacitorUsage.Compute(compiled, direct);
         await using var host = new ScenarioStdioClient();
         await using var mcp = new McpStdioClient();
         await mcp.Query("initialize", new { protocolVersion = "2025-06-18" });
@@ -69,12 +71,22 @@ public sealed class MutationTests
                 response.Items[mutatedPath][attribute]));
         var cap = new CapacitorUsageRequest(CapacitorUsage.Version, request);
         var usage = (await host.Query("fit.capacitorUsage", cap))["result"]!;
+        Assert.Equal(capacitor.Complete, (bool)usage["complete"]!);
+        Assert.Equal(capacitor.TotalOwnUsageGjPerSecond, (double?)usage["totalOwnUsageGjPerSecond"]);
+        Assert.Equal(capacitor.KnownOwnUsageSubtotalGjPerSecond,
+            (double)usage["knownOwnUsageSubtotalGjPerSecond"]!);
         Assert.True(JsonNode.DeepEquals(usage, (await mcp.Tool("fit.capacitorUsage", cap))["structuredContent"]));
         Assert.True(JsonNode.DeepEquals(usage, JsonSerializer.SerializeToNode(
             new CapacitorUsage(new(Shared.Data)).Project(cap), FitEvalContract.Json)));
         foreach (var row in usage["modules"]!.Deserialize<CapacitorUsageModule[]>(FitEvalContract.Json)!
             .Where(r => r.Status == "available"))
+        {
             Assert.Equal(direct.Items[row.Path][row.Source!.DischargeAttributeId!.Value], row.CostGjPerActivation);
+            var rule = capacitor.Modules.Single(m => m.Path == row.Path);
+            Assert.Equal(row.CostGjPerActivation, rule.CostGjPerActivation);
+            Assert.Equal(row.CycleSeconds, rule.CycleSeconds);
+            Assert.Equal(row.OwnUsageGjPerSecond, rule.OwnUsageGjPerSecond);
+        }
     }
 
     [Theory]

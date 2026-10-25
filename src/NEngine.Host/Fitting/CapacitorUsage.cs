@@ -1,4 +1,3 @@
-using NEngine.Data;
 using NEngine.Dogma.Fit;
 
 namespace NEngine.Host.Fitting;
@@ -31,85 +30,53 @@ public sealed class CapacitorUsage(FittingSession session)
         foreach (var issue in result.Issues)
             if (issue.Severity == IssueSeverity.Error)
                 throw RpcFault.InvalidParams($"Fit admission failed: {issue.Code} at {issue.Path}.");
+        var usage = FitCapacitorUsage.Compute(compiled, result);
         var rows = new List<CapacitorUsageModule>();
         var reasons = new List<string>();
         foreach (var issue in result.Issues)
             if (issue.Code is "UNSUPPORTED" or "ATTRIBUTE_FAULT")
                 reasons.Add($"{issue.Code} at {issue.Path}: {issue.Message}");
-        double subtotal = 0;
-        foreach (var item in compiled.Items)
+        foreach (var module in usage.Modules)
         {
-            if (item.Kind != ItemKind.Module) continue;
-            var row = Module(item, result);
+            var row = ProjectModule(module);
             rows.Add(row);
-            if (row.UnavailableReason is { } reason) reasons.Add($"{item.Path}: {reason}");
-            else subtotal += row.OwnUsageGjPerSecond!.Value;
+            if (row.UnavailableReason is { } reason) reasons.Add($"{row.Path}: {reason}");
         }
-        if (!double.IsFinite(subtotal)) throw new RpcFault(-32000, "Non-finite own capacitor usage subtotal.");
+        if (!double.IsFinite(usage.KnownOwnUsageSubtotalGjPerSecond))
+            throw new RpcFault(-32000, "Non-finite own capacitor usage subtotal.");
         return new(Version, FitEvalContract.EngineVersion, session.Data.Build, session.Data.SourceSha256,
             Scope, CyclePolicy, ActivationAssumption, new("GJ/activation", "s/activation", "GJ/s"),
-            reasons.Count == 0, reasons.Count == 0 ? subtotal : null, subtotal, rows, result.Issues, reasons);
+            usage.Complete, usage.TotalOwnUsageGjPerSecond, usage.KnownOwnUsageSubtotalGjPerSecond,
+            rows, result.Issues, reasons);
     }
 
-    private CapacitorUsageModule Module(FitItem item, FitResult result)
+    private static CapacitorUsageModule ProjectModule(FitCapacitorModule module)
     {
-        // The reference counts one default activation, not passive, online or overload modifier effects.
-        var defaults = new List<EffectDef>();
-        var discharges = new List<int>();
-        foreach (var entry in session.Data.TypeEffects(session.Data.Type(item.TypeId)))
+        var status = module.Status switch
         {
-            ref readonly var effect = ref session.Data.Effect(entry.EffectId);
-            if (entry.IsDefault) defaults.Add(effect);
-            if (effect.EffectId != 16 && (effect.Category is EffectCategory.Active
-                or EffectCategory.Target or EffectCategory.Area) && effect.DischargeAttributeId >= 0)
-                discharges.Add(effect.EffectId);
-        }
-        var selected = defaults.Count == 1 ? defaults[0] : (EffectDef?)null;
-        var source = selected is { } e ? new CapacitorUsageSource(e.EffectId,
-            e.DischargeAttributeId < 0 ? null : e.DischargeAttributeId,
-            e.DurationAttributeId < 0 ? null : e.DurationAttributeId) : null;
-        CapacitorUsageModule Row(string status, double? cost, double? cycle, double? rate, string? reason = null)
-            => new(item.Path!, item.TypeId, item.State, status, source, cost, cycle, rate, reason);
-        CapacitorUsageModule Unavailable(string reason) => Row("unavailable", null, null, null, reason);
-        if (item.State < ModuleState.Active) return Row("inactive", null, null, 0);
-        if (selected is not { } activation) return Unavailable("ambiguousOrMissingDefaultEffect");
-        // Explicit receipt exclusion: legacy EveFitting skips effect48, Pyfa models it as cap added.
-        // Neither the charge's injected amount nor any NOS/remote receipt is a negative own payment.
-        if (activation.EffectId == 48) return Row("receiptExcluded", null, null, 0);
-        if (!Supported(activation.EffectId)) return Unavailable("unsupportedActivationEffect");
-        foreach (var effectId in discharges)
+            CapacitorUsageStatus.Inactive => "inactive",
+            CapacitorUsageStatus.ReceiptExcluded => "receiptExcluded",
+            CapacitorUsageStatus.Available => "available",
+            CapacitorUsageStatus.Unavailable => "unavailable",
+            _ => throw new InvalidOperationException("Unknown capacitor usage status.")
+        };
+        var reason = module.UnavailableReason switch
         {
-            ref readonly var effect = ref session.Data.Effect(effectId);
-            // SDE weapon types also carry nondefault activation metadata for the same cost/cycle.
-            // The reference selects the default once; identical bindings are not separate payments.
-            if (effect.DischargeAttributeId != activation.DischargeAttributeId
-                || effect.DurationAttributeId != activation.DurationAttributeId)
-                return Unavailable("multipleDischargeEffects");
-        }
-        if (activation.EffectId is 9 or 10 or 34 && item.Other < 0)
-            return Unavailable("activationRequiresSelectedCharge");
-        if (activation.DischargeAttributeId < 0 || activation.DurationAttributeId < 0)
-            return Unavailable("missingActivationAttributeMetadata");
-        var values = result.Items[item.Path!];
-        // No attribute fallback: these are the actual final projected slots of this admitted compilation.
-        if (!values.TryGetValue(activation.DischargeAttributeId, out var cost)
-            || !values.TryGetValue(activation.DurationAttributeId, out var duration))
-            return Unavailable("missingFinalActivationAttribute");
-        // These effects have no native repeat delay. An explicit/fitted delay makes this slice unavailable.
-        if (values.TryGetValue(669, out var delay) && delay != 0)
-            return Unavailable("unsupportedReactivationDelay");
-        if (!session.Data.TryGetAttribute(activation.DischargeAttributeId, out var costDef)
-            || costDef.UnitId != 114 || !session.Data.TryGetAttribute(activation.DurationAttributeId, out var timeDef)
-            || timeDef.UnitId != 101) return Unavailable("unsupportedActivationUnits");
-        var seconds = duration / 1000;
-        var rate = cost / seconds;
-        if (!double.IsFinite(cost) || cost < 0 || !double.IsFinite(seconds) || seconds <= 0
-            || !double.IsFinite(rate)) return Unavailable("invalidFinalActivationValue");
-        return Row("available", cost, seconds, rate);
+            null => null,
+            CapacitorUsageUnavailable.AmbiguousOrMissingDefaultEffect => "ambiguousOrMissingDefaultEffect",
+            CapacitorUsageUnavailable.UnsupportedActivationEffect => "unsupportedActivationEffect",
+            CapacitorUsageUnavailable.MultipleDischargeEffects => "multipleDischargeEffects",
+            CapacitorUsageUnavailable.ActivationRequiresSelectedCharge => "activationRequiresSelectedCharge",
+            CapacitorUsageUnavailable.MissingActivationAttributeMetadata => "missingActivationAttributeMetadata",
+            CapacitorUsageUnavailable.MissingFinalActivationAttribute => "missingFinalActivationAttribute",
+            CapacitorUsageUnavailable.UnsupportedReactivationDelay => "unsupportedReactivationDelay",
+            CapacitorUsageUnavailable.UnsupportedActivationUnits => "unsupportedActivationUnits",
+            CapacitorUsageUnavailable.InvalidFinalActivationValue => "invalidFinalActivationValue",
+            _ => throw new InvalidOperationException("Unknown capacitor usage availability.")
+        };
+        var source = module.Source is { } s
+            ? new CapacitorUsageSource(s.EffectId, s.DischargeAttributeId, s.DurationAttributeId) : null;
+        return new(module.Path, module.TypeId, module.State, status, source, module.CostGjPerActivation,
+            module.CycleSeconds, module.OwnUsageGjPerSecond, reason);
     }
-
-    // Ordinary source-backed initial-cycle families. Special timing and charge-conditional families
-    // stay unavailable; extending this list requires reference coverage, not effect-name heuristics.
-    private static bool Supported(int effect)
-        => effect is 4 or 9 or 10 or 27 or 34 or 6184 or 6197 or 6731;
 }
