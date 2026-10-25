@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:newfitlab:fit-eval-v1",
   "title": "NewFitlab static fitting v1",
-  "description": "fit.evaluate and catalog definitions; statInfo is opt-in (#850). JSON-RPC: ARCHITECTURE 8.1.",
+  "description": "fit.evaluate and catalog; opt-in statInfo (#850) and mutation (#870). JSON-RPC: ARCHITECTURE 8.1.",
   "oneOf": [{ "$ref": "#/$defs/request" }, { "$ref": "#/$defs/response" }],
   "$defs": {
     "typeId": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
@@ -169,6 +169,27 @@
         }
       }
     },
+    "mutationRoll": {
+      "description": "Native absolute value before skills/fitting, NOT a multiplier or final fitted value.",
+      "type": "object", "additionalProperties": false, "required": ["attributeId", "value"],
+      "properties": {
+        "attributeId": { "type": "integer", "minimum": 0, "maximum": 2147483647 },
+        "value": { "type": "number" }
+      }
+    },
+    "mutation": {
+      "description": "Opt-in complete SDE rolls; item typeId must equal the mapped result. Null/omitted: no mutation.",
+      "type": ["object", "null"], "additionalProperties": false,
+      "required": ["baseTypeId", "mutaplasmidTypeId", "rolls"],
+      "properties": {
+        "baseTypeId": { "$ref": "#/$defs/typeId" },
+        "mutaplasmidTypeId": { "$ref": "#/$defs/typeId" },
+        "rolls": {
+          "description": "Explicit complete list; duplicate IDs, missing/extra, non-finite/out-of-range values rejected.",
+          "type": "array", "items": { "$ref": "#/$defs/mutationRoll" }
+        }
+      }
+    },
     "module": {
       "type": "object",
       "additionalProperties": false,
@@ -178,6 +199,7 @@
         "index": { "$ref": "#/$defs/integer" },
         "typeId": { "$ref": "#/$defs/typeId", "description": "Module category 7, subsystem 32, or structure module 66." },
         "state": { "enum": ["offline", "online", "active", "overload"] },
+        "mutation": { "$ref": "#/$defs/mutation" },
         "chargeTypeId": {
           "description": "Loaded category-8 charge, or null.",
           "oneOf": [{ "$ref": "#/$defs/typeId" }, { "type": "null" }]
@@ -192,7 +214,8 @@
         "index": { "$ref": "#/$defs/integer" },
         "typeId": { "$ref": "#/$defs/typeId", "description": "Drone category 18 or unsupported fighter category 87." },
         "count": { "$ref": "#/$defs/integer" },
-        "active": { "$ref": "#/$defs/integer", "default": 0 }
+        "active": { "$ref": "#/$defs/integer", "default": 0 },
+        "mutation": { "$ref": "#/$defs/mutation" }
       }
     },
     "cargo": {

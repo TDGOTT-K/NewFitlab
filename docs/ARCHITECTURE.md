@@ -436,7 +436,20 @@ index 从 0 起，保留空槽。无人机组是 `{index,typeId,count,active?}`�
 implants/boosters 是按输入顺序的 typeId 数组；skills 显式等级以技能 typeId 的十进制字符串为键，
 默认和显式等级均为 0–5。cargo 可省略或为 null，非空时是 `{typeId,quantity}` 数组（quantity 正整数），
 保持顺序和重复堆叠；传入 `FitInput.Cargo`，不创建 Dogma 实例、不影响统计量。
-结果不回显 fit。当前 v1 不接收深渊 roll、舰队加成、投射效果或战斗配置。
+结果不回显 fit。当前 v1 不接收舰队加成、投射效果或战斗配置。
+
+#870 对模块和无人机选择加入 `mutation:{baseTypeId,mutaplasmidTypeId,rolls:[{attributeId,value}]}`；
+省略或 null 表示无变异，普通 DTO 序列化省略 null，默认响应及所有普通数值保持不变。
+mutation 三个字段及 roll 两个字段必填；rolls 为显式列表，不是字典。value 为技能前原生绝对值，
+不是倍率或最终属性；准入直接调用既有 `FitMutation.TryCreate`，要求完整属性集，
+拒绝重复/多余/缺失/非有限/越界值，包含端点，不夹紧、不补默认值、不猜基础装备。
+`typeId` 仍为实际装配类型，必须等于 SDE base/mutaplasmid 映射的结果类型，不是基础类型别名；
+不接收额外 resultTypeId。配对/结果身份、属性集、区间失败分别沿用 MUTATION_PAIR/ATTRIBUTE/RANGE，
+均返回 -32602；合法输入后的物理装配问题仍是正常 Dogma issues。
+实例效果及属性优先级仍按第 5 节，Host/MCP 不重算。cargo 不增加 mutation 输入或 Dogma 用途。
+MCP discovery 与 schema 同步；共享 FitEvalRequest 的 capacitorUsage、scenario 准入保留 roll，
+但不扩大各自 stability/receipt/complete 或战斗支持范围。旧 Host/严格客户端会拒绝新字段，
+GUI 必须先升级固定 Host/schema/DTO；本切片不是完整 GUI 深渊编辑器或 native/E2E 验收。
 
 结果包含 `schemaVersion="fit-eval-v1"`、程序集 informational `engineVersion`、StaticData 的
 `dataBuild`、`items`、`stats`、`issues`、`unsupported`。items 是路径 → 属性 ID 字符串 → 最终数值，
