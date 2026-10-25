@@ -1,5 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using NEngine.Data;
+using NEngine.Dogma.Fit;
 using NEngine.Host;
 using NEngine.Host.Fitting;
 using Xunit;
@@ -32,6 +34,11 @@ public sealed class SkillPointTests
                 Assert.Equal(thresholds[level], row["minimumSkillPoints"]!.GetValue<long>());
                 Assert.Equal(sp, row["reportedSkillPoints"]!.GetValue<long>());
                 Assert.Equal(Array.FindLastIndex(thresholds, t => t <= sp), row["projectedLevel"]!.GetValue<int>());
+                var direct = SkillPoints.Compute(Shared.Data, typeId, level, sp);
+                Assert.Equal(thresholds.Select(t => (long?)t), direct.Thresholds);
+                Assert.Equal(thresholds[level], direct.MinimumSkillPoints);
+                Assert.Equal((int?)row["projectedLevel"], direct.ProjectedLevel);
+                Assert.Null(direct.UnavailableReason);
             }
     }
 
@@ -56,6 +63,50 @@ public sealed class SkillPointTests
             [new(3300, 0, CharacterSkillContract.MaxSafeInteger)]));
         Assert.Equal(5, excess.Skills[0].ProjectedLevel); Assert.Equal(0, excess.MinimumTotal);
         Assert.Equal(CharacterSkillContract.MaxSafeInteger, excess.Skills[0].ReportedSkillPoints);
+        foreach (var input in new[] { new SkillPointInput(3300, 3), new(int.MaxValue, 0, 10),
+            new(587, 0), new(20127, 1, 100), new(20127, 0), new(3300, 0, CharacterSkillContract.MaxSafeInteger) })
+        {
+            var direct = SkillPoints.Compute(Shared.Data, input.TypeId, input.Level, input.ReportedSkillPoints);
+            var row = service.Project(new(SkillPointProjection.Version, [input])).Skills.Single();
+            Assert.Equal(row.MinimumSkillPoints, direct.MinimumSkillPoints);
+            Assert.Equal(row.Thresholds, direct.Thresholds);
+            Assert.Equal(row.ProjectedLevel, direct.ProjectedLevel);
+        }
+    }
+
+    [Theory]
+    [InlineData(0.01)]
+    [InlineData(0.002)]
+    [InlineData(0)]
+    [InlineData(-1)]
+    [InlineData(1001)]
+    [InlineData(double.NaN)]
+    [InlineData(double.PositiveInfinity)]
+    public void SyntheticRankEdgesKeepRoundingAndUnavailableSemantics(double rank)
+    {
+        var path = Environment.GetEnvironmentVariable(StaticData.PathVariable)
+            ?? Path.Join(ScenarioStdioClient.Root, ".cache/static/current.bin");
+        var tables = StaticFormat.Read(File.ReadAllBytes(path));
+        var type = Shared.Data.Type(3300);
+        for (var i = type.AttributeStart; i < type.AttributeStart + type.AttributeCount; i++)
+            if (tables.TypeAttributes[i].AttributeId == 275) tables.TypeAttributes[i] = new(275, rank);
+        var data = StaticData.FromTables(tables);
+        var direct = SkillPoints.Compute(data, 3300, 1, 1);
+        var host = new SkillPointProjection(data).Project(new(SkillPointProjection.Version, [new(3300, 1, 1)]));
+        Assert.Equal(host.Skills[0].Thresholds, direct.Thresholds);
+        Assert.Equal(host.Skills[0].ProjectedLevel, direct.ProjectedLevel);
+        Assert.Equal(host.MinimumTotal, direct.MinimumSkillPoints);
+        if (rank is 0.01 or 0.002)
+        {
+            Assert.Equal(rank == 0.01 ? 3 : 1, direct.MinimumSkillPoints);
+            Assert.Null(direct.UnavailableReason);
+        }
+        else
+        {
+            Assert.Equal(SkillPointUnavailable.InvalidSkillTimeConstant, direct.UnavailableReason);
+            Assert.Equal(new long?[] { 0, null, null, null, null, null }, direct.Thresholds);
+            Assert.Null(direct.ProjectedLevel); Assert.False(host.Complete);
+        }
     }
 
     [Theory]
@@ -132,6 +183,9 @@ public sealed class SkillPointTests
             Assert.Equal(level["knownSubtotal"]!.GetValue<long>(), actual.KnownMinimumSubtotal);
             Assert.Equal(level["items"]!.AsArray().Select(r => r!["value"]?.GetValue<long>()),
                 actual.Skills.Select(r => r.MinimumSkillPoints));
+            foreach (var input in inputs)
+                Assert.Equal(level["items"]!.AsArray().Single(r => (int?)r!["typeId"] == input.TypeId)!["value"]
+                    ?.GetValue<long>(), SkillPoints.Compute(Shared.Data, input.TypeId, input.Level).MinimumSkillPoints);
         }
     }
 }
