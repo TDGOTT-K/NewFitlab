@@ -21,15 +21,18 @@ if ($FixtureRoot) {
   $tempRoot = Join-Path $fixture 'worker-temp'
 } elseif ($FixtureEndpoint) { throw 'Fixture endpoint requires confined fixture root.' }
 $snapshot = {
-  $json = & python (Join-Path $PSScriptRoot 'cleanup-state.py') --state $state `
-    --endpoint $endpoint --cleanup-session $CleanupSession
-  if ($LASTEXITCODE -ne 0) { throw 'Read-only AO liveness query failed; no deletion.' }
+  Assert-CleanupBudget
+  $json = Invoke-CleanupReadProcess python @((Join-Path $PSScriptRoot 'cleanup-state.py'), '--state', $state,
+    '--endpoint', $endpoint, '--cleanup-session', $CleanupSession,
+    '--deadline-seconds', (Get-CleanupRemainingSeconds).ToString([cultureinfo]::InvariantCulture))
   $current = $json | ConvertFrom-Json
-  $worktrees = & git -C (Split-Path $PSScriptRoot) worktree list --porcelain
-  if ($LASTEXITCODE -ne 0) { throw 'Registered Git worktree mapping unavailable; no deletion.' }
+  $worktrees = Get-CleanupGitWorktrees (Split-Path $PSScriptRoot)
   $current.ProtectedPaths += @($worktrees | Where-Object { $_.StartsWith('worktree ') } |
     ForEach-Object { $_.Substring(9) })
-  foreach ($process in Get-CimInstance Win32_Process -ErrorAction Stop | Where-Object ProcessId -ne $PID) {
+  foreach ($process in Get-CimInstance Win32_Process -ErrorAction Stop `
+    -OperationTimeoutSec ([Math]::Max(1, [Math]::Floor((Get-CleanupRemainingSeconds)))) |
+    Where-Object ProcessId -ne $PID) {
+    Assert-CleanupBudget
     if (!$process.CommandLine) { continue }
     foreach ($match in [regex]::Matches($process.CommandLine, '(?i)(?<![a-z0-9:])[a-z]:[/\\][^\s"<>|]+')) {
       $current.ProtectedPaths += $match.Value.TrimEnd('.', ',', ';', ')', ']', '}')
@@ -38,16 +41,57 @@ $snapshot = {
   }
   return $current
 }
-if (!$WorkerTempOnly) {
-  Invoke-CleanupRetention -Roots $roots `
-    -GetSnapshot $snapshot -Apply:$Apply | ForEach-Object { $_ | ConvertTo-Json -Compress }
-}
 $admission = {
   param($path, $current)
-  $proof = $current | ConvertTo-Json -Depth 30 -Compress |
-    & python (Join-Path $PSScriptRoot 'cleanup-evidence.py') --state $state --candidate $path
-  if ($LASTEXITCODE -ne 0) { throw 'Closed-owner/open-evidence proof unavailable; no Temp deletion.' }
+  Assert-CleanupBudget
+  $proof = Invoke-CleanupReadProcess python @((Join-Path $PSScriptRoot 'cleanup-evidence.py'), '--state', $state,
+    '--candidate', $path, '--deadline-seconds',
+    (Get-CleanupRemainingSeconds).ToString([cultureinfo]::InvariantCulture)) `
+    -InputText ($current | ConvertTo-Json -Depth 30 -Compress)
   return $proof | ConvertFrom-Json
 }
-Invoke-CleanupRetention -Roots @($tempRoot) -GetSnapshot $snapshot -GetAdmission $admission `
-  -Apply:$Apply | ForEach-Object { $_ | ConvertTo-Json -Compress }
+$mutex = Enter-CleanupPass $FixtureRoot
+if (!$mutex) {
+  @{ State='cleanup-busy'; Path=$PSCommandPath } | ConvertTo-Json -Compress
+  return
+}
+$script:CleanupBudget831 = New-CleanupBudget
+try {
+  # Immutable historical platform exclusions are additional holds, never deletion candidates.
+  $script:CleanupDeniedPaths831 = if ($FixtureRoot) {
+    $exclusions = Join-Path $fixture 'exclusions.json'
+    if (Test-Path -LiteralPath $exclusions) {
+      foreach ($path in (Get-Content -LiteralPath $exclusions -Raw | ConvertFrom-Json)) {
+        Assert-CleanupPath $fixture $path
+      }
+    }
+  } else { @(Read-CleanupExclusions) }
+  if (!$FixtureRoot) {
+    $free = Get-CleanupDriveFreeBytes
+    @{ State='space-admission'; Path=$PSCommandPath; DFreeBytes=$free; TriggerBytes=15GB; TargetBytes=30GB;
+      Roots=@($roots + $tempRoot); Apply=[bool]$Apply } | ConvertTo-Json -Compress
+    if (!(Test-CleanupSpaceTrigger $free)) {
+      $script:CleanupBudget831.Reason = 'D free >=15GiB; recovery not triggered.'
+      return
+    }
+    $script:CleanupBudget831.SpaceRecovery = $true
+  }
+  # D recovery gets the newly covered D Temp root before spending the pass on old C diagnostics.
+  Invoke-CleanupRetention -Roots @($tempRoot) -GetSnapshot $snapshot -GetAdmission $admission `
+    -Apply:$Apply | ForEach-Object { $_ | ConvertTo-Json -Compress }
+  if (!$WorkerTempOnly) {
+    Invoke-CleanupRetention -Roots $roots `
+      -GetSnapshot $snapshot -Apply:$Apply | ForEach-Object { $_ | ConvertTo-Json -Compress }
+  }
+} finally {
+  @{ State='pass-summary'; Path=$PSCommandPath; ElapsedMs=$script:CleanupBudget831.Clock.ElapsedMilliseconds;
+    Entries=$script:CleanupBudget831.Entries; Candidates=$script:CleanupBudget831.Candidates;
+    DeleteAttempts=$script:CleanupBudget831.Deletes; DeletedEntries=$script:CleanupBudget831.DeletedEntries;
+    RemovedLogicalBytes=$script:CleanupBudget831.RemovedBytes;
+    StopReason=$(if ($script:CleanupBudget831.Reason) { $script:CleanupBudget831.Reason } else {
+      'Qualified bounded inventory exhausted; recovery target not guaranteed.' }) } | ConvertTo-Json -Compress
+  $script:CleanupBudget831 = $null
+  $script:CleanupDeniedPaths831 = @()
+  $mutex.ReleaseMutex()
+  $mutex.Dispose()
+}

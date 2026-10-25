@@ -10,6 +10,7 @@ import sqlite3
 import subprocess
 import tempfile
 import threading
+import time
 import unittest
 from unittest.mock import patch
 
@@ -19,6 +20,21 @@ evidence = runpy.run_path(str(ROOT / "tools/cleanup-evidence.py"))
 
 
 class CleanupTests(unittest.TestCase):
+    def test_provider_and_liveness_deadlines_fail_closed(self):
+        namespace = evidence["gh"].__globals__
+        with patch.dict(namespace, DEADLINE=time.monotonic() - 1, API_CALLS=0):
+            with patch("subprocess.run") as command:
+                with self.assertRaises(TimeoutError):
+                    evidence["gh"]("repos/owner/repo/issues/1")
+                command.assert_not_called()
+        with patch.dict(namespace, DEADLINE=None, API_CALLS=64):
+            with self.assertRaises(TimeoutError):
+                evidence["gh"]("repos/owner/repo/issues/1")
+        with patch("urllib.request.urlopen") as command:
+            with self.assertRaises(TimeoutError):
+                state["snapshot"]("unused", "http://local", deadline_seconds=0)
+            command.assert_not_called()
+
     def test_actual_entrypoint_three_roots_without_cleanup_session(self):
         with tempfile.TemporaryDirectory(prefix="cleanup720-entry-") as directory:
             fixture = Path(directory)

@@ -1,4 +1,6 @@
 # Shared by the pilot retention hook and explicit, owner-scoped maintenance.
+. (Join-Path $PSScriptRoot 'cleanup-budget.ps1')
+
 function Get-CleanupAbsolutePath([string]$Path) {
   if (![IO.Path]::IsPathFullyQualified($Path)) { throw "Cleanup requires an absolute path: $Path" }
   return [IO.Path]::GetFullPath($Path).TrimEnd([IO.Path]::DirectorySeparatorChar)
@@ -38,11 +40,13 @@ function Assert-CleanupPath([string]$Root, [string]$Path) {
 function Get-CleanupTree([string]$Root, [string]$Path, [switch]$RetentionAdmission) {
   $fullPath = Assert-CleanupPath $Root $Path
   $pending = [Collections.Generic.Stack[string]]::new()
+  Assert-CleanupBudget Entries
   $pending.Push($fullPath)
   $items = [Collections.Generic.List[object]]::new()
   [long]$bytes = 0
   $newest = [datetime]::MinValue
   while ($pending.Count) {
+    Assert-CleanupBudget
     $current = $pending.Pop()
     $null = Assert-CleanupPath $Root $current
     $item = Get-Item -LiteralPath $current -Force -ErrorAction Stop
@@ -57,8 +61,9 @@ function Get-CleanupTree([string]$Root, [string]$Path, [switch]$RetentionAdmissi
     }
     if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { continue }
     if ($item.PSIsContainer) {
-      foreach ($child in Get-ChildItem -LiteralPath $current -Force -ErrorAction Stop) {
-        $pending.Push($child.FullName)
+      foreach ($child in [IO.Directory]::EnumerateFileSystemEntries($current)) {
+        Assert-CleanupBudget Entries
+        $pending.Push($child)
       }
     } else { $bytes += $item.Length }
   }
@@ -66,6 +71,9 @@ function Get-CleanupTree([string]$Root, [string]$Path, [switch]$RetentionAdmissi
 }
 
 function Test-CleanupProtected([string]$Path, $Snapshot) {
+  foreach ($denied in $script:CleanupDeniedPaths831) {
+    if (Test-CleanupOverlap $Path $denied) { return $true }
+  }
   if (!$Snapshot.Available -or !$Snapshot.ProtectedPaths) { throw 'Fresh AO exclusions unavailable.' }
   $fullPath = Get-CleanupAbsolutePath $Path
   # Context/command-line paths may be truncated at whitespace: ambiguous prefixes retain more, never less.
@@ -90,7 +98,13 @@ function Test-CleanupRetainedName([string]$Name) {
   return $Name -match '^(\.git|\.cache|\.tools|cache|static|oracle|native|sde|sdk|dotnet|src|source|cases)$' -or
     $Name -match '^(raw|evidence|retained)$' -or
     $Name -match '^source\.tar' -or
-    $Name -match 'eve-online-static-data|\.(dll|exe|so|dylib|cs|csproj|slnx?|py|ps1)$'
+    $Name -match '^(bin|obj|node_modules|credentials|secrets|ao\.db(?:-wal|-shm)?)$' -or
+    $Name -match 'nettrace|eve-online-static-data|\.(dll|exe|so|dylib|cs|csproj|slnx?|py|ps1|key|pem)$'
+}
+
+function Test-CleanupNonempty([string]$Path) {
+  $entries = [IO.Directory]::EnumerateFileSystemEntries($Path).GetEnumerator()
+  try { return $entries.MoveNext() } finally { $entries.Dispose() }
 }
 
 function Remove-CleanupTree {
@@ -98,6 +112,7 @@ function Remove-CleanupTree {
     [datetime]$OlderThanUtc = [datetime]::MaxValue, [switch]$Apply, [switch]$BuildOutput,
     [scriptblock]$GetAdmission)
   $fullPath = Assert-CleanupPath $Root $Path
+  Assert-CleanupBudget
   $snapshot = & $GetSnapshot
   if (Test-CleanupProtected $fullPath $snapshot) { return @{ Path=$fullPath; State='protected' } }
   $tree = Get-CleanupTree $Root $fullPath
@@ -105,6 +120,9 @@ function Remove-CleanupTree {
     $_.Name -eq '.git' -or ($BuildOutput -and $_.Name -in @('cases', 'raw', 'src', 'source', '.cache', '.tools'))
   })
   if ($evidence.Count) { return @{ Path=$fullPath; State='retained-evidence' } }
+  if (@($tree.Items | Where-Object { Test-CleanupRetainedName $_.Name }).Count) {
+    return @{ Path=$fullPath; State='retained-source-cache' }
+  }
   if ($tree.NewestUtc -ge $OlderThanUtc) { return @{ Path=$fullPath; State='fresh' } }
   if ($GetAdmission) {
     $proof = & $GetAdmission $fullPath $snapshot
@@ -126,24 +144,45 @@ function Remove-CleanupTree {
   }
   $links = @($tree.Items | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint })
   foreach ($link in $links) {
+    if (Test-CleanupSpaceTarget) { throw [OperationCanceledException]::new('Recovery target reached.') }
+    Assert-CleanupBudget Deletes
     $null = Assert-CleanupPath $Root $link.FullName
+    $current = Get-Item -LiteralPath $link.FullName -Force -ErrorAction Stop
+    if (!($current.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+      $current.CreationTimeUtc -ne $link.CreationTimeUtc -or
+      ($current.LinkTarget -join '|') -ne ($link.LinkTarget -join '|')) { throw 'Cleanup link identity changed.' }
     # No -Recurse: remove the entry itself, not its external target (including dangling links).
     Remove-Item -LiteralPath $link.FullName -Force -ErrorAction Stop
+    if ($script:CleanupBudget831) { $script:CleanupBudget831.DeletedEntries++ }
+    Write-Host "cleanup-delete link=$($link.FullName) target-not-traversed=true"
   }
   # No recursive delete at all. Validate each ancestor again; new children cause a failure, not traversal.
   foreach ($item in $tree.Items | Where-Object { $_ -notin $links } |
     Sort-Object { $_.FullName.Length } -Descending) {
+    if (Test-CleanupSpaceTarget) { throw [OperationCanceledException]::new('Recovery target reached.') }
+    Assert-CleanupBudget
     $null = Assert-CleanupPath $Root $item.FullName
     $current = Get-Item -LiteralPath $item.FullName -Force -ErrorAction Stop
     if ($current.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Tree changed during cleanup.' }
+    if ($current.CreationTimeUtc -ne $item.CreationTimeUtc -or
+      $current.PSIsContainer -ne $item.PSIsContainer -or
+      (!$current.PSIsContainer -and ($current.Length -ne $item.Length -or
+        $current.LastWriteTimeUtc -ne $item.LastWriteTimeUtc))) { throw 'Cleanup entry identity changed.' }
     if (!$current.PSIsContainer -and
       ($current.LastWriteTimeUtc -ge $OlderThanUtc -or $current.CreationTimeUtc -ge $OlderThanUtc)) {
       throw "File became fresh during cleanup: $($current.FullName)"
     }
-    if ($current.PSIsContainer -and @(Get-ChildItem -LiteralPath $current.FullName -Force).Count) {
+    if ($current.PSIsContainer -and (Test-CleanupNonempty $current.FullName)) {
       throw "Nonempty directory changed during cleanup: $($current.FullName)"
     }
+    $bytes = if ($current.PSIsContainer) { 0 } else { $current.Length }
+    Assert-CleanupBudget Deletes -Bytes $bytes
     Remove-Item -LiteralPath $current.FullName -Force -ErrorAction Stop
+    if ($script:CleanupBudget831) {
+      $script:CleanupBudget831.RemovedBytes += $bytes
+      $script:CleanupBudget831.DeletedEntries++
+    }
+    Write-Host "cleanup-delete path=$($current.FullName) logical_bytes=$bytes recovery=separate-backup-only"
   }
   return @{ Path=$fullPath; State='removed'; Bytes=$tree.Bytes }
 }
@@ -161,10 +200,31 @@ function Invoke-CleanupRetention {
       continue
     }
     $decisions = [Collections.Generic.List[object]]::new()
-    foreach ($candidate in Get-ChildItem -LiteralPath $root -Force -Directory -ErrorAction Stop) {
+    $plans = [Collections.Generic.List[object]]::new()
+    $snapshot = $null
+    # Lazy and capped even when a root has many direct children. Never materialize an unbounded root.
+    $candidates = [Collections.Generic.List[object]]::new()
+    try {
+      foreach ($entry in [IO.Directory]::EnumerateFileSystemEntries($root)) {
+        Assert-CleanupBudget Entries
+        $item = Get-Item -LiteralPath $entry -Force -ErrorAction Stop
+        if (!$item.PSIsContainer) { continue }
+        $candidates.Add($item)
+        if ($script:CleanupBudget831 -and
+          $candidates.Count -ge $script:CleanupBudget831.MaxCandidates - $script:CleanupBudget831.Candidates) {
+          break
+        }
+      }
+    } catch [OperationCanceledException] {
+      @{ Path=$root; State='budget-exhausted'; Detail="$($_.Exception.Message)" }
+      return
+    }
+    foreach ($candidate in $candidates) {
       $decision = @{ Path=$candidate.FullName; State='unknown-owner' }
       try {
-        $snapshot = & $GetSnapshot
+        Assert-CleanupBudget Candidates
+        if (Test-CleanupSpaceTarget) { break }
+        if (!$snapshot) { $snapshot = & $GetSnapshot }
         if (Test-CleanupProtected $candidate.FullName $snapshot) {
           $decision.State = 'protected'
           continue
@@ -194,15 +254,33 @@ function Invoke-CleanupRetention {
           $decision.State = 'retained-source-cache'
           continue
         }
-        $decision = Remove-CleanupTree $root $candidate.FullName $GetSnapshot $NowUtc.AddDays(-3) `
-          -GetAdmission $GetAdmission -Apply:$Apply
+        $plans.Add(@{ Path=$candidate.FullName; NewestUtc=$tree.NewestUtc; Bytes=$tree.Bytes })
+        $decision = $null
+      } catch [OperationCanceledException] {
+        $decision = @{ Path=$candidate.FullName; State='budget-exhausted'; Detail="$($_.Exception.Message)" }
+        break
       } catch {
         $decision = @{ Path=$candidate.FullName; State='skipped-error'; Detail="$_" }
         Write-Warning "Cleanup skipped $($candidate.FullName): $_"
       } finally {
-        $decisions.Add($decision)
-        $decision
+        if ($decision) { $decisions.Add($decision); $decision }
       }
+    }
+    # Oldest first, then largest within that age; only fully inspected candidates enter this batch.
+    foreach ($plan in $plans | Sort-Object NewestUtc, @{Expression='Bytes'; Descending=$true}) {
+      $before = if ($script:CleanupBudget831) { $script:CleanupBudget831.RemovedBytes } else { 0 }
+      try {
+        Assert-CleanupBudget
+        if (Test-CleanupSpaceTarget) { break }
+        $decision = Remove-CleanupTree $root $plan.Path $GetSnapshot $NowUtc.AddDays(-3) `
+          -GetAdmission $GetAdmission -Apply:$Apply
+      } catch {
+        $removed = if ($script:CleanupBudget831) { $script:CleanupBudget831.RemovedBytes - $before } else { 0 }
+        $decision = @{ Path=$plan.Path; State='stopped'; RemovedBytes=$removed; Detail="$($_.Exception.Message)" }
+      }
+      $decisions.Add($decision)
+      $decision
+      if ($script:CleanupBudget831.Reason) { break }
     }
     $counts = @{}
     foreach ($group in $decisions | Group-Object State) { $counts[$group.Name] = $group.Count }
@@ -210,6 +288,7 @@ function Invoke-CleanupRetention {
     [long]$eligibleBytes = 0
     foreach ($decision in $decisions) {
       if ($decision.State -eq 'removed') { $removedBytes += $decision.Bytes }
+      if ($decision.State -eq 'stopped') { $removedBytes += $decision.RemovedBytes }
       if ($decision.State -eq 'eligible') { $eligibleBytes += $decision.Bytes }
     }
     @{ Path=$root; State='summary'; Candidates=$decisions.Count; Counts=$counts; Apply=[bool]$Apply;

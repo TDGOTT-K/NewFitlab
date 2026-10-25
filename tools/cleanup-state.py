@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import sqlite3
 import sys
+import time
 import urllib.request
 
 
@@ -32,23 +33,36 @@ def context_references(session, column):
     return references
 
 
-def snapshot(state, endpoint, cleanup_session=""):
-    with urllib.request.urlopen(endpoint.rstrip("/") + "/api/v1/sessions", timeout=15) as response:
+def snapshot(state, endpoint, cleanup_session="", deadline_seconds=15):
+    deadline = time.monotonic() + min(15, deadline_seconds)
+
+    def remaining():
+        seconds = deadline - time.monotonic()
+        if seconds <= 0:
+            raise TimeoutError("Cleanup liveness budget exhausted; no deletion")
+        return min(5, seconds)
+
+    with urllib.request.urlopen(endpoint.rstrip("/") + "/api/v1/sessions", timeout=remaining()) as response:
         sessions = json.load(response)["sessions"]
     api_live = {s["id"] for s in sessions if not s["isTerminated"]}
     database = (Path(state) / "ao.db").as_uri() + "?mode=ro"
-    with closing(sqlite3.connect(database, uri=True, timeout=10)) as db:
+    with closing(sqlite3.connect(database, uri=True, timeout=remaining())) as db:
         db.row_factory = sqlite3.Row
+        db.set_progress_handler(lambda: int(time.monotonic() >= deadline), 1000)
         db.execute("PRAGMA query_only=ON")
         db.execute("BEGIN")
-        rows = list(db.execute("SELECT id, is_terminated, workspace_path, workspace_repo_path, "
-                               "prompt, latest_user_prompt, latest_assistant_update FROM sessions"))
-        live = [s for s in rows if not s["is_terminated"]]
+        rows = list(db.execute("SELECT id, is_terminated, workspace_path, workspace_repo_path "
+                               "FROM sessions LIMIT 10001"))
+        if len(rows) > 10000:
+            raise ValueError("Cleanup historical-workspace scan bound exceeded; no deletion")
+        live = list(db.execute("SELECT id, workspace_path, workspace_repo_path, prompt, "
+                               "latest_user_prompt, latest_assistant_update FROM sessions WHERE is_terminated=0"))
         if {s["id"] for s in live} != api_live or not live:
             raise ValueError("AO API/database live sessions disagree or are empty")
         paths = set()
         references = set()
         for session in live:
+            remaining()
             if not session["workspace_path"]:
                 raise ValueError("Live session workspace unavailable: " + session["id"])
             paths.add(session["workspace_path"])
@@ -60,10 +74,14 @@ def snapshot(state, endpoint, cleanup_session=""):
                     references.update(context_references(session, column))
         # Historical workspaces are retained evidence too; termination never authorizes their deletion.
         paths.update(s[column] for s in rows for column in ("workspace_path", "workspace_repo_path") if s[column])
-        paths.update(r[0] for r in db.execute("SELECT worktree_path FROM session_worktrees"))
+        worktrees = list(db.execute("SELECT worktree_path FROM session_worktrees LIMIT 10001"))
+        if len(worktrees) > 10000:
+            raise ValueError("Cleanup worktree scan bound exceeded; no deletion")
+        paths.update(r[0] for r in worktrees)
     # Resolve dependency links for exclusions only; retention inventory never traverses their targets.
     dependencies = set()
     for workspace in tuple(paths):
+        remaining()
         root = Path(workspace)
         for relative in (".cache", ".cache/static", ".cache/oracle", ".tools", "tools/capture/native"):
             link = root / relative
@@ -97,5 +115,6 @@ if __name__ == "__main__":
     parser.add_argument("--state", required=True)
     parser.add_argument("--endpoint", default="http://127.0.0.1:43172")
     parser.add_argument("--cleanup-session", default="")
+    parser.add_argument("--deadline-seconds", type=float, default=15)
     args = parser.parse_args()
-    print(json.dumps(snapshot(args.state, args.endpoint, args.cleanup_session)))
+    print(json.dumps(snapshot(args.state, args.endpoint, args.cleanup_session, args.deadline_seconds)))

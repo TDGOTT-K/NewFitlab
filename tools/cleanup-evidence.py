@@ -8,6 +8,17 @@ import re
 import sqlite3
 import subprocess
 import sys
+import time
+
+DEADLINE = None
+API_CALLS = 0
+
+
+def remaining_seconds():
+    remaining = 15 if DEADLINE is None else DEADLINE - time.monotonic()
+    if remaining <= 0:
+        raise TimeoutError("Cleanup provider time budget exhausted; incomplete proof retains candidate")
+    return min(10, remaining)
 
 
 # Only the bare cleanup root in these exact task/diagnostic/attestation records is scope, not evidence.
@@ -29,8 +40,12 @@ def reference(source, text):
 
 
 def gh(*args):
+    global API_CALLS
+    API_CALLS += 1
+    if API_CALLS > 64:
+        raise TimeoutError("Cleanup provider call budget exhausted; retain candidate")
     result = subprocess.run(["gh", "api", *args], check=True, capture_output=True,
-                            encoding="utf-8", timeout=60)
+                            encoding="utf-8", timeout=remaining_seconds())
     return json.loads(result.stdout)
 
 
@@ -118,9 +133,12 @@ def referenced(candidate, texts):
 
 def repositories(state):
     database = (Path(state) / "ao.db").as_uri() + "?mode=ro"
-    with closing(sqlite3.connect(database, uri=True, timeout=10)) as db:
+    with closing(sqlite3.connect(database, uri=True, timeout=min(5, remaining_seconds()))) as db:
+        db.set_progress_handler(lambda: int(DEADLINE is not None and time.monotonic() >= DEADLINE), 1000)
         db.execute("PRAGMA query_only=ON")
-        projects = list(db.execute("SELECT id, repo_origin_url FROM projects"))
+        projects = list(db.execute("SELECT id, repo_origin_url FROM projects LIMIT 101"))
+        if len(projects) > 100:
+            raise ValueError("Cleanup project scan bound exceeded; no deletion")
     result = {}
     for project, origin in projects:
         if not origin:
@@ -172,5 +190,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--state", required=True)
     parser.add_argument("--candidate", required=True)
+    parser.add_argument("--deadline-seconds", type=float, default=15)
     args = parser.parse_args()
+    DEADLINE = time.monotonic() + min(15, args.deadline_seconds)
     print(json.dumps(admission(args.candidate, json.load(sys.stdin), repositories(args.state))))

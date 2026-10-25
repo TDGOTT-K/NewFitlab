@@ -24,7 +24,7 @@ function git {
 }
 function Get-CimInstance {
   [CmdletBinding()]
-  param([string]$ClassName)
+  param([string]$ClassName, [uint32]$OperationTimeoutSec)
   if ($ClassName -ne 'Win32_Process') { throw 'Unexpected fixture CIM query.' }
   $global:CleanupFixtureInventory788.Processes
 }

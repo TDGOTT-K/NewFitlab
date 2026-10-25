@@ -158,4 +158,141 @@ Assert ($inventory[0].BuildOutputs.Count -eq 2) 'Inventory admitted non-Engine b
 Assert ($inventory[0].Links.Count -eq 1) 'Inventory followed junction'
 # Unlink fixture before Python's temporary-directory teardown as well.
 Remove-Item -LiteralPath (Join-Path $workspace 'cache-link') -Force
+# Budget regressions use a separate confined child and the same production deletion functions.
+$dump = Join-Path $root 'bounded'
+$null = New-Item -ItemType Directory -Path $dump
+function ExpectBudget([scriptblock]$Action) {
+  $caught = $false
+  try { & $Action } catch [OperationCanceledException] { $caught = $true }
+  Assert ($caught -and $script:CleanupBudget831.Reason) 'Budget did not stop with a readable reason'
+}
+Assert (Test-CleanupSpaceTrigger (15GB - 1)) 'Low-space trigger lost'
+Assert (!(Test-CleanupSpaceTrigger 15GB)) 'Recovery ran above trigger'
+$script:fixtureFree831 = 29GB
+function Get-CleanupDriveFreeBytes { return $script:fixtureFree831 }
+$script:CleanupBudget831 = New-CleanupBudget
+$script:CleanupBudget831.SpaceRecovery = $true
+Assert (!(Test-CleanupSpaceTarget)) 'Recovery stopped before target'
+$script:fixtureFree831 = 30GB
+Assert (Test-CleanupSpaceTarget) 'Recovery did not stop at target'
+$script:CleanupBudget831 = $null
+$one = Fixture 'newfitlab-201'
+$two = Fixture 'newfitlab-202'
+$script:CleanupBudget831 = New-CleanupBudget -Seconds 0
+ExpectBudget { Assert-CleanupBudget }
+Assert (Test-Path -LiteralPath $one) 'Expired pass removed data'
+$script:CleanupBudget831 = New-CleanupBudget -Entries 1
+ExpectBudget { Get-CleanupTree $dump $one }
+Assert ($script:CleanupBudget831.Entries -eq 1) 'Entry limit exceeded'
+$script:CleanupBudget831 = New-CleanupBudget -Candidates 1
+$null = Invoke-CleanupRetention @($dump) ${function:State} -Apply
+Assert ($script:CleanupBudget831.Candidates -eq 1) 'Candidate limit exceeded'
+Assert (@(Get-ChildItem -LiteralPath $dump).Count -eq 1) 'Candidate batch not bounded'
+$remaining = @(Get-ChildItem -LiteralPath $dump)[0].FullName
+$script:CleanupBudget831 = New-CleanupBudget -Deletes 1
+ExpectBudget { Remove-CleanupTree $dump $remaining ${function:State} -Apply }
+Assert ($script:CleanupBudget831.DeletedEntries -eq 1 -and
+  $script:CleanupBudget831.RemovedBytes -eq 3) 'Partial deletion accounting is not truthful'
+Assert (Test-Path -LiteralPath $remaining) 'Delete-attempt budget exceeded'
+$script:CleanupBudget831 = New-CleanupBudget
+$null = Remove-CleanupTree $dump $remaining ${function:State} -Apply
+Assert ($script:CleanupBudget831.RemovedBytes -eq 0) 'Repeated apply double-counted deleted bytes'
+$null = Invoke-CleanupRetention @($dump) ${function:State} -Apply
+Assert (@(Get-ChildItem -LiteralPath $dump).Count -eq 0) 'Repeated apply was not idempotent'
+$script:CleanupBudget831 = $null
+$bytes = Fixture 'newfitlab-203'
+$script:CleanupBudget831 = New-CleanupBudget -Bytes 2
+ExpectBudget { Remove-CleanupTree $dump $bytes ${function:State} -Apply }
+Assert ($script:CleanupBudget831.DeletedEntries -eq 0 -and
+  (Test-Path -LiteralPath (Join-Path $bytes 'dump.txt'))) 'Byte limit deleted an oversized entry'
+$script:CleanupBudget831 = $null
+$denied = Join-Path $bytes 'previously-denied'
+$record = Join-Path $root 'excluded.json'
+[IO.File]::WriteAllText($record, (@($denied) | ConvertTo-Json -AsArray))
+$hash = (Get-FileHash -LiteralPath $record -Algorithm SHA256).Hash
+$script:CleanupDeniedPaths831 = @(Read-CleanupExclusions $record -ExpectedHash $hash -ExpectedCount 1)
+foreach ($path in @($bytes, $denied, (Join-Path $denied 'child'))) {
+  Assert (Test-CleanupProtected $path (State)) 'Denied target/ancestor/descendant was admitted'
+}
+$result = Remove-CleanupTree $dump $bytes ${function:State} -Apply
+Assert ($result.State -eq 'protected') 'Parent deletion retried a denied target'
+$failed = $false
+try { $null = Read-CleanupExclusions $record -ExpectedHash ('0' * 64) -ExpectedCount 1 } catch { $failed=$true }
+Assert $failed 'Changed exclusion record did not fail closed'
+$failed = $false
+try { $null = Read-CleanupExclusions ($record + '.missing') } catch { $failed=$true }
+Assert $failed 'Missing exclusion record did not fail closed'
+$script:CleanupDeniedPaths831 = @()
+$trace = Fixture 'newfitlab-204'
+[IO.File]::WriteAllText((Join-Path $trace 'old.nettrace'), 'retained')
+foreach ($item in (Get-CleanupTree $dump $trace).Items) {
+  $item.CreationTimeUtc = [datetime]::UtcNow.AddDays(-4)
+  $item.LastWriteTimeUtc = [datetime]::UtcNow.AddDays(-4)
+}
+$result = Remove-CleanupTree $dump $trace ${function:State} -Apply
+Assert ($result.State -eq 'retained-source-cache') 'Unknown old nettrace batch was retried'
+$script:identityReads831 = 0
+$failed = $false
+try {
+  $null = Remove-CleanupTree $dump $bytes {
+    $script:identityReads831++
+    if ($script:identityReads831 -eq 2) { [IO.File]::WriteAllText((Join-Path $bytes 'dump.txt'), 'changed') }
+    State
+  } -Apply
+} catch { $failed=$true }
+Assert ($failed -and (Test-Path -LiteralPath $bytes)) 'Changed candidate identity was deleted'
+$new = Join-Path $root 'next-run'
+$null = New-Item -ItemType Directory -Path $new
+[IO.File]::WriteAllText((Join-Path $new 'output.txt'), 'new run may write after bounded recovery')
+Assert (Test-Path -LiteralPath $new) 'Next-run write failed after recovery'
+# Named mutex must reject a different process, not merely a reentrant same-thread acquisition.
+$lock = Enter-CleanupPass $root
+try {
+  $helper = (Resolve-Path (Join-Path $PSScriptRoot '../../tools/cleanup-budget.ps1')).Path
+  $command = ". '$helper'; `$m=Enter-CleanupPass '$root'; if (`$m) { `$m.ReleaseMutex(); `$m.Dispose(); exit 1 }"
+  & pwsh -NoProfile -Command $command
+  Assert ($LASTEXITCODE -eq 0) 'Concurrent cleanup pass acquired the same mutex'
+} finally { $lock.ReleaseMutex(); $lock.Dispose() }
+$lock = Enter-CleanupPass $root
+Assert ($null -ne $lock) 'Mutex not reusable after pass completion'
+$lock.ReleaseMutex()
+$lock.Dispose()
+$orderRoot = Join-Path $root 'ordered'
+$null = New-Item -ItemType Directory -Path $orderRoot
+$dump = $orderRoot
+$small = Fixture 'newfitlab-301'
+$large = Fixture 'newfitlab-302'
+[IO.File]::WriteAllText((Join-Path $large 'dump.txt'), 'larger')
+$sameAge = [datetime]::UtcNow.AddDays(-4)
+foreach ($path in @($small, $large)) {
+  foreach ($item in (Get-CleanupTree $dump $path).Items) {
+    $item.CreationTimeUtc = $sameAge
+    $item.LastWriteTimeUtc = $sameAge
+  }
+}
+$script:CleanupBudget831 = New-CleanupBudget
+$ordered = @(Invoke-CleanupRetention @($dump) ${function:State} | Where-Object State -eq 'eligible')
+Assert ($ordered[0].Path -eq $large) 'Equal-age candidates were not ordered largest first'
+(Get-Item -LiteralPath $small).LastWriteTimeUtc = $sameAge.AddDays(-1)
+(Get-Item -LiteralPath (Join-Path $small 'dump.txt')).LastWriteTimeUtc = $sameAge.AddDays(-1)
+(Get-Item -LiteralPath $small).CreationTimeUtc = $sameAge.AddDays(-1)
+(Get-Item -LiteralPath (Join-Path $small 'dump.txt')).CreationTimeUtc = $sameAge.AddDays(-1)
+$ordered = @(Invoke-CleanupRetention @($dump) ${function:State} | Where-Object State -eq 'eligible')
+Assert ($ordered[0].Path -eq $small) 'Older candidate was not preferred over a larger newer one'
+$script:CleanupBudget831 = New-CleanupBudget -Entries 1
+$stopped = @(Invoke-CleanupRetention @($dump) ${function:State} -Apply)
+Assert (@($stopped | Where-Object State -eq 'budget-exhausted').Count -eq 1) 'Root scan was unbounded'
+Assert ((Test-Path -LiteralPath $small) -and (Test-Path -LiteralPath $large)) 'Exhausted scan deleted data'
+$script:CleanupBudget831 = $null
+$script:CleanupBudget831 = New-CleanupBudget -Seconds 15
+$roundtrip = Invoke-CleanupReadProcess python @('-c', 'import sys; print(sys.stdin.read().strip())') `
+  -InputText 'fixture-路径'
+Assert ($roundtrip.Trim() -eq 'fixture-路径') 'Read-only subprocess encoding/input changed identity'
+$script:CleanupBudget831 = New-CleanupBudget -Seconds 0.05
+$failed = $false
+try {
+  $null = Invoke-CleanupReadProcess python @('-c', 'import time; time.sleep(5)')
+} catch { $failed = $true }
+Assert ($failed -and $script:CleanupBudget831.Clock.Elapsed.TotalSeconds -lt 10) 'Child deadline was unbounded'
+$script:CleanupBudget831 = $null
 Write-Output 'Retention safety regressions passed (old/fresh/live/refresh/unknown/source/junction).'
