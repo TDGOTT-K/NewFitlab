@@ -21,6 +21,10 @@ evidence = runpy.run_path(str(ROOT / "tools/cleanup-evidence.py"))
 
 
 class CleanupTests(unittest.TestCase):
+    def test_write_free_provider_protocol_pipes(self):
+        subprocess.run(["pwsh", "-NoProfile", "-File", str(ROOT / "tests/tooling/cleanup-protocol-memory.ps1")],
+                       check=True, timeout=30)
+
     def test_write_free_provider_parent_ledger(self):
         subprocess.run(["pwsh", "-NoProfile", "-File", str(ROOT / "tests/tooling/cleanup-provider-memory.ps1")],
                        check=True, timeout=30)

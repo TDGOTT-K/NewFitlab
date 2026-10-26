@@ -114,13 +114,52 @@ function Start-CleanupReadProcess([Diagnostics.ProcessStartInfo]$Start) {
   return [Diagnostics.Process]::Start($Start)
 }
 
+function Read-CleanupProtocolPipes($Process, [hashtable]$Ledger, $Token, [double]$Deadline) {
+  $pipes = @(@{Stream=$Process.StandardOutput.BaseStream; Capture=[IO.MemoryStream]::new(); End=$false},
+    @{Stream=$Process.StandardError.BaseStream; Capture=[IO.MemoryStream]::new(); End=$false})
+  try {
+    while (@($pipes | Where-Object { !$_.End }).Count) {
+      foreach ($pipe in $pipes) {
+        if ($pipe.End -or $pipe.Task) { continue }
+        $slots = @($pipes | Where-Object { !$_.End -and !$_.Task }).Count
+        $size = [int][Math]::Min(4096, [Math]::Floor(($Ledger.Limit-$Ledger.Used)/$slots))
+        if ($size -le 0) { throw 'Cleanup protocol pipe allowance exhausted; stop parent pass.' }
+        # Reserve before each read, including outstanding reads on the other pipe.
+        $Ledger.Used += $size
+        $pipe.Size = $size
+        $pipe.Buffer = [byte[]]::new($size)
+        $pipe.Task = $pipe.Stream.ReadAsync($pipe.Buffer, 0, $size, $Token)
+      }
+      $tasks = [Threading.Tasks.Task[]]@($pipes | Where-Object Task | ForEach-Object { $_.Task })
+      $null = Wait-CleanupReadTask ([Threading.Tasks.Task]::WhenAny($tasks)) $Deadline
+      foreach ($pipe in $pipes) {
+        if (!$pipe.Task -or !$pipe.Task.IsCompleted) { continue }
+        $count = Wait-CleanupReadTask $pipe.Task $Deadline
+        # EOF costs one sentinel byte; real bytes are counted once, not size+bytes.
+        $Ledger.Used -= $pipe.Size - [Math]::Max(1, $count)
+        $pipe.End = $count -eq 0
+        if ($count) { $pipe.Capture.Write($pipe.Buffer, 0, $count) }
+        $pipe.Task = $null
+      }
+    }
+    $utf8 = [Text.UTF8Encoding]::new($false, $true)
+    return @{Output=$utf8.GetString($pipes[0].Capture.ToArray());
+      Error=$utf8.GetString($pipes[1].Capture.ToArray())}
+  } finally { foreach ($pipe in $pipes) { $pipe.Capture.Dispose() } }
+}
+
 function Invoke-CleanupReadProcess {
-  param([string]$File, [string[]]$Arguments, [string]$InputText = '')
+  param([string]$File, [string[]]$Arguments, [string]$InputText = '', [hashtable]$PipeLedger)
   Assert-CleanupBudget
   # Confined entrypoint tests replace only the external command boundary.
   if ((Get-Command $File).CommandType -eq 'Function') {
     $output = if ($InputText) { $InputText | & $File @Arguments } else { & $File @Arguments }
     if ($LASTEXITCODE -ne 0) { throw 'Cleanup read-only fixture command failed; no deletion.' }
+    if ($PipeLedger) {
+      $PipeLedger.Used += [Text.Encoding]::UTF8.GetByteCount(
+        ($output -join [Environment]::NewLine) + [Environment]::NewLine) + 2
+      if ($PipeLedger.Used -gt $PipeLedger.Limit) { throw 'Fixture receipt exceeded protocol allowance.' }
+    }
     return $output
   }
   # Freeze this caller's current allowance, including its root slice; never refresh it per wait or on stop.
@@ -146,8 +185,11 @@ function Invoke-CleanupReadProcess {
       throw [OperationCanceledException]::new('Cleanup read-only deadline expired before start; no deletion.')
     }
     $process = Start-CleanupReadProcess $start
-    $output = $process.StandardOutput.ReadToEndAsync($cancellation.Token)
-    $errors = $process.StandardError.ReadToEndAsync($cancellation.Token)
+    if (!$PipeLedger) {
+      # Legacy non-page callers are unchanged; provider --page always supplies its reserved pipe ledger.
+      $output = $process.StandardOutput.ReadToEndAsync($cancellation.Token)
+      $errors = $process.StandardError.ReadToEndAsync($cancellation.Token)
+    }
     if ($InputText) {
       # Write the pipe directly; buffered stdin disposal is separately awaited within the same deadline.
       $bytes = [Text.Encoding]::UTF8.GetBytes($InputText + [Environment]::NewLine)
@@ -155,13 +197,20 @@ function Invoke-CleanupReadProcess {
       $null = Wait-CleanupReadTask $inputWrite $deadline
     }
     $null = Wait-CleanupReadTask ($process.StandardInput.DisposeAsync().AsTask()) $deadline
+    if ($PipeLedger) {
+      $pipes = Read-CleanupProtocolPipes $process $PipeLedger $cancellation.Token $deadline
+      $result = $pipes.Output
+      $errorText = $pipes.Error
+    }
     $remaining = Get-CleanupReadMilliseconds $deadline
     if ($remaining -eq 0 -or !$process.WaitForExit($remaining)) {
       throw [OperationCanceledException]::new('Cleanup read-only process exceeded deadline; no deletion.')
     }
     $exitObserved = $true
-    $result = Wait-CleanupReadTask $output $deadline
-    $errorText = Wait-CleanupReadTask $errors $deadline
+    if (!$PipeLedger) {
+      $result = Wait-CleanupReadTask $output $deadline
+      $errorText = Wait-CleanupReadTask $errors $deadline
+    }
     $exitCode = $process.ExitCode
     $complete = $true
   } finally {
@@ -218,18 +267,32 @@ function Invoke-CleanupProviderAdmission {
       Cursor=$cursor; Step=$step; MaxEntries=$entries; MaxReadBytes=$bytes;
       MaxCalls=($budget.MaxProviderCalls-$budget.ProviderCalls);
       DeadlineUtcMs=([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()+[Math]::Floor(1000*$seconds)) }
+    # Bound stdin bytes + its EOF sentinel. Lowering the positive integer cannot lengthen its JSON encoding.
+    $inputBound = 1 + [long][Text.Encoding]::UTF8.GetByteCount(
+      ($request | ConvertTo-Json -Depth 60 -Compress) + [Environment]::NewLine)
+    $protocol = [Math]::Min([long]256KB, [long][Math]::Floor(($bytes-$inputBound)/2))
+    $network = $bytes - $inputBound - $protocol
+    if ($protocol -lt 2 -or $network -le 0) {
+      $budget.Reason = 'Provider allowance cannot cover request and both EOF sentinels; stop parent pass.'
+      throw [OperationCanceledException]::new($budget.Reason)
+    }
+    $request.MaxReadBytes = $network
+    $inputText = $request | ConvertTo-Json -Depth 60 -Compress
+    $inputBytes = 1 + [long][Text.Encoding]::UTF8.GetByteCount($inputText + [Environment]::NewLine)
+    # Stdin request/cursor + bounded stdout/stderr are distinct reads from network drain, charged once.
+    $pipeLedger = @{Limit=($inputBytes+$protocol); Used=$inputBytes}
     $budget.Entries += $entries
     $budget.ReadBytes += $bytes
     $budget.ProviderCalls++
     $receipt = $null
     try {
       $json = Invoke-CleanupReadProcess python @('-B', (Join-Path $PSScriptRoot 'cleanup-evidence.py'), '--page') `
-        -InputText ($request | ConvertTo-Json -Depth 60 -Compress)
+        -InputText $inputText -PipeLedger $pipeLedger
       $receipt = $json | ConvertFrom-Json -AsHashtable -ErrorAction Stop
       if (!$receipt -or $receipt.StopParent -or !$receipt.Usage -or
         $receipt.PassId -ne $budget.PassId -or $receipt.Candidate -cne $Path -or $receipt.Step -ne $step -or
         $receipt.Complete -isnot [bool]) { throw 'Missing or invalid provider page/usage receipt.' }
-      $limits = @{ApiCalls=1; Entries=$entries; ReadBytes=$bytes}
+      $limits = @{ApiCalls=1; Entries=$entries; ReadBytes=$network}
       foreach ($key in $limits.Keys) {
         [long]$count = 0
         if (![long]::TryParse([string]$receipt.Usage[$key], [ref]$count) -or
@@ -253,7 +316,7 @@ function Invoke-CleanupProviderAdmission {
       throw
     }
     $budget.Entries -= $entries - [long]$receipt.Usage.Entries
-    $budget.ReadBytes -= $bytes - [long]$receipt.Usage.ReadBytes
+    $budget.ReadBytes -= $bytes - ([long]$receipt.Usage.ReadBytes + $pipeLedger.Used)
     $budget.ProviderCalls -= 1 - [long]$receipt.Usage.ApiCalls
     Assert-CleanupBudget
     if ($receipt.Complete) { return @{State=$receipt.State} }

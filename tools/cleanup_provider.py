@@ -17,7 +17,8 @@ async def read_query(arguments, deadline, usage, read_limit):
                 raise ValueError("Provider pipe read allowance exhausted")
             usage["ReadBytes"] += size
             data = await stream.read(size)
-            usage["ReadBytes"] -= size - len(data)
+            # Charge a one-byte EOF sentinel, not a free read after the last data byte.
+            usage["ReadBytes"] -= size - max(1, len(data))
             if not data:
                 return b"".join(chunks)
             chunks.append(data)

@@ -146,7 +146,7 @@ class AdmissionPages(unittest.TestCase):
             result = evidence["read_admission_page"](self.request)
         self.assertEqual(result["State"], "pending")
         self.assertEqual(result["Usage"]["ApiCalls"], 1)
-        self.assertEqual(result["Usage"]["ReadBytes"], 36)
+        self.assertEqual(result["Usage"]["ReadBytes"], 38)  # both EOF sentinels included
 
     def test_transport_timeout_stops_owned_fake_process_and_keeps_usage_unknown(self):
         class Stream:
