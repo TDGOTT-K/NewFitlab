@@ -8,10 +8,10 @@
       "type": "object", "additionalProperties": false,
       "required": ["signatureRadiusMeters", "rangeMeters", "angularSpeedRadPerSecond"],
       "properties": {
-        "signatureRadiusMeters": {"type": "number", "exclusiveMinimum": 0},
-        "rangeMeters": {"type": "number", "minimum": 0,
+        "signatureRadiusMeters": {"type": "number", "exclusiveMinimum": 0, "maximum": 1.7976931348623157e308},
+        "rangeMeters": {"type": "number", "minimum": 0, "maximum": 1.7976931348623157e308,
           "description": "Direct pinned-reference surface separation scalar; no radius conversion."},
-        "angularSpeedRadPerSecond": {"type": "number", "minimum": 0}
+        "angularSpeedRadPerSecond": {"type": "number", "minimum": 0, "maximum": 1.7976931348623157e308}
       }
     },
     "request": {

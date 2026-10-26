@@ -94,6 +94,11 @@ public sealed class TurretApplicationTests
         var extreme = Project(Request() with { Target = new(double.Epsilon, double.MaxValue, double.MaxValue) });
         Assert.Equal("available", extreme.Status); Assert.Equal(0, extreme.HitProbability);
         Assert.Equal(0, extreme.ExpectedShot!.Total);
+        foreach (var scale in new[] { double.Epsilon, 1.0, double.MaxValue })
+        {
+            var scaled = Project(Request() with { Target = new(scale, 500, scale) });
+            Assert.Equal("available", scaled.Status); Assert.Equal(0, scaled.HitProbability);
+        }
     }
 
     [Fact]
