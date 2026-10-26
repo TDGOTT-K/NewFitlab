@@ -31,6 +31,11 @@ public sealed class CapacitorUsage(FittingSession session)
             if (issue.Severity == IssueSeverity.Error)
                 throw RpcFault.InvalidParams($"Fit admission failed: {issue.Code} at {issue.Path}.");
         var usage = FitCapacitorUsage.Compute(compiled, result);
+        return Project(usage, result);
+    }
+
+    internal CapacitorUsageResponse Project(FitCapacitorResult usage, FitResult result)
+    {
         var rows = new List<CapacitorUsageModule>();
         var reasons = new List<string>();
         foreach (var issue in result.Issues)
