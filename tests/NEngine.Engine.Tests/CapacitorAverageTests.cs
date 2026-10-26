@@ -16,7 +16,7 @@ public sealed class CapacitorAverageTests
         FitEvalContract.Json)!;
 
     [Theory]
-    [InlineData(0, true, 1, 0)]
+    [InlineData(0, true, 1d, 0d)]
     [InlineData(4, true, .523606797749979, .076393202250021)]
     [InlineData(5, true, .25, .25)]
     [InlineData(6, false, null, null)]
