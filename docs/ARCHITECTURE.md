@@ -602,6 +602,21 @@ hull/skill/modifier/overload. Earlier controls remain unchanged without recaptur
 Rapid/bomb/auto-targeting/XL/special, flight/range/arrival/geometry/resists/payment/reload/finite-ammo/sustainability
 and whole-fit/combat remain excluded. Default fit/runtime and ARCH12.1 stay unchanged.
 
+#920 adds opt-in `missile-application-v7`, retaining v1-v6 requests/schemas/families/results and the same DTO/scope.
+It adds published category7/group511 rapid-light and group1245 rapid-heavy launchers, actual default101 active
+duration51/discharge6, no range/falloff binding, and compiled Missile output. Their compatible category8 charges
+are group384/653 ordinary/faction/Fury/Precision light and group385/655 heavy, actual default9 target.
+Charge launcherGroup137 declares NORMAL group509/510 respectively, not rapid511/1245. Only these two explicit
+rapid branches use that mapping; conventional-family admission is unchanged. Require raw group/size compatibility.
+Final fitted damage/explosion/cycle values, units, provenance, target speed, issues and null reasons are unchanged.
+`tools/capture/rapid_application.py` generates only twelve new fits/60 controls using the verified pinned native
+parser/scalar, read-only gamedata and in-memory saveddata: six Caracal rapid-light and six Raven rapid-heavy,
+covering ordinary/faction/Fury/Precision, skills/hull/modifiers/overload and five stationary/fast small/large targets.
+The native initial cycle excludes reload; this rate is NOT sustained rapid-launcher or whole-ship DPS. Strict v7
+schema preserves the existing constraints. No earlier recapture/ne-check credit, default-fit/runtime/ARCH12.1,
+reference/threshold change, magazine/reload/payment/flight/arrival/range/geometry/resists/target-fit/combat work.
+Bomb/auto-targeting/XL/rapid-torpedo/special families remain excluded; exclusion fits reach physical admission.
+
 #### 8.1.1 角色技能适配 `character-skills-v1`
 
 #851 增加独立方法及 `Fitting/character-skills-v1.schema.json`，不改既有 fit/catalog 响应。

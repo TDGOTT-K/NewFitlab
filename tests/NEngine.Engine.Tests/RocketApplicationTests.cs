@@ -11,12 +11,16 @@ namespace NEngine.Engine.Tests;
 public sealed class RocketApplicationTests
 {
     private static readonly string[] versions = [MissileApplication.RocketVersion, MissileApplication.HeavyVersion,
-        MissileApplication.HeavyAssaultVersion, MissileApplication.CruiseVersion, MissileApplication.TorpedoVersion];
+        MissileApplication.HeavyAssaultVersion, MissileApplication.CruiseVersion, MissileApplication.TorpedoVersion,
+        MissileApplication.RapidVersion];
 
-    private static JsonNode Fixture(string version = MissileApplication.RocketVersion)
+    private static IEnumerable<(string Version, int Index)> Sources()
+        => versions.SelectMany(v => (v == MissileApplication.RapidVersion ? new[] { 0, 6 } : new[] { 0 })
+            .Select(index => (v, index)));
+    internal static JsonNode Fixture(string version = MissileApplication.RocketVersion)
         => JsonNode.Parse(File.ReadAllText(Path.Join(ScenarioStdioClient.Root,
             $"tests/fixtures/{version}/pyfa.json")))!;
-    private static MissileApplicationRequest Request(JsonNode sample, JsonNode? target = null,
+    internal static MissileApplicationRequest Request(JsonNode sample, JsonNode? target = null,
         string version = MissileApplication.RocketVersion)
         => new(version, sample["fit"]!.Deserialize<FitEvalRequest>(FitEvalContract.Json)!,
             "high:0", (target ?? sample["targets"]![0]!["target"])!
@@ -28,7 +32,8 @@ public sealed class RocketApplicationTests
     [InlineData(MissileApplication.HeavyAssaultVersion)]
     [InlineData(MissileApplication.CruiseVersion)]
     [InlineData(MissileApplication.TorpedoVersion)]
-    public void ThirtyGenuineFittedNativeControlsMatchAndOlderVersionsNeverAdmitNewFamily(string version)
+    [InlineData(MissileApplication.RapidVersion)]
+    public void GenuineFittedNativeControlsMatchAndOlderVersionsNeverAdmitNewFamily(string version)
     {
         var fixture = Fixture(version);
         Assert.Equal("075d5c4585b48de6401cb52f74c679c6f994cf19", (string?)fixture["generator"]!["revision"]);
@@ -76,7 +81,7 @@ public sealed class RocketApplicationTests
             Assert.Equal(ordinary.Stats, new FitEvaluator(session).Evaluate(request.Fit).Stats);
             Assert.Equal(ordinary.Issues, projector.Project(request).Issues);
         }
-        Assert.Equal(30, controls);
+        Assert.Equal(version == MissileApplication.RapidVersion ? 60 : 30, controls);
     }
 
     [Fact]
@@ -144,10 +149,10 @@ public sealed class RocketApplicationTests
         Assert.True(JsonNode.DeepEquals(JsonSerializer.SerializeToNode(v1, FitEvalContract.Json),
             JsonSerializer.SerializeToNode(v2 with { SchemaVersion = v1.SchemaVersion, Scope = v1.Scope },
                 FitEvalContract.Json)));
-        foreach (var request in requests.Where(r => r.SchemaVersion != MissileApplication.TorpedoVersion))
+        foreach (var request in requests.Where(r => r.SchemaVersion != MissileApplication.RapidVersion))
         {
             var old = projector.Project(request);
-            var latest = projector.Project(request with { SchemaVersion = MissileApplication.TorpedoVersion });
+            var latest = projector.Project(request with { SchemaVersion = MissileApplication.RapidVersion });
             Assert.True(JsonNode.DeepEquals(JsonSerializer.SerializeToNode(old, FitEvalContract.Json),
                 JsonSerializer.SerializeToNode(latest with { SchemaVersion = old.SchemaVersion, Scope = old.Scope },
                     FitEvalContract.Json)));
@@ -160,6 +165,7 @@ public sealed class RocketApplicationTests
     [InlineData(MissileApplication.HeavyAssaultVersion)]
     [InlineData(MissileApplication.CruiseVersion)]
     [InlineData(MissileApplication.TorpedoVersion)]
+    [InlineData(MissileApplication.RapidVersion)]
     public void NewSchemaRetainsEveryStrictV1ConstraintExceptExplicitVersionScopeAndTitle(string version)
     {
         var folder = Path.Join(ScenarioStdioClient.Root, "src/NEngine.Host/Fitting");
@@ -260,21 +266,21 @@ public sealed class RocketApplicationTests
 
     public static IEnumerable<object[]> FaultCases()
     {
-        foreach (var version in versions)
+        foreach (var (version, index) in Sources())
             foreach (var (corruption, reason) in new[] {
                 ("missing", MissileApplicationReason.MissingFinalSourceAttribute),
                 ("invalid", MissileApplicationReason.InvalidFinalSourceValue),
                 ("unsupported", MissileApplicationReason.UnsupportedFitAttributes),
                 ("fault", MissileApplicationReason.UnsupportedFitAttributes) })
-                yield return [corruption, reason, version];
+                yield return [corruption, reason, version, index];
     }
 
     [Theory]
     [MemberData(nameof(FaultCases))]
     public void MissingOrFaultedFinalDataCannotBecomeInventedZero(string corruption, MissileApplicationReason reason,
-        string version)
+        string version, int sampleIndex)
     {
-        var request = Request(Fixture(version)["samples"]![0]!, version: version);
+        var request = Request(Fixture(version)["samples"]![sampleIndex]!, version: version);
         var session = new FittingSession(Shared.Data);
         var result = session.EvaluateFit(new FitEvaluator(session).Admit(request.Fit), out var compiled);
         var values = result.Items["high:0/charge"];
@@ -286,6 +292,8 @@ public sealed class RocketApplicationTests
         var source = compiled.Items.Single(i => i.Path == "high:0");
         var actual = version switch
         {
+            MissileApplication.RapidVersion => FitMissileApplication.ComputeWithRapidMissiles(
+                compiled, result, source, new(40, 100)),
             MissileApplication.TorpedoVersion => FitMissileApplication.ComputeWithTorpedoes(
                 compiled, result, source, new(40, 100)),
             MissileApplication.CruiseVersion => FitMissileApplication.ComputeWithCruiseMissiles(
@@ -302,19 +310,20 @@ public sealed class RocketApplicationTests
 
     public static IEnumerable<object[]> MetadataCases()
     {
-        foreach (var version in versions)
-            foreach (var corruption in new[] { "default", "category", "duration", "compatibility", "launcherMapping" })
-                yield return [corruption, version];
+        foreach (var (version, index) in Sources())
+            foreach (var corruption in new[] { "default", "category", "duration", "compatibility", "launcherMapping",
+                "selfMapping" }.Where(c => c != "selfMapping" || version == MissileApplication.RapidVersion))
+                yield return [corruption, version, index];
     }
 
     [Theory]
     [MemberData(nameof(MetadataCases))]
-    public void FamilySupportRequiresActualDeclaredMetadata(string corruption, string version)
+    public void FamilySupportRequiresActualDeclaredMetadata(string corruption, string version, int sampleIndex)
     {
         var path = Environment.GetEnvironmentVariable(StaticData.PathVariable)
             ?? Path.Join(ScenarioStdioClient.Root, ".cache/static/current.bin");
         var tables = StaticFormat.Read(File.ReadAllBytes(path));
-        var request = Request(Fixture(version)["samples"]![0]!, version: version);
+        var request = Request(Fixture(version)["samples"]![sampleIndex]!, version: version);
         var launcher = Shared.Data.Type(request.Fit.Modules[0].TypeId);
         var charge = Shared.Data.Type(request.Fit.Modules[0].ChargeTypeId!.Value);
         if (corruption == "default")
@@ -329,23 +338,21 @@ public sealed class RocketApplicationTests
             for (var i = type.AttributeStart; i < type.AttributeStart + type.AttributeCount; i++)
                 if ((corruption == "compatibility" && type.TypeId == launcher.TypeId
                         && tables.TypeAttributes[i].AttributeId is 604 or 605 or 606 or 609 or 610)
-                    || (corruption == "launcherMapping" && type.TypeId == charge.TypeId
+                    || ((corruption is "launcherMapping" or "selfMapping") && type.TypeId == charge.TypeId
                         && tables.TypeAttributes[i].AttributeId == 137))
-                    tables.TypeAttributes[i] = tables.TypeAttributes[i] with { Value = 0 };
+                    tables.TypeAttributes[i] = tables.TypeAttributes[i] with
+                        { Value = corruption == "selfMapping" ? launcher.GroupId : 0 };
         var data = StaticData.FromTables(tables);
         var response = new MissileApplication(new(data)).Project(request);
         Assert.Equal("unsupported", response.Status); Assert.Null(response.Values);
     }
 
+    public static IEnumerable<object[]> StrictCases() => Sources().Select(s => new object[] { s.Version, s.Index });
     [Theory]
-    [InlineData(MissileApplication.RocketVersion)]
-    [InlineData(MissileApplication.HeavyVersion)]
-    [InlineData(MissileApplication.HeavyAssaultVersion)]
-    [InlineData(MissileApplication.CruiseVersion)]
-    [InlineData(MissileApplication.TorpedoVersion)]
-    public void StrictBoundaryRejectsIncompatibleChargesBadTargetsAndUnknownFields(string version)
+    [MemberData(nameof(StrictCases))]
+    public void StrictBoundaryRejectsIncompatibleChargesBadTargetsAndUnknownFields(string version, int sampleIndex)
     {
-        var good = JsonSerializer.SerializeToNode(Request(Fixture(version)["samples"]![0]!, version: version),
+        var good = JsonSerializer.SerializeToNode(Request(Fixture(version)["samples"]![sampleIndex]!, version: version),
             FitEvalContract.Json)!;
         var invalid = new List<string> { "{}", "null",
             good.ToJsonString().Replace("\"target\":", "\"target\":null,\"target\":") };
@@ -358,7 +365,9 @@ public sealed class RocketApplicationTests
             var bad = good.DeepClone(); bad["target"]![key] = value; invalid.Add(bad.ToJsonString());
         }
         var extra = good.DeepClone(); extra["target"]!["distanceMeters"] = 1; invalid.Add(extra.ToJsonString());
-        foreach (var charge in new[] { 210, 24471, 24511, 2679, 2811, 2801, int.MaxValue })
+        var badCharges = new[] { 210, 24471, 24511, 2679, 2811, 2801, int.MaxValue };
+        if (version == MissileApplication.RapidVersion && sampleIndex == 0) badCharges[0] = 209;
+        foreach (var charge in badCharges)
         {
             var bad = good.DeepClone(); bad["fit"]!["modules"]![0]!["chargeTypeId"] = charge;
             invalid.Add(bad.ToJsonString());

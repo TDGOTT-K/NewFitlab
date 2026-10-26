@@ -63,9 +63,15 @@ public static class FitMissileApplication
         => Compute(compiled, result, source, target, rockets: true, heavy: true, heavyAssault: true,
             cruise: true, torpedoes: true);
 
+    /// <summary>V7 adds rapid light/heavy initial-cycle sources, not reload-inclusive or sustained DPS.</summary>
+    public static FitMissileApplicationResult ComputeWithRapidMissiles(CompiledFit compiled, FitResult result,
+        FitItem source, MissileApplicationTarget target)
+        => Compute(compiled, result, source, target, rockets: true, heavy: true, heavyAssault: true,
+            cruise: true, torpedoes: true, rapid: true);
+
     private static FitMissileApplicationResult Compute(CompiledFit compiled, FitResult result, FitItem source,
         MissileApplicationTarget target, bool rockets, bool heavy, bool heavyAssault = false, bool cruise = false,
-        bool torpedoes = false)
+        bool torpedoes = false, bool rapid = false)
     {
         FitMissileApplicationResult Unavailable(MissileApplicationReason reason)
             => new(MissileApplicationStatus.Unavailable, reason, null);
@@ -76,7 +82,9 @@ public static class FitMissileApplication
                 && !(heavy && ConventionalLauncher(compiled.Data, source, 510))
                 && !(heavyAssault && ConventionalLauncher(compiled.Data, source, 771))
                 && !(cruise && ConventionalLauncher(compiled.Data, source, 506))
-                && !(torpedoes && ConventionalLauncher(compiled.Data, source, 508)))
+                && !(torpedoes && ConventionalLauncher(compiled.Data, source, 508))
+                && !(rapid && (ConventionalLauncher(compiled.Data, source, 511)
+                    || ConventionalLauncher(compiled.Data, source, 1245))))
             || !compiled.Data.Type(source.TypeId).Published) return Unsupported();
         if (source.State < ModuleState.Active) return Unavailable(MissileApplicationReason.InactiveSource);
         if (source.Other < 0) return Unavailable(MissileApplicationReason.UnloadedSource);
@@ -89,6 +97,9 @@ public static class FitMissileApplication
             771 => ConventionalCharge(compiled.Data, source, charge, 772, 654),
             506 => ConventionalCharge(compiled.Data, source, charge, 386, 656),
             508 => ConventionalCharge(compiled.Data, source, charge, 89, 657),
+            // Only these rapid branches use the charge's declared NORMAL launcher group.
+            511 => ConventionalCharge(compiled.Data, source, charge, 384, 653, mappedLauncherGroup: 509),
+            1245 => ConventionalCharge(compiled.Data, source, charge, 385, 655, mappedLauncherGroup: 510),
             _ => false,
         };
         if (!supportedCharge
@@ -134,7 +145,8 @@ public static class FitMissileApplication
                 DischargeAttributeId: 6, RangeAttributeId: -1, FalloffAttributeId: -1 };
     }
 
-    private static bool ConventionalCharge(StaticData data, FitItem source, FitItem charge, int ordinary, int advanced)
+    private static bool ConventionalCharge(StaticData data, FitItem source, FitItem charge, int ordinary, int advanced,
+        int? mappedLauncherGroup = null)
     {
         ref readonly var launcher = ref data.Type(source.TypeId);
         ref readonly var type = ref data.Type(charge.TypeId);
@@ -142,7 +154,8 @@ public static class FitMissileApplication
             && DefaultEffect(data, type, 9)
             && data.Effect(9) is { Category: EffectCategory.Target, DurationAttributeId: -1,
                 DischargeAttributeId: -1, RangeAttributeId: -1, FalloffAttributeId: -1 }
-            && data.TryGetTypeAttribute(type, 137, out var launcherGroup) && launcherGroup == launcher.GroupId
+            && data.TryGetTypeAttribute(type, 137, out var launcherGroup)
+            && launcherGroup == (mappedLauncherGroup ?? launcher.GroupId)
             && FitCharges.DeclaredCompatible(data, launcher, type);
     }
 
