@@ -579,6 +579,17 @@ Earlier controls remain unchanged without recapture or extra ne-check credit; v4
 Rapid/cruise/torpedo/bomb/auto-targeting/special and flight/arrival/range/geometry/resists/payment/reload/sustainability
 remain excluded. Default fit/runtime/ARCH12.1 are unchanged; unsupported-family tests use physically admitted fits.
 
+#918 adds opt-in `missile-application-v5`, preserving v1-v4 schemas/admission/numbers and the same DTO/scope/units.
+Only published category7/group506 conventional cruise launchers and explicitly compatible category8/group386
+ordinary/faction or group656 Fury/Precision charges (launcherGroup137=506) are added. Require actual default101
+active duration51/discharge6 and default9 target metadata, compiled Missile output and declared group/size
+compatibility. Existing final attributes, scalar, issues and unavailable/null semantics are reused unchanged.
+`tools/capture/cruise_application.py` reuses the verified pinned native parser/scalar with read-only gamedata and
+in-memory saveddata. Six Raven fits at five targets cover ordinary/faction/Fury/Precision, All0/All5 hull/skill,
+damage/application modifiers and overload; only the new v5 fixture is generated, without extra ne-check credit.
+Older controls/default fit/runtime/ARCH12.1 are unchanged. Torpedo/rapid/bomb/auto-targeting/XL/special families
+and flight/range/arrival/geometry/resists/payment/reload/finite-ammo/sustainability/combat remain excluded.
+
 #### 8.1.1 角色技能适配 `character-skills-v1`
 
 #851 增加独立方法及 `Fitting/character-skills-v1.schema.json`，不改既有 fit/catalog 响应。
