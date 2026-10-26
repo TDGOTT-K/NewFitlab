@@ -4,6 +4,7 @@ import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
+import os
 from pathlib import Path
 import runpy
 import sqlite3
@@ -135,7 +136,8 @@ class CleanupTests(unittest.TestCase):
                     for root in roots:
                         decisions = {Path(r["Path"]).name: r["State"] for r in dry
                                      if Path(r["Path"]).parent == root}
-                        self.assertEqual(decisions, {"newfitlab-901": "eligible", "newfitlab-902": "fresh",
+                        disposition = "retained-unclassified" if root == roots[-1] else "eligible"
+                        self.assertEqual(decisions, {"newfitlab-901": disposition, "newfitlab-902": "fresh",
                                                      "newfitlab-903": "protected"}, self.protection_evidence)
                     sessions[-1]["isTerminated"] = True
                     failed = invoke(apply=True)
@@ -145,11 +147,24 @@ class CleanupTests(unittest.TestCase):
                     held = invoke(admission="protected")
                     self.assertEqual(next(r["State"] for r in held
                                           if Path(r["Path"]) == roots[-1] / "newfitlab-901"), "protected")
+                    # Closure/no open references is insufficient for the sole result, regardless of its name.
+                    candidate = roots[-1] / "newfitlab-901"
+                    sole = candidate / "results.trx"
+                    (candidate / "dump.txt").rename(sole)
+                    old = time.time() - 4 * 86400
+                    os.utime(candidate, (old, old))
+                    unclassified = invoke(apply=True, temp_only=True)
+                    self.assertEqual(next(r["State"] for r in unclassified if Path(r["Path"]) == candidate),
+                                     "retained-unclassified")
+                    self.assertEqual(sole.read_text(encoding="utf-8"), "fixture")
+                    # Only this test-owned file is removed to construct a positively empty-root control.
+                    sole.unlink()
+                    os.utime(candidate, (old, old))
                     isolated = invoke(apply=True, temp_only=True)
                     self.assertEqual(sum(r["State"] == "removed" for r in isolated), 1)
                     self.assertTrue(all((root / "newfitlab-901").exists() for root in roots[:-1]))
                     summary = next(r for r in isolated if r["State"] == "summary")
-                    self.assertEqual((summary["Candidates"], summary["RemovedBytes"]), (3, 7))
+                    self.assertEqual((summary["Candidates"], summary["RemovedBytes"]), (3, 0))
                     applied = invoke(apply=True)
                     self.assertEqual(sum(r["State"] == "removed" for r in applied), len(roots) - 1)
                     for root in roots:

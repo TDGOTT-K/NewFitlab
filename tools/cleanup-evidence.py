@@ -183,6 +183,8 @@ def admission(candidate, snapshot, repos):
     for source in sorted(set(repos.values())):
         if referenced(candidate, open_references(source)):
             return {"State": "protected"}
+    # Necessary ownership proof ONLY; the filesystem boundary separately requires positive
+    # disposability. Closure/unreferenced status never establishes regeneration or duplication.
     return {"State": "closed-owner"}
 
 

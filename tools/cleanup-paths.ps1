@@ -108,6 +108,14 @@ function Test-CleanupNonempty([string]$Path) {
   try { return $entries.MoveNext() } finally { $entries.Dispose() }
 }
 
+function Test-CleanupEmptyTempProof($Tree) {
+  # Closed ownership is not disposal authority. No shipped producer/duplicate proof exists for
+  # arbitrary Temp payloads: retain ALL files/nested trees, including sole TRX/log results.
+  # Only a physically empty, ordinary root has positive proof that no payload is discarded.
+  return $Tree.Items.Count -eq 1 -and $Tree.Items[0].PSIsContainer -and
+    !($Tree.Items[0].Attributes -band [IO.FileAttributes]::ReparsePoint)
+}
+
 function Remove-CleanupTree {
   param([string]$Root, [string]$Path, [scriptblock]$GetSnapshot,
     [datetime]$OlderThanUtc = [datetime]::MaxValue, [switch]$Apply, [switch]$BuildOutput,
@@ -129,7 +137,12 @@ function Remove-CleanupTree {
     $proof = & $GetAdmission $fullPath $snapshot
     if ($proof.State -ne 'closed-owner') { return @{ Path=$fullPath; State=$proof.State } }
   }
-  if (!$Apply) { return @{ Path=$fullPath; State='eligible'; Bytes=$tree.Bytes } }
+  if (!$Apply) {
+    if ($GetAdmission -and !(Test-CleanupEmptyTempProof $tree)) {
+      return @{ Path=$fullPath; State='retained-unclassified'; Detail='No positive Temp payload disposal proof.' }
+    }
+    return @{ Path=$fullPath; State='eligible'; Bytes=$tree.Bytes }
+  }
   # Refresh authoritative liveness immediately before the first destructive operation, not once per pass.
   $snapshot = & $GetSnapshot
   if (Test-CleanupProtected $fullPath $snapshot) { return @{ Path=$fullPath; State='protected' } }
@@ -142,6 +155,9 @@ function Remove-CleanupTree {
     $tree = Get-CleanupTree $Root $fullPath -RetentionAdmission
     if ($tree.Retained) { return @{ Path=$fullPath; State='retained-source-cache' } }
     if ($tree.NewestUtc -ge $OlderThanUtc) { return @{ Path=$fullPath; State='fresh' } }
+    if (!(Test-CleanupEmptyTempProof $tree)) {
+      return @{ Path=$fullPath; State='retained-unclassified'; Detail='No positive Temp payload disposal proof.' }
+    }
   }
   $links = @($tree.Items | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint })
   foreach ($link in $links) {

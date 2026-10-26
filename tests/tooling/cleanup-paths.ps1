@@ -111,6 +111,19 @@ $result = Remove-CleanupTree $dump $refresh ${function:State} -Apply -GetAdmissi
   @{ State='closed-owner' }
 }
 Assert ($result.State -eq 'retained-source-cache') 'Provider-time retained evidence was removed'
+$emptyProof = Join-Path $dump 'newfitlab-15'
+$null = New-Item -ItemType Directory -Path $emptyProof
+$script:proofReads831 = 0
+$result = Remove-CleanupTree $dump $emptyProof ${function:State} -Apply -GetAdmission {
+  $script:proofReads831++
+  if ($script:proofReads831 -eq 2) {
+    [IO.File]::WriteAllText((Join-Path $emptyProof 'run.log'), 'sole evidence created during provider read')
+  }
+  @{ State='closed-owner' }
+}
+Assert ($result.State -eq 'retained-unclassified' -and
+  [IO.File]::ReadAllText((Join-Path $emptyProof 'run.log')) -eq
+  'sole evidence created during provider read') 'Empty proof survived new sole evidence'
 $failed = $false
 try { $null = Remove-CleanupTree $dump $refresh { throw 'AO unavailable' } -Apply } catch { $failed=$true }
 Assert ($failed -and (Test-Path -LiteralPath $refresh)) 'Unavailable AO did not fail closed'
