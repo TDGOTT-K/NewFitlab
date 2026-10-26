@@ -5,7 +5,8 @@ function New-CleanupBudget {
   return @{ Clock=[Diagnostics.Stopwatch]::StartNew(); Seconds=$Seconds; MaxEntries=$Entries;
     MaxCandidates=$Candidates; MaxDeletes=$Deletes; MaxBytes=$Bytes;
     Entries=0; Candidates=0; Deletes=0; DeletedEntries=0; RemovedBytes=[long]0;
-    ReadBytes=[long]0; MaxReadBytes=8GB; Reason=$null }
+    ReadBytes=[long]0; MaxReadBytes=8GB; Reason=$null;
+    ProviderCalls=0; MaxProviderCalls=64; PassId=[guid]::NewGuid().ToString() }
 }
 
 function Register-CleanupReadBytes([long]$Bytes) {
@@ -193,6 +194,72 @@ function Invoke-CleanupReadProcess {
 function Get-CleanupGitWorktrees {
   param([string]$Repository)
   (Invoke-CleanupReadProcess git @('-C', $Repository, 'worktree', 'list', '--porcelain')) -split '\r?\n'
+}
+
+function Invoke-CleanupProviderAdmission {
+  param([string]$Path, $Snapshot, [string]$StatePath)
+  $budget = $script:CleanupBudget831
+  if (!$budget) { throw 'Provider admission requires the existing parent pass budget.' }
+  $cursor = $null
+  $step = 0
+  do {
+    Assert-CleanupBudget
+    $entries = $budget.MaxEntries - $budget.Entries
+    if ($budget.RootMaxEntries) { $entries = [Math]::Min($entries, $budget.RootMaxEntries-$budget.Entries) }
+    $bytes = $budget.MaxReadBytes - $budget.ReadBytes
+    if ($entries -le 0 -or $bytes -le 0 -or $budget.ProviderCalls -ge $budget.MaxProviderCalls) {
+      $budget.Reason = 'Provider parent API/scan/read allowance exhausted; retain candidate.'
+      throw [OperationCanceledException]::new($budget.Reason)
+    }
+    # The helper gets only a slice of CURRENT remaining allowance, never a new pass/budget.
+    $seconds = Get-CleanupRemainingSeconds
+    $request = @{ PassId=$budget.PassId; Candidate=$Path; Snapshot=$(if (!$cursor) {$Snapshot} else {$null});
+      StatePath=$StatePath;
+      Cursor=$cursor; Step=$step; MaxEntries=$entries; MaxReadBytes=$bytes;
+      MaxCalls=($budget.MaxProviderCalls-$budget.ProviderCalls);
+      DeadlineUtcMs=([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()+[Math]::Floor(1000*$seconds)) }
+    $budget.Entries += $entries
+    $budget.ReadBytes += $bytes
+    $budget.ProviderCalls++
+    $receipt = $null
+    try {
+      $json = Invoke-CleanupReadProcess python @('-B', (Join-Path $PSScriptRoot 'cleanup-evidence.py'), '--page') `
+        -InputText ($request | ConvertTo-Json -Depth 60 -Compress)
+      $receipt = $json | ConvertFrom-Json -AsHashtable -ErrorAction Stop
+      if (!$receipt -or $receipt.StopParent -or !$receipt.Usage -or
+        $receipt.PassId -ne $budget.PassId -or $receipt.Candidate -cne $Path -or $receipt.Step -ne $step -or
+        $receipt.Complete -isnot [bool]) { throw 'Missing or invalid provider page/usage receipt.' }
+      $limits = @{ApiCalls=1; Entries=$entries; ReadBytes=$bytes}
+      foreach ($key in $limits.Keys) {
+        [long]$count = 0
+        if (![long]::TryParse([string]$receipt.Usage[$key], [ref]$count) -or
+          $count -lt 0 -or $count -gt $limits[$key]) { throw "Invalid provider $key ledger." }
+      }
+      if (!$receipt.Complete -and ($receipt.State -ne 'pending' -or !$receipt.Cursor -or
+        !$receipt.Cursor.Work.Count -or $receipt.Cursor.PassId -ne $budget.PassId -or
+        $receipt.Cursor.Candidate -cne $Path -or $receipt.Usage.ApiCalls -ne 1)) {
+        throw 'Missing provider continuation.'
+      }
+      if ($receipt.Complete -and ($receipt.Cursor -or $receipt.State -notin
+        @('closed-owner','protected','unknown-owner','retained-evidence','open-issue'))) {
+        throw 'Incomplete provider result cannot grant admission.'
+      }
+      if ($receipt.State -eq 'closed-owner' -and $receipt.Usage.ApiCalls -ne 1) {
+        throw 'Final complete traversal requires a completed provider page.'
+      }
+    } catch {
+      # Unknown receipt retains the full precharged slice; do not refund missing usage as zero.
+      $budget.Reason = 'Provider helper receipt/accounting incomplete; stop parent pass.'
+      throw
+    }
+    $budget.Entries -= $entries - [long]$receipt.Usage.Entries
+    $budget.ReadBytes -= $bytes - [long]$receipt.Usage.ReadBytes
+    $budget.ProviderCalls -= 1 - [long]$receipt.Usage.ApiCalls
+    Assert-CleanupBudget
+    if ($receipt.Complete) { return @{State=$receipt.State} }
+    $cursor = $receipt.Cursor
+    $step++
+  } while ($true)
 }
 
 function Enter-CleanupPass {

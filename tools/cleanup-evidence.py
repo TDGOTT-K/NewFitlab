@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path, PureWindowsPath
 import re
+import runpy
 import sqlite3
 import subprocess
 import sys
@@ -60,14 +61,14 @@ def pages(route):
 
 
 def comments(record, repo):
-    result = [reference(record["url"], record["title"]), reference(record["url"], record["body"])]
+    yield reference(record["url"], record["title"])
+    yield reference(record["url"], record["body"])
     number = record["number"]
-    result.extend(reference(c["html_url"], c["body"]) for c in pages(f"repos/{repo}/issues/{number}/comments"))
+    yield from (reference(c["html_url"], c["body"]) for c in pages(f"repos/{repo}/issues/{number}/comments"))
     if "pull_request" in record:
         for endpoint in ("reviews", "comments"):
-            result.extend(reference(c["html_url"], c["body"])
-                          for c in pages(f"repos/{repo}/pulls/{number}/{endpoint}"))
-    return result
+            yield from (reference(c["html_url"], c["body"])
+                        for c in pages(f"repos/{repo}/pulls/{number}/{endpoint}"))
 
 
 def open_references(repo):
@@ -152,7 +153,7 @@ def repositories(state):
     return result
 
 
-def admission(candidate, snapshot, repos):
+def owner_issues(candidate, snapshot, repos):
     name = PureWindowsPath(candidate).name
     owners = [s for s in snapshot["Sessions"]
               if name == s["id"] or name.casefold().startswith(s["id"].casefold() + "-")]
@@ -173,6 +174,14 @@ def admission(candidate, snapshot, repos):
     issues = {str(owner.get("issueId", "")), *explicit}
     if not repo or any(not re.fullmatch(r"\d+", issue) for issue in issues):
         return {"State": "unknown-owner"}
+    return repo, sorted(issues)
+
+
+def admission(candidate, snapshot, repos):
+    ownership = owner_issues(candidate, snapshot, repos)
+    if isinstance(ownership, dict):
+        return ownership
+    repo, issues = ownership
     for issue in sorted(issues):
         record = gh(f"repos/{repo}/issues/{issue}")
         if "pull_request" in record:
@@ -188,11 +197,24 @@ def admission(candidate, snapshot, repos):
     return {"State": "closed-owner"}
 
 
+def read_admission_page(request):
+    global DEADLINE
+    DEADLINE = time.monotonic() + min(15, request["DeadlineUtcMs"] / 1000 - time.time())
+    reader = runpy.run_path(str(Path(__file__).with_name("cleanup_provider.py")))
+    return reader["provider_step"](request, repositories, owner_issues, referenced)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--state", required=True)
-    parser.add_argument("--candidate", required=True)
+    parser.add_argument("--state")
+    parser.add_argument("--candidate")
+    parser.add_argument("--page", action="store_true")
     parser.add_argument("--deadline-seconds", type=float, default=15)
     args = parser.parse_args()
-    DEADLINE = time.monotonic() + min(15, args.deadline_seconds)
-    print(json.dumps(admission(args.candidate, json.load(sys.stdin), repositories(args.state))))
+    if args.page:
+        print(json.dumps(read_admission_page(json.load(sys.stdin))))
+    else:
+        if not args.state or not args.candidate:
+            parser.error("--state and --candidate are required without --page")
+        DEADLINE = time.monotonic() + min(15, args.deadline_seconds)
+        print(json.dumps(admission(args.candidate, json.load(sys.stdin), repositories(args.state))))

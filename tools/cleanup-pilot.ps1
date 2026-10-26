@@ -45,11 +45,7 @@ $snapshot = {
 $admission = {
   param($path, $current)
   Assert-CleanupBudget
-  $proof = Invoke-CleanupReadProcess python @((Join-Path $PSScriptRoot 'cleanup-evidence.py'), '--state', $state,
-    '--candidate', $path, '--deadline-seconds',
-    (Get-CleanupRemainingSeconds).ToString([cultureinfo]::InvariantCulture)) `
-    -InputText ($current | ConvertTo-Json -Depth 30 -Compress)
-  return $proof | ConvertFrom-Json
+  return Invoke-CleanupProviderAdmission -Path $path -Snapshot $current -StatePath $state
 }
 $mutex = Enter-CleanupPass $FixtureRoot
 if (!$mutex) {

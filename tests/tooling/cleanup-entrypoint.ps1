@@ -29,7 +29,13 @@ function Get-CimInstance {
   $global:CleanupFixtureInventory788.Processes
 }
 function python {
-  if ([IO.Path]::GetFileName($args[0]) -eq 'cleanup-evidence.py') {
+  if ($args -contains '--page') {
+    $request = ($input | Out-String) | ConvertFrom-Json
+    @{PassId=$request.PassId; Candidate=$request.Candidate; Step=$request.Step;
+      Complete=$true; State=$global:CleanupFixtureInventory788.Admission.State; Cursor=$null;
+      Usage=@{ApiCalls=1; Entries=0; ReadBytes=0}; StopParent=$false} | ConvertTo-Json -Compress
+    $global:LASTEXITCODE = 0
+  } elseif ([IO.Path]::GetFileName($args[0]) -eq 'cleanup-evidence.py') {
     $global:LASTEXITCODE = 0
     $global:CleanupFixtureInventory788.Admission | ConvertTo-Json -Compress
   } else {

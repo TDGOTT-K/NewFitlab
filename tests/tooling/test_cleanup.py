@@ -21,6 +21,10 @@ evidence = runpy.run_path(str(ROOT / "tools/cleanup-evidence.py"))
 
 
 class CleanupTests(unittest.TestCase):
+    def test_write_free_provider_parent_ledger(self):
+        subprocess.run(["pwsh", "-NoProfile", "-File", str(ROOT / "tests/tooling/cleanup-provider-memory.ps1")],
+                       check=True, timeout=30)
+
     def test_write_free_helper_deadline_and_exit(self):
         subprocess.run(["pwsh", "-NoProfile", "-File", str(ROOT / "tests/tooling/cleanup-read-memory.ps1")],
                        check=True, timeout=30)
@@ -300,6 +304,12 @@ class CleanupTests(unittest.TestCase):
         for endpoint in ("issues/42/comments", "pulls/42/reviews", "pulls/42/comments"):
             self.assertTrue(any(endpoint + "?per_page=100&page=2" in call[0] for call in calls))
         self.assertEqual(sum("after=cursor" in call for call in calls), 2)
+
+
+def load_tests(loader, tests, _pattern):
+    pages = runpy.run_path(str(ROOT / "tests/tooling/test_cleanup_pages.py"))
+    tests.addTests(loader.loadTestsFromTestCase(pages["AdmissionPages"]))
+    return tests
 
 
 if __name__ == "__main__":
