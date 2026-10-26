@@ -6,13 +6,19 @@ using System.Text;
 
 namespace NEngine.Data;
 
-/// <summary>V1 table prefix, followed by a versioned localization extension. V1 readers ignore the tail.</summary>
+/// <summary>V1 prefix, then versioned text/market extensions. Old readers ignore the tail.</summary>
 internal static class StaticFormat
 {
     public const int Version = 1;
     private const uint Magic = 0x4453464E; // "NFSD"
     private const uint LocalizedMagic = 0x4E4C464E; // "NFLN"
     private const int LocalizedVersion = 1;
+    private const uint MarketMagic = 0x4B4D464E; // "NFMK"
+    private const int MarketVersion = 1;
+    private const uint DescriptionMagic = 0x4454464E; // "NFTD"
+    private const int DescriptionVersion = 1;
+    private const uint TraitsMagic = 0x5454464E; // "NFTT"
+    private const int TraitsVersion = 1;
 
     public static void Write(StaticTables t, Stream stream)
     {
@@ -36,6 +42,22 @@ internal static class StaticFormat
         w.Write(LocalizedMagic);
         w.Write(LocalizedVersion);
         Table(w, t.LocalizedNames);
+        w.Write(MarketMagic);
+        w.Write(MarketVersion);
+        Table(w, t.MarketGroups);
+        Table(w, t.TypeMarkets);
+        w.Write(DescriptionMagic);
+        w.Write(DescriptionVersion);
+        Table(w, t.TypeDescriptions);
+        Table(w, t.DescriptionTranslations);
+        Table(w, t.DescriptionBytes);
+        w.Write(TraitsMagic);
+        w.Write(TraitsVersion);
+        Table(w, t.TypeTraits);
+        Table(w, t.TraitSkills);
+        Table(w, t.TraitBonuses);
+        Table(w, t.TraitTranslations);
+        Table(w, t.TraitBytes);
     }
 
     public static StaticTables Read(ReadOnlySpan<byte> bytes)
@@ -57,6 +79,22 @@ internal static class StaticFormat
         if (r.Remaining < 8 || r.UInt32() != LocalizedMagic || r.Int32() != LocalizedVersion)
             throw new InvalidDataException("Static data needs localization extension v1. Re-run import.");
         tables.LocalizedNames = r.Table<LocalizedNameRow>();
+        if (r.Remaining < 8 || r.UInt32() != MarketMagic || r.Int32() != MarketVersion)
+            throw new InvalidDataException("Static data needs market extension v1. Re-run import.");
+        tables.MarketGroups = r.Table<MarketGroupRow>();
+        tables.TypeMarkets = r.Table<TypeMarketRow>();
+        if (r.Remaining < 8 || r.UInt32() != DescriptionMagic || r.Int32() != DescriptionVersion)
+            throw new InvalidDataException("Static data needs description extension v1. Re-run import.");
+        tables.TypeDescriptions = r.Table<TypeDescriptionRow>();
+        tables.DescriptionTranslations = r.Table<DescriptionTranslationRow>();
+        tables.DescriptionBytes = r.Table<byte>();
+        if (r.Remaining < 8 || r.UInt32() != TraitsMagic || r.Int32() != TraitsVersion)
+            throw new InvalidDataException("Static data needs traits extension v1. Re-run import.");
+        tables.TypeTraits = r.Table<TypeTraitsRow>();
+        tables.TraitSkills = r.Table<TraitSkillRow>();
+        tables.TraitBonuses = r.Table<TraitBonusRow>();
+        tables.TraitTranslations = r.Table<TraitTranslationRow>();
+        tables.TraitBytes = r.Table<byte>();
         return tables;
     }
 

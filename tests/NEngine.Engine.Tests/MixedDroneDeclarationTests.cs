@@ -1,13 +1,17 @@
 using System.Text.Json.Nodes; using NEngine.Host.CombatReplay; using Xunit;
+using NEngine.Host.Fitting;
 namespace NEngine.Engine.Tests; public sealed partial class ScenarioScriptTests {
     [Theory, InlineData("engage"), InlineData("orbit"), InlineData("replacement"), InlineData("partial")]
-    public async Task Mixed_drone_declarations_preserve_member_tasks_over_public_cli(string sample)
+    public async Task Mixed_drone_declarations_preserve_member_tasks_over_host_stdio(string sample)
     {
         var fixture = JsonNode.Parse(File.ReadAllText(Path.Combine(ScenarioStdioClient.Root,
             "tests/fixtures/mixed-drone-declarations.json")))!;
         var results = new List<JsonNode>();
         foreach (var repeated in new[] { false, true }) {
-            await using var client = new ScenarioStdioClient(); using var file = new ReplayTestFile();
+            // Private #846 functional headroom; no warm-up tick or change to first-tick assertions.
+            // Child CLI: Nearest_approach_lock_fire_memory_example_runs_over_stdio_and_replays(false).
+            var host = new FittingRpcServer(new(Shared.Data), new(Shared.Data) { ScriptSpeed = 0.01 });
+            await using var client = new ScenarioStdioClient(host); using var file = new ReplayTestFile();
             var source = File.ReadAllText(Path.Combine(ScenarioStdioClient.Root,
                 "tests/fixtures/mixed-drone-declarations.js")).Replace("ORDERS", fixture[sample]!.GetValue<string>(),
                 StringComparison.Ordinal).Replace("REPEATED", repeated ? "true" : "false", StringComparison.Ordinal);

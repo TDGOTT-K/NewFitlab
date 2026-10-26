@@ -3,6 +3,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="NEngine.Engine.Tests" />
     <ProjectReference Include="../NEngine.Host/NEngine.Host.csproj" />
   </ItemGroup>
 </Project>
