@@ -162,3 +162,8 @@ jobs:
         if: always() && steps.checkout.outcome == 'success'
         shell: pwsh
         run: ./tools/ci-clean-base.ps1
+
+      - name: Clean successful run scratch outputs
+        if: success() && steps.output_paths.outcome == 'success'
+        shell: pwsh
+        run: ./tools/ci-clean-run.ps1 -JobStatus '${{ job.status }}'

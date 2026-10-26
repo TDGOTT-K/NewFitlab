@@ -26,6 +26,10 @@ class CleanupTests(unittest.TestCase):
                     candidate = root / f"newfitlab-{number}"
                     candidate.mkdir(parents=True)
                     (candidate / "dump.txt").write_text("fixture", encoding="utf-8")
+            ci_roots = [fixture / "engine/diagnostics", fixture / "engine/temp"]
+            for root in ci_roots:
+                (root / "ci-ci/123-1").mkdir(parents=True)
+                (root / "ci-ci/123-1/dump.txt").write_text("held CI evidence", encoding="utf-8")
             # Windows creation time also participates in age admission; backdate both timestamps.
             stamp = "$d=[datetime]::UtcNow.AddDays(-4); "
             for root in roots:
@@ -58,7 +62,10 @@ class CleanupTests(unittest.TestCase):
                 worker = threading.Thread(target=server.serve_forever, daemon=True)
                 worker.start()
                 def invoke(apply=False, worktrees=(), processes=()):
-                    inventory = {"Worktrees": list(worktrees), "Processes": list(processes)}
+                    provider = {"repos/TDGOTT-K/NewFitlab/actions/runs/123": {"id": 123, "status": "completed"},
+                                "repos/TDGOTT-K/NewFitlab/issues?state=open&per_page=100": [
+                                    {"number": 891, "comments": 0, "body": "retain run 123"}]}
+                    inventory = {"Worktrees": list(worktrees), "Processes": list(processes), "Provider": provider}
                     (fixture / "inventory.json").write_text(json.dumps(inventory), encoding="utf-8")
                     command = ["pwsh", "-NoProfile", "-File", str(ROOT / "tests/tooling/cleanup-entrypoint.ps1"),
                                "-FixtureRoot", directory, "-FixtureEndpoint",
@@ -71,7 +78,7 @@ class CleanupTests(unittest.TestCase):
                 try:
                     protected = invoke(apply=True)
                     summaries = [r for r in protected if r["State"] == "summary"]
-                    self.assertEqual([r["Counts"] for r in summaries], [{"protected": 3}] * 2)
+                    self.assertEqual([r["Counts"] for r in summaries], [{"protected": 3}] * 2 + [{"protected": 1}] * 2)
                     with contextlib.closing(sqlite3.connect(database)) as db:
                         db.execute("UPDATE sessions SET prompt=''")
                         db.commit()
@@ -97,7 +104,7 @@ class CleanupTests(unittest.TestCase):
                                                      "newfitlab-903": "protected"}, self.protection_evidence)
                     sessions[-1]["isTerminated"] = True
                     failed = invoke(apply=True)
-                    self.assertEqual(sum(r["State"] == "skipped-error" for r in failed), 6)
+                    self.assertEqual(sum(r["State"] == "skipped-error" for r in failed), 8)
                     self.assertTrue(all((root / "newfitlab-901").exists() for root in roots))
                     sessions[-1]["isTerminated"] = False
                     applied = invoke(apply=True)
@@ -106,6 +113,7 @@ class CleanupTests(unittest.TestCase):
                         self.assertFalse((root / "newfitlab-901").exists())
                         self.assertTrue((root / "newfitlab-902/dump.txt").exists())
                         self.assertTrue((root / "newfitlab-903/dump.txt").exists())
+                    self.assertTrue(all((root / "ci-ci/123-1/dump.txt").exists() for root in ci_roots))
                 finally:
                     server.shutdown()
                     worker.join(timeout=5)
@@ -114,6 +122,35 @@ class CleanupTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="cleanup720-") as directory:
             subprocess.run(["pwsh", "-NoProfile", "-File", str(ROOT / "tests/tooling/cleanup-paths.ps1"),
                             "-Directory", directory], check=True, timeout=60)
+
+    def test_ci_run_cleanup_and_retention(self):
+        with tempfile.TemporaryDirectory(prefix="cleanup720-ci-") as directory:
+            subprocess.run(["pwsh", "-NoProfile", "-File", str(ROOT / "tests/tooling/cleanup-ci-runs.ps1"),
+                            "-Directory", directory], check=True, timeout=60)
+
+    def test_provider_run_liveness_and_open_evidence(self):
+        protect = runpy.run_path(str(ROOT / "tools/cleanup-ci-evidence.py"))["protect_ci_run"]
+        prefix = "repos/TDGOTT-K/NewFitlab"
+        candidate = "E:/AO-Scratch-NewFitlab/engine/diagnostics/ci-ci/40214752418-1"
+        routes = {prefix + "/actions/runs/40214752418": {"id": 40214752418, "status": "completed"},
+                  prefix + "/issues?state=open&per_page=100": []}
+        def fetch(route, paginate=False):
+            return routes[route]
+        self.assertEqual(protect(candidate, fetch=fetch), {"CiRunCompleted": True, "ProtectedPaths": []})
+        routes[prefix + "/issues?state=open&per_page=100"] = [
+            {"number": 891, "comments": 1, "body": "E:/AO-Scratch-NewFitlab", "pull_request": {}}]
+        routes[prefix + "/issues/891/comments?per_page=100"] = [{"body": "run 40214752418 is evidence"}]
+        routes[prefix + "/pulls/891/reviews?per_page=100"] = []
+        routes[prefix + "/pulls/891/comments?per_page=100"] = []
+        self.assertEqual(protect(candidate, fetch=fetch)["ProtectedPaths"], [candidate])
+        routes[prefix + "/issues/891/comments?per_page=100"] = []
+        self.assertEqual(protect(candidate, fetch=fetch)["ProtectedPaths"], [])
+        routes[prefix + "/pulls/891/reviews?per_page=100"] = [{"body": "retain /actions/runs/40214752418"}]
+        self.assertEqual(protect(candidate, fetch=fetch)["ProtectedPaths"], [candidate])
+        routes[prefix + "/actions/runs/40214752418"]["status"] = "in_progress"
+        self.assertFalse(protect(candidate, fetch=fetch)["CiRunCompleted"])
+        with self.assertRaises(KeyError):
+            protect(candidate, fetch=lambda *_args, **_kwargs: {}["unavailable"])
 
     def test_readonly_authoritative_state_and_fail_closed(self):
         with tempfile.TemporaryDirectory(prefix="cleanup720-state-") as directory:

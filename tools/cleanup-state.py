@@ -8,11 +8,12 @@ from contextlib import closing
 import json
 from pathlib import Path
 import re
+import runpy
 import sqlite3
 import urllib.request
 
 
-def snapshot(state, endpoint, cleanup_session=""):
+def snapshot(state, endpoint, cleanup_session="", ci_path="", fixture_root=None):
     with urllib.request.urlopen(endpoint.rstrip("/") + "/api/v1/sessions", timeout=15) as response:
         sessions = json.load(response)["sessions"]
     api_live = {s["id"] for s in sessions if not s["isTerminated"]}
@@ -56,8 +57,14 @@ def snapshot(state, endpoint, cleanup_session=""):
         "D:/AI/ar-gui/_work/NewFitLabGui/NewFitLabGui",
     ])
     workspaces = [{"id": r["id"], "Path": r["workspace_path"]} for r in rows if r["workspace_path"]]
-    return {"Available": True, "ProtectedPaths": sorted(paths | references), "Sessions": sessions,
-            "Workspaces": workspaces, "ReferencePrefixes": sorted(references)}
+    result = {"Available": True, "ProtectedPaths": sorted(paths | references), "Sessions": sessions,
+              "Workspaces": workspaces, "ReferencePrefixes": sorted(references)}
+    if ci_path:
+        evidence = runpy.run_path(str(Path(__file__).with_name("cleanup-ci-evidence.py")))
+        provider = evidence["protect_ci_run"](ci_path, fixture_root)
+        result["CiRunCompleted"] = provider["CiRunCompleted"]
+        result["ProtectedPaths"].extend(provider["ProtectedPaths"])
+    return result
 
 
 if __name__ == "__main__":
@@ -65,5 +72,7 @@ if __name__ == "__main__":
     parser.add_argument("--state", required=True)
     parser.add_argument("--endpoint", default="http://127.0.0.1:43172")
     parser.add_argument("--cleanup-session", default="")
+    parser.add_argument("--ci-path", default="")
+    parser.add_argument("--fixture-root")
     args = parser.parse_args()
-    print(json.dumps(snapshot(args.state, args.endpoint, args.cleanup_session)))
+    print(json.dumps(snapshot(args.state, args.endpoint, args.cleanup_session, args.ci_path, args.fixture_root)))
