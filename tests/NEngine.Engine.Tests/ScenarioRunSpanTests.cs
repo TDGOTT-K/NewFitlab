@@ -28,7 +28,7 @@ public sealed class ScenarioRunSpanTests
                 { ["main.js"] = "module.exports.loop=()=>{RawMemory.set('spans');console.log('retained');};" };
             var session = CombatReplaySession.Open(Shared.Data, new(17, 1, teams,
                 teams.Select(t => new ScenarioShip(t.Id, t.Id, t.Id, fit)).ToArray(),
-                Scripts: teams.ToDictionary(t => t.Id, _ => bundle)));
+                Scripts: teams.ToDictionary(t => t.Id, _ => bundle)), new(Shared.Data) { ScriptSpeed = 0.01 });
             try
             {
                 var snapshot = Read<object>(session.Observe("a"), "observation");

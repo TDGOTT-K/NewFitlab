@@ -32,6 +32,20 @@ public sealed class CapacitorUsageTests
             Assert.Equal(new("GJ/activation", "s/activation", "GJ/s"), actual.Units);
             Assert.Equal(actual.Modules.Sum(m => m.OwnUsageGjPerSecond), actual.TotalOwnUsageGjPerSecond);
             var evaluated = new FitEvaluator(new FittingSession(Shared.Data)).Evaluate(request.Fit);
+            var input = new FitEvaluator(new(Shared.Data)).Admit(request.Fit);
+            var compiled = FitCompiler.Compile(Shared.Data, input);
+            var direct = FitCapacitorUsage.Compute(compiled, compiled.Evaluate());
+            Assert.Equal(actual.Complete, direct.Complete);
+            Assert.Equal(actual.TotalOwnUsageGjPerSecond, direct.TotalOwnUsageGjPerSecond);
+            Assert.Equal(actual.KnownOwnUsageSubtotalGjPerSecond, direct.KnownOwnUsageSubtotalGjPerSecond);
+            foreach (var module in direct.Modules)
+            {
+                var projected = actual.Modules.Single(m => m.Path == module.Path);
+                Assert.Equal(projected.CostGjPerActivation, module.CostGjPerActivation);
+                Assert.Equal(projected.CycleSeconds, module.CycleSeconds);
+                Assert.Equal(projected.OwnUsageGjPerSecond, module.OwnUsageGjPerSecond);
+                Assert.Equal(projected.Source?.EffectId, module.Source?.EffectId);
+            }
             Assert.Contains("cap.stability", evaluated.Unsupported);
             foreach (var expected in sample!["modules"]!.AsArray())
             {
@@ -90,6 +104,11 @@ public sealed class CapacitorUsageTests
                 JsonNode.Parse(tool["content"]![0]!["text"]!.GetValue<string>())));
             Assert.Equal(fit == request.Fit, expected.Complete);
             if (!expected.Complete) Assert.Null(expected.TotalOwnUsageGjPerSecond);
+            var compiled = FitCompiler.Compile(Shared.Data, new FitEvaluator(new(Shared.Data)).Admit(fit));
+            var direct = FitCapacitorUsage.Compute(compiled, compiled.Evaluate());
+            Assert.Equal(expected.Complete, direct.Complete);
+            Assert.Equal(expected.TotalOwnUsageGjPerSecond, direct.TotalOwnUsageGjPerSecond);
+            Assert.Equal(expected.KnownOwnUsageSubtotalGjPerSecond, direct.KnownOwnUsageSubtotalGjPerSecond);
         }
         Assert.True((await client.Tool("fit.capacitorUsage", request with { SchemaVersion = "bad" }))
             ["isError"]!.GetValue<bool>());
@@ -130,10 +149,16 @@ public sealed class CapacitorUsageTests
                 if (tables.Attributes[i].AttributeId == 6)
                     tables.Attributes[i] = tables.Attributes[i] with { UnitId = 101 };
         var request = Request(Fixture["samples"]!.AsArray().Single(s => (string?)s!["id"] == "repair-5")!);
-        var actual = new CapacitorUsage(new(StaticData.FromTables(tables))).Project(request);
+        var data = StaticData.FromTables(tables);
+        var actual = new CapacitorUsage(new(data)).Project(request);
         Assert.False(actual.Complete); Assert.Null(actual.TotalOwnUsageGjPerSecond);
         Assert.Equal(reason, actual.Modules.Single().UnavailableReason);
         Assert.Null(actual.Modules.Single().OwnUsageGjPerSecond);
+        var compiled = FitCompiler.Compile(data, new FitEvaluator(new(data)).Admit(request.Fit));
+        var direct = FitCapacitorUsage.Compute(compiled, compiled.Evaluate());
+        Assert.False(direct.Complete); Assert.Null(direct.TotalOwnUsageGjPerSecond);
+        Assert.Equal(CapacitorUsageStatus.Unavailable, direct.Modules.Single().Status);
+        Assert.NotNull(direct.Modules.Single().UnavailableReason);
     }
 
     [Fact]
