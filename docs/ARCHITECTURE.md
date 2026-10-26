@@ -525,6 +525,14 @@ sustainable or whole-ship DPS, or runtime outcome. No missiles/drones/fighters/d
 lock/payment/reload/exhaustion, target fit/resistances, EWAR or heat evolution. Default fit.evaluate,
 its unsupported list, old schemas, stats and runtime turret arithmetic remain unchanged.
 
+Additive #908 `turret-application-v2` on the same endpoint also admits conventional published category7/group74
+hybrid turrets (railguns/blasters), with turretFitted42 and sole default effect34, and compatible published
+category8 hybrid charges in groups85/373/377. Eligibility uses SDE declarations and existing turret classification,
+never names. V2 uses the same DTO fields/units and unchanged target/statistical model, but scope is
+`selectedConventionalTurretBeforeResistances`; its strict schema reuses v1 definitions without changing them.
+V1 remains projectile-only with unchanged scope/results. Energy turrets and all other excluded families remain
+unsupported. New native fitted hybrid controls supplement, not replace or recapture, the retained projectile controls.
+
 #### 8.1.0 自身电容耗用 `capacitor-usage-v1`
 
 #866 新增独立 `fit.capacitorUsage`，参数为 `{schemaVersion:"capacitor-usage-v1",fit:<fit-eval-v1请求>}`。

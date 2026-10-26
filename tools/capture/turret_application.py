@@ -46,23 +46,24 @@ def bootstrap(source, db, sde):
     return LOCK, turret
 
 
-def fitted(name, level, state, charge, enhanced):
+def fitted(name, level, state, charge, enhanced, hull="Rifter", weapon="200mm AutoCannon II",
+           stabilizer="Gyrostabilizer II", rig="Small Projectile Burst Aerator I"):
     import eos.db
     from eos.const import FittingModuleState
     from eos.saveddata.character import Character
     from eos.saveddata.fit import Fit
     from eos.saveddata.module import Module
     from eos.saveddata.ship import Ship
-    fit = Fit(Ship(eos.db.getItem("Rifter")), name)
+    fit = Fit(Ship(eos.db.getItem(hull)), name)
     fit.character = Character(name, level)
     states = {"active": FittingModuleState.ACTIVE, "overload": FittingModuleState.OVERHEATED,
               "online": FittingModuleState.ONLINE}
-    lines = [("high", "200mm AutoCannon II", state, charge)]
+    lines = [("high", weapon, state, charge)]
     if enhanced:
-        lines += [("low", "Gyrostabilizer II", "online", None),
+        lines += [("low", stabilizer, "online", None),
                   ("low", "Tracking Enhancer II", "online", None),
                   ("med", "Tracking Computer II", "active", "Tracking Speed Script"),
-                  ("rig", "Small Projectile Burst Aerator I", "online", None)]
+                  ("rig", rig, "online", None)]
     request = {"schemaVersion": "fit-eval-v1", "hullTypeId": fit.ship.item.ID, "modules": [],
                "drones": [], "implants": [], "boosters": [], "skills": {"defaultLevel": level, "levels": {}}}
     counters = {}
