@@ -568,6 +568,17 @@ each; retain older fixtures without recapture or extra ne-check pass credit. Rap
 auto-targeting/bombs/special families and flight/range/arrival/geometry/defense/payment/reload/sustainability remain
 excluded. No default-fit, runtime, reference arithmetic or ARCH12.1 changes.
 
+#916 adds explicit `missile-application-v4` on the same method/DTO/scope, preserving v1/v2/v3 schemas,
+admission and values. It adds only published category7/group771 heavy-assault launchers and their explicitly
+compatible category8/group772 ordinary/faction or group654 Rage/Javelin charges (launcherGroup137=771).
+Require unchanged default101 active duration51/discharge6 and default9 target metadata, compiled Missile output
+and declared group/size compatibility, not names. Existing final attributes/math/units/issues/null reasons apply.
+`tools/capture/heavy_assault_application.py` reuses the pinned native parser/scalar and read-only/in-memory pipeline
+for six new HAM fits at five targets (ordinary/faction/Rage/Javelin, All0/All5 hull/skill/modifier/overload).
+Earlier controls remain unchanged without recapture or extra ne-check credit; v4 strict schema is adjacent to v3.
+Rapid/cruise/torpedo/bomb/auto-targeting/special and flight/arrival/range/geometry/resists/payment/reload/sustainability
+remain excluded. Default fit/runtime/ARCH12.1 are unchanged; unsupported-family tests use physically admitted fits.
+
 #### 8.1.1 角色技能适配 `character-skills-v1`
 
 #851 增加独立方法及 `Fitting/character-skills-v1.schema.json`，不改既有 fit/catalog 响应。
