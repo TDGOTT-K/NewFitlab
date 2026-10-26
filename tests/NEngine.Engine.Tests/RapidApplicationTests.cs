@@ -8,12 +8,14 @@ namespace NEngine.Engine.Tests;
 
 public sealed class RapidApplicationTests
 {
-    [Fact]
-    public async Task PhysicalBoundariesAndErrorsAgreeAcrossRealHostAndMcp()
+    [Theory]
+    [InlineData(MissileApplication.RapidVersion)]
+    [InlineData(MissileApplication.AdvancedLightVersion)]
+    public async Task PhysicalBoundariesAndErrorsAgreeAcrossRealHostAndMcp(string version)
     {
         var basis = RocketApplicationTests.Request(
-            RocketApplicationTests.Fixture(MissileApplication.RapidVersion)["samples"]![0]!,
-            version: MissileApplication.RapidVersion);
+            RocketApplicationTests.Fixture(version)["samples"]![0]!, version: version);
+        var advanced = version == MissileApplication.AdvancedLightVersion;
         (int Module, int? Charge, ModuleState State, string Status, string? Reason, int Hull)[] cases = [
             (1875, 210, ModuleState.Online, "unavailable", "inactiveSource", 621),
             (1875, 210, ModuleState.Offline, "unavailable", "inactiveSource", 621),
@@ -23,13 +25,20 @@ public sealed class RapidApplicationTests
             (33448, null, ModuleState.Active, "unavailable", "unloadedSource", 638),
             (1875, 1810, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 621),
             (33448, 1818, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 638),
-            (2404, 24495, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 621),
+            (2404, 24495, ModuleState.Active, advanced ? "available" : "unsupported",
+                advanced ? null : "unsupportedSourceFamily", 32876),
+            (2404, 24495, ModuleState.Online, "unavailable", "inactiveSource", 32876),
+            (2404, 24495, ModuleState.Offline, "unavailable", "inactiveSource", 32876),
+            (2404, null, ModuleState.Active, "unavailable", "unloadedSource", 32876),
+            (2404, 1810, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 32876),
+            (32461, 210, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 32876),
             (27914, 27912, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 12032),
             (20539, 17859, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 19726),
             (32444, 32436, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 19726),
             (37288, 267, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 19726),
             (1877, 209, ModuleState.Active, "invalid", null, 621),
-            (33450, 210, ModuleState.Active, "invalid", null, 638) ];
+            (33450, 210, ModuleState.Active, "invalid", null, 638),
+            (499, 24495, ModuleState.Active, "invalid", null, 32876) ];
         var session = new FittingSession(Shared.Data);
         await using var host = new ScenarioStdioClient();
         await using var mcp = new McpStdioClient();
@@ -54,7 +63,8 @@ public sealed class RapidApplicationTests
             var source = Assert.Single(compiled.Items, i => i.Path == "high:0" && i.Kind == ItemKind.Module);
             if (charge.HasValue) Assert.True(source.Other >= 0);
             Assert.Null(response["error"]); Assert.False(tool["isError"]?.GetValue<bool>() ?? false);
-            var result = response["result"]!; Assert.Null(result["values"]);
+            var result = response["result"]!;
+            if (status == "available") Assert.NotNull(result["values"]); else Assert.Null(result["values"]);
             Assert.Equal(status, (string?)result["status"]); Assert.Equal(reason, (string?)result["reason"]);
             Assert.True(JsonNode.DeepEquals(result, tool["structuredContent"]));
             Assert.True(JsonNode.DeepEquals(result, JsonNode.Parse((string)tool["content"]![0]!["text"]!)));

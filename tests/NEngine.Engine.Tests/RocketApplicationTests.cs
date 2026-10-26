@@ -12,7 +12,7 @@ public sealed class RocketApplicationTests
 {
     private static readonly string[] versions = [MissileApplication.RocketVersion, MissileApplication.HeavyVersion,
         MissileApplication.HeavyAssaultVersion, MissileApplication.CruiseVersion, MissileApplication.TorpedoVersion,
-        MissileApplication.RapidVersion];
+        MissileApplication.RapidVersion, MissileApplication.AdvancedLightVersion];
 
     private static IEnumerable<(string Version, int Index)> Sources()
         => versions.SelectMany(v => (v == MissileApplication.RapidVersion ? new[] { 0, 6 } : new[] { 0 })
@@ -33,7 +33,8 @@ public sealed class RocketApplicationTests
     [InlineData(MissileApplication.CruiseVersion)]
     [InlineData(MissileApplication.TorpedoVersion)]
     [InlineData(MissileApplication.RapidVersion)]
-    public void GenuineFittedNativeControlsMatchAndOlderVersionsNeverAdmitNewFamily(string version)
+    [InlineData(MissileApplication.AdvancedLightVersion)]
+    public void GenuineFittedNativeControlsMatchAndOlderVersionsPreserveEligibility(string version)
     {
         var fixture = Fixture(version);
         Assert.Equal("075d5c4585b48de6401cb52f74c679c6f994cf19", (string?)fixture["generator"]!["revision"]);
@@ -70,10 +71,13 @@ public sealed class RocketApplicationTests
                 Near(ordinary.Stats["volley.missile"], values.BaseVolley.Total);
                 controls++;
             }
+            var ordinaryLight = version == MissileApplication.AdvancedLightVersion
+                && Shared.Data.Type((int)sample["source"]!["chargeTypeId"]!).GroupId == 384;
             foreach (var older in versions.Prepend(MissileApplication.Version).TakeWhile(v => v != version))
             {
                 var old = projector.Project(request with { SchemaVersion = older });
-                Assert.Equal("unsupported", old.Status); Assert.Null(old.Values);
+                Assert.Equal(ordinaryLight ? "available" : "unsupported", old.Status);
+                Assert.Equal(ordinaryLight ? projector.Project(request).Values : null, old.Values);
                 Assert.Equal(older == MissileApplication.Version
                     ? "selectedLightMissileSource" : "selectedConventionalMissileSource", old.Scope);
             }
@@ -144,15 +148,10 @@ public sealed class RocketApplicationTests
             Assert.True(JsonNode.DeepEquals(response["error"], tool["structuredContent"]));
         }
         var projector = new MissileApplication(new(Shared.Data));
-        var v2 = projector.Project(light);
-        var v1 = projector.Project(light with { SchemaVersion = MissileApplication.Version });
-        Assert.True(JsonNode.DeepEquals(JsonSerializer.SerializeToNode(v1, FitEvalContract.Json),
-            JsonSerializer.SerializeToNode(v2 with { SchemaVersion = v1.SchemaVersion, Scope = v1.Scope },
-                FitEvalContract.Json)));
-        foreach (var request in requests.Where(r => r.SchemaVersion != MissileApplication.RapidVersion))
+        foreach (var request in requests.Where(r => r.SchemaVersion != MissileApplication.AdvancedLightVersion))
         {
             var old = projector.Project(request);
-            var latest = projector.Project(request with { SchemaVersion = MissileApplication.RapidVersion });
+            var latest = projector.Project(request with { SchemaVersion = MissileApplication.AdvancedLightVersion });
             Assert.True(JsonNode.DeepEquals(JsonSerializer.SerializeToNode(old, FitEvalContract.Json),
                 JsonSerializer.SerializeToNode(latest with { SchemaVersion = old.SchemaVersion, Scope = old.Scope },
                     FitEvalContract.Json)));
@@ -166,6 +165,7 @@ public sealed class RocketApplicationTests
     [InlineData(MissileApplication.CruiseVersion)]
     [InlineData(MissileApplication.TorpedoVersion)]
     [InlineData(MissileApplication.RapidVersion)]
+    [InlineData(MissileApplication.AdvancedLightVersion)]
     public void NewSchemaRetainsEveryStrictV1ConstraintExceptExplicitVersionScopeAndTitle(string version)
     {
         var folder = Path.Join(ScenarioStdioClient.Root, "src/NEngine.Host/Fitting");
@@ -292,6 +292,8 @@ public sealed class RocketApplicationTests
         var source = compiled.Items.Single(i => i.Path == "high:0");
         var actual = version switch
         {
+            MissileApplication.AdvancedLightVersion => FitMissileApplication.ComputeWithAdvancedLightMissiles(
+                compiled, result, source, new(40, 100)),
             MissileApplication.RapidVersion => FitMissileApplication.ComputeWithRapidMissiles(
                 compiled, result, source, new(40, 100)),
             MissileApplication.TorpedoVersion => FitMissileApplication.ComputeWithTorpedoes(
@@ -366,7 +368,8 @@ public sealed class RocketApplicationTests
         }
         var extra = good.DeepClone(); extra["target"]!["distanceMeters"] = 1; invalid.Add(extra.ToJsonString());
         var badCharges = new[] { 210, 24471, 24511, 2679, 2811, 2801, int.MaxValue };
-        if (version == MissileApplication.RapidVersion && sampleIndex == 0) badCharges[0] = 209;
+        if (version == MissileApplication.AdvancedLightVersion
+            || (version == MissileApplication.RapidVersion && sampleIndex == 0)) badCharges[0] = 209;
         foreach (var charge in badCharges)
         {
             var bad = good.DeepClone(); bad["fit"]!["modules"]![0]!["chargeTypeId"] = charge;

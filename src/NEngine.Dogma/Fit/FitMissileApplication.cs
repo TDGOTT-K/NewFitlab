@@ -69,9 +69,15 @@ public static class FitMissileApplication
         => Compute(compiled, result, source, target, rockets: true, heavy: true, heavyAssault: true,
             cruise: true, torpedoes: true, rapid: true);
 
+    /// <summary>V8 adds compatible conventional advanced-light sources; V1-V7 eligibility is unchanged.</summary>
+    public static FitMissileApplicationResult ComputeWithAdvancedLightMissiles(CompiledFit compiled, FitResult result,
+        FitItem source, MissileApplicationTarget target)
+        => Compute(compiled, result, source, target, rockets: true, heavy: true, heavyAssault: true,
+            cruise: true, torpedoes: true, rapid: true, advancedLight: true);
+
     private static FitMissileApplicationResult Compute(CompiledFit compiled, FitResult result, FitItem source,
         MissileApplicationTarget target, bool rockets, bool heavy, bool heavyAssault = false, bool cruise = false,
-        bool torpedoes = false, bool rapid = false)
+        bool torpedoes = false, bool rapid = false, bool advancedLight = false)
     {
         FitMissileApplicationResult Unavailable(MissileApplicationReason reason)
             => new(MissileApplicationStatus.Unavailable, reason, null);
@@ -91,7 +97,8 @@ public static class FitMissileApplication
         var charge = compiled.Items[source.Other];
         var supportedCharge = source.GroupId switch
         {
-            509 => charge.GroupId == 384,
+            509 => charge.GroupId == 384 || (advancedLight && ConventionalLauncher(compiled.Data, source, 509)
+                && ConventionalCharge(compiled.Data, source, charge, 384, 653)),
             507 => ConventionalCharge(compiled.Data, source, charge, 387, 648),
             510 => ConventionalCharge(compiled.Data, source, charge, 385, 655),
             771 => ConventionalCharge(compiled.Data, source, charge, 772, 654),

@@ -617,6 +617,20 @@ schema preserves the existing constraints. No earlier recapture/ne-check credit,
 reference/threshold change, magazine/reload/payment/flight/arrival/range/geometry/resists/target-fit/combat work.
 Bomb/auto-targeting/XL/rapid-torpedo/special families remain excluded; exclusion fits reach physical admission.
 
+#921 adds opt-in `missile-application-v8` for conventional light launchers with compatible advanced light charges.
+V1-v7 retain their conventional advanced-light exclusion and all earlier family/results/schema behavior.
+The ordinary/faction light branch is unchanged; only the new group653 branch requires published category7/group509,
+actual default101 active duration51/discharge6 with no range/falloff, compiled Missile output, published category8
+charge/default9 target with no attribute bindings, declared group/size compatibility and launcherGroup137=509.
+The pinned group509 inventory includes civilian32461 without launcherFitted40: it cannot compile Missile output.
+`tools/capture/advanced_light_application.py` reuses the pinned native parser/scalar for six new Corax fits/30
+controls: Fury/Precision, ordinary/faction, All0/All5, hull/modifiers/overload and existing small/large stationary/fast
+targets. Read-only gamedata/in-memory saveddata; no earlier recapture or extra ne-check credit. All other family
+mappings, fitted attributes, formula, provenance, SI units, absolute speed and unavailable-null reasons stay intact.
+Strict v8 schema and real Host/MCP parity preserve successful-impact/pre-resistance/initial-cycle scope. No default
+fit/runtime/ARCH12.1, reference/tolerance/threshold, reload/sustainability, flight/range/arrival/geometry, resists,
+target-fit/payment/whole-ship/combat changes; bomb/auto-targeting/XL/special exclusions remain.
+
 #### 8.1.1 角色技能适配 `character-skills-v1`
 
 #851 增加独立方法及 `Fitting/character-skills-v1.schema.json`，不改既有 fit/catalog 响应。

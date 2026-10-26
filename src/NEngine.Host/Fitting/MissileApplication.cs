@@ -24,15 +24,16 @@ public sealed class MissileApplication(FittingSession session)
     public const string CruiseVersion = "missile-application-v5";
     public const string TorpedoVersion = "missile-application-v6";
     public const string RapidVersion = "missile-application-v7";
+    public const string AdvancedLightVersion = "missile-application-v8";
 
     public MissileApplicationResponse Project(MissileApplicationRequest request)
     {
         if (request.SchemaVersion is not
             (Version or RocketVersion or HeavyVersion or HeavyAssaultVersion or CruiseVersion or TorpedoVersion
-                or RapidVersion))
+                or RapidVersion or AdvancedLightVersion))
             throw RpcFault.InvalidParams(
                 $"Expected schemaVersion {Version}, {RocketVersion}, {HeavyVersion}, {HeavyAssaultVersion}"
-                + $", {CruiseVersion}, {TorpedoVersion} or {RapidVersion}.");
+                + $", {CruiseVersion}, {TorpedoVersion}, {RapidVersion} or {AdvancedLightVersion}.");
         var target = request.Target;
         if (!double.IsFinite(target.SignatureRadiusMeters) || target.SignatureRadiusMeters <= 0
             || !double.IsFinite(target.SpeedMetersPerSecond) || target.SpeedMetersPerSecond < 0)
@@ -50,6 +51,8 @@ public sealed class MissileApplication(FittingSession session)
         var conditions = new MissileApplicationTarget(target.SignatureRadiusMeters, target.SpeedMetersPerSecond);
         var application = request.SchemaVersion switch
         {
+            AdvancedLightVersion => FitMissileApplication.ComputeWithAdvancedLightMissiles(
+                compiled, result, source, conditions),
             RapidVersion => FitMissileApplication.ComputeWithRapidMissiles(compiled, result, source, conditions),
             TorpedoVersion => FitMissileApplication.ComputeWithTorpedoes(compiled, result, source, conditions),
             CruiseVersion => FitMissileApplication.ComputeWithCruiseMissiles(compiled, result, source, conditions),

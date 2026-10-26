@@ -48,7 +48,8 @@ def cases():
                "states": {"high:0": state, **({"med:0": "active"} if boosted else {})}}
 
 
-def support(sde, launcher=507, ordinary=387, advanced=648, counts=(16, 16, 8), mapped_launcher=None):
+def support(sde, launcher=507, ordinary=387, advanced=648, counts=(16, 16, 8), mapped_launcher=None,
+            non_missile_launchers=()):
     with zipfile.ZipFile(sde) as archive:
         tables = {name: {r["_key"]: r for r in map(json.loads, archive.open(name + ".jsonl"))}
                   for name in ("types", "groups", "typeDogma", "dogmaEffects")}
@@ -69,7 +70,8 @@ def support(sde, launcher=507, ordinary=387, advanced=648, counts=(16, 16, 8), m
             assert [e["effectID"] for e in row["dogmaEffects"] if e["isDefault"]] == [effect]
             attrs = {a["attributeID"]: a["value"] for a in row["dogmaAttributes"]}
             if group == launcher:
-                assert any(e["effectID"] == 40 for e in row["dogmaEffects"])
+                # Civilian light32461 has no launcher marker and cannot compile Missile output.
+                assert any(e["effectID"] == 40 for e in row["dogmaEffects"]) == (tid not in non_missile_launchers)
                 assert any(attrs.get(a) == ordinary for a in (604, 605, 606, 609, 610))
             else:
                 expected = launcher if mapped_launcher is None else mapped_launcher
