@@ -1,7 +1,7 @@
 param([string]$Directory)
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '../../tools/cleanup-paths.ps1')
-$root = Get-CleanupAbsolutePath $Directory
+$root = Assert-CleanupPath ([IO.Path]::GetTempPath()) $Directory
 $dump = Join-Path $root 'dumps'
 $external = Join-Path $root 'external'
 $null = New-Item -ItemType Directory -Path $dump, $external
@@ -12,6 +12,34 @@ function State {
   return @{ Available=$true; ProtectedPaths=$script:protected; Sessions=$script:sessions }
 }
 function Assert([bool]$Value, [string]$Message) { if (!$Value) { throw $Message } }
+function Invoke-FixtureLink([string]$Path, [scriptblock]$Body) {
+  $path = Assert-CleanupPath $root $Path
+  $owned = $null
+  try {
+    $owned = New-Item -ItemType $type -Path $path -Target $external
+    $created = $owned.CreationTimeUtc.Ticks
+    & $Body
+  } finally {
+    if ($owned) {
+      $parent = [IO.Path]::GetDirectoryName($path)
+      if ($parent -ne $root) { $null = Assert-CleanupPath $root $parent }
+      $parentItem = Get-Item -LiteralPath $parent -Force -ErrorAction SilentlyContinue
+      if ($parentItem) {
+        Assert (!($parentItem.Attributes -band [IO.FileAttributes]::ReparsePoint)) 'Fixture parent became linked'
+        $null = Assert-CleanupPath $root $path
+        $item = Get-Item -LiteralPath $path -Force -ErrorAction SilentlyContinue
+        if ($item) {
+          Assert ([bool]($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) 'Fixture link identity changed'
+          Assert ($item.CreationTimeUtc.Ticks -eq $created -and $item.LinkType -eq $type -and
+            (Get-CleanupAbsolutePath @($item.Target)[0]) -eq $external) 'Fixture link target/identity changed'
+          # Only the fresh exact link is removed, never its target or a recursive parent.
+          Remove-Item -LiteralPath $path -Force
+        }
+      }
+    }
+    Assert (([IO.File]::ReadAllText((Join-Path $external 'sentinel'))) -eq 'keep') 'Fixture target changed'
+  }
+}
 function Fixture([string]$Name, [int]$Days=4) {
   $path = Join-Path $dump $Name
   $null = New-Item -ItemType Directory -Path $path
@@ -89,22 +117,27 @@ Assert ($failed -and (Test-Path -LiteralPath $refresh)) 'Unavailable AO did not 
 $linked = Fixture 'newfitlab-10'
 $link = Join-Path $linked 'outside'
 $type = if ($IsWindows) { 'Junction' } else { 'SymbolicLink' }
-$null = New-Item -ItemType $type -Path $link -Target $external
-$tree = Get-CleanupTree $dump $linked
-Assert ($tree.Bytes -eq 3) 'Inventory followed external link'
-$failed = $false
-try { $null = Remove-CleanupTree $dump (Join-Path $link 'sentinel') ${function:State} -Apply }
-catch { $failed=$true }
-Assert $failed 'Deletion accepted a reparse ancestor'
-$null = Remove-CleanupTree $dump $linked ${function:State} -Apply
-Assert (!(Test-Path -LiteralPath $linked)) 'Linked dump not removed'
+Invoke-FixtureLink $link {
+  $tree = Get-CleanupTree $dump $linked
+  Assert ($tree.Bytes -eq 3) 'Inventory followed external link'
+  $failed = $false
+  try { $null = Remove-CleanupTree $dump (Join-Path $link 'sentinel') ${function:State} -Apply }
+  catch { $failed=$true }
+  Assert $failed 'Deletion accepted a reparse ancestor'
+  $null = Remove-CleanupTree $dump $linked ${function:State} -Apply
+  Assert (!(Test-Path -LiteralPath $linked)) 'Linked dump not removed'
+}
 Assert (([IO.File]::ReadAllText((Join-Path $external 'sentinel'))) -eq 'keep') 'External target modified'
 $linkedRoot = Join-Path $root 'linked-root'
-$null = New-Item -ItemType $type -Path $linkedRoot -Target $external
-$null = Invoke-CleanupRetention @($linkedRoot) ${function:State} -Apply `
-  -WarningVariable skipped -WarningAction SilentlyContinue
-Remove-Item -LiteralPath $linkedRoot -Force
-Assert ($skipped.Count -gt 0) 'Linked cleanup root was not rejected before enumeration'
+Invoke-FixtureLink $linkedRoot {
+  $null = Invoke-CleanupRetention @($linkedRoot) ${function:State} -Apply `
+    -WarningVariable skipped -WarningAction SilentlyContinue
+  Assert ($skipped.Count -gt 0) 'Linked cleanup root was not rejected before enumeration'
+}
+$failed = $false
+try { Invoke-FixtureLink $linkedRoot { throw 'Synthetic assertion failure after link creation' } }
+catch { $failed=$true }
+Assert ($failed -and !(Test-Path -LiteralPath $linkedRoot)) 'Failed fixture left a shared reparse point'
 $failed = $false
 try { $null = Remove-CleanupTree $dump $dump ${function:State} -Apply } catch { $failed=$true }
 Assert $failed 'Authorized root itself accepted for deletion'
@@ -152,12 +185,11 @@ $null = New-Item -ItemType Directory -Path (Join-Path $project 'bin'), (Join-Pat
 $native = Join-Path $workspace 'tools/capture/native'
 $null = New-Item -ItemType Directory -Path (Join-Path $native 'bin')
 [IO.File]::WriteAllText((Join-Path $native 'Frozen.csproj'), '<Project/>')
-$null = New-Item -ItemType $type -Path (Join-Path $workspace 'cache-link') -Target $external
-$inventory = @(Get-CleanupWorktreeInventory $worktrees)
-Assert ($inventory[0].BuildOutputs.Count -eq 2) 'Inventory admitted non-Engine build/cache output'
-Assert ($inventory[0].Links.Count -eq 1) 'Inventory followed junction'
-# Unlink fixture before Python's temporary-directory teardown as well.
-Remove-Item -LiteralPath (Join-Path $workspace 'cache-link') -Force
+Invoke-FixtureLink (Join-Path $workspace 'cache-link') {
+  $inventory = @(Get-CleanupWorktreeInventory $worktrees)
+  Assert ($inventory[0].BuildOutputs.Count -eq 2) 'Inventory admitted non-Engine build/cache output'
+  Assert ($inventory[0].Links.Count -eq 1) 'Inventory followed junction'
+}
 # Budget regressions use a separate confined child and the same production deletion functions.
 $dump = Join-Path $root 'bounded'
 $null = New-Item -ItemType Directory -Path $dump
