@@ -533,6 +533,14 @@ never names. V2 uses the same DTO fields/units and unchanged target/statistical 
 V1 remains projectile-only with unchanged scope/results. Energy turrets and all other excluded families remain
 unsupported. New native fitted hybrid controls supplement, not replace or recapture, the retained projectile controls.
 
+Additive #910 `turret-application-v3` also admits published category7/group53 conventional beam/pulse energy
+turrets with turretFitted42 and sole default firing effect10 (not34), using admitted compatible published
+category8 crystal groups86/374/375. SDE charge declarations distinguish advanced beam/pulse crystals.
+V3 preserves the DTO fields/units, conventional pre-resistance scope and unchanged target/statistical model;
+its strict schema allows available source effect10 or34. V1/v2 admission, schemas, scopes and results stay unchanged.
+New fitted beam/pulse reference controls reuse the existing capture pipeline without recapturing older controls.
+Crystal lifetime/degradation, payment/capacitor simulation and sustainable DPS are not projected.
+
 #### 8.1.0 自身电容耗用 `capacitor-usage-v1`
 
 #866 新增独立 `fit.capacitorUsage`，参数为 `{schemaVersion:"capacitor-usage-v1",fit:<fit-eval-v1请求>}`。

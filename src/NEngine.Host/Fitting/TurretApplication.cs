@@ -20,6 +20,7 @@ public sealed class TurretApplication(FittingSession session)
 {
     public const string Version = "turret-application-v1";
     public const string HybridVersion = "turret-application-v2";
+    public const string EnergyVersion = "turret-application-v3";
     public const string ReferenceRevision = "075d5c4585b48de6401cb52f74c679c6f994cf19";
 
     public TurretApplicationResponse Project(TurretApplicationRequest request)
@@ -28,7 +29,8 @@ public sealed class TurretApplication(FittingSession session)
         {
             Version => TurretApplicationFamilies.Projectile,
             HybridVersion => TurretApplicationFamilies.ProjectileAndHybrid,
-            _ => throw RpcFault.InvalidParams($"Expected schemaVersion {Version} or {HybridVersion}."),
+            EnergyVersion => TurretApplicationFamilies.Conventional,
+            _ => throw RpcFault.InvalidParams($"Expected schemaVersion {Version}, {HybridVersion} or {EnergyVersion}."),
         };
         var target = request.Target;
         if (!double.IsFinite(target.SignatureRadiusMeters) || target.SignatureRadiusMeters <= 0
