@@ -81,33 +81,33 @@ public sealed class ScenarioTickDiagnosticsTests
         finally { CultureInfo.CurrentCulture = prior; }
     }
     [Theory]
-    [InlineData(10, 2000, 1500, "")]
-    [InlineData(11, 1000, 800, "")]
+    [InlineData(10, 4000, 3500, "")]
+    [InlineData(11, 3000, 2400, "")]
     [InlineData(12, 5, 2, "")]
-    [InlineData(12, 1000.000001, 10, "True script_exceeded=False")]
-    [InlineData(12, 20, 800.000001, "False script_exceeded=True")]
-    [InlineData(12, 1001, 801, "True script_exceeded=True")]
+    [InlineData(12, 3000.000001, 10, "True script_exceeded=False")]
+    [InlineData(12, 20, 2400.000001, "False script_exceeded=True")]
+    [InlineData(12, 3001, 2401, "True script_exceeded=True")]
     public void SelectsAllPostWarmupTimingViolationsIncludingRecharge(
         int tick, double wall, double script, string flags)
     {
         var text = Report(Sample(tick, wall, script));
         if (flags.Length == 0) { Assert.Equal("", text); return; }
         Assert.StartsWith("diagnostic=timing-violation gate=scenario-tick scenario=burst tick=12 ", text);
-        Assert.Contains("wall_gate_ms=1000.000000 script_gate_ms=800.000000 wall_exceeded=" + flags, text);
+        Assert.Contains("wall_gate_ms=3000.000000 script_gate_ms=2400.000000 wall_exceeded=" + flags, text);
     }
     [Fact]
     public void AllViolationsKeepTheirOwnPhasesAndOwnerOrderInsteadOfIndependentMaxima()
     {
         // Tick 539 is a recharge tick, not one of the 30 burst samples (11, 31, ..., 591).
-        var second = Sample(539, 900, 850) with { Kernel = 7, End = 999, ScriptTiming = new(20, 830),
+        var second = Sample(539, 2900, 2450) with { Kernel = 7, End = 999, ScriptTiming = new(20, 2430),
             Owners = [new(1, 1, false, "{}", null), new(2, 2, false, "{}", "ordinary error")] };
-        var lines = Report(Sample(11, 1100, 20), Sample(12, 500, 100), second)
+        var lines = Report(Sample(11, 3100, 20), Sample(12, 500, 100), second)
             .Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
         Assert.Equal(7, lines.Length);
-        Assert.Contains("tick=11 wall_ms=1100.000000 kernel_ms=3.500000 script_ms=20.000000", lines[1]);
-        Assert.Contains("tick=539 wall_ms=900.000000 kernel_ms=7.000000 script_ms=850.000000", lines[4]);
+        Assert.Contains("tick=11 wall_ms=3100.000000 kernel_ms=3.500000 script_ms=20.000000", lines[1]);
+        Assert.Contains("tick=539 wall_ms=2900.000000 kernel_ms=7.000000 script_ms=2450.000000", lines[4]);
         Assert.Contains("script_run_ms=19.000000 script_publish_ms=1.000000", lines[1]);
-        Assert.EndsWith("ended_timestamp=999 script_run_ms=20.000000 script_publish_ms=830.000000 " +
+        Assert.EndsWith("ended_timestamp=999 script_run_ms=20.000000 script_publish_ms=2430.000000 " +
             "pid=42 timestamp_frequency=10000000", lines[4]);
         Assert.Equal("diagnostic=owner gate=scenario-tick scenario=burst tick=11 owner=0 " +
             "wall_ms=24.250000 used_ms=20.000000 limited=True watchdog_timeout=True " +
@@ -117,9 +117,9 @@ public sealed class ScenarioTickDiagnosticsTests
         Assert.Contains("tick=539 owner=1 wall_ms=2.000000", lines[6]);
     }
     [Theory]
-    [InlineData(799, 1, false)]
-    [InlineData(1, 799, false)]
-    [InlineData(400, 400.000001, true)]
+    [InlineData(2399, 1, false)]
+    [InlineData(1, 2399, false)]
+    [InlineData(1200, 1200.000001, true)]
     public void OriginalAggregateGatesTheSumNotEitherPhase(double run, double publish, bool exceeded)
     {
         var trace = Sample(539, 900, 1) with { ScriptTiming = new(run, publish) };
@@ -127,8 +127,8 @@ public sealed class ScenarioTickDiagnosticsTests
         var text = Report(trace);
         if (!exceeded) { Assert.Equal("", text); return; }
         Assert.Contains("wall_exceeded=False script_exceeded=True", text);
-        Assert.Contains("script_ms=800.000001", text);
-        Assert.Contains("script_run_ms=400.000000 script_publish_ms=400.000001", text);
+        Assert.Contains("script_ms=2400.000001", text);
+        Assert.Contains("script_run_ms=1200.000000 script_publish_ms=1200.000001", text);
     }
     [Fact]
     public void OuterWallPairIsRetainedSeparatelyFromDelayedObservation()

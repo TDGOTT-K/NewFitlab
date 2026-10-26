@@ -14,13 +14,27 @@ public sealed class RpcFault(int code, string message) : Exception(message)
 public sealed class FittingRpcServer
 {
     private readonly FitEvaluator evaluator;
+    private readonly CapacitorUsage capacitorUsage;
     private readonly FittingCatalog catalog;
+    private readonly CharacterSkills skills;
+    private readonly SkillPointProjection skillPoints;
+    private readonly MarketTaxonomy market;
+    private readonly TypeDescriptions descriptions;
+    private readonly TypeEffects effects;
+    private readonly TypeTraits traits;
     private readonly ScenarioRpc scenarios;
     private readonly object outputGate = new();
 
     public FittingRpcServer(FittingSession session, CombatRuleSet? rules = null)
     {
-        evaluator = new(session); catalog = new(session.Data); scenarios = new(session.Data, rules);
+        evaluator = new(session); catalog = new(session.Data); skills = new(session.Data);
+        capacitorUsage = new(session);
+        skillPoints = new(session.Data);
+        market = new(session.Data);
+        descriptions = new(session.Data);
+        effects = new(session.Data);
+        traits = new(session.Data);
+        scenarios = new(session.Data, rules);
     }
 
     public async Task RunAsync(TextReader input, TextWriter output, CancellationToken cancellationToken = default)
@@ -115,9 +129,20 @@ public sealed class FittingRpcServer
     private object Dispatch(string method, JsonElement parameters) => method switch
     {
         "fit.evaluate" => evaluator.Evaluate(Read<FitEvalRequest>(parameters)),
+        "fit.capacitorUsage" => capacitorUsage.Project(
+            CharacterSkillContract.Read<CapacitorUsageRequest>(parameters)),
         "catalog.search" => catalog.Search(Read<CatalogSearchRequest>(parameters, optional: true)),
         "catalog.type" => catalog.Type(Read<CatalogTypeRequest>(parameters).TypeId),
+        "catalog.description" => descriptions.Describe(CharacterSkillContract.Read<TypeDescriptionRequest>(parameters)),
+        "catalog.effects" => effects.Describe(CharacterSkillContract.Read<TypeEffectsRequest>(parameters)),
+        "catalog.traits" => traits.Describe(CharacterSkillContract.Read<TypeTraitsRequest>(parameters)),
         "catalog.charges" => catalog.Charges(Read<CatalogChargesRequest>(parameters)),
+        "catalog.marketGroups" => market.Groups(CharacterSkillContract.Read<MarketGroupsRequest>(parameters)),
+        "catalog.marketMembership" => market.Membership(
+            CharacterSkillContract.Read<MarketMembershipRequest>(parameters)),
+        "skills.describe" => skills.Describe(CharacterSkillContract.Read<SkillDescribeRequest>(parameters)),
+        "skills.admitSnapshot" => skills.AdmitSnapshot(CharacterSkillContract.Read<SkillSnapshotRequest>(parameters)),
+        "skills.projectPoints" => skillPoints.Project(CharacterSkillContract.Read<SkillPointRequest>(parameters)),
         "engine.info" => Info(parameters),
         _ => throw new RpcFault(-32601, "Method not found."),
     };
