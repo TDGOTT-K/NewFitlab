@@ -52,7 +52,7 @@ public static class FitTurretApplication
         if (module.State < ModuleState.Active) return Missing(TurretApplicationStatus.Inactive, "sourceInactive");
         if (charge is null) return Missing(TurretApplicationStatus.Unloaded, "noAdmittedLoadedCharge");
         var chargeType = data.Type(charge.TypeId);
-        if (!chargeType.Published || chargeType.CategoryId != 8 || chargeType.GroupId is not (83 or 372 or 373)
+        if (!chargeType.Published || chargeType.CategoryId != 8 || chargeType.GroupId is not (83 or 372 or 376)
             || !FitCharges.DeclaredCompatible(data, type, chargeType))
             return Missing(TurretApplicationStatus.UnsupportedFamily, "unsupportedChargeFamily");
         // An unsupported static modifier anywhere in the fit may affect this selected source.

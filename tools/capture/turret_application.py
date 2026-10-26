@@ -46,7 +46,7 @@ def bootstrap(source, db, sde):
     return LOCK, turret
 
 
-def fitted(name, level, state, charge, enhanced):
+def fitted(name, level, state, charge, enhanced, weapon="200mm AutoCannon II"):
     import eos.db
     from eos.const import FittingModuleState
     from eos.saveddata.character import Character
@@ -57,7 +57,7 @@ def fitted(name, level, state, charge, enhanced):
     fit.character = Character(name, level)
     states = {"active": FittingModuleState.ACTIVE, "overload": FittingModuleState.OVERHEATED,
               "online": FittingModuleState.ONLINE}
-    lines = [("high", "200mm AutoCannon II", state, charge)]
+    lines = [("high", weapon, state, charge)]
     if enhanced:
         lines += [("low", "Gyrostabilizer II", "online", None),
                   ("low", "Tracking Enhancer II", "online", None),
