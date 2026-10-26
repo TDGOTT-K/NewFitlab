@@ -82,6 +82,7 @@ internal static class McpToolCatalog
         var signature = Number(); signature["exclusiveMinimum"] = 0;
         var range = Number(); range["minimum"] = 0;
         var angular = Number(); angular["minimum"] = 0;
+        foreach (var number in new[] { signature, range, angular }) number["maximum"] = double.MaxValue;
         var path = String(); path["pattern"] = "^(high|med|low|rig|sub):(0|[1-9][0-9]*)$";
         return Required(["schemaVersion", "fit", "modulePath", "target"],
             ("schemaVersion", new JsonObject { ["const"] = "turret-application-v1" }),
