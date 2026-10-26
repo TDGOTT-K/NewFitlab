@@ -10,7 +10,7 @@ internal static class McpToolCatalog
         Tool("fit.evaluate", "Evaluate a fit with fit-eval-v1.", FitSchema()),
         Tool("fit.explainAttribute", "Canonical initial replay for one fitted attribute; NOT runtime history.",
             AttributeExplanationSchema()),
-        Tool("fit.turretApplication", "Selected projectile initial-cycle mean before resistances; not runtime DPS.",
+        Tool("fit.turretApplication", "Pre-resistance initial-cycle mean: v1 projectile, v2 projectile/hybrid.",
             TurretApplicationSchema()),
         Tool("fit.capacitorUsage", "Initial-cycle own activation consumption; NOT net balance or stability.",
             Required(["schemaVersion", "fit"],
@@ -97,7 +97,7 @@ internal static class McpToolCatalog
         foreach (var number in new[] { signature, range, angular }) number["maximum"] = double.MaxValue;
         var path = String(); path["pattern"] = "^(high|med|low|rig|sub):(0|[1-9][0-9]*)$";
         return Required(["schemaVersion", "fit", "modulePath", "target"],
-            ("schemaVersion", new JsonObject { ["const"] = "turret-application-v1" }),
+            ("schemaVersion", Enum("turret-application-v1", "turret-application-v2")),
             ("fit", FitSchema()), ("modulePath", path),
             ("target", Required(["signatureRadiusMeters", "rangeMeters", "angularSpeedRadPerSecond"],
                 ("signatureRadiusMeters", signature), ("rangeMeters", range), ("angularSpeedRadPerSecond", angular))));
