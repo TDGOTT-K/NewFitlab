@@ -1,0 +1,683 @@
+{
+  "revision": "53ac75391ce1673a2fb591e676a351d10ef51c26",
+  "sourcePath": "src/NEngine.Core/Data/EveSkillPoints.cs",
+  "sourceSha256": "9e5220f1519a734a0c2896855b1ada6d72ac858d7004ef5fcd86fe28b0bf8104",
+  "coreSha256": "fed8d9ad004a8ac4439763bfcace48ae57a29dec7e29203cce0677fd5bedc630",
+  "dataBuild": 3503375,
+  "dataSourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "levels": [
+    {
+      "source": {
+        "buildNumber": 3503375,
+        "archiveHash": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+        "indexHash": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+        "contractVersion": "eve-catalog-v1"
+      },
+      "engineVersion": "0.395.0-native.mutadaptive1",
+      "ruleVersion": "skill-level-sp-v1",
+      "basis": "minimum_sp_at_declared_levels_omitted_untrained_not_account_progress",
+      "unit": "SP",
+      "ruleSource": "https://wiki.eveuniversity.org/Skills_and_learning",
+      "complete": false,
+      "total": null,
+      "knownSubtotal": 0,
+      "items": [
+        {
+          "typeId": 587,
+          "level": 0,
+          "value": null,
+          "state": "unavailable",
+          "reason": "NOT_A_SKILL",
+          "rank": null
+        },
+        {
+          "typeId": 3300,
+          "level": 0,
+          "value": 0,
+          "state": "available",
+          "reason": null,
+          "rank": null
+        },
+        {
+          "typeId": 3408,
+          "level": 0,
+          "value": 0,
+          "state": "available",
+          "reason": null,
+          "rank": null
+        },
+        {
+          "typeId": 9955,
+          "level": 0,
+          "value": 0,
+          "state": "available",
+          "reason": null,
+          "rank": null
+        },
+        {
+          "typeId": 11015,
+          "level": 0,
+          "value": 0,
+          "state": "available",
+          "reason": null,
+          "rank": null
+        },
+        {
+          "typeId": 20127,
+          "level": 0,
+          "value": 0,
+          "state": "available",
+          "reason": null,
+          "rank": null
+        },
+        {
+          "typeId": 2147483647,
+          "level": 0,
+          "value": null,
+          "state": "unavailable",
+          "reason": "UNKNOWN_SKILL_TYPE",
+          "rank": null
+        }
+      ],
+      "excludedTypeIds": [
+        587,
+        2147483647
+      ]
+    },
+    {
+      "source": {
+        "buildNumber": 3503375,
+        "archiveHash": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+        "indexHash": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+        "contractVersion": "eve-catalog-v1"
+      },
+      "engineVersion": "0.395.0-native.mutadaptive1",
+      "ruleVersion": "skill-level-sp-v1",
+      "basis": "minimum_sp_at_declared_levels_omitted_untrained_not_account_progress",
+      "unit": "SP",
+      "ruleSource": "https://wiki.eveuniversity.org/Skills_and_learning",
+      "complete": false,
+      "total": null,
+      "knownSubtotal": 1378,
+      "items": [
+        {
+          "typeId": 587,
+          "level": 1,
+          "value": null,
+          "state": "unavailable",
+          "reason": "NOT_A_SKILL",
+          "rank": null
+        },
+        {
+          "typeId": 3300,
+          "level": 1,
+          "value": 250,
+          "state": "available",
+          "reason": null,
+          "rank": {
+            "typeId": 3300,
+            "attributeId": 275,
+            "name": "skillTimeConstant",
+            "value": 1,
+            "unitId": 104,
+            "origin": "explicit_type_attribute",
+            "sourceTable": "typeDogma",
+            "sourceLine": 1682,
+            "buildNumber": 3503375
+          }
+        },
+        {
+          "typeId": 3408,
+          "level": 1,
+          "value": 1000,
+          "state": "available",
+          "reason": null,
+          "rank": {
+            "typeId": 3408,
+            "attributeId": 275,
+            "name": "skillTimeConstant",
+            "value": 4,
+            "unitId": 104,
+            "origin": "explicit_type_attribute",
+            "sourceTable": "typeDogma",
+            "sourceLine": 1776,
+            "buildNumber": 3503375
+          }
+        },
+        {
+          "typeId": 9955,
+          "level": 1,
+          "value": 125,
+          "state": "available",
+          "reason": null,
+          "rank": {
+            "typeId": 9955,
+            "attributeId": 275,
+            "name": "skillTimeConstant",
+            "value": 0.5,
+            "unitId": 104,
+            "origin": "explicit_type_attribute",
+            "sourceTable": "typeDogma",
+            "sourceLine": 3275,
+            "buildNumber": 3503375
+          }
+        },
+        {
+          "typeId": 11015,
+          "level": 1,
+          "value": 3,
+          "state": "available",
+          "reason": null,
+          "rank": {
+            "typeId": 11015,
+            "attributeId": 275,
+            "name": "skillTimeConstant",
+            "value": 0.01,
+            "unitId": 104,
+            "origin": "explicit_type_attribute",
+            "sourceTable": "typeDogma",
+            "sourceLine": 3580,
+            "buildNumber": 3503375
+          }
+        },
+        {
+          "typeId": 20127,
+          "level": 1,
+          "value": null,
+          "state": "unavailable",
+          "reason": "MISSING_SKILL_TIME_CONSTANT",
+          "rank": null
+        },
+        {
+          "typeId": 2147483647,
+          "level": 1,
+          "value": null,
+          "state": "unavailable",
+          "reason": "UNKNOWN_SKILL_TYPE",
+          "rank": null
+        }
+      ],
+      "excludedTypeIds": [
+        587,
+        20127,
+        2147483647
+      ]
+    },
+    {
+      "source": {
+        "buildNumber": 3503375,
+        "archiveHash": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+        "indexHash": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+        "contractVersion": "eve-catalog-v1"
+      },
+      "engineVersion": "0.395.0-native.mutadaptive1",
+      "ruleVersion": "skill-level-sp-v1",
+      "basis": "minimum_sp_at_declared_levels_omitted_untrained_not_account_progress",
+      "unit": "SP",
+      "ruleSource": "https://wiki.eveuniversity.org/Skills_and_learning",
+      "complete": false,
+      "total": null,
+      "knownSubtotal": 7792,
+      "items": [
+        {
+          "typeId": 587,
+          "level": 2,
+          "value": null,
+          "state": "unavailable",
+          "reason": "NOT_A_SKILL",
+          "rank": null
+        },
+        {
+          "typeId": 3300,
+          "level": 2,
+          "value": 1414,
+          "state": "available",
+          "reason": null,
+          "rank": {
+            "typeId": 3300,
+            "attributeId": 275,
+            "name": "skillTimeConstant",
+            "value": 1,
+            "unitId": 104,
+            "origin": "explicit_type_attribute",
+            "sourceTable": "typeDogma",
+            "sourceLine": 1682,
+            "buildNumber": 3503375
+          }
+        },
+        {
+          "typeId": 3408,
+          "level": 2,
+          "value": 5657,
+          "state": "available",
+          "reason": null,
+          "rank": {
+            "typeId": 3408,
+            "attributeId": 275,
+            "name": "skillTimeConstant",
+            "value": 4,
+            "unitId": 104,
+            "origin": "explicit_type_attribute",
+            "sourceTable": "typeDogma",
+            "sourceLine": 1776,
+            "buildNumber": 3503375
+          }
+        },
+        {
+          "typeId": 9955,
+          "level": 2,
+          "value": 707,
+          "state": "available",
+          "reason": null,
+          "rank": {
+            "typeId": 9955,
+            "attributeId": 275,
+            "name": "skillTimeConstant",
+            "value": 0.5,
+            "unitId": 104,
+            "origin": "explicit_type_attribute",
+            "sourceTable": "typeDogma",
+            "sourceLine": 3275,
+            "buildNumber": 3503375
+          }
+        },
+        {
+          "typeId": 11015,
+          "level": 2,
+          "value": 14,
+          "state": "available",
+          "reason": null,
+          "rank": {
+            "typeId": 11015,
+            "attributeId": 275,
+            "name": "skillTimeConstant",
+            "value": 0.01,
+            "unitId": 104,
+            "origin": "explicit_type_attribute",
+            "sourceTable": "typeDogma",
+            "sourceLine": 3580,
+            "buildNumber": 3503375
+          }
+        },
+        {
+          "typeId": 20127,
+          "level": 2,
+          "value": null,
+          "state": "unavailable",
+          "reason": "MISSING_SKILL_TIME_CONSTANT",
+          "rank": null
+        },
+        {
+          "typeId": 2147483647,
+          "level": 2,
+          "value": null,
+          "state": "unavailable",
+          "reason": "UNKNOWN_SKILL_TYPE",
+          "rank": null
+        }
+      ],
+      "excludedTypeIds": [
+        587,
+        20127,
+        2147483647
+      ]
+    },
+    {
+      "source": {
+        "buildNumber": 3503375,
+        "archiveHash": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+        "indexHash": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+        "contractVersion": "eve-catalog-v1"
+      },
+      "engineVersion": "0.395.0-native.mutadaptive1",
+      "ruleVersion": "skill-level-sp-v1",
+      "basis": "minimum_sp_at_declared_levels_omitted_untrained_not_account_progress",
+      "unit": "SP",
+      "ruleSource": "https://wiki.eveuniversity.org/Skills_and_learning",
+      "complete": false,
+      "total": null,
+      "knownSubtotal": 44080,
+      "items": [
+        {
+          "typeId": 587,
+          "level": 3,
+          "value": null,
+          "state": "unavailable",
+          "reason": "NOT_A_SKILL",
+          "rank": null
+        },
+        {
+          "typeId": 3300,
+          "level": 3,
+          "value": 8000,
+          "state": "available",
+          "reason": null,
+          "rank": {
+            "typeId": 3300,
+            "attributeId": 275,
+            "name": "skillTimeConstant",
+            "value": 1,
+            "unitId": 104,
+            "origin": "explicit_type_attribute",
+            "sourceTable": "typeDogma",
+            "sourceLine": 1682,
+            "buildNumber": 3503375
+          }
+        },
+        {
+          "typeId": 3408,
+          "level": 3,
+          "value": 32000,
+          "state": "available",
+          "reason": null,
+          "rank": {
+            "typeId": 3408,
+            "attributeId": 275,
+            "name": "skillTimeConstant",
+            "value": 4,
+            "unitId": 104,
+            "origin": "explicit_type_attribute",
+            "sourceTable": "typeDogma",
+            "sourceLine": 1776,
+            "buildNumber": 3503375
+          }
+        },
+        {
+          "typeId": 9955,
+          "level": 3,
+          "value": 4000,
+          "state": "available",
+          "reason": null,
+          "rank": {
+            "typeId": 9955,
+            "attributeId": 275,
+            "name": "skillTimeConstant",
+            "value": 0.5,
+            "unitId": 104,
+            "origin": "explicit_type_attribute",
+            "sourceTable": "typeDogma",
+            "sourceLine": 3275,
+            "buildNumber": 3503375
+          }
+        },
+        {
+          "typeId": 11015,
+          "level": 3,
+          "value": 80,
+          "state": "available",
+          "reason": null,
+          "rank": {
+            "typeId": 11015,
+            "attributeId": 275,
+            "name": "skillTimeConstant",
+            "value": 0.01,
+            "unitId": 104,
+            "origin": "explicit_type_attribute",
+            "sourceTable": "typeDogma",
+            "sourceLine": 3580,
+            "buildNumber": 3503375
+          }
+        },
+        {
+          "typeId": 20127,
+          "level": 3,
+          "value": null,
+          "state": "unavailable",
+          "reason": "MISSING_SKILL_TIME_CONSTANT",
+          "rank": null
+        },
+        {
+          "typeId": 2147483647,
+          "level": 3,
+          "value": null,
+          "state": "unavailable",
+          "reason": "UNKNOWN_SKILL_TYPE",
+          "rank": null
+        }
+      ],
+      "excludedTypeIds": [
+        587,
+        20127,
+        2147483647
+      ]
+    },
+    {
+      "source": {
+        "buildNumber": 3503375,
+        "archiveHash": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+        "indexHash": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+        "contractVersion": "eve-catalog-v1"
+      },
+      "engineVersion": "0.395.0-native.mutadaptive1",
+      "ruleVersion": "skill-level-sp-v1",
+      "basis": "minimum_sp_at_declared_levels_omitted_untrained_not_account_progress",
+      "unit": "SP",
+      "ruleSource": "https://wiki.eveuniversity.org/Skills_and_learning",
+      "complete": false,
+      "total": null,
+      "knownSubtotal": 249354,
+      "items": [
+        {
+          "typeId": 587,
+          "level": 4,
+          "value": null,
+          "state": "unavailable",
+          "reason": "NOT_A_SKILL",
+          "rank": null
+        },
+        {
+          "typeId": 3300,
+          "level": 4,
+          "value": 45255,
+          "state": "available",
+          "reason": null,
+          "rank": {
+            "typeId": 3300,
+            "attributeId": 275,
+            "name": "skillTimeConstant",
+            "value": 1,
+            "unitId": 104,
+            "origin": "explicit_type_attribute",
+            "sourceTable": "typeDogma",
+            "sourceLine": 1682,
+            "buildNumber": 3503375
+          }
+        },
+        {
+          "typeId": 3408,
+          "level": 4,
+          "value": 181019,
+          "state": "available",
+          "reason": null,
+          "rank": {
+            "typeId": 3408,
+            "attributeId": 275,
+            "name": "skillTimeConstant",
+            "value": 4,
+            "unitId": 104,
+            "origin": "explicit_type_attribute",
+            "sourceTable": "typeDogma",
+            "sourceLine": 1776,
+            "buildNumber": 3503375
+          }
+        },
+        {
+          "typeId": 9955,
+          "level": 4,
+          "value": 22627,
+          "state": "available",
+          "reason": null,
+          "rank": {
+            "typeId": 9955,
+            "attributeId": 275,
+            "name": "skillTimeConstant",
+            "value": 0.5,
+            "unitId": 104,
+            "origin": "explicit_type_attribute",
+            "sourceTable": "typeDogma",
+            "sourceLine": 3275,
+            "buildNumber": 3503375
+          }
+        },
+        {
+          "typeId": 11015,
+          "level": 4,
+          "value": 453,
+          "state": "available",
+          "reason": null,
+          "rank": {
+            "typeId": 11015,
+            "attributeId": 275,
+            "name": "skillTimeConstant",
+            "value": 0.01,
+            "unitId": 104,
+            "origin": "explicit_type_attribute",
+            "sourceTable": "typeDogma",
+            "sourceLine": 3580,
+            "buildNumber": 3503375
+          }
+        },
+        {
+          "typeId": 20127,
+          "level": 4,
+          "value": null,
+          "state": "unavailable",
+          "reason": "MISSING_SKILL_TIME_CONSTANT",
+          "rank": null
+        },
+        {
+          "typeId": 2147483647,
+          "level": 4,
+          "value": null,
+          "state": "unavailable",
+          "reason": "UNKNOWN_SKILL_TYPE",
+          "rank": null
+        }
+      ],
+      "excludedTypeIds": [
+        587,
+        20127,
+        2147483647
+      ]
+    },
+    {
+      "source": {
+        "buildNumber": 3503375,
+        "archiveHash": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+        "indexHash": "a73672fa5526f05d04095674b75d0d06b8763c1b0c542713b834daefee3d71da",
+        "contractVersion": "eve-catalog-v1"
+      },
+      "engineVersion": "0.395.0-native.mutadaptive1",
+      "ruleVersion": "skill-level-sp-v1",
+      "basis": "minimum_sp_at_declared_levels_omitted_untrained_not_account_progress",
+      "unit": "SP",
+      "ruleSource": "https://wiki.eveuniversity.org/Skills_and_learning",
+      "complete": false,
+      "total": null,
+      "knownSubtotal": 1410560,
+      "items": [
+        {
+          "typeId": 587,
+          "level": 5,
+          "value": null,
+          "state": "unavailable",
+          "reason": "NOT_A_SKILL",
+          "rank": null
+        },
+        {
+          "typeId": 3300,
+          "level": 5,
+          "value": 256000,
+          "state": "available",
+          "reason": null,
+          "rank": {
+            "typeId": 3300,
+            "attributeId": 275,
+            "name": "skillTimeConstant",
+            "value": 1,
+            "unitId": 104,
+            "origin": "explicit_type_attribute",
+            "sourceTable": "typeDogma",
+            "sourceLine": 1682,
+            "buildNumber": 3503375
+          }
+        },
+        {
+          "typeId": 3408,
+          "level": 5,
+          "value": 1024000,
+          "state": "available",
+          "reason": null,
+          "rank": {
+            "typeId": 3408,
+            "attributeId": 275,
+            "name": "skillTimeConstant",
+            "value": 4,
+            "unitId": 104,
+            "origin": "explicit_type_attribute",
+            "sourceTable": "typeDogma",
+            "sourceLine": 1776,
+            "buildNumber": 3503375
+          }
+        },
+        {
+          "typeId": 9955,
+          "level": 5,
+          "value": 128000,
+          "state": "available",
+          "reason": null,
+          "rank": {
+            "typeId": 9955,
+            "attributeId": 275,
+            "name": "skillTimeConstant",
+            "value": 0.5,
+            "unitId": 104,
+            "origin": "explicit_type_attribute",
+            "sourceTable": "typeDogma",
+            "sourceLine": 3275,
+            "buildNumber": 3503375
+          }
+        },
+        {
+          "typeId": 11015,
+          "level": 5,
+          "value": 2560,
+          "state": "available",
+          "reason": null,
+          "rank": {
+            "typeId": 11015,
+            "attributeId": 275,
+            "name": "skillTimeConstant",
+            "value": 0.01,
+            "unitId": 104,
+            "origin": "explicit_type_attribute",
+            "sourceTable": "typeDogma",
+            "sourceLine": 3580,
+            "buildNumber": 3503375
+          }
+        },
+        {
+          "typeId": 20127,
+          "level": 5,
+          "value": null,
+          "state": "unavailable",
+          "reason": "MISSING_SKILL_TIME_CONSTANT",
+          "rank": null
+        },
+        {
+          "typeId": 2147483647,
+          "level": 5,
+          "value": null,
+          "state": "unavailable",
+          "reason": "UNKNOWN_SKILL_TYPE",
+          "rank": null
+        }
+      ],
+      "excludedTypeIds": [
+        587,
+        20127,
+        2147483647
+      ]
+    }
+  ]
+}

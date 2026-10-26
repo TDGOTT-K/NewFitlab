@@ -316,8 +316,14 @@ CPU 与安全：
 | 加载静态库 | 1 s | 0.3 s |
 | 稳态单个配装编译 + 求值 | 严格 <10 ms | 2 ms |
 | 默认运行时首次配装编译 + 求值 | 严格 <170 ms | — |
-| 100 舰战斗，每个 1 s tick | 1 s | 0.2 s（给脚本留余量） |
+| 100 舰战斗，每个 1 s tick | 场景回归墙钟 3 s / 脚本合计 2.4 s | 0.2 s（1 s/tick 目标不变） |
 | 战斗热路径每 tick 分配 | 0 | 0 |
+
+按 [#846 的 owner decision](https://github.com/TDGOTT-K/NewFitlab/issues/846)，场景墙钟/脚本合计采用
+3000/2400 ms 宽松回归上限，仍保留每个原始值和 median/p95/max，超限仍失败；不再把偶发冷尾延迟当作 1 s 硬门槛。
+这是场景回归策略，不改变 native 基准、逐位/确定性检查或玩家 20 ms、watchdog 与 CPU/bucket 记账规则。
+准入/所有者上限/舰名功能夹具使用私有 speed=0.01 墙钟余量（初始 20 单位配额对应 2 s），不增加 Step，
+不改变首 Step 状态、Memory/回放断言或无限循环的真实超时覆盖；默认 CLI 校准和公共协议不提供该选项。
 
 配装性能按 [#454 的 operator decision](https://github.com/TDGOTT-K/NewFitlab/issues/454) 分为两个硬门槛。
 两者都完整计时 `FitCompiler.Compile(...).Evaluate()`；静态库加载、EFT 解析和进程启动不在计时内。
@@ -367,15 +373,28 @@ EOF 正常退出；通知不响应；非空 batch 在一行内处理，全部为
 | `catalog.type` | `typeId` | `{type:TypeSummary,groupName,rack,attributes,requiredSkills,attributeInfo,slots,hardpoints,metadataStates,acceptedStates,unsupported}` |
 | `catalog.charges` | `moduleTypeId`, `publishedOnly=true`, `offset=0`, `limit=50` | 同 search 的分页形状 |
 | `engine.info` | 省略或 `{}` | `{schemaVersion,engineVersion,dataBuild,dataSourceSha256,unsupported,categories}` |
+| `skills.describe` | `character-skills-v1` 下述等级查询 | 等级、直接先修满足情况；不推导技能点 |
+| `skills.admitSnapshot` | `character-skills-v1` 下述完整外部快照 | 调用方来源、原始技能行和可直接作为 `fit.evaluate.skills` 的 `profile` |
 
 `TypeSummary` 为 `{typeId,name,groupId,categoryId,published,names,groupNames,categoryNames}`。
 #379 的 additive v1 决定保留 `schemaVersion="fit-eval-v1"` 与所有既有字段；新增字段不替换英文
 `name` / `groupName` 或原生数值。三个语言映射分别来自 SDE types/groups/categories 的 `name`，
 仅含官方 `en/zh/ja/de/ru/fr`，文本原样保留；缺语言就省略键，不跨语言回退，不合成 zh-TW。
 没有 `locale` 参数，全部六种语言一并返回；GUI 可自行用 OpenCC 从 zh 转换繁体。
-搜索只匹配类型的 `names` 中所有语言（不匹配组或分类名），忽略大小写，默认前缀匹配，
+搜索匹配类型的 `names` 中所有语言（不匹配组或分类名），以及实际存在的 `names.zh` 经 GUI 内容锁定
+OpenCC cn→tw 生成的内部繁体 alias（#857；来源/配置/字典指纹见 Host `Fitting/OpenCc/README.md`）。
+缺 zh 不生成 alias，空 zh 转换仍为空；不转换其他语言 fallback，不新增顶层 `name` 搜索候选。
+原始官方名称/ID/响应字段不变，不传 alias 或新增 locale。直接调用方的 query 不 trim，
+使用 `OrdinalIgnoreCase`，默认前缀匹配，
 `prefix=false` 为子串匹配；按英文名称（忽略大小写）、typeId 排序。分页 limit 为 1–500，
 offset 非负，total 是分页前数量。空搜索可以枚举；默认只返回已发布类型。
+alias 与原名按类型做 OR，在 total/分页前参与匹配；同类型只出现一次，过滤和原英文排序不变。
+`catalog.search` 的 `groupId` / `categoryId` 各自接受 Int32（-2147483648–2147483647）或 null；
+省略/null 不筛该维度，非 null 按 ID 相等筛选，两个维度同时提供时取交集。
+负数、0、不存在的正值都是合法过滤值，无匹配则正常空页（保留请求 offset，total=0）；
+非整数、Int32 越界和错误类型仍按现有 Host 准入返回 -32602，MCP 为 isError 工具结果。
+#859 仅将 discovery 与 schema 元数据对齐已发布的 Host 行为，不扩大后台行为或放宽政策，
+不新增运行时拒绝、不改变 typeId 等其他域、名称匹配/排序/分页或游戏数值规则。
 `catalog.type` 可按 ID 查看未发布类型；rack 为 low/med/high/rig/sub，SDE 无槽位标记时为 null。
 #376 经用户批准沿用 additive `fit-eval-v1`；#393 收紧 Dogma 状态准入，不改变协议形状。
 舰体（category 6/65）的 `slots:{high,med,low,rig,sub}` 直接读取原生 14/13/12/1137/1367，
@@ -417,7 +436,25 @@ index 从 0 起，保留空槽。无人机组是 `{index,typeId,count,active?}`�
 implants/boosters 是按输入顺序的 typeId 数组；skills 显式等级以技能 typeId 的十进制字符串为键，
 默认和显式等级均为 0–5。cargo 可省略或为 null，非空时是 `{typeId,quantity}` 数组（quantity 正整数），
 保持顺序和重复堆叠；传入 `FitInput.Cargo`，不创建 Dogma 实例、不影响统计量。
-结果不回显 fit。当前 v1 不接收深渊 roll、舰队加成、投射效果或战斗配置。
+结果不回显 fit。当前 v1 不接收舰队加成、投射效果或战斗配置。
+
+#870 对模块和无人机选择加入 `mutation:{baseTypeId,mutaplasmidTypeId,rolls:[{attributeId,value}]}`；
+普通 DTO 序列化省略 null，默认响应及所有普通数值保持不变。#873 对 SDE
+`dynamicItemAttributes.inputOutputMapping.resultingType` 明确列出的结果类型要求完整 mutation；
+模块/无人机省略或 null 返回 -32602 `MUTATION_REQUIRED`（含 typeId），offline/在舱也不例外。
+不按名称、类别或缺失属性猜测结果类型；其他类型省略/null 仍为普通输入，cargo 不受此限制。
+角色/未知类型错误先于此检查；完整对象沿用下述准入，同样适用于共享 FitEvalRequest 的
+capacitorUsage/scenario 和 MCP（isError 工具结果的 structuredContent.code 为 -32602）。
+mutation 三个字段及 roll 两个字段必填；rolls 为显式列表，不是字典。value 为技能前原生绝对值，
+不是倍率或最终属性；准入直接调用既有 `FitMutation.TryCreate`，要求完整属性集，
+拒绝重复/多余/缺失/非有限/越界值，包含端点，不夹紧、不补默认值、不猜基础装备。
+`typeId` 仍为实际装配类型，必须等于 SDE base/mutaplasmid 映射的结果类型，不是基础类型别名；
+不接收额外 resultTypeId。配对/结果身份、属性集、区间失败分别沿用 MUTATION_PAIR/ATTRIBUTE/RANGE，
+均返回 -32602；合法输入后的物理装配问题仍是正常 Dogma issues。
+实例效果及属性优先级仍按第 5 节，Host/MCP 不重算。cargo 不增加 mutation 输入或 Dogma 用途。
+MCP discovery 与 schema 同步；共享 FitEvalRequest 的 capacitorUsage、scenario 准入保留 roll，
+但不扩大各自 stability/receipt/complete 或战斗支持范围。旧 Host/严格客户端会拒绝新字段，
+GUI 必须先升级固定 Host/schema/DTO；本切片不是完整 GUI 深渊编辑器或 native/E2E 验收。
 
 结果包含 `schemaVersion="fit-eval-v1"`、程序集 informational `engineVersion`、StaticData 的
 `dataBuild`、`items`、`stats`、`issues`、`unsupported`。items 是路径 → 属性 ID 字符串 → 最终数值，
@@ -428,6 +465,26 @@ severity 是 warning/error，path 可为 null；物理装配错误仍是正常�
 无电容稳定性、应用伤害或铁骑统计量，unsupported 固定包含 `cap.stability`、`damage.applied`、`fighters`，
 不以 0 代替不支持。缺失属性/统计量就是缺失，不推断值；非有限数值确定地返回求值错误。
 
+#850 增加选择加入的 `includeStatInfo:boolean=false`；默认请求不变，响应仍只有原字段。
+仅 true 时附加 `statInfo:{statKey:{scale,unitId,unit,provenance:{traits,sourceAttributes}}}`。
+MCP `fit.evaluate` 原样投影同一契约。旧 Host 拒绝新参数，旧严格 schema/DTO 拒绝新响应；
+消费者必须先升级经过验证的固定 Host/schema/DTO，再选择加入，不是无条件前向兼容。
+`scale` 是现有数值的机器尺度 token，不是官方标签或换算因子：tf、MW、count、GJ、s、GJ/s、
+HP/s、m/s、m、mm、points、m3、Mbit/s、AU/s、HP、fraction（1=100%，不是百分数100）。
+不转换 stats；不把原始属性值交给 GUI 重算。`unitId` 仅声明等价的整个输出 SDE 单位；
+`unit` 为上述官方六语 `{displayName}` 或 null。缺少整个单位权威时二者 null（如 HP/s、GJ/s）；
+已知单位但缺显示名为 `{displayName:{}}`，官方显式空字符串原样保留，均不伪造翻译。
+`traits` 可叠加 direct/derived/scaled/compound/dimensionless；未来非空 token 是不影响数值的注解。
+`sourceAttributes:[{attributeId,name,unitId}]` 只是生产者依赖，名称/单位身份来自加载的 SDE，
+不是输出单位等价声明或 base 数值替代。复杂总量可为空；来源无单位时 unitId=null。
+完整逐键映射在 Host `FitStatMetadata`，对应 Dogma `FitStats/FitHoldStats/FitRepairStats`：
+秒输出采用 trueTime123，不用原始毫秒101；抗性输出绝对比例127，不用共振的逆比例108；
+speed.max 采用 Speed10（原始37引用 Acceleration11，但数值是速度）；HP 各层对应263/265/9。
+校准/最大目标数为无量纲 count，unit=null；传感器为 points120。不存在官方 HP/s/GJ/s 整体标签。
+只对实际存在且有已审查映射的 stats 键输出 metadata；未来未知键的数字仍保留，metadata 省略。
+整个 statInfo 缺失、缺失键、unit=null、缺语言标签、显式空标签是不同元数据状态，
+都不改变原有数字/缺失/Unsupported 语义，也不添加统计量或 GUI 计算公式。
+
 错误遵守 JSON-RPC：解析失败 -32700，无效请求 -32600，未知方法 -32601，无效参数 -32602，
 非有限求值 -32000。错误为 `{jsonrpc:"2.0",id,error:{code,message}}`，没有 result。
 未知版本、未知字段、缺少必填字段、null 必填值、数字枚举、未知类型 ID 和越界技能等级拒绝。
@@ -437,6 +494,182 @@ severity 是 warning/error，path 可为 null；物理装配错误仍是正常�
 其他装配问题交给现有 Dogma；意外引擎故障不吞掉。通知的参数/方法错误不响应。
 一行请求例如 `{"jsonrpc":"2.0","id":1,"method":"catalog.search","params":{"query":"Rifter"}}`。
 黄金 JSON 与客户端集成测试位于 `tests/fixtures/fit-eval-v1` 和 Engine.Tests 的 FittingRpcTests。
+
+#### 8.1.0 自身电容耗用 `capacitor-usage-v1`
+
+#866 新增独立 `fit.capacitorUsage`，参数为 `{schemaVersion:"capacitor-usage-v1",fit:<fit-eval-v1请求>}`。
+Host/MCP 共用同一次准入、编译和最终属性，严格 schema 为 `Fitting/capacitor-usage-v1.schema.json`；
+引用原 `urn:newfitlab:fit-eval-v1` 的 request/issue 定义。默认 fit.evaluate、catalog、engine.info 不变。
+返回 engineVersion/dataBuild/dataSourceSha256，单位为 GJ/activation、s/activation、GJ/s；
+modules 每行含 path/typeId/state/status、source 的 effectId/dischargeAttributeId/durationAttributeId、
+costGjPerActivation/cycleSeconds/ownUsageGjPerSecond/unavailableReason，以及 issues/unavailableReasons。
+`scope=ownModuleActivationOnly`、`cyclePolicy=initialCycleIgnoreReload`，
+`activationAssumption=successfulActivationWithSelectedCharge`：假设当前选定弹药下成功激活，
+忽略装填时间，不代表有限弹药、支付能力、目标条件、运行期调度或可持续工作。
+
+offline/online 行为 inactive、耗用 0；active/overload 从最终模块属性读取效果声明的耗电与毫秒周期，
+周期除 1000 后相除。按冻结 53ac `EveFitting.cs:937-987` 选择唯一 isDefault 效果并只支付一次；
+同绑定的非默认效果（如 projectile34/barrage263）不重复计费，不同耗电/周期绑定明确 unavailable。
+首批支持效果 4/9/10/27/34/6184/6197/6731；武器需选定弹药，非零再激活延迟、缺失属性/单位、
+特殊或未知主动机制明确 unavailable，不猜测、不以 0 填缺口。畸形输入及 Dogma Error 返回 -32602。
+UNSUPPORTED/ATTRIBUTE_FAULT 或 unavailable 行使 complete=false，totalOwnUsageGjPerSecond=null；
+knownOwnUsageSubtotalGjPerSecond 仅累加已知行，不冒充完整负载；完整时总量等于逐模块之和。
+
+效果48为 receiptExcluded，不读注入量为负消耗；NOS 只读本模块最终自身支付，不减目标吸电，
+远程传电只计发送者自身支付，不减接收量。Pyfa Effect6197/48 的负 capacitorNeed 是收电建模，
+不是本契约的自身支付。固定 Pyfa 初周期对照由 `tools/capture/capacitor_usage.py` 正常采集到
+`tests/fixtures/capacitor-usage-v1/pyfa.json`，含技能/舰体/晶体/改装件、状态及收电边界；
+合成损坏/歧义测试不是独立参考。此方法没有净回充、稳定百分比、耗尽时间或持续维修结论，
+`cap.stability` 仍 unsupported。消费者须显式采用新方法/schema，不将耗用率标成稳定性。
+
+#### 8.1.1 角色技能适配 `character-skills-v1`
+
+#851 增加独立方法及 `Fitting/character-skills-v1.schema.json`，不改既有 fit/catalog 响应。
+技能目录仍用 `catalog.search(categoryId=16)`；名称、原始属性（包括 275 skillTimeConstant）和
+`requiredSkills` 仍用 `catalog.type`，不新增目录或复制先修树。CLI stdio 与 MCP 使用同一准入。
+
+`skills.describe` 参数 `{schemaVersion:"character-skills-v1",typeIds:[3301],
+profile:{levels:{"3301":3},defaultLevel:0}}`。结果含 schemaVersion/engineVersion/dataBuild/dataSourceSha256，
+`minLevel:0,maxLevel:5,skillPointSemantics:"notDerived"`，以及按请求顺序的
+`skills:[{typeId,level,explicit,skillPoints:null,prerequisites:[{skillTypeId,requiredLevel,actualLevel,met}]}]`。
+level/actualLevel 使用原 `SkillProfile.Level`（显式覆盖默认值），explicit 表示该技能有显式键。
+prerequisites 仅 SDE 直接需求，未满足不拒绝、不递归、不补齐或降级；本地等级不伪造技能点。
+
+`skills.admitSnapshot` 参数 `{schemaVersion:"character-skills-v1",character:{characterId:90000001,
+name:"Synthetic pilot"},provenance:{source:"esi",observedAt:"2026-10-25T00:00:00Z"},complete:true,
+skills:[{typeId:3300,trainedLevel:3,effectiveLevel:2,skillPoints:8000}]}`。name 可省略/null，非 null 不得空白；
+source 为 esi/file/external，observedAt 必须为有效 ISO8601 秒级时间（可有 1–7 位小数），显式 Z 或时区偏移。
+完整性是调用方声明，complete 必须显式 true；空技能数组可表示完整零技能角色，不表示未同步。
+结果含同一版本/SDE 身份、原样 character/provenance/skills、verification:"callerReported"、
+skillPointSemantics:"reportedOnly" 和 profile（显式等级取 effectiveLevel，defaultLevel 固定 0）。
+trained/effective 均为 0–5 整数，effective 不得大于 trained；SP 可省略/null，非 null 为非负 JSON 安全整数。
+characterId 是正 JSON 安全整数（上限 9007199254740991）。不从 SP 推等级、不推导 SP、
+不声称校验等级-SP 阈值一致性；效果 132 的既有数值处理不变，训练计划/阈值转换不属于此契约。
+
+两方法未知版本/字段、缺必填、必填 null、重复 JSON 成员/技能 ID、非技能/未知类型、越界或错误数值
+确定返回 -32602 且没有 result/profile；profile 的键只接受规范十进制 typeId，拒绝 03300/+3300 等别名。
+新方法无状态，不读取个人账号、不联网、不接收凭据、不生成当前时间或声称登录/同步成功。
+身份、来源和时间仅原样保留调用方声明，不验证账号归属、scope、真实性、完整性或新鲜度；GUI 承担认证、
+身份匹配和成功同步记录。失败不替换既有档案。GUI #135 的本地档案继续独立使用原 skills，不依赖本适配。
+
+#### 8.1.2 本地技能点投影 `skill-points-v1`
+
+#854 增加独立 `skills.projectPoints` 及 `Fitting/skill-points-v1.schema.json`，CLI/MCP 共用 Host。
+不改 `character-skills-v1`、原 SkillProfile/default/trained/effective、直接先修或 Dogma132。
+参数 `{schemaVersion:"skill-points-v1",skills:[{typeId:3300,level:3,reportedSkillPoints:8001}]}`，
+skills 必填，最多 2000 个唯一正整数 typeId；level 为 0–5；reportedSkillPoints 可省略/null，
+非 null 为非负 JSON 安全整数。只计算显式行，不展开默认等级或先修；不复制 catalog 的名称、rank 或原始属性。
+
+结果含 schema/engine/SDE build+sha 身份、rule 和 `skillPointSemantics:"minimumAtRequestedLevels"`。
+rule 显式声明 version=`skill-level-sp-v1`、implementation=`legacy`、revision=`53ac75391ce1673a2fb591e676a351d10ef51c26`、
+sourcePath=`src/NEngine.Core/Data/EveSkillPoints.cs` 及原文件 sourceSha256，
+sourceUrl=`https://wiki.eveuniversity.org/Skills_and_learning`（原生结果所引规则）、confidence=`medium`、rankAttributeId=275、
+rounding=`nearestMidpointAwayFromZero`。依未改 12.1(3) 采用唯一实现（判定 #854）；
+Pyfa v2.68.0/075d5c45 的 Skill 只有等级处理，没有 SP 阈值实现，不声称双参考一致或服务器训练认证。
+`tools/capture/skill_points.py` 调用未改冻结 CLI，`tests/fixtures/skill-points-v1/legacy.json` 保留
+六个等级的真实输出与源/DLL/SDE 指纹；冻结 legacy 仅本地 Git 保留，不伪造 GitHub 源码链接。
+已知技能 level0=0；level1..5 取显式 SDE275 的有限 `0<rank<=1000`，按原实现
+`Round(250*rank*Pow(2,2.5*(level-1)),AwayFromZero)` 对完整 rank 缩放值取最近整数，非先取整 rank1。
+
+按请求顺序返回 `{typeId,level,thresholds,minimumSkillPoints,unavailableReason,reportedSkillPoints,projectedLevel}`。
+thresholds 是按等级索引的六项数组，rank1 为 `[0,250,1414,8000,45255,256000]`；minimumSkillPoints 为选中等级值。
+reportedSkillPoints 原样保留；projectedLevel 仅为该 SP 达到的最高阈值等级，不等于 trained/effective，
+不校验与所选本地等级一致性；SP 缺失或阈值表不全则 null，超过 level5 的 SP 保留且投影为5。
+未知/非技能正 ID：table/minimum/projectedLevel 均 null，原因 unknownSkillType/notASkill；
+已知技能缺失/无效275：数组 `[0,null,null,null,null,null]`，原因 missingSkillTimeConstant/invalidSkillTimeConstant，
+仅选中 level0 的 minimum 已知为0。不存在用默认值、0 或 rank1 补齐未知阈值。
+complete 仅表示选中 minima 全部已知；minimumTotal 为其和，否则 null；knownMinimumSubtotal 仅加已知项。
+空选择的和为0，不代表未同步账户为0；这些总计不是账号 SP、实际训练进度或未分配 SP。
+未知版本/字段、缺必填、必填 null、重复 JSON 成员/技能 ID、非整数/越界/超过2000行均返回 -32602，无 result。
+无状态、无 OAuth/网络/训练队列/时长，不改变 reportedOnly 快照来源，不要求 GUI 实现公式。
+
+#### 8.1.3 官方市场分类 `market-taxonomy-v1`
+
+独立 additive 契约，schema 为 `src/NEngine.Host/Fitting/market-taxonomy-v1.schema.json`，
+不改变既有 catalog 返回形状、group/category、名称、requiredSkills 或配装数值。
+Host stdio 和 MCP 同名方法：
+
+- `catalog.marketGroups({schemaVersion:"market-taxonomy-v1"})` 返回完整官方 graph，无分页，
+  `nodes:[{marketGroupId,parentGroupId,names}]` 按市场 ID 升序，包含无成员节点；根 parent 为 null。
+  parent 链仅表达 SDE `marketGroups._key/parentGroupID`，names 为原样 en/zh/ja/de/ru/fr，缺语言省略，
+  不做 fallback、繁体转换或 faction/图标/GUI 路径推断。
+- `catalog.marketMembership({schemaVersion:"market-taxonomy-v1",typeIds:[587,0,2147483647]})`
+  返回输入顺序的 `types:[{typeId,status,marketGroupId}]`。`member` 仅来自 `types.marketGroupID`；
+  已知无归属为 `noMarketGroup`，不存在类型为 `unknownType`，后两者 marketGroupId 为 null。
+  支持全部类型（包括未发布）；0–500 个不重复非负 Int32 ID，空批次返回空数组，无分页。
+  超限、重复、负数、非整数、缺字段、null、未知字段/版本按 -32602 拒绝。
+
+两种结果都带 schemaVersion、engineVersion、dataBuild、dataSourceSha256，绑定固定 SDE。
+导入准入拒绝重复 ID、孤儿父/成员和环，不在请求路径修补数据。保留原二进制 v1 行布局及 localization v1，
+追加必需 market extension v1；旧 reader 忽略尾部，新 reader 缺/错版本明确要求重新导入。
+正常 preparation 在本工作树重建缓存，不改写共享旧缓存。
+完整 graph 中不存在的 ID 不是官方节点；synthetic GUI 分支无隐含官方身份。
+GUI canonical full path 的确定性绑定/歧义分类归 GUI#108，固定 Host 集成和最终 E2E 归 GUI#134；
+此生产者契约不重写 canonical/filter/storage/faction，也不全局阻塞已有非战斗功能。
+
+#### 8.1.4 官方物品说明 `type-description-v1`
+
+独立 additive Host stdio/MCP 方法 `catalog.description({schemaVersion:"type-description-v1",typeId:587})`，
+schema 在 `src/NEngine.Host/Fitting/type-description-v1.schema.json`。不改变 `catalog.type/search`、
+名称、技能、属性数值或装配规则。结果带 schemaVersion、engineVersion、dataBuild、dataSourceSha256、typeId、
+`source:"official-sde:types.description"`、`textFormat:"eve-markup"` 和 description。
+description 缺属性为 null；有属性则为官方原样语言键到字符串的对象，缺语言省略键，显式空字符串保留为 `""`，
+显式空对象保留 `{}`。返回所有实际语言（固定源含 de/en/es/fr/ja/ko/ru/zh），无 fallback、翻译或繁体转换。
+markup、实体、链接、换行和空白均原样保留，不执行、不解码、不当作可信 HTML；GUI 仍须遵守安全渲染边界。
+已知未发布/内部类型也可查询，缺说明不等于不支持类型。未知类型、负数/非整数/越界 ID、缺/null 必填参数、
+未知版本/字段和重复成员返回 -32602，无 result。只提供说明文本，不声称 traits/bonus/effects 消费者已齐全。
+保持二进制 v1、localization-v1、market-v1，末尾追加必需 description-v1（存在对象的类型行、语言行、独立 UTF-8
+文本池）；旧 reader 忽略尾部，新 reader 缺/错版本提示正常重新导入。工作树本地 pinned import 不改共享历史缓存。
+GUI#134 的固定 Host 集成、最终 squash 版本及真实 GUI/native/E2E 验收仍为独立交付。
+
+#### 8.1.5 原生效果声明 `type-effects-v1`
+
+独立 additive Host stdio/MCP 方法 `catalog.effects({schemaVersion:"type-effects-v1",typeId:587})`，
+schema 在 `src/NEngine.Host/Fitting/type-effects-v1.schema.json`；不改变旧 catalog/evaluate 形状或数值。
+结果带 schemaVersion、engineVersion、dataBuild、dataSourceSha256、typeId、
+`source:"official-sde:typeDogma.dogmaEffects+dogmaEffects"`、`semantics:"static-declarations"` 和 effects。
+效果来自已有 TypeEffect/EffectDef/Modifier，不改导入或缓存格式。effects 按 effectId 升序，含 isDefault、
+内部 name、category、isOffensive/isAssistance 及六个 Attribute 引用；无声明为 []。
+category 为原始 0 passive/1 active/2 target/3 area/4 online/5 overload/6 dungeon/7 system；
+缺失布尔标志沿用导入 false，不声称保留字段存在性。name 不是本地化效果说明。
+duration/discharge/range/falloff/trackingSpeed/resistanceAttribute 对应同名官方 *AttributeID。
+引用缺失（导入 -1）为 null；存在时为 `{attributeId,info}`，info 复用 catalog 的属性名称/显示名/单位，
+正 ID 无定义则保留 ID、info=null。缺单位为 unitId/unit=null，缺语言省略键，空映射/字符串保留，不回退翻译。
+modifiers 按原 modifierInfo 顺序，包含零基 declarationIndex、func、domain、operation、
+modifiedAttribute（目标）、modifyingAttribute（来源）及 filter。source、effectId、declarationIndex 定位原始声明。
+func 保留 ItemModifier/LocationModifier/LocationGroupModifier/LocationRequiredSkillModifier/
+OwnerRequiredSkillModifier/EffectStopper；domain 从导入枚举规范化为
+shipID/charID/itemID/otherID/targetID/structureID（原 target 别名已在导入时归一）。
+operation 保留有符号原始整数，包括合法 -1；固定源 EffectStopper 无属性运算，输出 null。
+filter 无声明为 null，否则 `{kind,id}`：groupId、skillTypeId 或被停止的 effectId；不解析实际目标集合。
+无 modifiers 为 []，与缺属性引用不同。已知内部/未发布类型可查；未知类型、畸形参数、重复/未知成员、
+缺/null 必填字段、负数/非整数/越界 ID、未知版本均 -32602，无 result。
+这只是静态声明/来源，不表示已执行、已激活或全部 traits/bonus/战斗已支持；不新增推测性实现状态。
+数值仍由 fit.evaluate 给出，GUI 不重算 Dogma。GUI#134 的固定 Host/native/E2E 验收另行完成。
+
+#### 8.1.6 官方特性展示声明 `type-traits-v1`
+
+独立 additive Host stdio/MCP 方法 `catalog.traits({schemaVersion:"type-traits-v1",typeId:587})`，
+精确 schema 为 `src/NEngine.Host/Fitting/type-traits-v1.schema.json` 的 request/response definitions。
+不改变旧 catalog/type/description/effects 或 evaluate 默认形状和计算；只展示官方 `typeBonus`，
+不执行、推断或声明已支持任何加成。旧 Host 不认识此方法，消费者须先更新固定 Host/schema/DTO。
+结果含 schemaVersion、engineVersion、dataBuild、dataSourceSha256、typeId、
+`source:"official-sde:typeBonus"`、`semantics:"display-declarations"`、`textFormat:"eve-markup"`、traits。
+已知类型无 typeBonus 行为 traits=null，包括未发布类型；存在空行为对象，不混同无行。
+traits 为 `{iconId,roleBonuses,types,miscBonuses}`，源 iconID 缺失为 null；集合缺失为 null，显式空为 []。
+types 按源数组顺序为 `{declarationIndex,skillTypeId,bonuses}`，映射 `_key/_value`，空技能组保留。
+每条 bonus 为 `{declarationIndex,importance,bonus,unitId,unit,isPositive,bonusText}`；index 在所属源数组内
+从零起，不按 importance、技能 ID 或名称排序。可选原生数值/整数/布尔缺失为 null，0、负值、false 原样保留。
+unitId 与数值分离；unit 仅复用官方 dogmaUnits 的既有六语 `{displayName}`，不换算或推断标签。
+缺 unitID 时两者 null；有 ID 无显示名时 `{displayName:{}}`，不以文案、内部名或翻译补齐。
+bonusText 缺失为 null，显式空对象为 {}，缺语言省略键，空字符串保留；全部实际语言均原样返回，
+固定源含 de/en/es/fr/ja/ko/ru/zh。markup、实体、链接、空白与换行不解码，不当作可信 HTML，GUI 安全渲染。
+未知类型、负数/非整数/越界 ID、畸形参数、重复/未知成员、缺/null 必填参数、未知版本均 -32602，无 result。
+保持原 v1/localization-v1/market-v1/description-v1 字节布局，尾部追加必需 traits-v1 typed CSR 与独立 UTF-8 池；
+旧 reader 忽略尾部，新 reader 缺/错版本明确要求正常重新导入。只重建本工作树 pinned 缓存，无运行期 ZIP/网络。
+`tools/type_traits_schema.py` 对比全部 652 行、3924 条声明及真实 Host/MCP/schema 与严格旧契约；
+合成空/缺失控制明确标记，不冒充官方样本。GUI#134 的最终 squash 交接由 coordinator 通知，
+此后端切片不声明 GUI 固定 Host/native/E2E 已完成。
 
 ### 8.2 战斗会话与回放协议 `combat-replay-v1`
 

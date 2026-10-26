@@ -22,6 +22,11 @@ internal static class AdmissionDiagnostics
             : run is null ? "diagnostics-disabled-or-unavailable"
             : !ownersMatchResults ? "owner-buffer-mismatch" : null;
         var captured = missing is null;
+        // Reuse the existing buffer formatter, only after this operation's identity checks succeed.
+        var runLines = captured
+            ? BenchmarkDiagnostics.RunLines(sessionId, step.Tick, run, results,
+                Environment.ProcessId, System.Diagnostics.Stopwatch.Frequency).ToArray()
+            : null;
         var owners = new List<object>();
         if (captured)
         {
@@ -55,6 +60,8 @@ internal static class AdmissionDiagnostics
             // LastTicks is not a history: never relabel the latest buffer as another/cached Step's data.
             reason = missing,
             owners,
+            runLines,
+            spanLimits = captured ? BenchmarkDiagnostics.SpanLimits : null,
         };
         File.AppendAllText(path, Encoding.UTF8.GetString(ReplayJson.Bytes(payload)) + "\n");
     }
