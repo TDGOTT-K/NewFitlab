@@ -57,8 +57,15 @@ public static class FitMissileApplication
         FitItem source, MissileApplicationTarget target)
         => Compute(compiled, result, source, target, rockets: true, heavy: true, heavyAssault: true, cruise: true);
 
+    /// <summary>V6 adds conventional torpedoes; older family admission and shared arithmetic are unchanged.</summary>
+    public static FitMissileApplicationResult ComputeWithTorpedoes(CompiledFit compiled, FitResult result,
+        FitItem source, MissileApplicationTarget target)
+        => Compute(compiled, result, source, target, rockets: true, heavy: true, heavyAssault: true,
+            cruise: true, torpedoes: true);
+
     private static FitMissileApplicationResult Compute(CompiledFit compiled, FitResult result, FitItem source,
-        MissileApplicationTarget target, bool rockets, bool heavy, bool heavyAssault = false, bool cruise = false)
+        MissileApplicationTarget target, bool rockets, bool heavy, bool heavyAssault = false, bool cruise = false,
+        bool torpedoes = false)
     {
         FitMissileApplicationResult Unavailable(MissileApplicationReason reason)
             => new(MissileApplicationStatus.Unavailable, reason, null);
@@ -68,7 +75,8 @@ public static class FitMissileApplication
         if ((source.GroupId != 509 && !(rockets && ConventionalLauncher(compiled.Data, source, 507))
                 && !(heavy && ConventionalLauncher(compiled.Data, source, 510))
                 && !(heavyAssault && ConventionalLauncher(compiled.Data, source, 771))
-                && !(cruise && ConventionalLauncher(compiled.Data, source, 506)))
+                && !(cruise && ConventionalLauncher(compiled.Data, source, 506))
+                && !(torpedoes && ConventionalLauncher(compiled.Data, source, 508)))
             || !compiled.Data.Type(source.TypeId).Published) return Unsupported();
         if (source.State < ModuleState.Active) return Unavailable(MissileApplicationReason.InactiveSource);
         if (source.Other < 0) return Unavailable(MissileApplicationReason.UnloadedSource);
@@ -80,6 +88,7 @@ public static class FitMissileApplication
             510 => ConventionalCharge(compiled.Data, source, charge, 385, 655),
             771 => ConventionalCharge(compiled.Data, source, charge, 772, 654),
             506 => ConventionalCharge(compiled.Data, source, charge, 386, 656),
+            508 => ConventionalCharge(compiled.Data, source, charge, 89, 657),
             _ => false,
         };
         if (!supportedCharge

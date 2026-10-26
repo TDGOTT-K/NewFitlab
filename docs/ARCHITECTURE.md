@@ -590,6 +590,18 @@ damage/application modifiers and overload; only the new v5 fixture is generated,
 Older controls/default fit/runtime/ARCH12.1 are unchanged. Torpedo/rapid/bomb/auto-targeting/XL/special families
 and flight/range/arrival/geometry/resists/payment/reload/finite-ammo/sustainability/combat remain excluded.
 
+#919 adds opt-in `missile-application-v6`, preserving v1-v5 schemas/admission/results and all existing DTO fields.
+It adds only published category7/group508 conventional torpedo launchers and compatible category8/group89
+ordinary/faction or group657 Rage/Javelin charges (launcherGroup137=508). Require actual default101 active
+duration51/discharge6 and default9 target metadata, compiled Missile output and declared group/size compatibility.
+Ordinary torpedoes declare chargeGroup3/606; compatibility uses all five existing declaration slots, not names.
+Final attributes/math/units/identity/issues/unavailable-null semantics and successful-impact/initial-cycle scope
+are unchanged. `tools/capture/torpedo_application.py` uses the pinned native parser/scalar, read-only gamedata and
+in-memory saveddata for six new Raven fits at five targets, covering ordinary/faction/Rage/Javelin, All0/All5,
+hull/skill/modifier/overload. Earlier controls remain unchanged without recapture or extra ne-check credit.
+Rapid/bomb/auto-targeting/XL/special, flight/range/arrival/geometry/resists/payment/reload/finite-ammo/sustainability
+and whole-fit/combat remain excluded. Default fit/runtime and ARCH12.1 stay unchanged.
+
 #### 8.1.1 角色技能适配 `character-skills-v1`
 
 #851 增加独立方法及 `Fitting/character-skills-v1.schema.json`，不改既有 fit/catalog 响应。

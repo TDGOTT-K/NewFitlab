@@ -70,7 +70,7 @@ def support(sde, launcher=507, ordinary=387, advanced=648, counts=(16, 16, 8)):
             attrs = {a["attributeID"]: a["value"] for a in row["dogmaAttributes"]}
             if group == launcher:
                 assert any(e["effectID"] == 40 for e in row["dogmaEffects"])
-                assert attrs[604] == ordinary
+                assert any(attrs.get(a) == ordinary for a in (604, 605, 606, 609, 610))
             else:
                 assert attrs[137] == launcher and all(attrs[a] > 0 for a in (653, 654, 1353))
             rows.append({"typeId": tid, "name": t["name"]["en"], "defaultEffect": effect,
