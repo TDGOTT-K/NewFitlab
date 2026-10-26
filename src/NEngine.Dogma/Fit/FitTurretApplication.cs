@@ -20,7 +20,7 @@ public sealed record TurretFinalAttributes(double TrackingRadPerSecond, double S
 public sealed record TurretApplicationSource(int ModuleTypeId, int? ChargeTypeId, ModuleState State, int? EffectId);
 public enum TurretApplicationStatus : byte
     { Available, UnsupportedFamily, Inactive, Unloaded, NotAdmitted, Unavailable }
-public enum TurretApplicationFamilies : byte { Projectile, ProjectileAndHybrid }
+public enum TurretApplicationFamilies : byte { Projectile, ProjectileAndHybrid, Conventional }
 public sealed record FitTurretApplicationResult(TurretApplicationStatus Status, string? UnavailableReason,
     TurretApplicationSource? Source, TurretFinalAttributes? Attributes, double? HitProbability,
     double? MeanDamageMultiplier, TurretDamage? ExpectedShot, TurretDamage? ExpectedHpPerSecond);
@@ -47,15 +47,18 @@ public static class FitTurretApplication
         foreach (var effect in data.TypeEffects(type))
             if (effect.IsDefault) { defaultEffect = effect.EffectId; defaultCount++; }
         source = new(module.TypeId, charge?.TypeId, module.State, defaultCount == 1 ? defaultEffect : null);
-        var hybrid = type.GroupId == 74 && families == TurretApplicationFamilies.ProjectileAndHybrid;
-        if (!type.Published || type.CategoryId != 7 || (type.GroupId != 55 && !hybrid)
+        var hybrid = type.GroupId == 74 && families is TurretApplicationFamilies.ProjectileAndHybrid
+            or TurretApplicationFamilies.Conventional;
+        var energy = type.GroupId == 53 && families == TurretApplicationFamilies.Conventional;
+        if (!type.Published || type.CategoryId != 7 || (type.GroupId != 55 && !hybrid && !energy)
             || module.OutputKind != WeaponOutputKind.Turret || !HasEffect(data, type, 42, false)
-            || defaultCount != 1 || !HasEffect(data, type, 34, true))
+            || defaultCount != 1 || !HasEffect(data, type, energy ? 10 : 34, true))
             return Missing(TurretApplicationStatus.UnsupportedFamily, "unsupportedModuleFamily");
         if (module.State < ModuleState.Active) return Missing(TurretApplicationStatus.Inactive, "sourceInactive");
         if (charge is null) return Missing(TurretApplicationStatus.Unloaded, "noAdmittedLoadedCharge");
         var chargeType = data.Type(charge.TypeId);
-        var supportedCharge = hybrid ? chargeType.GroupId is 85 or 373 or 377
+        var supportedCharge = energy ? chargeType.GroupId is 86 or 374 or 375
+            : hybrid ? chargeType.GroupId is 85 or 373 or 377
             : chargeType.GroupId is 83 or 372 or 373;
         if (!chargeType.Published || chargeType.CategoryId != 8 || !supportedCharge
             || !FitCharges.DeclaredCompatible(data, type, chargeType))

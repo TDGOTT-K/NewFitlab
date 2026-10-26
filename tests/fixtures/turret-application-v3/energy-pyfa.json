@@ -1,0 +1,3089 @@
+{
+  "generator": "unchanged-pyfa-native-energy-turret-application",
+  "revision": "075d5c4585b48de6401cb52f74c679c6f994cf19",
+  "sourceArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
+  "sources": {
+    "eos/calc.py": "bb8ef6c32681e538c3c09b640c3541d67cba9fc73fc361bf1e0daa70e9ec7652",
+    "graphs/data/fitApplicationProfile/calc/turret.py": "5eb7467e18d72e295f339f612d4ef666c1fa077d6743b68ac641faa26822fc47",
+    "eos/saveddata/module.py": "79f89d8a4a2a9785e371a7129fb2896398c4fd822afcd0237db05bf2e1a39ad3"
+  },
+  "dataBuild": 3503375,
+  "dataSourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "samples": [
+    {
+      "id": "energy-Tormentor-Small Focused Beam Laser II-0-active-Multifrequency S-False-near",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3033,
+              "state": "active",
+              "chargeTypeId": 246
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 0,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 90.0,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 6600.0,
+        "falloffMeters": 2500.0,
+        "damageMultiplier": 5.4,
+        "cycleSeconds": 5.0,
+        "chargeDamage": {
+          "em": 7.0,
+          "thermal": 5.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 0.9999144299353317,
+      "meanDamageMultiplier": 1.0149225042647623,
+      "expectedShot": {
+        "em": 38.36407066120802,
+        "thermal": 27.40290761514858,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 65.76697827635661
+      },
+      "expectedHpPerSecond": {
+        "em": 7.672814132241603,
+        "thermal": 5.480581523029716,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 13.153395655271321
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 38.36889000000001,
+        "thermal": 27.40635,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 65.77524000000001
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Beam Laser II-0-active-Multifrequency S-False-far",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3033,
+              "state": "active",
+              "chargeTypeId": 246
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 0,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 20000,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 90.0,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 6600.0,
+        "falloffMeters": 2500.0,
+        "damageMultiplier": 5.4,
+        "cycleSeconds": 5.0,
+        "chargeDamage": {
+          "em": 7.0,
+          "thermal": 5.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 2.246422665742343e-09,
+      "meanDamageMultiplier": 6.739267997227029e-09,
+      "expectedShot": {
+        "em": 2.547443302951817e-07,
+        "thermal": 1.8196023592512978e-07,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 4.3670456622031155e-07
+      },
+      "expectedHpPerSecond": {
+        "em": 5.094886605903634e-08,
+        "thermal": 3.6392047185025954e-08,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 8.734091324406232e-08
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 2.547661306494567e-07,
+        "thermal": 1.8197580760675474e-07,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 4.367419382562115e-07
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Beam Laser II-0-active-Multifrequency S-False-high-angular",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3033,
+              "state": "active",
+              "chargeTypeId": 246
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 0,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.5
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 90.0,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 6600.0,
+        "falloffMeters": 2500.0,
+        "damageMultiplier": 5.4,
+        "cycleSeconds": 5.0,
+        "chargeDamage": {
+          "em": 7.0,
+          "thermal": 5.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 5.116238142348378e-10,
+      "meanDamageMultiplier": 1.5348714427045136e-09,
+      "expectedShot": {
+        "em": 5.8018140534230624e-08,
+        "thermal": 4.1441528953021865e-08,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 9.94596694872525e-08
+      },
+      "expectedHpPerSecond": {
+        "em": 1.1603628106846125e-08,
+        "thermal": 8.288305790604372e-09,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 1.9891933897450498e-08
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 38.36889000000001,
+        "thermal": 27.40635,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 65.77524000000001
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Beam Laser II-0-active-Multifrequency S-False-small-signature",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3033,
+              "state": "active",
+              "chargeTypeId": 246
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 0,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 5,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.02
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 90.0,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 6600.0,
+        "falloffMeters": 2500.0,
+        "damageMultiplier": 5.4,
+        "cycleSeconds": 5.0,
+        "chargeDamage": {
+          "em": 7.0,
+          "thermal": 5.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 0.11183984510430527,
+      "meanDamageMultiplier": 0.08610559957758707,
+      "expectedShot": {
+        "em": 3.2547916640327914,
+        "thermal": 2.3248511885948506,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 5.579642852627643
+      },
+      "expectedHpPerSecond": {
+        "em": 0.6509583328065582,
+        "thermal": 0.4649702377189701,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 1.1159285705255286
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 38.36889000000001,
+        "thermal": 27.40635,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 65.77524000000001
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Beam Laser II-0-active-Multifrequency S-False-zero-angular",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3033,
+              "state": "active",
+              "chargeTypeId": 246
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 0,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 0,
+          "angularSpeedRadPerSecond": 0
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 90.0,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 6600.0,
+        "falloffMeters": 2500.0,
+        "damageMultiplier": 5.4,
+        "cycleSeconds": 5.0,
+        "chargeDamage": {
+          "em": 7.0,
+          "thermal": 5.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "expectedShot": {
+        "em": 38.36889000000001,
+        "thermal": 27.40635,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 65.77524000000001
+      },
+      "expectedHpPerSecond": {
+        "em": 7.673778000000001,
+        "thermal": 5.48127,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 13.155048000000003
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 38.36889000000001,
+        "thermal": 27.40635,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 65.77524000000001
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Beam Laser II-5-active-Multifrequency S-True-near",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3033,
+              "state": "active",
+              "chargeTypeId": 246
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 158.32533573324554,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 9075.0,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 11.740781250000001,
+        "cycleSeconds": 2.9419695421861123,
+        "chargeDamage": {
+          "em": 7.0,
+          "thermal": 5.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 0.9999723485047127,
+      "meanDamageMultiplier": 1.0150087996543244,
+      "expectedShot": {
+        "em": 83.4189739849655,
+        "thermal": 59.584981417832495,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 143.00395540279803
+      },
+      "expectedHpPerSecond": {
+        "em": 28.354805441996085,
+        "thermal": 20.25343245856863,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 48.608237900564724
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 83.42236005468752,
+        "thermal": 59.5874000390625,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 143.00976009375003
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Beam Laser II-5-active-Multifrequency S-True-far",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3033,
+              "state": "active",
+              "chargeTypeId": 246
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 20000,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 158.32533573324554,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 9075.0,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 11.740781250000001,
+        "cycleSeconds": 2.9419695421861123,
+        "chargeDamage": {
+          "em": 7.0,
+          "thermal": 5.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 0.002786073426301387,
+      "meanDamageMultiplier": 0.008358220278904161,
+      "expectedShot": {
+        "em": 0.6869242515374944,
+        "thermal": 0.49066017966963876,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 1.1775844312071333
+      },
+      "expectedHpPerSecond": {
+        "em": 0.23349128591829546,
+        "thermal": 0.1667794899416396,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 0.40027077585993515
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 0.6869432465454387,
+        "thermal": 0.4906737475324562,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 1.177616994077895
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Beam Laser II-5-active-Multifrequency S-True-high-angular",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3033,
+              "state": "active",
+              "chargeTypeId": 246
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.5
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 158.32533573324554,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 9075.0,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 11.740781250000001,
+        "cycleSeconds": 2.9419695421861123,
+        "chargeDamage": {
+          "em": 7.0,
+          "thermal": 5.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 0.0009947994496886344,
+      "meanDamageMultiplier": 0.002984398349065903,
+      "expectedShot": {
+        "em": 0.2452741772547074,
+        "thermal": 0.17519584089621956,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 0.420470018150927
+      },
+      "expectedHpPerSecond": {
+        "em": 0.08337073981821362,
+        "thermal": 0.05955052844158115,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 0.1429212682597948
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 83.42236005468752,
+        "thermal": 59.5874000390625,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 143.00976009375003
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Beam Laser II-5-active-Multifrequency S-True-small-signature",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3033,
+              "state": "active",
+              "chargeTypeId": 246
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 5,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.02
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 158.32533573324554,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 9075.0,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 11.740781250000001,
+        "cycleSeconds": 2.9419695421861123,
+        "chargeDamage": {
+          "em": 7.0,
+          "thermal": 5.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 0.4926836145248059,
+      "meanDamageMultiplier": 0.38783354312776863,
+      "expectedShot": {
+        "em": 31.87428153892901,
+        "thermal": 22.767343956377864,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 54.641625495306876
+      },
+      "expectedHpPerSecond": {
+        "em": 10.834334306276991,
+        "thermal": 7.738810218769279,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 18.57314452504627
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 83.42236005468752,
+        "thermal": 59.5874000390625,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 143.00976009375003
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Beam Laser II-5-active-Multifrequency S-True-zero-angular",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3033,
+              "state": "active",
+              "chargeTypeId": 246
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 0,
+          "angularSpeedRadPerSecond": 0
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 158.32533573324554,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 9075.0,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 11.740781250000001,
+        "cycleSeconds": 2.9419695421861123,
+        "chargeDamage": {
+          "em": 7.0,
+          "thermal": 5.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "expectedShot": {
+        "em": 83.42236005468752,
+        "thermal": 59.5874000390625,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 143.00976009375003
+      },
+      "expectedHpPerSecond": {
+        "em": 28.355956395353505,
+        "thermal": 20.254254568109644,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 48.61021096346315
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 83.42236005468752,
+        "thermal": 59.5874000390625,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 143.00976009375003
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Beam Laser II-5-active-Aurora S-True-near",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3033,
+              "state": "active",
+              "chargeTypeId": 12559
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 39.581333933311384,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 32670.000000000004,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 11.740781250000001,
+        "cycleSeconds": 2.9419695421861123,
+        "chargeDamage": {
+          "em": 5.0,
+          "thermal": 3.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 8.0
+        }
+      },
+      "hitProbability": 0.9995576678161883,
+      "meanDamageMultiplier": 1.0143910228750008,
+      "expectedShot": {
+        "em": 59.548715507695654,
+        "thermal": 35.7292293046174,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 95.27794481231305
+      },
+      "expectedHpPerSecond": {
+        "em": 20.24110537305098,
+        "thermal": 12.144663223830591,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 32.385768596881576
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 59.5874000390625,
+        "thermal": 35.75244002343751,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 95.33984006250002
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Beam Laser II-5-active-Aurora S-True-far",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3033,
+              "state": "active",
+              "chargeTypeId": 12559
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 20000,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 39.581333933311384,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 32670.000000000004,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 11.740781250000001,
+        "cycleSeconds": 2.9419695421861123,
+        "chargeDamage": {
+          "em": 5.0,
+          "thermal": 3.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 8.0
+        }
+      },
+      "hitProbability": 0.9995576678161883,
+      "meanDamageMultiplier": 1.0143910228750008,
+      "expectedShot": {
+        "em": 59.548715507695654,
+        "thermal": 35.7292293046174,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 95.27794481231305
+      },
+      "expectedHpPerSecond": {
+        "em": 20.24110537305098,
+        "thermal": 12.144663223830591,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 32.385768596881576
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 59.5874000390625,
+        "thermal": 35.75244002343751,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 95.33984006250002
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Beam Laser II-5-active-Aurora S-True-high-angular",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3033,
+              "state": "active",
+              "chargeTypeId": 12559
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.5
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 39.581333933311384,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 32670.000000000004,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 11.740781250000001,
+        "cycleSeconds": 2.9419695421861123,
+        "chargeDamage": {
+          "em": 5.0,
+          "thermal": 3.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 8.0
+        }
+      },
+      "hitProbability": 9.199592311799908e-49,
+      "meanDamageMultiplier": 2.759877693539972e-48,
+      "expectedShot": {
+        "em": 1.6201560138303676e-46,
+        "thermal": 9.720936082982208e-47,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 2.5922496221285885e-46
+      },
+      "expectedHpPerSecond": {
+        "em": 5.507045503355095e-47,
+        "thermal": 3.3042273020130575e-47,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 8.811272805368152e-47
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 59.5874000390625,
+        "thermal": 35.75244002343751,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 95.33984006250002
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Beam Laser II-5-active-Aurora S-True-small-signature",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3033,
+              "state": "active",
+              "chargeTypeId": 12559
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 5,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.02
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 39.581333933311384,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 32670.000000000004,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 11.740781250000001,
+        "cycleSeconds": 2.9419695421861123,
+        "chargeDamage": {
+          "em": 5.0,
+          "thermal": 3.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 8.0
+        }
+      },
+      "hitProbability": 1.2052854191774404e-05,
+      "meanDamageMultiplier": 3.6158562575323215e-05,
+      "expectedShot": {
+        "em": 0.0021226488675565327,
+        "thermal": 0.0012735893205339198,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 0.0033962381880904527
+      },
+      "expectedHpPerSecond": {
+        "em": 0.0007215060649401691,
+        "thermal": 0.0004329036389641015,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 0.0011544097039042707
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 59.5874000390625,
+        "thermal": 35.75244002343751,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 95.33984006250002
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Beam Laser II-5-active-Aurora S-True-zero-angular",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3033,
+              "state": "active",
+              "chargeTypeId": 12559
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 0,
+          "angularSpeedRadPerSecond": 0
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 39.581333933311384,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 32670.000000000004,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 11.740781250000001,
+        "cycleSeconds": 2.9419695421861123,
+        "chargeDamage": {
+          "em": 5.0,
+          "thermal": 3.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 8.0
+        }
+      },
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "expectedShot": {
+        "em": 59.5874000390625,
+        "thermal": 35.75244002343751,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 95.33984006250002
+      },
+      "expectedHpPerSecond": {
+        "em": 20.254254568109644,
+        "thermal": 12.152552740865788,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 32.40680730897544
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 59.5874000390625,
+        "thermal": 35.75244002343751,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 95.33984006250002
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Beam Laser II-5-overload-Gleam S-True-near",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3033,
+              "state": "overload",
+              "chargeTypeId": 12557
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 197.90666966655692,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 4537.5,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 11.740781250000001,
+        "cycleSeconds": 2.5006741108581956,
+        "chargeDamage": {
+          "em": 7.0,
+          "thermal": 7.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 14.0
+        }
+      },
+      "hitProbability": 0.9999823029549325,
+      "meanDamageMultiplier": 1.015023631559442,
+      "expectedShot": {
+        "em": 83.42019295204005,
+        "thermal": 83.42019295204005,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 166.8403859040801
+      },
+      "expectedHpPerSecond": {
+        "em": 33.35908209303268,
+        "thermal": 33.35908209303268,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 66.71816418606537
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 83.42236005468752,
+        "thermal": 83.42236005468752,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 166.84472010937503
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Beam Laser II-5-overload-Gleam S-True-far",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3033,
+              "state": "overload",
+              "chargeTypeId": 12557
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 20000,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 197.90666966655692,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 4537.5,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 11.740781250000001,
+        "cycleSeconds": 2.5006741108581956,
+        "chargeDamage": {
+          "em": 7.0,
+          "thermal": 7.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 14.0
+        }
+      },
+      "hitProbability": 7.619335909155025e-06,
+      "meanDamageMultiplier": 2.2858007727465075e-05,
+      "expectedShot": {
+        "em": 0.0018785960797728398,
+        "thermal": 0.0018785960797728398,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 0.0037571921595456795
+      },
+      "expectedHpPerSecond": {
+        "em": 0.000751235865407561,
+        "thermal": 0.000751235865407561,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 0.001502471730815122
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 0.0018786293259606863,
+        "thermal": 0.0018786293259606863,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 0.0037572586519213727
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Beam Laser II-5-overload-Gleam S-True-high-angular",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3033,
+              "state": "overload",
+              "chargeTypeId": 12557
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.5
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 197.90666966655692,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 4537.5,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 11.740781250000001,
+        "cycleSeconds": 2.5006741108581956,
+        "chargeDamage": {
+          "em": 7.0,
+          "thermal": 7.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 14.0
+        }
+      },
+      "hitProbability": 0.011982591204279408,
+      "meanDamageMultiplier": 0.030993260936081346,
+      "expectedShot": {
+        "em": 2.5471956781229097,
+        "thermal": 2.5471956781229097,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 5.094391356245819
+      },
+      "expectedHpPerSecond": {
+        "em": 1.018603610547537,
+        "thermal": 1.018603610547537,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 2.037207221095074
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 83.42236005468752,
+        "thermal": 83.42236005468752,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 166.84472010937503
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Beam Laser II-5-overload-Gleam S-True-small-signature",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3033,
+              "state": "overload",
+              "chargeTypeId": 12557
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 5,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.02
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 197.90666966655692,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 4537.5,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 11.740781250000001,
+        "cycleSeconds": 2.5006741108581956,
+        "chargeDamage": {
+          "em": 7.0,
+          "thermal": 7.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 14.0
+        }
+      },
+      "hitProbability": 0.6356873894214288,
+      "meanDamageMultiplier": 0.5385860493512157,
+      "expectedShot": {
+        "em": 44.2639469281403,
+        "thermal": 44.2639469281403,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 88.5278938562806
+      },
+      "expectedHpPerSecond": {
+        "em": 17.70080584908745,
+        "thermal": 17.70080584908745,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 35.4016116981749
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 83.42236005468752,
+        "thermal": 83.42236005468752,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 166.84472010937503
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Beam Laser II-5-overload-Gleam S-True-zero-angular",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3033,
+              "state": "overload",
+              "chargeTypeId": 12557
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 0,
+          "angularSpeedRadPerSecond": 0
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 197.90666966655692,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 4537.5,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 11.740781250000001,
+        "cycleSeconds": 2.5006741108581956,
+        "chargeDamage": {
+          "em": 7.0,
+          "thermal": 7.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 14.0
+        }
+      },
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "expectedShot": {
+        "em": 83.42236005468752,
+        "thermal": 83.42236005468752,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 166.84472010937503
+      },
+      "expectedHpPerSecond": {
+        "em": 33.359948700415885,
+        "thermal": 33.359948700415885,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 66.71989740083177
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 83.42236005468752,
+        "thermal": 83.42236005468752,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 166.84472010937503
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Pulse Laser II-0-active-Multifrequency S-False-near",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3041,
+              "state": "active",
+              "chargeTypeId": 246
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 0,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 246.25,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 3150.0,
+        "falloffMeters": 2500.0,
+        "damageMultiplier": 3.6,
+        "cycleSeconds": 3.5,
+        "chargeDamage": {
+          "em": 7.0,
+          "thermal": 5.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 0.9999885693612266,
+      "meanDamageMultiplier": 1.0150329684135573,
+      "expectedShot": {
+        "em": 25.578830804021642,
+        "thermal": 18.27059343144403,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 43.849424235465676
+      },
+      "expectedHpPerSecond": {
+        "em": 7.308237372577612,
+        "thermal": 5.220169551841152,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 12.528406924418764
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 25.579259999999998,
+        "thermal": 18.2709,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 43.85016
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Pulse Laser II-0-active-Multifrequency S-False-far",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3041,
+              "state": "active",
+              "chargeTypeId": 246
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 0,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 20000,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 246.25,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 3150.0,
+        "falloffMeters": 2500.0,
+        "damageMultiplier": 3.6,
+        "cycleSeconds": 3.5,
+        "chargeDamage": {
+          "em": 7.0,
+          "thermal": 5.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 2.113123134380972e-14,
+      "meanDamageMultiplier": 6.339369403142916e-14,
+      "expectedShot": {
+        "em": 1.597521089592015e-12,
+        "thermal": 1.1410864925657249e-12,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 2.73860758215774e-12
+      },
+      "expectedHpPerSecond": {
+        "em": 4.5643459702629e-13,
+        "thermal": 3.2602471216163567e-13,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 7.824593091879257e-13
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 1.5975393504872565e-12,
+        "thermal": 1.1410995360623262e-12,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 2.738638886549583e-12
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Pulse Laser II-0-active-Multifrequency S-False-high-angular",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3041,
+              "state": "active",
+              "chargeTypeId": 246
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 0,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.5
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 246.25,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 3150.0,
+        "falloffMeters": 2500.0,
+        "damageMultiplier": 3.6,
+        "cycleSeconds": 3.5,
+        "chargeDamage": {
+          "em": 7.0,
+          "thermal": 5.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 0.057402006150438764,
+      "meanDamageMultiplier": 0.0548244781687625,
+      "expectedShot": {
+        "em": 1.381576849852815,
+        "thermal": 0.986840607037725,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 2.36841745689054
+      },
+      "expectedHpPerSecond": {
+        "em": 0.39473624281508995,
+        "thermal": 0.2819544591536357,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 0.6766907019687257
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 25.579259999999998,
+        "thermal": 18.2709,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 43.85016
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Pulse Laser II-0-active-Multifrequency S-False-small-signature",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3041,
+              "state": "active",
+              "chargeTypeId": 246
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 0,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 5,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.02
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 246.25,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 3150.0,
+        "falloffMeters": 2500.0,
+        "damageMultiplier": 3.6,
+        "cycleSeconds": 3.5,
+        "chargeDamage": {
+          "em": 7.0,
+          "thermal": 5.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 0.7463011864623241,
+      "meanDamageMultiplier": 0.6692203118240752,
+      "expectedShot": {
+        "em": 16.864351857966692,
+        "thermal": 12.045965612833353,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 28.91031747080005
+      },
+      "expectedHpPerSecond": {
+        "em": 4.818386245133341,
+        "thermal": 3.4417044608095293,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 8.26009070594287
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 25.579259999999998,
+        "thermal": 18.2709,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 43.85016
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Pulse Laser II-0-active-Multifrequency S-False-zero-angular",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3041,
+              "state": "active",
+              "chargeTypeId": 246
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 0,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 0,
+          "angularSpeedRadPerSecond": 0
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 246.25,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 3150.0,
+        "falloffMeters": 2500.0,
+        "damageMultiplier": 3.6,
+        "cycleSeconds": 3.5,
+        "chargeDamage": {
+          "em": 7.0,
+          "thermal": 5.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "expectedShot": {
+        "em": 25.579259999999998,
+        "thermal": 18.2709,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 43.85016
+      },
+      "expectedHpPerSecond": {
+        "em": 7.3083599999999995,
+        "thermal": 5.220257142857143,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 12.528617142857144
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 25.579259999999998,
+        "thermal": 18.2709,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 43.85016
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Pulse Laser II-5-active-Scorch S-True-near",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3041,
+              "state": "active",
+              "chargeTypeId": 12563
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 324.8967827025976,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 12127.500000000002,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 7.827187500000001,
+        "cycleSeconds": 2.059378679530279,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 2.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 11.0
+        }
+      },
+      "hitProbability": 0.9999934335111126,
+      "meanDamageMultiplier": 1.015040215953117,
+      "expectedShot": {
+        "em": 71.50419081274987,
+        "thermal": 15.88982018061108,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 87.39401099336094
+      },
+      "expectedHpPerSecond": {
+        "em": 34.721244579000484,
+        "thermal": 7.715832128666773,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 42.43707670766725
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 71.50488004687502,
+        "thermal": 15.889973343750002,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 87.394853390625
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Pulse Laser II-5-active-Scorch S-True-far",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3041,
+              "state": "active",
+              "chargeTypeId": 12563
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 20000,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 324.8967827025976,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 12127.500000000002,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 7.827187500000001,
+        "cycleSeconds": 2.059378679530279,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 2.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 11.0
+        }
+      },
+      "hitProbability": 0.04713001929063564,
+      "meanDamageMultiplier": 0.049254328811579304,
+      "expectedShot": {
+        "em": 3.469705801153951,
+        "thermal": 0.7710457335897668,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 4.240751534743717
+      },
+      "expectedHpPerSecond": {
+        "em": 1.6848313695980148,
+        "thermal": 0.37440697102178105,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 2.0592383406197956
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 3.4697175112775764,
+        "thermal": 0.7710483358394613,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 4.2407658471170375
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Pulse Laser II-5-active-Scorch S-True-high-angular",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3041,
+              "state": "active",
+              "chargeTypeId": 12563
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.5
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 324.8967827025976,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 12127.500000000002,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 7.827187500000001,
+        "cycleSeconds": 2.059378679530279,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 2.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 11.0
+        }
+      },
+      "hitProbability": 0.19366457489947347,
+      "meanDamageMultiplier": 0.13869862548623887,
+      "expectedShot": {
+        "em": 9.770581329057634,
+        "thermal": 2.171240295346141,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 11.941821624403774
+      },
+      "expectedHpPerSecond": {
+        "em": 4.7444316221075935,
+        "thermal": 1.0543181382461317,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 5.798749760353725
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 71.50488004687502,
+        "thermal": 15.889973343750002,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 87.394853390625
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Pulse Laser II-5-active-Scorch S-True-small-signature",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3041,
+              "state": "active",
+              "chargeTypeId": 12563
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 5,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.02
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 324.8967827025976,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 12127.500000000002,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 7.827187500000001,
+        "cycleSeconds": 2.059378679530279,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 2.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 11.0
+        }
+      },
+      "hitProbability": 0.8452670488255691,
+      "meanDamageMultiplier": 0.7964690458396724,
+      "expectedShot": {
+        "em": 56.107013037598904,
+        "thermal": 12.468225119466423,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 68.57523815706531
+      },
+      "expectedHpPerSecond": {
+        "em": 27.244631400377653,
+        "thermal": 6.054362533417256,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 33.298993933794904
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 71.50488004687502,
+        "thermal": 15.889973343750002,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 87.394853390625
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Pulse Laser II-5-active-Scorch S-True-zero-angular",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3041,
+              "state": "active",
+              "chargeTypeId": 12563
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 0,
+          "angularSpeedRadPerSecond": 0
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 324.8967827025976,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 12127.500000000002,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 7.827187500000001,
+        "cycleSeconds": 2.059378679530279,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 2.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 11.0
+        }
+      },
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "expectedShot": {
+        "em": 71.50488004687502,
+        "thermal": 15.889973343750002,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 87.394853390625
+      },
+      "expectedHpPerSecond": {
+        "em": 34.72157925961653,
+        "thermal": 7.715906502137007,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 42.437485761753535
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 71.50488004687502,
+        "thermal": 15.889973343750002,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 87.394853390625
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Pulse Laser II-5-overload-Conflagration S-True-near",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3041,
+              "state": "overload",
+              "chargeTypeId": 12565
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 303.2369971890911,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 4331.25,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 9.001265625000002,
+        "cycleSeconds": 2.059378679530279,
+        "chargeDamage": {
+          "em": 8.9,
+          "thermal": 8.9,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 17.8
+        }
+      },
+      "hitProbability": 0.9999924619424391,
+      "meanDamageMultiplier": 1.0150387683226452,
+      "expectedShot": {
+        "em": 81.31603880277021,
+        "thermal": 81.31603880277021,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 162.63207760554042
+      },
+      "expectedHpPerSecond": {
+        "em": 39.48571460461923,
+        "thermal": 39.48571460461923,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 78.97142920923847
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 81.31693858664065,
+        "thermal": 81.31693858664065,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 162.6338771732813
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Pulse Laser II-5-overload-Conflagration S-True-far",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3041,
+              "state": "overload",
+              "chargeTypeId": 12565
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 20000,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 303.2369971890911,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 4331.25,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 9.001265625000002,
+        "cycleSeconds": 2.059378679530279,
+        "chargeDamage": {
+          "em": 8.9,
+          "thermal": 8.9,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 17.8
+        }
+      },
+      "hitProbability": 5.552310500757653e-06,
+      "meanDamageMultiplier": 1.6656931502272958e-05,
+      "expectedShot": {
+        "em": 0.0013344078380495641,
+        "thermal": 0.0013344078380495641,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 0.0026688156760991282
+      },
+      "expectedHpPerSecond": {
+        "em": 0.0006479662294813733,
+        "thermal": 0.0006479662294813733,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 0.0012959324589627466
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 0.001334417896968482,
+        "thermal": 0.001334417896968482,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 0.002668835793936964
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Pulse Laser II-5-overload-Conflagration S-True-high-angular",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3041,
+              "state": "overload",
+              "chargeTypeId": 12565
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.5
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 303.2369971890911,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 4331.25,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 9.001265625000002,
+        "cycleSeconds": 2.059378679530279,
+        "chargeDamage": {
+          "em": 8.9,
+          "thermal": 8.9,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 17.8
+        }
+      },
+      "hitProbability": 0.15190172807504426,
+      "meanDamageMultiplier": 0.11101891425286403,
+      "expectedShot": {
+        "em": 8.893865555643238,
+        "thermal": 8.893865555643238,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 17.787731111286476
+      },
+      "expectedHpPerSecond": {
+        "em": 4.31871303905692,
+        "thermal": 4.31871303905692,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 8.63742607811384
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 81.31693858664065,
+        "thermal": 81.31693858664065,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 162.6338771732813
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Pulse Laser II-5-overload-Conflagration S-True-small-signature",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3041,
+              "state": "overload",
+              "chargeTypeId": 12565
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 5,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.02
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 303.2369971890911,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 4331.25,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 9.001265625000002,
+        "cycleSeconds": 2.059378679530279,
+        "chargeDamage": {
+          "em": 8.9,
+          "thermal": 8.9,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 17.8
+        }
+      },
+      "hitProbability": 0.8245025857140399,
+      "meanDamageMultiplier": 0.7689585239244484,
+      "expectedShot": {
+        "em": 61.602239363221734,
+        "thermal": 61.602239363221734,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 123.20447872644347
+      },
+      "expectedHpPerSecond": {
+        "em": 29.913021813585306,
+        "thermal": 29.913021813585306,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 59.82604362717061
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 81.31693858664065,
+        "thermal": 81.31693858664065,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 162.6338771732813
+      }
+    },
+    {
+      "id": "energy-Tormentor-Small Focused Pulse Laser II-5-overload-Conflagration S-True-zero-angular",
+      "request": {
+        "schemaVersion": "turret-application-v3",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 591,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 3041,
+              "state": "overload",
+              "chargeTypeId": 12565
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 2364,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31442,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 0,
+          "angularSpeedRadPerSecond": 0
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 303.2369971890911,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 4331.25,
+        "falloffMeters": 3750.0,
+        "damageMultiplier": 9.001265625000002,
+        "cycleSeconds": 2.059378679530279,
+        "chargeDamage": {
+          "em": 8.9,
+          "thermal": 8.9,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 17.8
+        }
+      },
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "expectedShot": {
+        "em": 81.31693858664065,
+        "thermal": 81.31693858664065,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 162.6338771732813
+      },
+      "expectedHpPerSecond": {
+        "em": 39.486151524686136,
+        "thermal": 39.486151524686136,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 78.97230304937227
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 81.31693858664065,
+        "thermal": 81.31693858664065,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 162.6338771732813
+      }
+    }
+  ]
+}
