@@ -171,16 +171,18 @@ public sealed class RocketApplicationTests
     [InlineData("Torpedo Launcher I,Scourge Torpedo", ModuleState.Active,
         "unsupported", "unsupportedSourceFamily", MissileApplication.HeavyVersion)]
     [InlineData("Bomb Launcher I,Concussion Bomb", ModuleState.Active,
-        "unsupported", "unsupportedSourceFamily", MissileApplication.HeavyVersion)]
+        "unsupported", "unsupportedSourceFamily", MissileApplication.HeavyVersion, 12032)]
     [InlineData("Heavy Missile Launcher I,Scourge Auto-Targeting Heavy Missile I", ModuleState.Active,
         "unsupported", "unsupportedSourceFamily", MissileApplication.HeavyVersion)]
     public void InactiveUnloadedAndExcludedFamiliesKeepNullValues(string weapon, ModuleState state,
-        string status, string reason, string version = MissileApplication.RocketVersion)
+        string status, string reason, string version = MissileApplication.RocketVersion, int? hullTypeId = null)
     {
         var input = Request(Fixture(version)["samples"]![0]!, version: version);
         var fit = Eft.Parse(Shared.Data, "[Kestrel, boundary]\n" + weapon, input.Fit.Skills).Fit!;
+        // Manticore12032/group834 admits bombs physically so their unsupported application family is reached.
         var actual = new MissileApplication(new(Shared.Data)).Project(input with { Fit = input.Fit with
-            { Modules = fit.Modules.Select(m => new FitModuleRequest(m.Rack, m.Index, m.TypeId,
+            { HullTypeId = hullTypeId ?? input.Fit.HullTypeId,
+                Modules = fit.Modules.Select(m => new FitModuleRequest(m.Rack, m.Index, m.TypeId,
                 state, m.ChargeTypeId)).ToArray() } });
         Assert.Equal(status, actual.Status); Assert.Equal(reason, actual.Reason); Assert.Null(actual.Values);
     }
