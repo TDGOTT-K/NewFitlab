@@ -17,6 +17,7 @@ public sealed class FittingRpcServer
     private readonly CapacitorUsage capacitorUsage;
     private readonly CapacitorAverage capacitorAverage;
     private readonly CapacitorDiscrete capacitorDiscrete;
+    private readonly TurretApplication turretApplication;
     private readonly FittingCatalog catalog;
     private readonly CharacterSkills skills;
     private readonly SkillPointProjection skillPoints;
@@ -35,6 +36,7 @@ public sealed class FittingRpcServer
         capacitorUsage = new(session);
         capacitorAverage = new(session);
         capacitorDiscrete = new(session);
+        turretApplication = new(session);
         skillPoints = new(session.Data);
         market = new(session.Data);
         descriptions = new(session.Data);
@@ -137,6 +139,8 @@ public sealed class FittingRpcServer
     private object Dispatch(string method, JsonElement parameters) => method switch
     {
         "fit.evaluate" => evaluator.Evaluate(Read<FitEvalRequest>(parameters)),
+        "fit.turretApplication" => turretApplication.Project(
+            CharacterSkillContract.Read<TurretApplicationRequest>(parameters)),
         "fit.capacitorUsage" => capacitorUsage.Project(
             CharacterSkillContract.Read<CapacitorUsageRequest>(parameters)),
         "fit.capacitorAverage" => capacitorAverage.Project(
