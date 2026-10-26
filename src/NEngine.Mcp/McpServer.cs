@@ -6,15 +6,18 @@ using NEngine.Host.Fitting;
 namespace NEngine.Mcp;
 
 /// <summary>Minimal MCP stdio server whose tools delegate to the public Host JSON-RPC contract.</summary>
-public sealed class McpServer(FittingSession session)
+public sealed class McpServer
 {
+    private readonly FittingRpcServer host;
+    public McpServer(FittingSession session) : this(new FittingRpcServer(session)) { }
+    internal McpServer(FittingRpcServer host) => this.host = host;
     private const string ProtocolVersion = "2025-06-18";
     private readonly object outputGate = new();
     private volatile bool initialized;
 
     public async Task RunAsync(TextReader input, TextWriter output, CancellationToken cancellationToken = default)
     {
-        var bridge = new HostRpcBridge(new FittingRpcServer(session));
+        var bridge = new HostRpcBridge(host);
         var pending = new List<Task>();
         try
         {

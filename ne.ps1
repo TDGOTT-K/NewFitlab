@@ -21,11 +21,47 @@ $priorApi=$env:NENGINE_UPDATE_API
 $priorDiagnostics=$env:NENGINE_DIAGNOSTICS_DIR
 $priorBenchmarkDiagnostics=$env:NENGINE_BENCHMARK_DIAGNOSTICS
 $priorMonitor=$env:NENGINE_DIAGNOSTICS_MONITOR
+$priorTemp=$env:TEMP
+$priorTmp=$env:TMP
+$priorCiMode=$env:NENGINE_CI_PATH_MODE
+. (Join-Path $PSScriptRoot 'tools/ci-output-paths.ps1')
 $diagnosticCommands=@('ci', 'test', 'bench', 'script-bench')
 $commandFailed=$false
 $diagnosticMonitor=$null
 $storageAdmitted=$false
 $storageArguments=@()
+function Set-RunStorageArguments {
+  $script:storageArguments=@('--workspace', $PSScriptRoot, '--temporary', [IO.Path]::GetTempPath())
+  if ($Results) { $script:storageArguments+=@('--results', $Results) }
+  if ($Command -in $diagnosticCommands -and $priorMonitor -ne 'disabled') {
+    $script:storageArguments+=@('--diagnostics', $env:NENGINE_DIAGNOSTICS_DIR)
+  }
+  if ($env:NENGINE_CI_SCRATCH_ROOT) {
+    $script:storageArguments+=@('--ci-workspace', '--scratch-root', $env:NENGINE_CI_SCRATCH_ROOT)
+  }
+}
+function Start-RunMonitor {
+  Assert-CiScratchStorage
+  [IO.Directory]::CreateDirectory($env:NENGINE_DIAGNOSTICS_DIR) | Out-Null
+  $monitorStart=[Diagnostics.ProcessStartInfo]::new((Get-Process -Id $PID).Path)
+  $monitorStart.UseShellExecute=$false
+  $monitorStart.CreateNoWindow=$true
+  foreach ($argument in @('-NoProfile', '-File', "$PSScriptRoot/tools/ci-monitor.ps1", '-OutputDirectory',
+    $env:NENGINE_DIAGNOSTICS_DIR, '-ParentProcessId', "$PID")) { $monitorStart.ArgumentList.Add($argument) }
+  $script:diagnosticMonitor=[Diagnostics.Process]::Start($monitorStart)
+  $env:NENGINE_DIAGNOSTICS_MONITOR="$($diagnosticMonitor.Id)"
+}
+function Stop-RunMonitor {
+  if (!$diagnosticMonitor) { return }
+  try {
+    New-Item -ItemType File -Force -Path (Join-Path $env:NENGINE_DIAGNOSTICS_DIR "monitor-$PID.stop") | Out-Null
+  } finally {
+    if (!$diagnosticMonitor.WaitForExit(10000)) { $diagnosticMonitor.Kill() }
+    $diagnosticMonitor.Dispose()
+    $script:diagnosticMonitor=$null
+    $env:NENGINE_DIAGNOSTICS_MONITOR=$priorMonitor
+  }
+}
 function Assert-RunStorage {
   param([string]$Stage, [switch]$ReportOnly)
   $savedExitCode=$LASTEXITCODE
@@ -37,6 +73,10 @@ function Assert-RunStorage {
   } finally { $global:LASTEXITCODE=$savedExitCode }
 }
 try {
+  if ($env:NENGINE_CI_SCRATCH_ROOT -and
+      ($Command -in @('bench', 'script-bench') -or $env:NENGINE_CI_PATH_MODE -eq 'performance')) {
+    Set-CiPerformancePaths
+  }
   if ($Command -in @('ci', 'test') -and !$Results) {
     $Results=Join-Path $PSScriptRoot ("artifacts/tests/"+[guid]::NewGuid().ToString('N'))
   }
@@ -44,11 +84,7 @@ try {
     $env:NENGINE_DIAGNOSTICS_DIR=Join-Path $PSScriptRoot ("artifacts/diagnostics/"+[guid]::NewGuid().ToString('N'))
   }
   if ($Command -in ($diagnosticCommands + @('check'))) {
-    $storageArguments=@('--workspace', $PSScriptRoot, '--temporary', [IO.Path]::GetTempPath())
-    if ($Results) { $storageArguments+=@('--results', $Results) }
-    if ($Command -in $diagnosticCommands -and $priorMonitor -ne 'disabled') {
-      $storageArguments+=@('--diagnostics', $env:NENGINE_DIAGNOSTICS_DIR)
-    }
+    Set-RunStorageArguments
     Assert-RunStorage 'preflight'
     $storageAdmitted=$true
   }
@@ -56,16 +92,10 @@ try {
     try {
       $env:NENGINE_BENCHMARK_DIAGNOSTICS='1'
       if (!$priorMonitor) {
-        [System.IO.Directory]::CreateDirectory($env:NENGINE_DIAGNOSTICS_DIR) | Out-Null
-        $monitorStart=[System.Diagnostics.ProcessStartInfo]::new((Get-Process -Id $PID).Path)
-        $monitorStart.UseShellExecute=$false
-        $monitorStart.CreateNoWindow=$true
-        foreach ($argument in @('-NoProfile', '-File', "$PSScriptRoot/tools/ci-monitor.ps1", '-OutputDirectory',
-          $env:NENGINE_DIAGNOSTICS_DIR, '-ParentProcessId', "$PID")) { $monitorStart.ArgumentList.Add($argument) }
-        $diagnosticMonitor=[System.Diagnostics.Process]::Start($monitorStart)
-        $env:NENGINE_DIAGNOSTICS_MONITOR="$($diagnosticMonitor.Id)"
+        Start-RunMonitor
       }
     } catch {
+      if ($env:NENGINE_CI_SCRATCH_ROOT) { throw }
       Write-Warning "Failure diagnostic startup failed: $_"
       $env:NENGINE_BENCHMARK_DIAGNOSTICS=$null
       $env:NENGINE_DIAGNOSTICS_MONITOR='disabled'
@@ -133,6 +163,13 @@ try {
       & $exe tools/NEngine.DataTool/bin/Release/net10.0/NEngine.DataTool.dll `
         coverage --check data/effects-coverage.json
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      if ($env:NENGINE_CI_SCRATCH_ROOT) {
+        Stop-RunMonitor
+        Set-CiPerformancePaths
+        Set-RunStorageArguments
+        Assert-RunStorage 'before-performance-paths'
+        if (!$priorMonitor) { Start-RunMonitor }
+      }
       Assert-RunStorage 'before-static-load'
       Invoke-RuntimeDiagnostics 'static-load' {
         & $exe tools/NEngine.DataTool/bin/Release/net10.0/NEngine.DataTool.dll load-benchmark
@@ -248,6 +285,7 @@ try {
   }
   if ($storageAdmitted -and $Command -in $diagnosticCommands -and ($commandFailed -or $commandExitCode -ne 0)) {
     try {
+      Assert-CiScratchStorage
       & "$PSScriptRoot/tools/ci-diagnostics.ps1" -OutputDirectory $env:NENGINE_DIAGNOSTICS_DIR
       if ($Results) {
         New-Item -ItemType Directory -Force -Path $env:NENGINE_DIAGNOSTICS_DIR | Out-Null
@@ -259,9 +297,7 @@ try {
   }
   if ($diagnosticMonitor) {
     try {
-      New-Item -ItemType File -Force -Path (Join-Path $env:NENGINE_DIAGNOSTICS_DIR "monitor-$PID.stop") | Out-Null
-      if (!$diagnosticMonitor.WaitForExit(10000)) { $diagnosticMonitor.Kill() }
-      $diagnosticMonitor.Dispose()
+      Stop-RunMonitor
     } catch { Write-Warning "Failure diagnostic monitor cleanup failed: $_" }
   }
   $LASTEXITCODE=$commandExitCode
@@ -269,5 +305,8 @@ try {
   $env:NENGINE_BENCHMARK_DIAGNOSTICS=$priorBenchmarkDiagnostics
   $env:NENGINE_DIAGNOSTICS_MONITOR=$priorMonitor
   $env:NENGINE_UPDATE_API=$priorApi
+  $env:TEMP=$priorTemp
+  $env:TMP=$priorTmp
+  $env:NENGINE_CI_PATH_MODE=$priorCiMode
   Pop-Location
 }
