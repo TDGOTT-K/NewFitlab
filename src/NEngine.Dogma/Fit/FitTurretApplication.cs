@@ -126,8 +126,8 @@ public static class FitTurretApplication
         if (attributes.TrackingRadPerSecond <= 0 || target.SignatureRadiusMeters <= 0) trackingFactor = 0;
         else if (target.AngularSpeedRadPerSecond > 0)
         {
-            var ratio = target.AngularSpeedRadPerSecond / attributes.TrackingRadPerSecond
-                * (attributes.SignatureResolutionMeters / target.SignatureRadiusMeters);
+            var ratio = target.AngularSpeedRadPerSecond / target.SignatureRadiusMeters
+                * (attributes.SignatureResolutionMeters / attributes.TrackingRadPerSecond);
             trackingFactor = HalfPowerSquare(ratio);
         }
         return rangeFactor * trackingFactor;
