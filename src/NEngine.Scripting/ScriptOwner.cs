@@ -55,14 +55,15 @@ internal sealed class ScriptOwner : IDisposable
     internal ScriptTick Tick() => Tick(_parameters.TickLimitMs);
 
     // Explicit quota for benchmark warm-up; normal ticks retain their rules-set quota and accounting.
-    internal ScriptTick Tick(double tickLimitMs, string? prepare = null)
-        => TickCore(tickLimitMs, prepare, null);
+    internal ScriptTick Tick(double tickLimitMs, string? prepare = null, bool captureDiagnostics = false)
+        => TickCore(tickLimitMs, prepare, null, captureDiagnostics);
 
-    internal ScriptTick Tick(double tickLimitMs, object[] arguments)
-        => TickCore(tickLimitMs, null, arguments);
+    internal ScriptTick Tick(double tickLimitMs, object[] arguments, bool captureDiagnostics = false)
+        => TickCore(tickLimitMs, null, arguments, captureDiagnostics);
 
-    private ScriptTick TickCore(double tickLimitMs, string? prepare, object[]? arguments)
+    private ScriptTick TickCore(double tickLimitMs, string? prepare, object[]? arguments, bool captureDiagnostics)
     {
+        var nativeReturns = captureDiagnostics ? new ScriptNativeReturns() : null;
         _engine.CancelInterrupt();
         _started = Stopwatch.GetTimestamp();
         _watchdog.Begin(_started, tickLimitMs / _parameters.Speed);
@@ -76,18 +77,29 @@ internal sealed class ScriptOwner : IDisposable
         bool timedOut;
         try
         {
-            if (prepare is not null) _engine.Execute(prepare);
-            if (arguments is not null) _entry!.Invoke(false, arguments);
+            if (prepare is not null)
+            {
+                _engine.Execute(prepare);
+                if (nativeReturns is not null) nativeReturns.PrepareReturnedAt = Stopwatch.GetTimestamp();
+            }
+            if (arguments is not null)
+            {
+                _entry!.Invoke(false, arguments);
+                if (nativeReturns is not null) nativeReturns.PrepareReturnedAt = Stopwatch.GetTimestamp();
+            }
             if (!_initialized)
             {
                 phase = "module";
                 _engine.Execute(_module);
+                if (nativeReturns is not null) nativeReturns.ModuleReturnedAt = Stopwatch.GetTimestamp();
                 _initialized = true;
             }
             phase = "invoke";
             _engine.Execute(_invoke);
+            if (nativeReturns is not null) nativeReturns.InvokeReturnedAt = Stopwatch.GetTimestamp();
             phase = "serialize";
             serialized = (string)_engine.Evaluate(_serialize);
+            if (nativeReturns is not null) nativeReturns.SerializeReturnedAt = Stopwatch.GetTimestamp();
         }
         catch (ScriptInterruptedException exception)
         {
@@ -106,7 +118,11 @@ internal sealed class ScriptOwner : IDisposable
                 exception.Message == "RangeError: Maximum call stack size exceeded";
             error = exception.Message;
         }
-        finally { timedOut = _watchdog.End(); }
+        finally
+        {
+            if (nativeReturns is not null) nativeReturns.BeforeEndAt = Stopwatch.GetTimestamp();
+            timedOut = _watchdog.End();
+        }
         var ended = Stopwatch.GetTimestamp();
         var wall = Stopwatch.GetElapsedTime(_started, ended).TotalMilliseconds;
         var limited = timedOut || resourceLimited;
@@ -119,7 +135,7 @@ internal sealed class ScriptOwner : IDisposable
                 : (_watchdog.InterruptedAt - _started) * 1000.0 / Stopwatch.Frequency,
             Execution = new(_started, ended, _watchdog.DeadlineAt, _watchdog.CheckedAt, _watchdog.InterruptedAt,
                 _parameters.Speed, resourceLimited, exceptionType, exceptionFatal, exceptionAt,
-                exceptionType is null ? null : phase)
+                exceptionType is null ? null : phase) { NativeReturns = nativeReturns }
         };
     }
 

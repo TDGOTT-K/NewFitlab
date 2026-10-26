@@ -1,0 +1,68 @@
+param([switch]$Initialize)
+
+# Future-job output routing only. Existing workspace/runtime/tool-cache locations are not relocated.
+function Assert-CiScratchStorage {
+  if (!$env:NENGINE_CI_SCRATCH_ROOT) { return }
+  & python "$PSScriptRoot/check_storage.py" --stage ci-output-paths `
+    --scratch-root $env:NENGINE_CI_SCRATCH_ROOT
+  if ($LASTEXITCODE -ne 0) { throw 'CI scratch admission failed; no D fallback.' }
+}
+
+function Set-CiPerformancePaths {
+  if (!$env:NENGINE_CI_SCRATCH_ROOT) { return }
+  foreach ($key in @('NENGINE_CI_ORIGINAL_TEMP', 'NENGINE_CI_ORIGINAL_TMP', 'NENGINE_CI_PERFORMANCE_DIR')) {
+    if (![Environment]::GetEnvironmentVariable($key)) { throw "Missing original performance path: $key" }
+  }
+  $env:TEMP=$env:NENGINE_CI_ORIGINAL_TEMP
+  $env:TMP=$env:NENGINE_CI_ORIGINAL_TMP
+  $env:NENGINE_DIAGNOSTICS_DIR=$env:NENGINE_CI_PERFORMANCE_DIR
+  $env:NENGINE_CI_PATH_MODE='performance'
+  Write-Output "Performance paths: TEMP=$env:TEMP TMP=$env:TMP diagnostics=$env:NENGINE_DIAGNOSTICS_DIR"
+}
+
+if ($Initialize) {
+  $ErrorActionPreference='Stop'
+  foreach ($key in @('GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_JOB')) {
+    if ([Environment]::GetEnvironmentVariable($key) -notmatch '^[a-zA-Z0-9_-]+$') {
+      throw "Missing/invalid job identity: $key"
+    }
+  }
+  $env:NENGINE_CI_SCRATCH_ROOT='E:/AO-Scratch-NewFitlab'
+  Assert-CiScratchStorage
+  & python "$PSScriptRoot/check_storage.py" --stage ci-launch --ci-workspace `
+    --workspace $env:GITHUB_WORKSPACE --temporary $env:TEMP
+  if ($LASTEXITCODE -ne 0) { throw 'Original workspace/temporary admission failed.' }
+  $job="ci-$env:GITHUB_JOB"
+  $run="$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+  $diagnostics=Join-Path $env:NENGINE_CI_SCRATCH_ROOT "engine/diagnostics/$job/$run"
+  $temporary=Join-Path $env:NENGINE_CI_SCRATCH_ROOT "engine/temp/$job/$run"
+  $performance=Join-Path $env:RUNNER_TEMP "newfitlab-performance/$run"
+  foreach ($path in @($diagnostics, $temporary, $performance)) {
+    if (Test-Path -LiteralPath $path) { throw "Preserve existing output; path is not fresh: $path" }
+  }
+  [IO.Directory]::CreateDirectory($diagnostics) | Out-Null
+  [IO.Directory]::CreateDirectory($temporary) | Out-Null
+  $settings=[ordered]@{
+    NENGINE_CI_SCRATCH_ROOT=$env:NENGINE_CI_SCRATCH_ROOT
+    NENGINE_CI_ORIGINAL_TEMP=$env:TEMP
+    NENGINE_CI_ORIGINAL_TMP=$env:TMP
+    NENGINE_CI_PERFORMANCE_DIR=$performance
+    NENGINE_CI_PATH_MODE='nonperformance'
+    NENGINE_DIAGNOSTICS_DIR=$diagnostics
+    TEMP=$temporary
+    TMP=$temporary
+    PYTHONDONTWRITEBYTECODE='1'
+  }
+  foreach ($key in $settings.Keys) { [Environment]::SetEnvironmentVariable($key, $settings[$key]) }
+  $dotnetTemp=(& pwsh -NoProfile -Command '[IO.Path]::GetTempPath()').Trim()
+  if ($LASTEXITCODE -ne 0) { throw 'Child temporary path query failed.' }
+  $pythonTemp=(& python -c 'import tempfile; print(tempfile.gettempdir())').Trim()
+  if ($LASTEXITCODE -ne 0) { throw 'Python temporary path query failed.' }
+  foreach ($actual in @($dotnetTemp, $pythonTemp)) {
+    if ([IO.Path]::GetFullPath($actual).TrimEnd('/','\') -ne $temporary.Replace('/','\').TrimEnd('\')) {
+      throw "Child temporary path did not inherit E: $actual"
+    }
+  }
+  Write-Output "CI paths: diagnostics=$diagnostics results=$diagnostics/tests TEMP=$dotnetTemp Python=$pythonTemp"
+  foreach ($key in $settings.Keys) { "$key=$($settings[$key])" | Add-Content -LiteralPath $env:GITHUB_ENV }
+}

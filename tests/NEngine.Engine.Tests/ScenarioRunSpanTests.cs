@@ -28,7 +28,7 @@ public sealed class ScenarioRunSpanTests
                 { ["main.js"] = "module.exports.loop=()=>{RawMemory.set('spans');console.log('retained');};" };
             var session = CombatReplaySession.Open(Shared.Data, new(17, 1, teams,
                 teams.Select(t => new ScenarioShip(t.Id, t.Id, t.Id, fit)).ToArray(),
-                Scripts: teams.ToDictionary(t => t.Id, _ => bundle)));
+                Scripts: teams.ToDictionary(t => t.Id, _ => bundle)), new(Shared.Data) { ScriptSpeed = 0.01 });
             try
             {
                 var snapshot = Read<object>(session.Observe("a"), "observation");
@@ -90,6 +90,7 @@ public sealed class ScenarioRunSpanTests
     {
         using var script = new ScenarioScript("{\"main.js\":\"module.exports.loop=()=>{};\"}", 17, 0.1);
         var tick = script.Tick("{\"time\":0,\"owner\":\"a\",\"ships\":[]}", enabled);
+        Assert.Equal(enabled, tick.Execution.NativeReturns is not null);
         Assert.Equal(System.Diagnostics.Stopwatch.GetElapsedTime(tick.Execution.StartedAt,
             tick.Execution.EndedAt).TotalMilliseconds, tick.WallMs);
         if (!enabled) { Assert.Null(tick.RuntimeCall); return; }
@@ -107,7 +108,7 @@ public sealed class ScenarioRunSpanTests
         var start = new BenchmarkClockAnchor(10, utc, 12);
         var end = new BenchmarkClockAnchor(990, utc.AddSeconds(1), 992);
         var traces = Enumerable.Range(505, 5).Select(t => new ScenarioTickTrace(t,
-            t == 507 ? 1001 : 1, 0, new(1, 0), 999, []) { Run = new(0), WallWindow = (10, 900) }).ToArray();
+            t == 507 ? 3001 : 1, 0, new(1, 0), 999, []) { Run = new(0), WallWindow = (10, 900) }).ToArray();
         using var output = new StringWriter();
         Assert.Equal("", output.ToString());
         ScenarioTickDiagnostics.WriteRunContext(output, "burst", traces, 10, 42, 10000000, start, end);
@@ -201,6 +202,16 @@ public sealed class ScenarioRunSpanTests
         line = BenchmarkDiagnostics.RunLines("burst", 3, run, [tick], 42, 10000000).Last();
         Assert.Contains("runtime_exception_type=none runtime_exception_fatal=none " +
             "runtime_exception_at=none runtime_exception_phase=none", line);
+        Assert.Contains("native_returns_status=NOTCAPTURED", line);
+        tick = tick with { Execution = execution with { NativeReturns = new()
+            { PrepareReturnedAt = 11, ModuleReturnedAt = 12, BeforeEndAt = 70 } } };
+        line = BenchmarkDiagnostics.RunLines("burst", 3, run, [tick], 42, 10000000).Last();
+        Assert.Contains("native_returns_status=CAPTURED native_prepare_returned_at=11 " +
+            "native_module_returned_at=12 native_invoke_returned_at=unavailable " +
+            "native_serialize_returned_at=unavailable before_watchdog_end_at=70", line);
+        tick.Execution.NativeReturns!.InvokeReturnedAt = 13; tick.Execution.NativeReturns.SerializeReturnedAt = 14;
+        line = BenchmarkDiagnostics.RunLines("burst", 3, run, [tick], 42, 10000000).Last();
+        Assert.Contains("native_invoke_returned_at=13 native_serialize_returned_at=14", line);
     }
 
     [Theory]
