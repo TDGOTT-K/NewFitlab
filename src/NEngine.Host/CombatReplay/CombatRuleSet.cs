@@ -13,6 +13,9 @@ public sealed class CombatRuleSet
     public long RecordBudgetBytes { get; }
     public string Id { get; }
     public JsonElement Package { get; }
+    // Private functional-fixture headroom/export only; not public options or serialized game rules.
+    internal double? ScriptSpeed { get; init; }
+    internal string? AdmissionDiagnosticsPath { get; init; }
     private readonly HashSet<int> disabled;
     private readonly int dataBuild;
     private readonly string sourceHash;

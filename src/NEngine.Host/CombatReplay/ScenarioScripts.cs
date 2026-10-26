@@ -5,7 +5,8 @@ using NEngine.Scripting;
 namespace NEngine.Host.CombatReplay;
 
 /// <summary>Cold script boundary: immutable snapshots in, recorded intents and Memory out.</summary>
-internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection projection, ReplayWorld world) : IDisposable
+internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection projection, ReplayWorld world,
+    double? fixtureSpeed = null) : IDisposable
 {
     internal const int SupportedOwnerLimit = 10;
     private readonly Dictionary<string, ScenarioScript> owners = new(StringComparer.Ordinal);
@@ -175,7 +176,7 @@ internal sealed class ScenarioScripts(ScenarioInput input, ReplayProjection proj
     private void EnsureCalibration()
     {
         if (calibrated) return;
-        speed = CpuCalibration.ReferenceMs / CpuCalibration.Measure();
+        speed = fixtureSpeed ?? CpuCalibration.ReferenceMs / CpuCalibration.Measure();
         calibrated = true;
     }
 

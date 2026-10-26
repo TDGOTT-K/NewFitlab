@@ -1,0 +1,18 @@
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  NEngine.Analyzers -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Analyzers\bin\Release\netstandard2.0\NEngine.Analyzers.dll
+  NEngine.Kernel -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Kernel\bin\Release\net10.0\NEngine.Kernel.dll
+  NEngine.Scripting -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Scripting\bin\Release\net10.0\NEngine.Scripting.dll
+  NEngine.Data -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Data\bin\Release\net10.0\NEngine.Data.dll
+  NEngine.Dogma -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Dogma\bin\Release\net10.0\NEngine.Dogma.dll
+  NEngine.World -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.World\bin\Release\net10.0\NEngine.World.dll
+  NEngine.Rules.Eve -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Rules.Eve\bin\Release\net10.0\NEngine.Rules.Eve.dll
+  NEngine.Rules.Sample -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Rules.Sample\bin\Release\net10.0\NEngine.Rules.Sample.dll
+  NEngine.Host -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\src\NEngine.Host\bin\Release\net10.0\NEngine.Host.dll
+  NEngine.ScriptBench -> D:\AI\Workspaces\OrchestratorPilot\newfitlab\state\worktrees\newfitlab\newfitlab-761\tools\NEngine.ScriptBench\bin\Release\net10.0\NEngine.ScriptBench.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:21.53
