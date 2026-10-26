@@ -10,6 +10,9 @@ internal static class McpToolCatalog
         Tool("fit.capacitorUsage", "Initial-cycle own activation consumption; NOT net balance or stability.",
             Required(["schemaVersion", "fit"],
                 ("schemaVersion", new JsonObject { ["const"] = "capacitor-usage-v1" }), ("fit", FitSchema()))),
+        Tool("fit.capacitorDiscrete", "Uncharged own-load Pyfa six-hour profile; NOT perpetual or combat stability.",
+            Required(["schemaVersion", "fit"],
+                ("schemaVersion", new JsonObject { ["const"] = "capacitor-discrete-v1" }), ("fit", FitSchema()))),
         Tool("catalog.search", "Search published types by name, group, or category.", Shape(
             ("query", String()), ("prefix", Boolean()), ("groupId", CatalogFilterId()),
             ("categoryId", CatalogFilterId()), ("publishedOnly", Boolean()), ("offset", Integer()),
