@@ -35,7 +35,12 @@ function Get-CleanupDiscoveryAllowance {
   $budget = $script:CleanupBudget831
   $maximum = [Math]::Min($budget.MaxEntries, $budget.RootMaxEntries)
   # Keep half the remaining scan allowance for fresh admission/tree checks, not a new budget.
-  return [int][Math]::Floor(($maximum - $budget.Entries) / 2)
+  $allowance = [int][Math]::Floor(($maximum - $budget.Entries) / 2)
+  if ($allowance -le 0) {
+    $budget.RootReason = 'Root scan slice cannot fund discovery and fresh admission.'
+    throw [OperationCanceledException]::new($budget.RootReason)
+  }
+  return $allowance
 }
 
 function Get-CleanupPartitionPage([string]$Root, [int]$Limit, $Progress) {
