@@ -60,8 +60,8 @@ public sealed class StaticPreparationTests
             using var buffer = new MemoryStream();
             StaticFormat.Write(new StaticTables { Build = 3503375, SourceSha256 = "pinned" }, buffer);
             var bytes = buffer.ToArray();
-            if (kind == "prefix") Array.Resize(ref bytes, bytes.Length - 12);
-            if (kind == "extension") bytes[^8] = 99;
+            if (kind == "prefix") Array.Resize(ref bytes, bytes.Length - 28); // absent traits extension
+            if (kind == "extension") bytes[^24] = 99; // traits version, not a table count
             if (kind == "format") bytes[4] = 99;
             if (kind == "build") bytes[8] = 99;
             if (kind != "missing") File.WriteAllBytes(file, bytes);

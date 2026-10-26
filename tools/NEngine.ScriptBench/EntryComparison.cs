@@ -61,8 +61,8 @@ internal static class EntryComparison
         }
         catch (Exception error) { failures.Add(error.ToString()); }
         var pass = failures.Count == 0 && outcomes.Count == 2 && ticks.Count == 650 && local.Count == 40
-            && ticks.All(o => (double)o.GetType().GetProperty("wallMs")!.GetValue(o)! <= 1000
-                && (double)o.GetType().GetProperty("scriptMs")!.GetValue(o)! <= 800)
+            && ticks.All(o => ProjectionTimingGate.Passes((double)o.GetType().GetProperty("wallMs")!.GetValue(o)!,
+                (double)o.GetType().GetProperty("scriptMs")!.GetValue(o)!))
             && outcomes.Where(o => o.GetType().GetProperty("pass") is not null)
                 .All(o => (bool)o.GetType().GetProperty("pass")!.GetValue(o)!);
         JsonSerializer.Serialize(output, new { started, ended = DateTimeOffset.UtcNow, metadata,
