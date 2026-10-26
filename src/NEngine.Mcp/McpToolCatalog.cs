@@ -9,6 +9,8 @@ internal static class McpToolCatalog
         Tool("fit.evaluate", "Evaluate a fit with fit-eval-v1.", FitSchema()),
         Tool("fit.turretApplication", "Selected projectile initial-cycle mean before resistances; not runtime DPS.",
             TurretApplicationSchema()),
+        Tool("fit.sentryApplication", "Selected stationary sentry mean before resistances; explicit effective stack.",
+            SentryApplicationSchema()),
         Tool("fit.capacitorUsage", "Initial-cycle own activation consumption; NOT net balance or stability.",
             Required(["schemaVersion", "fit"],
                 ("schemaVersion", new JsonObject { ["const"] = "capacitor-usage-v1" }), ("fit", FitSchema()))),
@@ -86,6 +88,24 @@ internal static class McpToolCatalog
 
     internal static bool Contains(string name)
         => tools.Any(tool => tool["name"]!.GetValue<string>() == name);
+
+    private static JsonObject SentryApplicationSchema()
+    {
+        JsonObject Scalar(bool positive = false)
+        {
+            var number = Number(); number[positive ? "exclusiveMinimum" : "minimum"] = 0;
+            number["maximum"] = double.MaxValue;
+            return number;
+        }
+        var path = String(); path["pattern"] = "^drone:(0|[1-9][0-9]*)$";
+        return Required(["schemaVersion", "fit", "dronePath", "target"],
+            ("schemaVersion", new JsonObject { ["const"] = "sentry-application-v1" }),
+            ("fit", FitSchema()), ("dronePath", path),
+            ("target", Required(
+                ["signatureRadiusMeters", "rangeMeters", "transverseSpeedMetersPerSecond", "radiusMeters"],
+                ("signatureRadiusMeters", Scalar(true)), ("rangeMeters", Scalar()),
+                ("transverseSpeedMetersPerSecond", Scalar()), ("radiusMeters", Scalar()))));
+    }
 
     private static JsonObject CharacterDescribeSchema()
     {

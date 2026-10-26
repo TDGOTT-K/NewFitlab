@@ -11,8 +11,7 @@ internal static class FitDroneStats
         const int MaxActive = 352, Bandwidth = 1271, BandwidthUsed = 1272;
         var maxActive = items["char"][MaxActive];
         var bandwidth = items["ship"].GetValueOrDefault(Bandwidth);
-        var remainingCount = maxActive;
-        var remainingBandwidth = bandwidth;
+        var capacity = new FitDroneCapacity(maxActive, bandwidth);
         double requestedCount = 0, requestedBandwidth = 0;
         dps = 0;
         volley = 0;
@@ -24,10 +23,7 @@ internal static class FitDroneStats
             var cost = attributes[BandwidthUsed];
             requestedCount += drone.ActiveDrones;
             requestedBandwidth += drone.ActiveDrones * cost;
-            var count = Math.Min(drone.ActiveDrones, remainingCount);
-            if (cost > 0) count = Math.Min(count, Math.Floor(remainingBandwidth / cost));
-            remainingCount -= count;
-            remainingBandwidth -= count * cost;
+            var count = capacity.Take(drone.ActiveDrones, cost);
             // Utility drones consume launch capacity but do not deal damage.
             if (count == 0) continue;
             var damage = count * attributes.GetValueOrDefault(64) * (attributes.GetValueOrDefault(114)
