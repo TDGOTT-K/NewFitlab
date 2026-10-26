@@ -56,7 +56,7 @@ public static class FitTurretApplication
         if (charge is null) return Missing(TurretApplicationStatus.Unloaded, "noAdmittedLoadedCharge");
         var chargeType = data.Type(charge.TypeId);
         var supportedCharge = hybrid ? chargeType.GroupId is 85 or 373 or 377
-            : chargeType.GroupId is 83 or 372 or 373;
+            : chargeType.GroupId is 83 or 372 or 376;
         if (!chargeType.Published || chargeType.CategoryId != 8 || !supportedCharge
             || !FitCharges.DeclaredCompatible(data, type, chargeType))
             return Missing(TurretApplicationStatus.UnsupportedFamily, "unsupportedChargeFamily");

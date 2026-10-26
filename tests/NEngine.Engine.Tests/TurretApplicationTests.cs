@@ -11,6 +11,7 @@ namespace NEngine.Engine.Tests;
 public sealed class TurretApplicationTests
 {
     private static JsonNode Fixture => Read("tests/fixtures/turret-application-v1/pyfa.json");
+    private static JsonNode Artillery => Read("tests/fixtures/turret-application-v1/artillery-pyfa.json");
     private static JsonNode Controls(string version) => version == "v1" ? Fixture
         : Read("tests/fixtures/turret-application-v2/hybrid-pyfa.json");
     private static JsonNode Read(string path)
@@ -29,7 +30,11 @@ public sealed class TurretApplicationTests
         var fixture = Controls(version);
         Assert.Equal(TurretApplication.ReferenceRevision, (string?)fixture["revision"]);
         Assert.Equal(Shared.Data.SourceSha256, (string?)fixture["dataSourceSha256"]);
-        foreach (var sample in fixture["samples"]!.AsArray())
+        Assert.Equal(TurretApplication.ReferenceRevision, (string?)Artillery["revision"]);
+        Assert.Equal(Shared.Data.SourceSha256, (string?)Artillery["dataSourceSha256"]);
+        var samples = fixture["samples"]!.AsArray().AsEnumerable();
+        if (version == "v1") samples = samples.Concat(Artillery["samples"]!.AsArray());
+        foreach (var sample in samples)
         {
             var request = Request(sample!);
             var response = await client.Query("fit.turretApplication", request);
@@ -157,6 +162,7 @@ public sealed class TurretApplicationTests
     [InlineData("v1", "zeroCycle", "invalidFinalAttribute")]
     [InlineData("v1", "unpublishedModule", "unsupportedModuleFamily")]
     [InlineData("v1", "unpublishedCharge", "unsupportedChargeFamily")]
+    [InlineData("v1", "railgunGroup", "unsupportedChargeFamily")]
     [InlineData("v2", "zeroCycle", "invalidFinalAttribute")]
     [InlineData("v2", "unpublishedModule", "unsupportedModuleFamily")]
     [InlineData("v2", "unpublishedCharge", "unsupportedChargeFamily")]
@@ -173,12 +179,18 @@ public sealed class TurretApplicationTests
             var attribute = tables.TypeAttributes[i];
             if (mutation == "zeroCycle" && attribute.AttributeId == 51)
                 tables.TypeAttributes[i] = attribute with { Value = 0 };
+            if (mutation == "railgunGroup" && attribute.AttributeId == 604)
+                // Synthetic declaration admits real Spike S; the projectile family must still reject it.
+                tables.TypeAttributes[i] = attribute with { Value = 373 };
         }
         for (var i = 0; i < tables.Types.Length; i++)
             if ((mutation == "unpublishedModule" && tables.Types[i].TypeId == request.Fit.Modules[0].TypeId)
                 || (mutation == "unpublishedCharge" && tables.Types[i].TypeId == request.Fit.Modules[0].ChargeTypeId))
                 tables.Types[i] = tables.Types[i] with { Published = false };
+        if (mutation == "railgunGroup") request = request with { Fit = request.Fit with
+            { Modules = [request.Fit.Modules[0] with { ChargeTypeId = 12618 }] } };
         var actual = Project(request, StaticData.FromTables(tables));
+        if (mutation == "railgunGroup") Assert.Equal(12618, actual.Source!.ChargeTypeId);
         Assert.NotEqual("available", actual.Status); Assert.Equal(reason, actual.UnavailableReason);
         Assert.Null(actual.HitProbability); Assert.Null(actual.ExpectedShot); Assert.Null(actual.ExpectedHpPerSecond);
     }
@@ -203,7 +215,7 @@ public sealed class TurretApplicationTests
     [Fact]
     public void V2ProjectileResultsRemainBitwiseEqualToV1ExceptExplicitVersionAndScope()
     {
-        foreach (var sample in Fixture["samples"]!.AsArray())
+        foreach (var sample in Fixture["samples"]!.AsArray().Concat(Artillery["samples"]!.AsArray()))
         {
             var request = Request(sample);
             var original = Project(request);
@@ -240,7 +252,10 @@ public sealed class TurretApplicationTests
                 Assert.True(JsonNode.DeepEquals(constraint.Value,
                     schema["properties"]!["target"]!["properties"]![target.Key]![constraint.Key]));
         var baseline = Request(Controls(version)["samples"]![0]);
-        foreach (var request in new[] { baseline, baseline with { Fit = baseline.Fit with
+        foreach (var request in new[] { baseline,
+            Request(Artillery["samples"]![0]) with { SchemaVersion = baseline.SchemaVersion },
+            Request(Artillery["samples"]![12]) with { SchemaVersion = baseline.SchemaVersion },
+            baseline with { Fit = baseline.Fit with
             { Modules = [baseline.Fit.Modules[0] with { ChargeTypeId = null }] } } })
         {
             var reply = (await host.Query("fit.turretApplication", request))["result"]!;
