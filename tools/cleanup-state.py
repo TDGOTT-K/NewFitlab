@@ -2,6 +2,7 @@
 
 AO has no dependency registry: keep unresolved operator-supplied dependencies indefinitely,
 also retaining paths mentioned in other live sessions' stored context. No session is messaged.
+For exact CI candidates only, configured scratch parents in context are not per-run evidence.
 """
 import argparse
 from contextlib import closing
@@ -29,6 +30,7 @@ def snapshot(state, endpoint, cleanup_session="", ci_path="", fixture_root=None)
             raise ValueError("AO API/database live sessions disagree or are empty")
         paths = set()
         references = set()
+        context = []
         for session in live:
             if not session["workspace_path"]:
                 raise ValueError("Live session workspace unavailable: " + session["id"])
@@ -38,6 +40,7 @@ def snapshot(state, endpoint, cleanup_session="", ci_path="", fixture_root=None)
             # The maintenance worker's task lists its deletion targets; these are not dependencies.
             if session["id"] != cleanup_session:
                 for column in ("prompt", "latest_user_prompt", "latest_assistant_update"):
+                    context.append(session[column])
                     found = re.findall(r"(?<![A-Za-z0-9:])[A-Za-z]:[/\\](?![/\\])[^\s`\"'<>|]+",
                                        session[column])
                     references.update(p.rstrip(".,;:)]}") for p in found)
@@ -56,11 +59,13 @@ def snapshot(state, endpoint, cleanup_session="", ci_path="", fixture_root=None)
         "D:/AI/Temp/newfitlabgui-42-issue87-validation-20261021",
         "D:/AI/ar-gui/_work/NewFitLabGui/NewFitLabGui",
     ])
+    if ci_path:
+        evidence = runpy.run_path(str(Path(__file__).with_name("cleanup-ci-evidence.py")))
+        references = evidence["context_references"](ci_path, references, context)
     workspaces = [{"id": r["id"], "Path": r["workspace_path"]} for r in rows if r["workspace_path"]]
     result = {"Available": True, "ProtectedPaths": sorted(paths | references), "Sessions": sessions,
               "Workspaces": workspaces, "ReferencePrefixes": sorted(references)}
     if ci_path:
-        evidence = runpy.run_path(str(Path(__file__).with_name("cleanup-ci-evidence.py")))
         provider = evidence["protect_ci_run"](ci_path, fixture_root)
         result["CiRunCompleted"] = provider["CiRunCompleted"]
         result["ProtectedPaths"].extend(provider["ProtectedPaths"])

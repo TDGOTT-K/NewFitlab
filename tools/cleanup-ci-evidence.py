@@ -36,12 +36,33 @@ def open_documents(fetch):
                     yield row.get("body") or ""
 
 
-def protect_ci_run(candidate, fixture_root=None, fetch=None):
+def ci_run_identity(candidate):
     path = str(candidate).replace("\\", "/")
-    match = re.search(r"/engine/(?:diagnostics|temp)/ci-[a-zA-Z0-9_-]+/([1-9][0-9]*)-[1-9][0-9]*$", path)
+    match = re.fullmatch(r"(?P<root>.+)/engine/(?:diagnostics|temp)/(?P<job>ci-[a-zA-Z0-9_-]+)/"
+                         r"(?P<run>[1-9][0-9]*)-[1-9][0-9]*", path)
     if not match:
         raise ValueError("Not an exact engine CI run candidate")
-    run_id = match[1]
+    return match
+
+
+def context_references(candidate, references, texts):
+    identity = ci_run_identity(candidate)
+    root = identity["root"]
+    # Only exact configured parents are generic context, never workspaces, process paths or ambiguous prefixes.
+    generic = {root, root + "/engine"}
+    for category in ("diagnostics", "temp"):
+        parent = root + "/engine/" + category
+        generic.update((parent, parent + "/" + identity["job"]))
+    generic = {path.casefold() for path in generic}
+    retained = {p for p in references if p.replace("\\", "/").rstrip("/").casefold() not in generic}
+    # A run ID/URL or a specific run path in live AO context protects both output categories.
+    if any(re.search(r"(?<![0-9])" + identity["run"] + r"(?![0-9])", text) for text in texts):
+        retained.add(str(candidate))
+    return retained
+
+
+def protect_ci_run(candidate, fixture_root=None, fetch=None):
+    run_id = ci_run_identity(candidate)["run"]
     if fetch is None:
         def fetch(route, paginate=False):
             return github(route, fixture_root, paginate)
