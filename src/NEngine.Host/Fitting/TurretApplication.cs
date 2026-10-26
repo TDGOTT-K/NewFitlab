@@ -15,15 +15,21 @@ public sealed record TurretApplicationResponse(string SchemaVersion, string Engi
     double? MeanDamageMultiplier, TurretDamage? ExpectedShot, TurretDamage? ExpectedHpPerSecond,
     IReadOnlyList<FitIssue> Issues);
 
-/// <summary>Opt-in selected projectile projection, preserving the ordinary fitting contract and issues.</summary>
+/// <summary>Opt-in selected turret projection, preserving ordinary fitting and the projectile-only v1.</summary>
 public sealed class TurretApplication(FittingSession session)
 {
     public const string Version = "turret-application-v1";
+    public const string HybridVersion = "turret-application-v2";
     public const string ReferenceRevision = "075d5c4585b48de6401cb52f74c679c6f994cf19";
 
     public TurretApplicationResponse Project(TurretApplicationRequest request)
     {
-        if (request.SchemaVersion != Version) throw RpcFault.InvalidParams($"Expected schemaVersion {Version}.");
+        var families = request.SchemaVersion switch
+        {
+            Version => TurretApplicationFamilies.Projectile,
+            HybridVersion => TurretApplicationFamilies.ProjectileAndHybrid,
+            _ => throw RpcFault.InvalidParams($"Expected schemaVersion {Version} or {HybridVersion}."),
+        };
         var target = request.Target;
         if (!double.IsFinite(target.SignatureRadiusMeters) || target.SignatureRadiusMeters <= 0
             || !double.IsFinite(target.RangeMeters) || target.RangeMeters < 0
@@ -39,11 +45,13 @@ public sealed class TurretApplication(FittingSession session)
         }
         if (!selected) throw RpcFault.InvalidParams("modulePath must select a module in fit.modules.");
         var result = session.EvaluateFit(input, out var compiled);
-        var projection = FitTurretApplication.Compute(compiled, result, request.ModulePath, target);
+        var projection = FitTurretApplication.Compute(compiled, result, request.ModulePath, target, families);
         var status = projection.Status.ToString();
         status = char.ToLowerInvariant(status[0]) + status[1..];
-        return new(Version, FitEvalContract.EngineVersion, session.Data.Build, session.Data.SourceSha256,
-            "selectedProjectileTurretBeforeResistances", "initialCycleIgnoreReload",
+        var scope = families == TurretApplicationFamilies.Projectile ? "selectedProjectileTurretBeforeResistances"
+            : "selectedConventionalTurretBeforeResistances";
+        return new(request.SchemaVersion, FitEvalContract.EngineVersion, session.Data.Build, session.Data.SourceSha256,
+            scope, "initialCycleIgnoreReload",
             "directReferenceSurfaceSeparation", "explicitRelativeAngularSpeed", ReferenceRevision,
             ["statisticalMeanNotSampledOrGuaranteed", "successfulInitialActivationWithSelectedCharge",
                 "notSustainableOrWholeShipDps", "noResistancesLockPaymentReloadExhaustionEwarOrHeatEvolution"],
