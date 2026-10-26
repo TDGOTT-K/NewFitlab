@@ -1,0 +1,1504 @@
+{
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "revision": "075d5c4585b48de6401cb52f74c679c6f994cf19",
+    "sourceArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
+    "dataBuild": 3503375,
+    "dataSourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+    "sources": {
+      "graphs/data/fitDamageStats/calc/application.py": "388c7f6559181ed72ac8fecd47f051af480f1877706498a4b1920a34f04c97d5",
+      "eos/saveddata/module.py": "79f89d8a4a2a9785e371a7129fb2896398c4fd822afcd0237db05bf2e1a39ad3",
+      "eos/saveddata/fit.py": "666f954eb0a3028d61d1b5941c5813a63c53b9bf3018f9d453948b2369bb1d36",
+      "eos/effects.py": "b7b730ce7ce2646ef0dfc570ca0326725de87da1c645012c85ceab0d2143a153"
+    },
+    "collectorSha256": "5c59858180bc7147203288596460f23f049cfe2a654b95d4ea3f59efe5ce9fc0",
+    "parserSha256": "2643de0fd740430441e14afd64bd8b96404c137d1a0d64c3dacb04fee11b2705"
+  },
+  "scope": "selectedConventionalMissileSource",
+  "assumption": "successfulImpactBeforeResistances",
+  "cyclePolicy": "initialCycleIgnoreReload",
+  "support": {
+    "families": {
+      "510": [
+        {
+          "typeId": 501,
+          "name": "Heavy Missile Launcher I",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 385.0,
+            "605": 395.0
+          }
+        },
+        {
+          "typeId": 2410,
+          "name": "Heavy Missile Launcher II",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 385.0,
+            "605": 395.0,
+            "609": 655.0
+          }
+        },
+        {
+          "typeId": 7997,
+          "name": "XR-3200 Heavy Missile Bay",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 385.0,
+            "605": 395.0
+          }
+        },
+        {
+          "typeId": 8101,
+          "name": "'Malkuth' Heavy Missile Launcher I",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 385.0,
+            "605": 395.0
+          }
+        },
+        {
+          "typeId": 8103,
+          "name": "Advanced 'Limos' Heavy Missile Bay I",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 385.0,
+            "605": 395.0
+          }
+        },
+        {
+          "typeId": 8105,
+          "name": "'Arbalest' Heavy Missile Launcher",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 385.0,
+            "605": 395.0
+          }
+        },
+        {
+          "typeId": 13921,
+          "name": "Domination Heavy Missile Launcher",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 385.0,
+            "605": 395.0,
+            "609": 655.0
+          }
+        },
+        {
+          "typeId": 13922,
+          "name": "Dread Guristas Heavy Missile Launcher",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 385.0,
+            "605": 395.0,
+            "609": 655.0
+          }
+        },
+        {
+          "typeId": 16064,
+          "name": "Caldari Navy Heavy Missile Launcher",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 385.0,
+            "605": 395.0,
+            "609": 655.0
+          }
+        },
+        {
+          "typeId": 17487,
+          "name": "Republic Fleet Heavy Missile Launcher",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 385.0,
+            "605": 395.0,
+            "609": 655.0
+          }
+        },
+        {
+          "typeId": 20599,
+          "name": "'Undertaker' Heavy Missile Launcher",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 385.0,
+            "605": 395.0,
+            "609": 655.0
+          }
+        },
+        {
+          "typeId": 22567,
+          "name": "True Sansha Heavy Missile Launcher",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 385.0,
+            "605": 395.0,
+            "609": 655.0
+          }
+        }
+      ],
+      "385": [
+        {
+          "typeId": 206,
+          "name": "Nova Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 207,
+          "name": "Mjolnir Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 208,
+          "name": "Inferno Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 209,
+          "name": "Scourge Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 27433,
+          "name": "Guristas Mjolnir Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 27435,
+          "name": "Caldari Navy Mjolnir Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 27437,
+          "name": "Dread Guristas Mjolnir Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 27439,
+          "name": "Guristas Scourge Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 27441,
+          "name": "Caldari Navy Scourge Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 27443,
+          "name": "Dread Guristas Scourge Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 27445,
+          "name": "Guristas Inferno Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 27447,
+          "name": "Caldari Navy Inferno Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 27449,
+          "name": "Dread Guristas Inferno Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 27451,
+          "name": "Guristas Nova Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 27453,
+          "name": "Caldari Navy Nova Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 27455,
+          "name": "Dread Guristas Nova Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        }
+      ],
+      "655": [
+        {
+          "typeId": 2629,
+          "name": "Scourge Fury Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 2655,
+          "name": "Nova Precision Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 24507,
+          "name": "Nova Fury Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 24509,
+          "name": "Mjolnir Fury Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 24511,
+          "name": "Inferno Fury Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 24513,
+          "name": "Scourge Precision Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 24515,
+          "name": "Inferno Precision Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        },
+        {
+          "typeId": 24517,
+          "name": "Mjolnir Precision Heavy Missile",
+          "defaultEffect": 9,
+          "compatibility": {
+            "137": 510.0
+          }
+        }
+      ]
+    },
+    "launcherEffect": {
+      "_key": 101,
+      "disallowAutoRepeat": false,
+      "dischargeAttributeID": 6,
+      "distribution": 2,
+      "durationAttributeID": 51,
+      "effectCategoryID": 1,
+      "electronicChance": false,
+      "guid": "",
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "name": "useMissiles",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "chargeEffect": {
+      "_key": 9,
+      "disallowAutoRepeat": false,
+      "effectCategoryID": 2,
+      "electronicChance": false,
+      "guid": "effects.MissileDeployment",
+      "isAssistance": false,
+      "isOffensive": true,
+      "isWarpSafe": false,
+      "name": "missileLaunching",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    }
+  },
+  "samples": [
+    {
+      "id": "heavy-basic",
+      "input": {
+        "id": "heavy-basic",
+        "eft": "[Caracal, heavy-basic]\nHeavy Missile Launcher I, Scourge Heavy Missile",
+        "skills": {
+          "default": 0,
+          "levels": {}
+        },
+        "states": {
+          "high:0": "active"
+        }
+      },
+      "inputSha256": "18ac6111c9672365a37cd3ead1233f341db55327a11ce9c485a54fe8f2ae698b",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 621,
+        "modules": [
+          {
+            "rack": "high",
+            "index": 0,
+            "typeId": 501,
+            "state": "active",
+            "chargeTypeId": 209
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 0,
+          "levels": {}
+        }
+      },
+      "source": {
+        "modulePath": "high:0",
+        "moduleTypeId": 501,
+        "state": "active",
+        "chargePath": "high:0/charge",
+        "chargeTypeId": 209
+      },
+      "finalCharge": {
+        "4": 1000.0,
+        "9": 120.0,
+        "37": 4300.0,
+        "70": 0.00014449800378457667,
+        "108": 35.0,
+        "109": 0.8,
+        "110": 1.0,
+        "111": 1.0,
+        "113": 1.0,
+        "114": 0.0,
+        "116": 0.0,
+        "117": 149.0,
+        "118": 0.0,
+        "137": 510.0,
+        "161": 0.03,
+        "162": 300.0,
+        "182": 3324.0,
+        "183": 3319.0,
+        "277": 1.0,
+        "278": 1.0,
+        "281": 6500.0,
+        "422": 1.0,
+        "525": 1.0,
+        "633": 0.0,
+        "644": 1.0,
+        "653": 85.0,
+        "654": 140.0,
+        "655": 1500.0,
+        "1353": 0.682
+      },
+      "cycleSeconds": 15.0,
+      "baseVolley": {
+        "em": 0.0,
+        "explosive": 0.0,
+        "kinetic": 149.0,
+        "thermal": 0.0,
+        "total": 149.0
+      },
+      "targets": [
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 0.07142857142857142,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 10.642857142857142,
+            "thermal": 0.0,
+            "total": 10.642857142857142
+          },
+          "appliedDamagePerSecond": 0.7095238095238096
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 149.0,
+            "thermal": 0.0,
+            "total": 149.0
+          },
+          "appliedDamagePerSecond": 9.933333333333334
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 0.01918235526155399,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 2.8581709339715444,
+            "thermal": 0.0,
+            "total": 2.8581709339715444
+          },
+          "appliedDamagePerSecond": 0.19054472893143629
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 0.23741428365608586,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 35.37472826475679,
+            "thermal": 0.0,
+            "total": 35.37472826475679
+          },
+          "appliedDamagePerSecond": 2.358315217650453
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 40,
+            "speedMetersPerSecond": 100
+          },
+          "applicationFactor": 0.2857142857142857,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 42.57142857142857,
+            "thermal": 0.0,
+            "total": 42.57142857142857
+          },
+          "appliedDamagePerSecond": 2.8380952380952382
+        }
+      ]
+    },
+    {
+      "id": "heavy-skills",
+      "input": {
+        "id": "heavy-skills",
+        "eft": "[Caracal, heavy-skills]\nHeavy Missile Launcher II, Scourge Heavy Missile\nBallistic Control System II\nMissile Guidance Enhancer II\nMissile Guidance Computer II, Missile Precision Script\nMedium Warhead Rigor Catalyst I\nMedium Warhead Flare Catalyst I",
+        "skills": {
+          "default": 5,
+          "levels": {}
+        },
+        "states": {
+          "high:0": "active",
+          "med:0": "active"
+        }
+      },
+      "inputSha256": "2ecb22e5107d614ffd93ead92e32c780d8cfc16c9e75021c91105ef41363b067",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 621,
+        "modules": [
+          {
+            "rack": "high",
+            "index": 0,
+            "typeId": 2410,
+            "state": "active",
+            "chargeTypeId": 209
+          },
+          {
+            "rack": "low",
+            "index": 0,
+            "typeId": 22291,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "low",
+            "index": 1,
+            "typeId": 35771,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 35790,
+            "state": "active",
+            "chargeTypeId": 35795
+          },
+          {
+            "rack": "rig",
+            "index": 0,
+            "typeId": 31646,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "rig",
+            "index": 1,
+            "typeId": 31634,
+            "state": "online",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "source": {
+        "modulePath": "high:0",
+        "moduleTypeId": 2410,
+        "state": "active",
+        "chargePath": "high:0/charge",
+        "chargeTypeId": 209
+      },
+      "finalCharge": {
+        "4": 1000.0,
+        "9": 120.0,
+        "37": 10255.5,
+        "70": 0.00014449800378457667,
+        "108": 35.0,
+        "109": 0.8,
+        "110": 1.0,
+        "111": 1.0,
+        "113": 1.0,
+        "114": 0.0,
+        "116": 0.0,
+        "117": 225.3625,
+        "118": 0.0,
+        "137": 510.0,
+        "161": 0.03,
+        "162": 300.0,
+        "182": 3324.0,
+        "183": 3319.0,
+        "277": 1.0,
+        "278": 1.0,
+        "281": 10335.0,
+        "422": 1.0,
+        "525": 1.0,
+        "633": 0.0,
+        "644": 1.0,
+        "653": 173.65016067512602,
+        "654": 73.63473963022055,
+        "655": 1500.0,
+        "1353": 0.682
+      },
+      "cycleSeconds": 5.5458675,
+      "baseVolley": {
+        "em": 0.0,
+        "explosive": 0.0,
+        "kinetic": 225.3625,
+        "thermal": 0.0,
+        "total": 225.3625
+      },
+      "targets": [
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 0.13580546424443232,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 30.60545893578588,
+            "thermal": 0.0,
+            "total": 30.60545893578588
+          },
+          "appliedDamagePerSecond": 5.5186062299154965
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 225.3625,
+            "thermal": 0.0,
+            "total": 225.3625
+          },
+          "appliedDamagePerSecond": 40.636113286154064
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 0.048395567059841396,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 10.906545981523507,
+            "thermal": 0.0,
+            "total": 10.906545981523507
+          },
+          "appliedDamagePerSecond": 1.9666077455913809
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 0.5989774836810893,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 134.98706316607948,
+            "thermal": 0.0,
+            "total": 134.98706316607948
+          },
+          "appliedDamagePerSecond": 24.340116882720242
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 40,
+            "speedMetersPerSecond": 100
+          },
+          "applicationFactor": 0.5432218569777293,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 122.42183574314352,
+            "thermal": 0.0,
+            "total": 122.42183574314352
+          },
+          "appliedDamagePerSecond": 22.074424919661986
+        }
+      ]
+    },
+    {
+      "id": "heavy-faction",
+      "input": {
+        "id": "heavy-faction",
+        "eft": "[Caracal, heavy-faction]\nHeavy Missile Launcher II, Caldari Navy Mjolnir Heavy Missile\nBallistic Control System II\nMissile Guidance Enhancer II\nMissile Guidance Computer II, Missile Precision Script\nMedium Warhead Rigor Catalyst I\nMedium Warhead Flare Catalyst I",
+        "skills": {
+          "default": 5,
+          "levels": {}
+        },
+        "states": {
+          "high:0": "active",
+          "med:0": "active"
+        }
+      },
+      "inputSha256": "6c640e6a2b802619cb5ec336a85ba634f4fcd1acb19959eacb9d443051b3145e",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 621,
+        "modules": [
+          {
+            "rack": "high",
+            "index": 0,
+            "typeId": 2410,
+            "state": "active",
+            "chargeTypeId": 27435
+          },
+          {
+            "rack": "low",
+            "index": 0,
+            "typeId": 22291,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "low",
+            "index": 1,
+            "typeId": 35771,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 35790,
+            "state": "active",
+            "chargeTypeId": 35795
+          },
+          {
+            "rack": "rig",
+            "index": 0,
+            "typeId": 31646,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "rig",
+            "index": 1,
+            "typeId": 31634,
+            "state": "online",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "source": {
+        "modulePath": "high:0",
+        "moduleTypeId": 2410,
+        "state": "active",
+        "chargePath": "high:0/charge",
+        "chargeTypeId": 27435
+      },
+      "finalCharge": {
+        "4": 1000.0,
+        "9": 120.0,
+        "37": 10255.5,
+        "70": 0.00014449800378457667,
+        "108": 35.0,
+        "109": 1.0,
+        "110": 1.0,
+        "111": 1.0,
+        "113": 0.8,
+        "114": 258.63750000000005,
+        "116": 0.0,
+        "117": 0.0,
+        "118": 0.0,
+        "137": 510.0,
+        "161": 0.03,
+        "162": 300.0,
+        "182": 3324.0,
+        "183": 3319.0,
+        "277": 1.0,
+        "278": 1.0,
+        "281": 10335.0,
+        "422": 1.0,
+        "525": 1.0,
+        "633": 2.0,
+        "644": 1.0,
+        "653": 173.65016067512602,
+        "654": 73.63473963022055,
+        "655": 1500.0,
+        "1353": 0.682,
+        "1692": 4.0
+      },
+      "cycleSeconds": 5.5458675,
+      "baseVolley": {
+        "em": 258.63750000000005,
+        "explosive": 0.0,
+        "kinetic": 0.0,
+        "thermal": 0.0,
+        "total": 258.63750000000005
+      },
+      "targets": [
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 0.13580546424443232,
+          "appliedVolley": {
+            "em": 35.124385758519374,
+            "explosive": 0.0,
+            "kinetic": 0.0,
+            "thermal": 0.0,
+            "total": 35.124385758519374
+          },
+          "appliedDamagePerSecond": 6.333433995406376
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 258.63750000000005,
+            "explosive": 0.0,
+            "kinetic": 0.0,
+            "thermal": 0.0,
+            "total": 258.63750000000005
+          },
+          "appliedDamagePerSecond": 46.636076321693594
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 0.048395567059841396,
+          "appliedVolley": {
+            "em": 12.516908475439731,
+            "explosive": 0.0,
+            "kinetic": 0.0,
+            "thermal": 0.0,
+            "total": 12.516908475439731
+          },
+          "appliedDamagePerSecond": 2.256979359034404
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 0.5989774836810893,
+          "appliedVolley": {
+            "em": 154.91803893556775,
+            "explosive": 0.0,
+            "kinetic": 0.0,
+            "thermal": 0.0,
+            "total": 154.91803893556775
+          },
+          "appliedDamagePerSecond": 27.93395964392726
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 40,
+            "speedMetersPerSecond": 100
+          },
+          "applicationFactor": 0.5432218569777293,
+          "appliedVolley": {
+            "em": 140.4975430340775,
+            "explosive": 0.0,
+            "kinetic": 0.0,
+            "thermal": 0.0,
+            "total": 140.4975430340775
+          },
+          "appliedDamagePerSecond": 25.333735981625505
+        }
+      ]
+    },
+    {
+      "id": "heavy-fury",
+      "input": {
+        "id": "heavy-fury",
+        "eft": "[Caracal, heavy-fury]\nHeavy Missile Launcher II, Inferno Fury Heavy Missile\nBallistic Control System II\nMissile Guidance Enhancer II\nMissile Guidance Computer II, Missile Precision Script\nMedium Warhead Rigor Catalyst I\nMedium Warhead Flare Catalyst I",
+        "skills": {
+          "default": 5,
+          "levels": {}
+        },
+        "states": {
+          "high:0": "active",
+          "med:0": "active"
+        }
+      },
+      "inputSha256": "5eb50277d2dea440cf377c0e46b04d5b30ff90bbacaefd57776b81af6566ff9b",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 621,
+        "modules": [
+          {
+            "rack": "high",
+            "index": 0,
+            "typeId": 2410,
+            "state": "active",
+            "chargeTypeId": 24511
+          },
+          {
+            "rack": "low",
+            "index": 0,
+            "typeId": 22291,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "low",
+            "index": 1,
+            "typeId": 35771,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 35790,
+            "state": "active",
+            "chargeTypeId": 35795
+          },
+          {
+            "rack": "rig",
+            "index": 0,
+            "typeId": 31646,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "rig",
+            "index": 1,
+            "typeId": 31634,
+            "state": "online",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "source": {
+        "modulePath": "high:0",
+        "moduleTypeId": 2410,
+        "state": "active",
+        "chargePath": "high:0/charge",
+        "chargeTypeId": 24511
+      },
+      "finalCharge": {
+        "4": 1000.0,
+        "9": 120.0,
+        "37": 10255.5,
+        "70": 0.00014449800378457667,
+        "108": 300.0,
+        "109": 1.0,
+        "110": 0.8,
+        "111": 1.0,
+        "113": 1.0,
+        "114": 0.0,
+        "116": 0.0,
+        "117": 0.0,
+        "118": 304.01250000000005,
+        "137": 510.0,
+        "161": 0.03,
+        "162": 300.0,
+        "182": 20211.0,
+        "183": 3324.0,
+        "184": 3319.0,
+        "277": 1.0,
+        "278": 5.0,
+        "279": 5.0,
+        "281": 7751.25,
+        "422": 2.0,
+        "525": 1.0,
+        "633": 5.0,
+        "644": 1.0,
+        "653": 145.0489577403994,
+        "654": 126.75694464916536,
+        "655": 1500.0,
+        "1353": 0.882
+      },
+      "cycleSeconds": 5.5458675,
+      "baseVolley": {
+        "em": 0.0,
+        "explosive": 0.0,
+        "kinetic": 0.0,
+        "thermal": 304.01250000000005,
+        "total": 304.01250000000005
+      },
+      "targets": [
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 0.07889114105485695,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 0.0,
+            "thermal": 23.983893019939703,
+            "total": 23.983893019939703
+          },
+          "appliedDamagePerSecond": 4.324642271013453
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 0.0,
+            "thermal": 304.01250000000005,
+            "total": 304.01250000000005
+          },
+          "appliedDamagePerSecond": 54.817844097429315
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 0.010522679372923704,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 0.0,
+            "thermal": 3.199026062860968,
+            "total": 3.199026062860968
+          },
+          "appliedDamagePerSecond": 0.5768305973521669
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 0.27235995261976004,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 0.0,
+            "thermal": 82.80083009581482,
+            "total": 82.80083009581482
+          },
+          "appliedDamagePerSecond": 14.93018542109324
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 40,
+            "speedMetersPerSecond": 100
+          },
+          "applicationFactor": 0.3155645642194278,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 0.0,
+            "thermal": 95.93557207975881,
+            "total": 95.93557207975881
+          },
+          "appliedDamagePerSecond": 17.298569084053813
+        }
+      ]
+    },
+    {
+      "id": "heavy-precision",
+      "input": {
+        "id": "heavy-precision",
+        "eft": "[Caracal, heavy-precision]\nHeavy Missile Launcher II, Nova Precision Heavy Missile\nBallistic Control System II\nMissile Guidance Enhancer II\nMissile Guidance Computer II, Missile Precision Script\nMedium Warhead Rigor Catalyst I\nMedium Warhead Flare Catalyst I",
+        "skills": {
+          "default": 5,
+          "levels": {}
+        },
+        "states": {
+          "high:0": "active",
+          "med:0": "active"
+        }
+      },
+      "inputSha256": "feef54980cf3dd8f268be4659f781c072f9ace428ec403821333e367b1d76cfa",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 621,
+        "modules": [
+          {
+            "rack": "high",
+            "index": 0,
+            "typeId": 2410,
+            "state": "active",
+            "chargeTypeId": 2655
+          },
+          {
+            "rack": "low",
+            "index": 0,
+            "typeId": 22291,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "low",
+            "index": 1,
+            "typeId": 35771,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 35790,
+            "state": "active",
+            "chargeTypeId": 35795
+          },
+          {
+            "rack": "rig",
+            "index": 0,
+            "typeId": 31646,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "rig",
+            "index": 1,
+            "typeId": 31634,
+            "state": "online",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "source": {
+        "modulePath": "high:0",
+        "moduleTypeId": 2410,
+        "state": "active",
+        "chargePath": "high:0/charge",
+        "chargeTypeId": 2655
+      },
+      "finalCharge": {
+        "4": 1000.0,
+        "9": 120.0,
+        "37": 10255.5,
+        "70": 0.00014449800378457667,
+        "108": 35.0,
+        "109": 1.0,
+        "110": 1.0,
+        "111": 0.8,
+        "113": 1.0,
+        "114": 0.0,
+        "116": 225.3625,
+        "117": 0.0,
+        "118": 0.0,
+        "137": 510.0,
+        "161": 0.03,
+        "162": 300.0,
+        "182": 20211.0,
+        "183": 3324.0,
+        "184": 3319.0,
+        "277": 1.0,
+        "278": 5.0,
+        "279": 5.0,
+        "281": 5167.5,
+        "422": 2.0,
+        "525": 1.0,
+        "633": 5.0,
+        "644": 1.0,
+        "653": 208.38019281015124,
+        "654": 65.74530324126835,
+        "655": 1500.0,
+        "1353": 0.583
+      },
+      "cycleSeconds": 5.5458675,
+      "baseVolley": {
+        "em": 0.0,
+        "explosive": 225.3625,
+        "kinetic": 0.0,
+        "thermal": 0.0,
+        "total": 225.3625
+      },
+      "targets": [
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 0.1521021199537642,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 34.27811400808018,
+            "kinetic": 0.0,
+            "thermal": 0.0,
+            "total": 34.27811400808018
+          },
+          "appliedDamagePerSecond": 6.180838977505356
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 225.3625,
+            "kinetic": 0.0,
+            "thermal": 0.0,
+            "total": 225.3625
+          },
+          "appliedDamagePerSecond": 40.636113286154064
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 0.08924372210697135,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 20.11218832333233,
+            "kinetic": 0.0,
+            "thermal": 0.0,
+            "total": 20.11218832333233
+          },
+          "appliedDamagePerSecond": 3.6265180016169394
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 0.7666173609648222,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 172.76680501043475,
+            "kinetic": 0.0,
+            "thermal": 0.0,
+            "total": 172.76680501043475
+          },
+          "appliedDamagePerSecond": 31.152349927298978
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 40,
+            "speedMetersPerSecond": 100
+          },
+          "applicationFactor": 0.6084084798150567,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 137.11245603232072,
+            "kinetic": 0.0,
+            "thermal": 0.0,
+            "total": 137.11245603232072
+          },
+          "appliedDamagePerSecond": 24.723355910021425
+        }
+      ]
+    },
+    {
+      "id": "heavy-overload",
+      "input": {
+        "id": "heavy-overload",
+        "eft": "[Caracal, heavy-overload]\nHeavy Missile Launcher II, Scourge Heavy Missile\nBallistic Control System II\nMissile Guidance Enhancer II\nMissile Guidance Computer II, Missile Precision Script\nMedium Warhead Rigor Catalyst I\nMedium Warhead Flare Catalyst I",
+        "skills": {
+          "default": 5,
+          "levels": {}
+        },
+        "states": {
+          "high:0": "overload",
+          "med:0": "active"
+        }
+      },
+      "inputSha256": "5e6b7c00d3546ad8eab4dc7ad7e853aad6df718ae6cd4fe38584bfe61b7a9b54",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 621,
+        "modules": [
+          {
+            "rack": "high",
+            "index": 0,
+            "typeId": 2410,
+            "state": "overload",
+            "chargeTypeId": 209
+          },
+          {
+            "rack": "low",
+            "index": 0,
+            "typeId": 22291,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "low",
+            "index": 1,
+            "typeId": 35771,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 35790,
+            "state": "active",
+            "chargeTypeId": 35795
+          },
+          {
+            "rack": "rig",
+            "index": 0,
+            "typeId": 31646,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "rig",
+            "index": 1,
+            "typeId": 31634,
+            "state": "online",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "source": {
+        "modulePath": "high:0",
+        "moduleTypeId": 2410,
+        "state": "overload",
+        "chargePath": "high:0/charge",
+        "chargeTypeId": 209
+      },
+      "finalCharge": {
+        "4": 1000.0,
+        "9": 120.0,
+        "37": 10255.5,
+        "70": 0.00014449800378457667,
+        "108": 35.0,
+        "109": 0.8,
+        "110": 1.0,
+        "111": 1.0,
+        "113": 1.0,
+        "114": 0.0,
+        "116": 0.0,
+        "117": 225.3625,
+        "118": 0.0,
+        "137": 510.0,
+        "161": 0.03,
+        "162": 300.0,
+        "182": 3324.0,
+        "183": 3319.0,
+        "277": 1.0,
+        "278": 1.0,
+        "281": 10335.0,
+        "422": 1.0,
+        "525": 1.0,
+        "633": 0.0,
+        "644": 1.0,
+        "653": 173.65016067512602,
+        "654": 73.63473963022055,
+        "655": 1500.0,
+        "1353": 0.682
+      },
+      "cycleSeconds": 4.713987374999999,
+      "baseVolley": {
+        "em": 0.0,
+        "explosive": 0.0,
+        "kinetic": 225.3625,
+        "thermal": 0.0,
+        "total": 225.3625
+      },
+      "targets": [
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 0.13580546424443232,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 30.60545893578588,
+            "thermal": 0.0,
+            "total": 30.60545893578588
+          },
+          "appliedDamagePerSecond": 6.492477917547644
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 225.3625,
+            "thermal": 0.0,
+            "total": 225.3625
+          },
+          "appliedDamagePerSecond": 47.80719210135773
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 0.048395567059841396,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 10.906545981523507,
+            "thermal": 0.0,
+            "total": 10.906545981523507
+          },
+          "appliedDamagePerSecond": 2.313656171283978
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 0.5989774836810893,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 134.98706316607948,
+            "thermal": 0.0,
+            "total": 134.98706316607948
+          },
+          "appliedDamagePerSecond": 28.635431626729698
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 40,
+            "speedMetersPerSecond": 100
+          },
+          "applicationFactor": 0.5432218569777293,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 122.42183574314352,
+            "thermal": 0.0,
+            "total": 122.42183574314352
+          },
+          "appliedDamagePerSecond": 25.969911670190577
+        }
+      ]
+    }
+  ]
+}
