@@ -1,5 +1,7 @@
 using System.Text.Json.Nodes;
 using NEngine.Host.CombatReplay;
+using NEngine.Host;
+using NEngine.Host.Fitting;
 using Xunit;
 
 namespace NEngine.Engine.Tests;
@@ -18,8 +20,10 @@ public sealed partial class ScenarioScriptTests
         int initial, bool useMcp, bool forceTimeout)
     {
         using var childDiagnostics = new ChildAdmissionFile();
-        await using var stdio = useMcp ? null : new ScenarioStdioClient(admissionDiagnostics: childDiagnostics.Path);
-        await using var mcp = useMcp ? new McpStdioClient(childDiagnostics.Path) : null;
+        var host = new FittingRpcServer(new FittingSession(Shared.Data), new(Shared.Data)
+            { ScriptSpeed = 0.01, AdmissionDiagnosticsPath = childDiagnostics.Path });
+        await using var stdio = useMcp ? null : new ScenarioStdioClient(host);
+        await using var mcp = useMcp ? new McpStdioClient(host: new(host)) : null;
         if (mcp is not null) await mcp.Query("initialize", new { protocolVersion = "2025-06-18",
             capabilities = new { }, clientInfo = new { name = "source-admission", version = "1" } });
         async Task<JsonNode> Call(string method, object args)
@@ -58,7 +62,7 @@ public sealed partial class ScenarioScriptTests
         var memories = teams.ToDictionary(t => t.Id, _ => "{}");
         var buckets = teams.ToDictionary(t => t.Id, _ => 0.0);
         // Admission succeeds independently of completion; TIMEOUT retains the exact prior state.
-        // Check every tick once, including initial scripts: no retry or increased execution allowance.
+        // Fixture-only wall headroom, no extra Step/retry; real forced loops still exhaust the original quota.
         async Task<JsonNode> Step(bool replaced = false)
         {
             var step = Result(await Call("scenario.step", new

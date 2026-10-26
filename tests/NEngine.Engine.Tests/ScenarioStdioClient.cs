@@ -9,6 +9,7 @@ namespace NEngine.Engine.Tests;
 internal sealed class ScenarioStdioClient : IAsyncDisposable
 {
     private readonly Process? process;
+    private readonly Task<string>? stderr;
     private readonly TextWriter input;
     private readonly Task? server;
     private readonly ChannelReader<string>? lines;
@@ -25,14 +26,16 @@ internal sealed class ScenarioStdioClient : IAsyncDisposable
         }
     }
 
-    internal ScenarioStdioClient(FittingRpcServer? host = null, string? admissionDiagnostics = null)
+    internal ScenarioStdioClient(FittingRpcServer? host = null, string? admissionDiagnostics = null,
+        string mode = "serve", NEngine.Mcp.McpServer? mcp = null)
     {
-        if (host is not null)
+        if (host is not null || mcp is not null)
         {
             var requests = Channel.CreateUnbounded<string>();
             var responses = Channel.CreateUnbounded<string>();
             input = new Writer(requests.Writer); lines = responses.Reader;
-            server = host.RunAsync(new Reader(requests.Reader), new Writer(responses.Writer));
+            var reader = new Reader(requests.Reader); var writer = new Writer(responses.Writer);
+            server = mcp is null ? host!.RunAsync(reader, writer) : mcp.RunAsync(reader, writer);
             return;
         }
         var start = new ProcessStartInfo(Path.Combine(Environment.GetEnvironmentVariable("DOTNET_ROOT")!,
@@ -42,10 +45,17 @@ internal sealed class ScenarioStdioClient : IAsyncDisposable
             RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true,
         };
         start.ArgumentList.Add(Path.Combine(Root, "src/NEngine.Cli/bin/Release/net10.0/NEngine.Cli.dll"));
-        start.ArgumentList.Add("serve"); start.ArgumentList.Add("--stdio");
+        start.ArgumentList.Add(mode); start.ArgumentList.Add("--stdio");
         if (admissionDiagnostics is not null)
             start.Environment["NENGINE_ADMISSION_DIAGNOSTICS_FILE"] = admissionDiagnostics;
         process = Process.Start(start)!; input = process.StandardInput;
+        stderr = process.StandardError.ReadToEndAsync();
+    }
+
+    internal ScenarioStdioClient(Process child)
+    {
+        process = child; input = process.StandardInput;
+        stderr = process.StandardError.ReadToEndAsync();
     }
 
     internal async Task<int> Send(string method, object parameters)
@@ -55,6 +65,12 @@ internal sealed class ScenarioStdioClient : IAsyncDisposable
             @params = parameters }, FitEvalContract.Json));
         await input.FlushAsync();
         return id;
+    }
+
+    internal async Task Notify(string method)
+    {
+        await input.WriteLineAsync(JsonSerializer.Serialize(new { jsonrpc = "2.0", method }));
+        await input.FlushAsync();
     }
 
     internal async Task<JsonNode> Receive(int id)
@@ -82,8 +98,9 @@ internal sealed class ScenarioStdioClient : IAsyncDisposable
         try
         {
             await process.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(30));
-            Xunit.Assert.Equal(0, process.ExitCode);
-            Xunit.Assert.Equal("", await process.StandardError.ReadToEndAsync());
+            var error = await stderr!;
+            Xunit.Assert.True(process.ExitCode == 0, $"Child exit code: {process.ExitCode}\nstderr:\n{error}");
+            Xunit.Assert.Equal("", error);
         }
         finally { if (!process.HasExited) process.Kill(true); process.Dispose(); }
     }

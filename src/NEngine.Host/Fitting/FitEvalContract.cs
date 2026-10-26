@@ -9,17 +9,24 @@ namespace NEngine.Host.Fitting;
 public sealed record FitEvalRequest(string SchemaVersion, int HullTypeId,
     IReadOnlyList<FitModuleRequest> Modules, IReadOnlyList<FitDroneRequest> Drones,
     IReadOnlyList<int> Implants, IReadOnlyList<int> Boosters, SkillProfile Skills,
-    IReadOnlyList<FitCargoRequest>? Cargo = null);
+    IReadOnlyList<FitCargoRequest>? Cargo = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool IncludeStatInfo = false);
 
 public sealed record FitModuleRequest(Rack Rack, int Index, int TypeId, ModuleState State,
-    int? ChargeTypeId = null);
-public sealed record FitDroneRequest(int Index, int TypeId, int Count, int Active = 0);
+    int? ChargeTypeId = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull),
+        JsonConverter(typeof(FitMutationRequestJson))] FitMutationRequest? Mutation = null);
+public sealed record FitDroneRequest(int Index, int TypeId, int Count, int Active = 0,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull),
+        JsonConverter(typeof(FitMutationRequestJson))] FitMutationRequest? Mutation = null);
 public sealed record FitCargoRequest(int TypeId, int Quantity);
 
 public sealed record FitEvalResponse(string SchemaVersion, string EngineVersion, int DataBuild,
     IReadOnlyDictionary<string, Dictionary<int, double>> Items,
     IReadOnlyDictionary<string, double> Stats, IReadOnlyList<FitIssue> Issues,
-    IReadOnlyList<string> Unsupported);
+    IReadOnlyList<string> Unsupported,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    IReadOnlyDictionary<string, FitStatInfo>? StatInfo = null);
 
 public static class FitEvalContract
 {

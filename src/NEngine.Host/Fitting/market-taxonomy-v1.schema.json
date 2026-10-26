@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:newfitlab:market-taxonomy-v1",
+  "title": "Official market graph and explicit type membership; not GUI path/faction authority",
+  "$defs": {
+    "id": { "type": "integer", "minimum": 0, "maximum": 2147483647 },
+    "version": { "const": "market-taxonomy-v1" },
+    "names": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "en": { "type": "string" }, "zh": { "type": "string" }, "ja": { "type": "string" },
+        "de": { "type": "string" }, "ru": { "type": "string" }, "fr": { "type": "string" }
+      }
+    },
+    "groupsRequest": {
+      "type": "object", "additionalProperties": false, "required": ["schemaVersion"],
+      "properties": { "schemaVersion": { "$ref": "#/$defs/version" } }
+    },
+    "membershipRequest": {
+      "type": "object", "additionalProperties": false, "required": ["schemaVersion", "typeIds"],
+      "properties": {
+        "schemaVersion": { "$ref": "#/$defs/version" },
+        "typeIds": { "type": "array", "maxItems": 500, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } }
+      }
+    },
+    "node": {
+      "type": "object", "additionalProperties": false, "required": ["marketGroupId", "parentGroupId", "names"],
+      "properties": {
+        "marketGroupId": { "$ref": "#/$defs/id" },
+        "parentGroupId": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
+        "names": { "$ref": "#/$defs/names" }
+      }
+    },
+    "membership": {
+      "type": "object", "additionalProperties": false, "required": ["typeId", "status", "marketGroupId"],
+      "properties": {
+        "typeId": { "$ref": "#/$defs/id" },
+        "status": { "enum": ["member", "noMarketGroup", "unknownType"] },
+        "marketGroupId": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] }
+      },
+      "if": { "properties": { "status": { "const": "member" } } },
+      "then": { "properties": { "marketGroupId": { "$ref": "#/$defs/id" } } },
+      "else": { "properties": { "marketGroupId": { "type": "null" } } }
+    },
+    "identity": {
+      "type": "object", "required": ["schemaVersion", "engineVersion", "dataBuild", "dataSourceSha256"],
+      "properties": {
+        "schemaVersion": { "$ref": "#/$defs/version" }, "engineVersion": { "type": "string", "minLength": 1 },
+        "dataBuild": { "type": "integer", "minimum": 1 },
+        "dataSourceSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "groupsResponse": {
+      "allOf": [{ "$ref": "#/$defs/identity" }], "type": "object", "required": ["nodes"],
+      "properties": { "nodes": { "type": "array", "items": { "$ref": "#/$defs/node" } } },
+      "unevaluatedProperties": false
+    },
+    "membershipResponse": {
+      "allOf": [{ "$ref": "#/$defs/identity" }], "type": "object", "required": ["types"],
+      "properties": { "types": { "type": "array", "maxItems": 500, "items": { "$ref": "#/$defs/membership" } } },
+      "unevaluatedProperties": false
+    }
+  }
+}

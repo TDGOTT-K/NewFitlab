@@ -35,12 +35,16 @@ public sealed class FittingCatalog
     private readonly StaticData data;
     private readonly CatalogNames names;
     private readonly CatalogTypeSummary[] types;
+    private readonly Dictionary<int, string> traditionalAliases = [];
 
     public FittingCatalog(StaticData data)
     {
         this.data = data;
         names = new(data);
         types = BuildTypes();
+        foreach (var type in types)
+            if (type.Names.TryGetValue("zh", out var chinese))
+                traditionalAliases.Add(type.TypeId, OpenCcConverter.Traditional.Convert(chinese));
     }
 
     public CatalogPage Search(CatalogSearchRequest request)
@@ -49,11 +53,14 @@ public sealed class FittingCatalog
         var matches = types.Where(t => (!request.PublishedOnly || t.Published)
             && (request.GroupId is null || t.GroupId == request.GroupId)
             && (request.CategoryId is null || t.CategoryId == request.CategoryId)
-            && t.Names.Values.Any(name => request.Prefix
-                ? name.StartsWith(request.Query, StringComparison.OrdinalIgnoreCase)
-                : name.Contains(request.Query, StringComparison.OrdinalIgnoreCase)));
+            && (t.Names.Values.Any(name => Matches(name, request))
+                || (traditionalAliases.TryGetValue(t.TypeId, out var alias) && Matches(alias, request))));
         return Page(matches, request.Offset, request.Limit);
     }
+
+    private static bool Matches(string name, CatalogSearchRequest request) => request.Prefix
+        ? name.StartsWith(request.Query, StringComparison.OrdinalIgnoreCase)
+        : name.Contains(request.Query, StringComparison.OrdinalIgnoreCase);
 
     public CatalogTypeInfo Type(int id)
     {
