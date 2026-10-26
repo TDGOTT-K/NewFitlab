@@ -1,0 +1,16 @@
+[
+  "null", "[]", "{}", "{\"schemaVersion\":\"type-traits-v1\"}",
+  "{\"typeId\":587}", "{\"schemaVersion\":null,\"typeId\":587}",
+  "{\"schemaVersion\":\"unknown\",\"typeId\":587}",
+  "{\"schemaVersion\":\"type-traits-v1\",\"typeId\":null}",
+  "{\"schemaVersion\":\"type-traits-v1\",\"typeId\":-1}",
+  "{\"schemaVersion\":\"type-traits-v1\",\"typeId\":1.5}",
+  "{\"schemaVersion\":\"type-traits-v1\",\"typeId\":2147483648}",
+  "{\"schemaVersion\":\"type-traits-v1\",\"typeId\":\"587\"}",
+  "{\"schemaVersion\":\"type-traits-v1\",\"typeId\":true}",
+  "{\"schemaVersion\":\"type-traits-v1\",\"typeId\":2147483647}",
+  "{\"schemaVersion\":\"type-traits-v1\",\"typeId\":587,\"extra\":0}",
+  "{\"schemaVersion\":\"type-traits-v1\",\"TypeId\":587}",
+  "{\"schemaVersion\":\"type-traits-v1\",\"typeId\":587,\"typeId\":587}",
+  "{\"schemaVersion\":\"type-traits-v1\",\"schemaVersion\":\"type-traits-v1\",\"typeId\":587}"
+]

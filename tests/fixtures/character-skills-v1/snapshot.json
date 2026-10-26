@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "character-skills-v1",
+  "character": { "characterId": 90000001, "name": "Synthetic pilot" },
+  "provenance": { "source": "esi", "observedAt": "2026-10-25T08:00:00+08:00" },
+  "complete": true,
+  "skills": [{ "typeId": 3449, "trainedLevel": 5, "effectiveLevel": 2, "skillPoints": 256000 }]
+}

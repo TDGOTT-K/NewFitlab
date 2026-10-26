@@ -15,7 +15,8 @@ public sealed class FitEvaluator(FittingSession session)
                 RequireFinite(value, path, id);
         foreach (var (name, value) in result.Stats) RequireFinite(value, name);
         return new(FitEvalContract.Version, FitEvalContract.EngineVersion, session.Data.Build,
-            result.Items, result.Stats, result.Issues, FitEvalContract.Unsupported);
+            result.Items, result.Stats, result.Issues, FitEvalContract.Unsupported,
+            request.IncludeStatInfo ? new FitStatMetadata(session.Data).Describe(result.Stats.Keys) : null);
     }
 
     internal FitInput Admit(FitEvalRequest request)
@@ -30,7 +31,10 @@ public sealed class FitEvaluator(FittingSession session)
             if (module is null) throw RpcFault.InvalidParams("modules cannot contain null.");
             RequireRole(module.TypeId, ItemKind.Module);
             if (module.ChargeTypeId is { } charge) RequireRole(charge, ItemKind.Charge);
-            modules[i] = new(module.Rack, module.Index, module.TypeId, module.State, module.ChargeTypeId);
+            modules[i] = new(module.Rack, module.Index, module.TypeId, module.State, module.ChargeTypeId)
+            {
+                Mutation = AdmitMutation(module.TypeId, module.Mutation),
+            };
         }
         var drones = new FitDrone[request.Drones.Count];
         for (var i = 0; i < drones.Length; i++)
@@ -38,7 +42,10 @@ public sealed class FitEvaluator(FittingSession session)
             var drone = request.Drones[i];
             if (drone is null) throw RpcFault.InvalidParams("drones cannot contain null.");
             RequireRole(drone.TypeId, ItemKind.Drone);
-            drones[i] = new(drone.Index, drone.TypeId, drone.Count, drone.Active);
+            drones[i] = new(drone.Index, drone.TypeId, drone.Count, drone.Active)
+            {
+                Mutation = AdmitMutation(drone.TypeId, drone.Mutation),
+            };
         }
         foreach (var id in request.Implants) RequireRole(id, ItemKind.Implant);
         foreach (var id in request.Boosters) RequireRole(id, ItemKind.Booster);
@@ -62,6 +69,17 @@ public sealed class FitEvaluator(FittingSession session)
         {
             Cargo = cargoStacks,
         };
+    }
+
+    // Shared by fitting, capacitor usage and scenario admission; cargo remains a type-only stack.
+    private FitMutation? AdmitMutation(int typeId, FitMutationRequest? request)
+    {
+        if (request is not null) return request.Admit(session.Data, typeId);
+        // A mapped result cannot identify its inherited base or the player's complete rolls,
+        // even when offline or in the drone bay. Do not evaluate an incomplete instance.
+        if (session.Data.IsMutationResultType(typeId))
+            throw RpcFault.InvalidParams($"MUTATION_REQUIRED: typeId {typeId} requires a complete mutation.");
+        return null;
     }
 
     private TypeRow Type(int id)
