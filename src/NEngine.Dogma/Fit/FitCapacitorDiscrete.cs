@@ -103,8 +103,9 @@ public static class FitCapacitorDiscrete
             var flag = name is "moduleReactivationDelay" or "reloadTime" or "disallowRepeatingActivation"
                 or "consumptionType" or "consumptionQuantity";
             if (!duration && !flag) continue;
-            // Missing type declarations use imported SDE defaults, not a guessed fallback timing value.
-            var value = values.TryGetValue(attribute.AttributeId, out var final) ? final : attribute.DefaultValue;
+            // Pyfa reloadTime is zero without a module declaration; SDE's global 10000ms is not a reload.
+            var fallback = name == "reloadTime" ? 0 : attribute.DefaultValue;
+            var value = values.TryGetValue(attribute.AttributeId, out var final) ? final : fallback;
             if (!double.IsFinite(value)) return DiscreteCapacitorUnavailable.MissingReferenceTimingMetadata;
             if (flag)
             {
