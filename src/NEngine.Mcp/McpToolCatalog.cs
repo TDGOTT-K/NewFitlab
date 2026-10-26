@@ -14,6 +14,9 @@ internal static class McpToolCatalog
             Required(["schemaVersion", "fit", "fighterIndex"],
                 ("schemaVersion", new JsonObject { ["const"] = "fighter-primary-v1" }),
                 ("fit", FitSchema()), ("fighterIndex", Integer(0, int.MaxValue)))),
+        Tool("fit.capacitorAverage", "Constant own-load equilibrium; NOT discrete stability or depletion time.",
+            Required(["schemaVersion", "fit"],
+                ("schemaVersion", new JsonObject { ["const"] = "capacitor-average-v1" }), ("fit", FitSchema()))),
         Tool("catalog.search", "Search published types by name, group, or category.", Shape(
             ("query", String()), ("prefix", Boolean()), ("groupId", CatalogFilterId()),
             ("categoryId", CatalogFilterId()), ("publishedOnly", Boolean()), ("offset", Integer()),
