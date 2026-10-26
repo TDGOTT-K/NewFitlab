@@ -555,6 +555,19 @@ default101/useMissiles（active、duration51、discharge6，无 range/falloff �
 生成的 `tests/fixtures/missile-application-v2/pyfa.json` 绑定原生源/SDE/输入指纹，提供30项独立拟合应用控制；
 它们不增加 ne check 语料通过数，也不重采已有轻型导弹参考。ARCH12.1 与 #147 数学保持不变。
 
+#914 adds opt-in `missile-application-v3` with unchanged DTO fields, SI target conditions/units,
+successful-impact/initial-cycle assumptions and `selectedConventionalMissileSource` scope.
+It adds published category7/group510 conventional heavy launchers (default101 active, duration51/discharge6,
+no range/falloff binding) and published category8/group385 ordinary/faction or group655 Fury/Precision ammunition
+(default9 target, launcherGroup137=510). Require compiled Missile output and explicit declared group/size
+compatibility; no eligibility by name or inferred launcher size. Advanced support has genuine fitted native controls.
+V1 light-only and v2 light/rocket admission, schemas, scopes and numerical results remain unchanged.
+`tools/capture/heavy_missile_application.py` reuses the verified native parser/scalar in read-only gamedata/in-memory
+saveddata. Six heavy fits cover standard/faction/Fury/Precision, All0/All5 hull/skill/modifier/overload and five targets
+each; retain older fixtures without recapture or extra ne-check pass credit. Rapid/heavy-assault/cruise/torpedo,
+auto-targeting/bombs/special families and flight/range/arrival/geometry/defense/payment/reload/sustainability remain
+excluded. No default-fit, runtime, reference arithmetic or ARCH12.1 changes.
+
 #### 8.1.1 角色技能适配 `character-skills-v1`
 
 #851 增加独立方法及 `Fitting/character-skills-v1.schema.json`，不改既有 fit/catalog 响应。

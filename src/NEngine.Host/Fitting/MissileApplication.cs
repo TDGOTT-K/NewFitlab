@@ -19,11 +19,12 @@ public sealed class MissileApplication(FittingSession session)
 {
     public const string Version = "missile-application-v1";
     public const string RocketVersion = "missile-application-v2";
+    public const string HeavyVersion = "missile-application-v3";
 
     public MissileApplicationResponse Project(MissileApplicationRequest request)
     {
-        if (request.SchemaVersion is not (Version or RocketVersion))
-            throw RpcFault.InvalidParams($"Expected schemaVersion {Version} or {RocketVersion}.");
+        if (request.SchemaVersion is not (Version or RocketVersion or HeavyVersion))
+            throw RpcFault.InvalidParams($"Expected schemaVersion {Version}, {RocketVersion} or {HeavyVersion}.");
         var target = request.Target;
         if (!double.IsFinite(target.SignatureRadiusMeters) || target.SignatureRadiusMeters <= 0
             || !double.IsFinite(target.SpeedMetersPerSecond) || target.SpeedMetersPerSecond < 0)
@@ -39,9 +40,12 @@ public sealed class MissileApplication(FittingSession session)
         if (selected is not { } source) throw RpcFault.InvalidParams("modulePath must select an admitted module.");
         var charge = source.Other >= 0 ? compiled.Items[source.Other] : null;
         var conditions = new MissileApplicationTarget(target.SignatureRadiusMeters, target.SpeedMetersPerSecond);
-        var application = request.SchemaVersion == RocketVersion
-            ? FitMissileApplication.ComputeWithRockets(compiled, result, source, conditions)
-            : FitMissileApplication.Compute(compiled, result, source, conditions);
+        var application = request.SchemaVersion switch
+        {
+            HeavyVersion => FitMissileApplication.ComputeWithHeavyMissiles(compiled, result, source, conditions),
+            RocketVersion => FitMissileApplication.ComputeWithRockets(compiled, result, source, conditions),
+            _ => FitMissileApplication.Compute(compiled, result, source, conditions),
+        };
         var status = application.Status switch
         {
             MissileApplicationStatus.Available => "available",
@@ -60,8 +64,8 @@ public sealed class MissileApplication(FittingSession session)
             MissileApplicationReason.InvalidFinalSourceValue => "invalidFinalSourceValue",
             _ => throw new InvalidOperationException("Unknown missile application availability.")
         };
-        var scope = request.SchemaVersion == RocketVersion
-            ? "selectedConventionalMissileSource" : "selectedLightMissileSource";
+        var scope = request.SchemaVersion == Version
+            ? "selectedLightMissileSource" : "selectedConventionalMissileSource";
         return new(request.SchemaVersion, FitEvalContract.EngineVersion, session.Data.Build, session.Data.SourceSha256,
             scope, "successfulImpactBeforeResistances", "initialCycleIgnoreReload",
             new(source.Path!, source.TypeId, source.State, charge?.Path, charge?.TypeId), target,
