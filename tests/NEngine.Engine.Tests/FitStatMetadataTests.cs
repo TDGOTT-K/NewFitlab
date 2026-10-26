@@ -35,6 +35,7 @@ public sealed class FitStatMetadataTests
         var metadata = typed.StatInfo!;
         Assert.Equal(typed.Stats.Keys.Order(), metadata.Keys.Order());
         var expected = Fixture("stat-info.json");
+        expected["drone.control_range_m"] = JsonNode.Parse("[\"m\",1,[458],[\"direct\"]]");
         foreach (var (key, info) in metadata)
         {
             var row = expected[key]!;

@@ -27,6 +27,8 @@ public sealed class FittingRpcTests
         Assert.Equal(2, response["id"]!.GetValue<int>());
         Assert.False(string.IsNullOrWhiteSpace(response["result"]!["engineVersion"]!.GetValue<string>()));
         response["result"]!["engineVersion"] = "__ENGINE_VERSION__";
+        Assert.True(response["result"]!["stats"]!.AsObject().Remove("drone.control_range_m"));
+        // Preserve the original golden response; #923's additive value has genuine native controls.
         Assert.True(JsonNode.DeepEquals(Fixture("rifter.response.json"), response["result"]));
         var search = server.ProcessLine(Call("catalog.search", new { query = "rIfTeR", categoryId = 6 }, "search"));
         Assert.True(JsonNode.DeepEquals(Fixture("search.response.json"), JsonNode.Parse(search!)));

@@ -460,6 +460,7 @@ Pyfa 原样源码归档及解压树均经校验，legacy CLI 从冻结提交重�
 | `dps.drone` / `volley.drone` | 仅已放出的常规战斗无人机（含岗哨）：各组可放出数量 × 最终 64 × 最终 114/116/117/118 之和为齐射；各组齐射 ÷ 最终 51/1000 秒为 DPS。不含追踪、飞行、应用或铁骑；非伤害无人机也占用放出数量和带宽 |
 | `drone.bay_m3` | 最终舰体 283 `droneCapacity`：常规无人机舱总容量（m³），含当前状态启用的配装修饰；不是已占用体积、无人机数量或铁骑舱容量。无无人机舱为 0，与无人机是否放出无关 |
 | `drone.bandwidth_total_mbit_s` | 最终舰体 1271 `droneBandwidth`：常规无人机总带宽容量（Mbit/s），含当前状态启用的配装修饰；不是请求或已接受放出无人机的带宽用量、最大放出数量或铁骑容量。无带宽为 0，与无人机是否放出无关 |
+| `drone.control_range_m` | Final character 458 `droneControlDistance`, in metres (SDE unit1), matching pinned Pyfa `extraAttributes['droneControlRange']`. Ship/category6 and Structure/category65 only, including hulls without a drone bay. Includes final native skill/module/rig/hull modifiers; unavailable/faulted source is omitted, not zero. Static potential readout, not launch/attack permission, lock/travel/fighter/combat control. |
 | `cargo.capacity_m3` | 最终舰体 38 `capacity`：普通货舱总容量（m³），含技能、舰体与当前状态启用的扩容装备和改装件修饰；不是占用量或剩余空间。仅舰船（category 6），不含无人机舱、专用舱、舰队机库、舰船维护舱或建筑存储；不表示库存准入或操作支持 |
 | `hold.<kind>_m3` | 专用舱最终总容量（m³），仅舰船基础属性显式为正时输出；无该舱则无键。种类及属性见下表 |
 | `dps.total` / `volley.total` | 炮台、导弹和无人机三个分量之和，始终存在（无输出时 0）。Pyfa 参考使用 getTotalDps()/getTotalVolley()；装有未支持伤害组件（如智能炸弹、Vorton、熵增、铁骑）时不比对总输出并记录原因 |

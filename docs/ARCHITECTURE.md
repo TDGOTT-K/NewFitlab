@@ -485,6 +485,19 @@ speed.max 采用 Speed10（原始37引用 Acceleration11，但数值是速度）
 整个 statInfo 缺失、缺失键、unit=null、缺语言标签、显式空标签是不同元数据状态，
 都不改变原有数字/缺失/Unsupported 语义，也不添加统计量或 GUI 计算公式。
 
+#923 adds `stats["drone.control_range_m"]`: Dogma reads final character458 `droneControlDistance` in metres,
+matching pinned Pyfa Ship/Citadel `extraAttributes['droneControlRange']`. Scope is admitted category6/65 hulls,
+including no-drone-bay ships. SDE char1373/458 supplies the native baseline; existing compiled effects504/1084/
+2000/8102 supply final skill/module/rig/hull modifiers. No Host/GUI sum, constant range or missing-as-zero fallback.
+An absent/faulted final source omits the stat and its metadata, retaining issues; zero remains a value, and existing
+non-finite error semantics remain. Optional statInfo joins scale m, official unit1, direct provenance/source458.
+`tools/capture/drone_control_range.py` records ten new pinned-native controls with read-only gamedata and in-memory
+saveddata: baseline/explicit skills, online/offline module, rig, Ishtar skill and Griffin Navy role, active drone,
+Astrahus. Existing golden/metadata fixtures and earlier references stay intact; no recapture or ne-check credit.
+Other stats, schemas, drone counts/bandwidth and unsupported capabilities stay unchanged. This is only a potential
+static readout, not launch/attack permission, lock range, travel, fighter control or combat enforcement; ARCH12.1
+and all existing tolerances/thresholds remain unchanged.
+
 错误遵守 JSON-RPC：解析失败 -32700，无效请求 -32600，未知方法 -32601，无效参数 -32602，
 非有限求值 -32000。错误为 `{jsonrpc:"2.0",id,error:{code,message}}`，没有 result。
 未知版本、未知字段、缺少必填字段、null 必填值、数字枚举、未知类型 ID 和越界技能等级拒绝。
