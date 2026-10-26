@@ -508,7 +508,7 @@ are `notAdmitted`, inactive sources `inactive`, absent admitted charges `unloade
 `unsupportedFamily`, missing/faulted/invalid final attributes `unavailable`. All have reasons and null aggregates.
 
 Only published category7/group55 conventional projectile turrets with turretFitted42, sole default
-projectileFired34, active/overload, and compatible published category8 charges in groups83/372/373 qualify.
+projectileFired34, active/overload, and compatible published category8 charges in groups83/372/376 qualify.
 Dogma reads final module160/620/54/158/51/64 and charge114/118/117/116, retaining skills/hull/fitting/charge/state
 modifiers. Response attributes expose tracking rad/s, signature resolution/optimal/falloff metres, cycle seconds
 (51 converted from ms), damage multiplier and charge HP channels. Provenance retains path/attributeId/value
