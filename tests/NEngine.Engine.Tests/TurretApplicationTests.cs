@@ -1,0 +1,272 @@
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using NEngine.Data;
+using NEngine.Dogma.Fit;
+using NEngine.Host;
+using NEngine.Host.Fitting;
+using Xunit;
+
+namespace NEngine.Engine.Tests;
+
+public sealed class TurretApplicationTests
+{
+    private static JsonNode Fixture => Read("tests/fixtures/turret-application-v1/pyfa.json");
+    private static JsonNode Read(string path)
+        => JsonNode.Parse(File.ReadAllText(Path.Join(ScenarioStdioClient.Root, path)))!;
+    private static TurretApplicationRequest Request(JsonNode? sample = null)
+        => (sample ?? Fixture["samples"]![0]!)["request"]!.Deserialize<TurretApplicationRequest>(FitEvalContract.Json)!;
+    private static TurretApplicationResponse Project(TurretApplicationRequest request, StaticData? data = null)
+        => new TurretApplication(new(data ?? Shared.Data)).Project(request);
+
+    [Fact]
+    public async Task RealHostMatchesPinnedNativeControlsAndExactFinalAttributeProvenance()
+    {
+        await using var client = new ScenarioStdioClient();
+        Assert.Equal(TurretApplication.ReferenceRevision, (string?)Fixture["revision"]);
+        Assert.Equal(Shared.Data.SourceSha256, (string?)Fixture["dataSourceSha256"]);
+        foreach (var sample in Fixture["samples"]!.AsArray())
+        {
+            var request = Request(sample!);
+            var response = await client.Query("fit.turretApplication", request);
+            Assert.Null(response["error"]);
+            var actual = response["result"]!.Deserialize<TurretApplicationResponse>(FitEvalContract.Json)!;
+            Assert.Equal("available", actual.Status); Assert.Null(actual.UnavailableReason);
+            Assert.Equal(Shared.Data.Build, actual.DataBuild);
+            Assert.Equal(Shared.Data.SourceSha256, actual.DataSourceSha256);
+            Assert.Equal(new("m", "rad/s", "s", "HP", "HP/s"), actual.Units);
+            Assert.Equal(request.Target, actual.Target);
+            Assert.Equal(2889, actual.Source!.ModuleTypeId); Assert.Equal(34, actual.Source.EffectId);
+            var final = new FitEvaluator(new(Shared.Data)).Evaluate(request.Fit);
+            foreach (var source in actual.Attributes!.Provenance)
+            {
+                if (source.Origin == "finalAttribute") Assert.Equal(final.Items[source.Path][source.AttributeId],
+                    source.Value);
+                else
+                {
+                    Assert.Equal("sdeDefault", source.Origin); Assert.Equal(0, source.Value);
+                    Assert.False(final.Items[source.Path].ContainsKey(source.AttributeId));
+                    Assert.Equal(0, Shared.Data.Attribute(source.AttributeId).DefaultValue);
+                }
+            }
+            Near(final.Items[request.ModulePath][51] / 1000, actual.Attributes.CycleSeconds);
+            var attrs = JsonSerializer.SerializeToNode(actual.Attributes, FitEvalContract.Json)!;
+            SchemaFields("attributes", attrs); SchemaFields("source", response["result"]!["source"]!);
+            SchemaFields("damage", response["result"]!["expectedShot"]!);
+            foreach (var pair in sample!["attributes"]!.AsObject()) Compare(pair.Value!, attrs[pair.Key]!);
+            foreach (var key in new[] { "hitProbability", "meanDamageMultiplier", "expectedShot",
+                "expectedHpPerSecond" })
+                Compare(sample[key]!, response["result"]![key]!);
+            if (request.Target.AngularSpeedRadPerSecond == 0)
+                Compare(sample["rangeOnlyAppliedVolley"]!, response["result"]!["expectedShot"]!);
+            var input = new FitEvaluator(new(Shared.Data)).Admit(request.Fit);
+            var compiled = FitCompiler.Compile(Shared.Data, input);
+            var direct = FitTurretApplication.Compute(compiled, compiled.Evaluate(),
+                request.ModulePath, request.Target);
+            Assert.Equal(direct.HitProbability, actual.HitProbability);
+            Assert.Equal(direct.MeanDamageMultiplier, actual.MeanDamageMultiplier);
+            Assert.Equal(direct.ExpectedShot, actual.ExpectedShot);
+            Assert.Equal(direct.ExpectedHpPerSecond, actual.ExpectedHpPerSecond);
+            Assert.Contains("damage.applied", final.Unsupported);
+            Assert.Equal(FitEvalContract.Unsupported, final.Unsupported); Assert.Null(final.StatInfo);
+            Assert.False(final.Stats.ContainsKey("damage.applied"));
+        }
+    }
+
+    [Fact]
+    public void LabeledSyntheticReferenceLimitsRetainZeroFalloffLowHitWreckingAndMeanAboveOne()
+    {
+        foreach (var sample in Fixture["synthetic"]!.AsArray())
+        {
+            Assert.StartsWith("synthetic-", (string?)sample!["label"]);
+            var a = sample["attributes"]!.AsObject();
+            var attributes = new TurretFinalAttributes((double)a["trackingRadPerSecond"]!,
+                (double)a["signatureResolutionMeters"]!, (double)a["optimalMeters"]!, (double)a["falloffMeters"]!,
+                (double)a["cycleSeconds"]!, (double)a["damageMultiplier"]!, new(1, 2, 3, 4, 10), []);
+            var target = sample["target"]!.Deserialize<TurretTarget>(FitEvalContract.Json)!;
+            var chance = FitTurretApplication.Probability(attributes, target);
+            Near((double)sample["hitProbability"]!, chance);
+            Near((double)sample["meanDamageMultiplier"]!, FitTurretApplication.MeanMultiplier(chance));
+        }
+        foreach (var sample in Fixture["syntheticMeanControls"]!.AsArray())
+            Near((double)sample!["meanDamageMultiplier"]!,
+                FitTurretApplication.MeanMultiplier((double)sample["probability"]!));
+        Assert.True(FitTurretApplication.MeanMultiplier(1) > 1);
+        var extreme = Project(Request() with { Target = new(double.Epsilon, double.MaxValue, double.MaxValue) });
+        Assert.Equal("available", extreme.Status); Assert.Equal(0, extreme.HitProbability);
+        Assert.Equal(0, extreme.ExpectedShot!.Total);
+    }
+
+    [Fact]
+    public void ExcludedSourcesPreserveFitIssuesAndNeverReturnZeroAsAnUnavailableAggregate()
+    {
+        var baseline = Request();
+        foreach (var (module, status) in new (FitModuleRequest, string)[] {
+            (new(Rack.High, 0, 2889, ModuleState.Offline, 185), "inactive"),
+            (new(Rack.High, 0, 2889, ModuleState.Online, 185), "inactive"),
+            (new(Rack.High, 0, 2889, ModuleState.Active), "unloaded"),
+            (new(Rack.High, 0, 2889, ModuleState.Active, 230), "unloaded"),
+            (new(Rack.High, 0, 2889, ModuleState.Active, 193), "unloaded"),
+            (new(Rack.High, 10, 2889, ModuleState.Active, 185), "notAdmitted"),
+            (new(Rack.High, 0, 561, ModuleState.Active, 230), "unsupportedFamily"),
+            (new(Rack.High, 0, 10678, ModuleState.Active), "unsupportedFamily"),
+            (new(Rack.High, 0, 3017, ModuleState.Active, 246), "unsupportedFamily"),
+            (new(Rack.High, 0, 499, ModuleState.Active, 210), "unsupportedFamily"),
+            (new(Rack.High, 0, 47272, ModuleState.Active), "unsupportedFamily"),
+            (new(Rack.Low, 0, 2048, ModuleState.Online), "unsupportedFamily") })
+        {
+            var request = baseline with { Fit = baseline.Fit with { Modules = [module] },
+                ModulePath = $"{module.Rack.ToString().ToLowerInvariant()}:{module.Index}" };
+            var actual = Project(request);
+            Assert.Equal(status, actual.Status); Assert.NotEmpty(actual.UnavailableReason!);
+            Assert.Null(actual.HitProbability); Assert.Null(actual.MeanDamageMultiplier);
+            Assert.Null(actual.ExpectedShot); Assert.Null(actual.ExpectedHpPerSecond);
+            var evaluated = new FitEvaluator(new(Shared.Data)).Evaluate(request.Fit);
+            Assert.Equal(evaluated.Issues, actual.Issues);
+            if (status == "notAdmitted" || module.ChargeTypeId is 230 or 193)
+                Assert.Contains(actual.Issues, issue => issue.Severity == IssueSeverity.Error);
+        }
+    }
+
+    [Theory]
+    [InlineData("zeroCycle", "invalidFinalAttribute")]
+    [InlineData("unpublishedModule", "unsupportedModuleFamily")]
+    [InlineData("unpublishedCharge", "unsupportedChargeFamily")]
+    public void SyntheticCorruptionOfRequiredFinalAttributesAndPublicationIsUnavailable(string mutation, string reason)
+    {
+        var path = Environment.GetEnvironmentVariable(StaticData.PathVariable)
+            ?? Path.Join(ScenarioStdioClient.Root, ".cache/static/current.bin");
+        var tables = StaticFormat.Read(File.ReadAllBytes(path));
+        var type = Shared.Data.Type(2889);
+        for (var i = type.AttributeStart; i < type.AttributeStart + type.AttributeCount; i++)
+        {
+            var attribute = tables.TypeAttributes[i];
+            if (mutation == "zeroCycle" && attribute.AttributeId == 51)
+                tables.TypeAttributes[i] = attribute with { Value = 0 };
+        }
+        for (var i = 0; i < tables.Types.Length; i++)
+            if ((mutation == "unpublishedModule" && tables.Types[i].TypeId == 2889)
+                || (mutation == "unpublishedCharge" && tables.Types[i].TypeId == 185))
+                tables.Types[i] = tables.Types[i] with { Published = false };
+        var actual = Project(Request(), StaticData.FromTables(tables));
+        Assert.NotEqual("available", actual.Status); Assert.Equal(reason, actual.UnavailableReason);
+        Assert.Null(actual.HitProbability); Assert.Null(actual.ExpectedShot); Assert.Null(actual.ExpectedHpPerSecond);
+    }
+
+    [Theory]
+    [InlineData("high:0", 620, "missingFinalModuleAttribute")]
+    [InlineData("high:0/charge", 114, "missingFinalChargeAttribute")]
+    public void SyntheticMissingFinalSlotsNeverFallBackToBaseValues(string path, int id, string reason)
+    {
+        var request = Request();
+        var compiled = FitCompiler.Compile(Shared.Data, new FitEvaluator(new(Shared.Data)).Admit(request.Fit));
+        var result = compiled.Evaluate();
+        result.Items[path].Remove(id); // In-memory corruption only; no file fixtures or teardown.
+        var actual = FitTurretApplication.Compute(compiled, result, request.ModulePath, request.Target);
+        Assert.Equal(TurretApplicationStatus.Unavailable, actual.Status);
+        Assert.Equal(reason, actual.UnavailableReason); Assert.Null(actual.ExpectedShot);
+    }
+
+    [Fact]
+    public async Task RealMcpDiscoverySchemaAndBothContentFormsMatchHostIncludingUnavailableResults()
+    {
+        await using var host = new ScenarioStdioClient();
+        await using var mcp = new McpStdioClient();
+        await mcp.Query("initialize", new { protocolVersion = "2025-06-18" });
+        var tools = (await mcp.Query("tools/list", new { }))["result"]!["tools"]!.AsArray();
+        var schema = tools.Single(t => (string?)t!["name"] == "fit.turretApplication")!["inputSchema"]!;
+        var published = Read("src/NEngine.Host/Fitting/turret-application-v1.schema.json")["$defs"]!;
+        Assert.False(schema["additionalProperties"]!.GetValue<bool>());
+        Assert.True(JsonNode.DeepEquals(published["request"]!["required"], schema["required"]));
+        Assert.True(JsonNode.DeepEquals(published["request"]!["properties"]!["schemaVersion"],
+            schema["properties"]!["schemaVersion"]));
+        Assert.True(JsonNode.DeepEquals(published["modulePath"], schema["properties"]!["modulePath"]));
+        foreach (var key in new[] { "required", "additionalProperties" })
+            Assert.True(JsonNode.DeepEquals(published["target"]![key], schema["properties"]!["target"]![key]));
+        foreach (var target in published["target"]!["properties"]!.AsObject())
+            foreach (var constraint in target.Value!.AsObject().Where(p => p.Key != "description"))
+                Assert.True(JsonNode.DeepEquals(constraint.Value,
+                    schema["properties"]!["target"]!["properties"]![target.Key]![constraint.Key]));
+        var baseline = Request();
+        foreach (var request in new[] { baseline, baseline with { Fit = baseline.Fit with
+            { Modules = [baseline.Fit.Modules[0] with { ChargeTypeId = null }] } } })
+        {
+            var reply = (await host.Query("fit.turretApplication", request))["result"]!;
+            var tool = await mcp.Tool("fit.turretApplication", request);
+            Assert.False(tool["isError"]?.GetValue<bool>() ?? false);
+            Assert.True(JsonNode.DeepEquals(reply, tool["structuredContent"]));
+            Assert.True(JsonNode.DeepEquals(reply, JsonNode.Parse((string)tool["content"]![0]!["text"]!)));
+            Assert.Equal(published["response"]!["required"]!.AsArray().Select(n => (string)n!).Order(),
+                reply.AsObject().Select(p => p.Key).Order());
+        }
+    }
+
+    [Fact]
+    public async Task StrictInvalidRequestsFailOnHostAndMcpWithoutChangingOrdinaryFitBehavior()
+    {
+        var good = JsonSerializer.SerializeToNode(Request(), FitEvalContract.Json)!;
+        var invalid = new List<JsonNode>();
+        foreach (var key in new[] { "schemaVersion", "fit", "modulePath", "target" })
+        {
+            var missing = good.DeepClone(); missing.AsObject().Remove(key); invalid.Add(missing);
+            var nil = good.DeepClone(); nil[key] = null; invalid.Add(nil);
+        }
+        foreach (var (key, value) in new[] { ("signatureRadiusMeters", "0"), ("signatureRadiusMeters", "-1"),
+            ("rangeMeters", "-1"), ("angularSpeedRadPerSecond", "-1"), ("rangeMeters", "\"1\""),
+            ("rangeMeters", "1e400"), ("rangeMeters", "true"), ("extra", "0") })
+        {
+            var bad = good.DeepClone(); bad["target"]![key] = JsonNode.Parse(value); invalid.Add(bad);
+        }
+        foreach (var key in new[] { "signatureRadiusMeters", "rangeMeters", "angularSpeedRadPerSecond" })
+        {
+            var missing = good.DeepClone(); missing["target"]!.AsObject().Remove(key); invalid.Add(missing);
+            var nil = good.DeepClone(); nil["target"]![key] = null; invalid.Add(nil);
+        }
+        foreach (var (key, value) in new[] { ("schemaVersion", "bad"), ("modulePath", "high:00"),
+            ("modulePath", "high:1"), ("extra", "bad") })
+        { var bad = good.DeepClone(); bad[key] = value; invalid.Add(bad); }
+        foreach (var (key, value) in new[] { ("typeId", "2147483647"), ("state", "4"), ("extra", "true") })
+        { var bad = good.DeepClone(); bad["fit"]!["modules"]![0]![key] = JsonNode.Parse(value); invalid.Add(bad); }
+        var negativePath = good.DeepClone(); negativePath["fit"]!["modules"]![0]!["index"] = -1;
+        negativePath["modulePath"] = "high:-1"; invalid.Add(negativePath);
+        await using var host = new ScenarioStdioClient();
+        await using var mcp = new McpStdioClient();
+        await mcp.Query("initialize", new { protocolVersion = "2025-06-18" });
+        foreach (var request in invalid)
+        {
+            var reply = await host.Query("fit.turretApplication", request);
+            Assert.Equal(-32602, (int)reply["error"]!["code"]!); Assert.Null(reply["result"]);
+            var tool = await mcp.Tool("fit.turretApplication", request);
+            Assert.True(tool["isError"]!.GetValue<bool>());
+        }
+        var server = new FittingRpcServer(new(Shared.Data));
+        var duplicate = good.ToJsonString().Replace("\"target\":", "\"target\":null,\"target\":");
+        var response = JsonNode.Parse(server.ProcessLine("{\"jsonrpc\":\"2.0\",\"id\":1,"
+            + "\"method\":\"fit.turretApplication\",\"params\":" + duplicate + "}")!)!;
+        Assert.Equal(-32602, (int)response["error"]!["code"]!);
+        var duplicateTool = await mcp.Tool("fit.turretApplication", JsonSerializer.Deserialize<JsonElement>(duplicate));
+        Assert.True(duplicateTool["isError"]!.GetValue<bool>());
+        var baseline = Request();
+        var before = await host.Query("fit.evaluate", baseline.Fit);
+        await host.Query("fit.turretApplication", baseline);
+        var after = await host.Query("fit.evaluate", baseline.Fit);
+        Assert.True(JsonNode.DeepEquals(before["result"], after["result"]));
+        Assert.True(JsonNode.DeepEquals(Read("tests/fixtures/fit-eval-v1/rifter.response.json")["unsupported"],
+            before["result"]!["unsupported"]));
+    }
+
+    private static void Compare(JsonNode expected, JsonNode actual)
+    {
+        if (expected is JsonObject values)
+            foreach (var pair in values) Compare(pair.Value!, actual[pair.Key]!);
+        else Near((double)expected, (double)actual);
+    }
+    private static void SchemaFields(string definition, JsonNode value)
+    {
+        var schema = Read("src/NEngine.Host/Fitting/turret-application-v1.schema.json")["$defs"]![definition]!;
+        Assert.Equal(schema["required"]!.AsArray().Select(n => (string)n!).Order(),
+            value.AsObject().Select(p => p.Key).Order());
+    }
+    private static void Near(double expected, double actual)
+        => Assert.True(double.IsFinite(actual) && Math.Abs(expected - actual) <= 1e-9 * Math.Max(1, Math.Abs(expected)),
+            $"Expected {expected:R}, actual {actual:R}");
+}

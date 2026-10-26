@@ -7,6 +7,8 @@ internal static class McpToolCatalog
     private static readonly JsonObject[] tools =
     [
         Tool("fit.evaluate", "Evaluate a fit with fit-eval-v1.", FitSchema()),
+        Tool("fit.turretApplication", "Selected projectile initial-cycle mean before resistances; not runtime DPS.",
+            TurretApplicationSchema()),
         Tool("fit.capacitorUsage", "Initial-cycle own activation consumption; NOT net balance or stability.",
             Required(["schemaVersion", "fit"],
                 ("schemaVersion", new JsonObject { ["const"] = "capacitor-usage-v1" }), ("fit", FitSchema()))),
@@ -66,6 +68,19 @@ internal static class McpToolCatalog
         var result = new JsonArray();
         foreach (var tool in tools) result.Add(tool.DeepClone());
         return result;
+    }
+
+    private static JsonObject TurretApplicationSchema()
+    {
+        var signature = Number(); signature["exclusiveMinimum"] = 0;
+        var range = Number(); range["minimum"] = 0;
+        var angular = Number(); angular["minimum"] = 0;
+        var path = String(); path["pattern"] = "^(high|med|low|rig|sub):(0|[1-9][0-9]*)$";
+        return Required(["schemaVersion", "fit", "modulePath", "target"],
+            ("schemaVersion", new JsonObject { ["const"] = "turret-application-v1" }),
+            ("fit", FitSchema()), ("modulePath", path),
+            ("target", Required(["signatureRadiusMeters", "rangeMeters", "angularSpeedRadPerSecond"],
+                ("signatureRadiusMeters", signature), ("rangeMeters", range), ("angularSpeedRadPerSecond", angular))));
     }
 
     internal static bool Contains(string name)
