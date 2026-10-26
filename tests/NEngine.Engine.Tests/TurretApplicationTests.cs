@@ -126,7 +126,7 @@ public sealed class TurretApplicationTests
             (new(Rack.High, 0, 2889, ModuleState.Active, 230), "unloaded"),
             (new(Rack.High, 0, 2889, ModuleState.Active, 193), "unloaded"),
             (new(Rack.High, 10, 2889, ModuleState.Active, 185), "notAdmitted"),
-            (new(Rack.High, 0, 561, ModuleState.Active, 230), "unsupportedFamily"),
+            (new(Rack.High, 0, 561, ModuleState.Active, 230), hybrid ? "unloaded" : "unsupportedFamily"),
             (new(Rack.High, 0, 10678, ModuleState.Active), hybrid ? "unloaded" : "unsupportedFamily"),
             (new(Rack.High, 0, 3178, ModuleState.Offline, 222), hybrid ? "inactive" : "unsupportedFamily"),
             (new(Rack.High, 0, 10680, ModuleState.Online, 222), hybrid ? "inactive" : "unsupportedFamily"),
