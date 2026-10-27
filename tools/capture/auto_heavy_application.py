@@ -8,7 +8,8 @@ import importlib.util
 import json
 from pathlib import Path
 
-spec = importlib.util.spec_from_file_location("auto_light_capture", Path(__file__).with_name("auto_light_application.py"))
+spec = importlib.util.spec_from_file_location(
+    "auto_light_capture", Path(__file__).with_name("auto_light_application.py"))
 audit = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(audit)
 native = audit.native
