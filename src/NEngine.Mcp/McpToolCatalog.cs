@@ -19,6 +19,12 @@ internal static class McpToolCatalog
             ("limit", Integer(1, 500)))),
         Tool("catalog.type", "Read static type details by type ID.",
             Required(["typeId"], ("typeId", Integer()))),
+        Tool("catalog.variations", "Read official direct parent/children and meta groups, not fitting compatibility. "
+            + "publishedOnly defaults true and filters children only.",
+            Required(["schemaVersion", "typeId"],
+                ("schemaVersion", new JsonObject { ["const"] = "type-variations-v1" }),
+                ("typeId", Integer(0, int.MaxValue)),
+                ("publishedOnly", new JsonObject { ["type"] = "boolean", ["default"] = true }))),
         Tool("catalog.effects", "Read imported static Dogma declarations; not executed effects or game support.",
             Required(["schemaVersion", "typeId"],
                 ("schemaVersion", new JsonObject { ["const"] = "type-effects-v1" }),

@@ -6,7 +6,7 @@ using System.Text;
 
 namespace NEngine.Data;
 
-/// <summary>V1 prefix, then versioned text/market extensions. Old readers ignore the tail.</summary>
+/// <summary>V1 prefix, then versioned metadata extensions. Old readers ignore the tail.</summary>
 internal static class StaticFormat
 {
     public const int Version = 1;
@@ -19,6 +19,8 @@ internal static class StaticFormat
     private const int DescriptionVersion = 1;
     private const uint TraitsMagic = 0x5454464E; // "NFTT"
     private const int TraitsVersion = 1;
+    private const uint VariationsMagic = 0x5256464E; // "NFVR"
+    private const int VariationsVersion = 1;
 
     public static void Write(StaticTables t, Stream stream)
     {
@@ -58,6 +60,9 @@ internal static class StaticFormat
         Table(w, t.TraitBonuses);
         Table(w, t.TraitTranslations);
         Table(w, t.TraitBytes);
+        w.Write(VariationsMagic);
+        w.Write(VariationsVersion);
+        Table(w, t.TypeVariations);
     }
 
     public static StaticTables Read(ReadOnlySpan<byte> bytes)
@@ -95,6 +100,9 @@ internal static class StaticFormat
         tables.TraitBonuses = r.Table<TraitBonusRow>();
         tables.TraitTranslations = r.Table<TraitTranslationRow>();
         tables.TraitBytes = r.Table<byte>();
+        if (r.Remaining < 8 || r.UInt32() != VariationsMagic || r.Int32() != VariationsVersion)
+            throw new InvalidDataException("Static data needs type variations extension v1. Re-run import.");
+        tables.TypeVariations = r.RequiredTable<TypeVariationRow>("type variations extension v1");
         return tables;
     }
 
@@ -131,6 +139,15 @@ internal static class StaticFormat
             var rows = MemoryMarshal.Cast<byte, T>(bytes.Slice(at, size)).ToArray();
             at += size;
             return rows;
+        }
+
+        public T[] RequiredTable<T>(string extension) where T : unmanaged
+        {
+            if (Remaining < 4) throw new InvalidDataException($"Static data needs {extension}. Re-run import.");
+            var count = BitConverter.ToInt32(bytes[at..]);
+            if (count < 0 || (long)count * Unsafe.SizeOf<T>() > Remaining - 4)
+                throw new InvalidDataException($"Static data needs {extension}. Re-run import.");
+            return Table<T>();
         }
     }
 }
