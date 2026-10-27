@@ -72,7 +72,9 @@ public sealed class CycleControlTests
         var targeted = !eft.Contains("Armor Repairer II\n\n") && !eft.Contains("Small Shield Booster")
             && !eft.Contains("Capacitor Booster");
         var input = Input(eft, slot, targeted) with { Scripts = Script("module.exports.loop=()=>{};") };
-        var session = CombatReplaySession.Open(Shared.Data, input);
+        // Private functional headroom for both command paths; no warm-up tick or production timing change.
+        var rules = new CombatRuleSet(Shared.Data) { ScriptSpeed = 0.01 };
+        var session = CombatReplaySession.Open(Shared.Data, input, rules);
         var initial = Module(session.InitialFrame);
         Assert.True(initial.Cycling);
         Assert.True(initial.DesiredActive && (!eft.Contains("Capacitor Booster") || initial.OverloadApplied == true));
@@ -97,8 +99,15 @@ public sealed class CycleControlTests
         var address = char.ToUpperInvariant(slot[0]) + "1";
         var action = repeat ? $"s.setAutoRepeat('{address}',false)" : $"s.deactivate('{address}')";
         var scripted = CombatReplaySession.Open(Shared.Data, input with { Scripts =
-            Script("module.exports.loop=()=>{const s=Game.ships.A;" + action + ";};") });
+            Script("module.exports.loop=()=>{const s=Game.ships.A;" + action + ";};") }, rules);
         scripted.Step("same", 0, session.Tick, 30000);
+        foreach (var replay in new[] { session, scripted })
+            foreach (var record in replay.Frames(1, replay.Tick).Records)
+                foreach (var script in record!.Scripts)
+                    Assert.True(JsonSerializer.SerializeToElement(script).GetProperty("fault").ValueKind
+                        == JsonValueKind.Null, $"{eft}/{slot}/repeat:{repeat}; "
+                            + $"path={(replay == session ? "direct" : "scripted")}; "
+                            + JsonSerializer.Serialize(record));
         Assert.Equal(frames.Select(f => f.Hash), scripted.Frames(0, scripted.Tick).Frames.Select(f => f.Hash));
         Assert.Single(scripted.Frames(1, scripted.Tick).Records.SelectMany(r => r!.Commands));
         Assert.Equal(session.Frames(1, 1).Records[0]!.Commands[0].Command with { TimeUs = null },
