@@ -3,6 +3,7 @@ param([string]$Directory)
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '../../tools/cleanup-paths.ps1')
 function Assert([bool]$Value, [string]$Message) { if (!$Value) { throw $Message } }
+Assert ($env:GITHUB_ACTIONS -ne 'true' -or $env:UseSharedCompilation -eq 'false') 'CI compiler default is shared'
 $root = Get-CleanupAbsolutePath $Directory
 $ciRoots = @((Join-Path $root 'engine/diagnostics'), (Join-Path $root 'engine/temp'))
 $sentinel = Join-Path $root 'gui/keep'
