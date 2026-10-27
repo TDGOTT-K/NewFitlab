@@ -25,7 +25,9 @@ jobs:
             github.event.pull_request.user.id == 256029873 &&
             github.event.pull_request.author_association == 'OWNER')) &&
           fromJSON('["self-hosted", "Windows", "newfitlab"]') || fromJSON('["windows-latest"]') }}
-    timeout-minutes: 40
+    # Include both head/base checks and final successful-run cleanup after the trace-enabled suites.
+    # This whole-job watchdog is not a benchmark gate; individual performance limits stay unchanged.
+    timeout-minutes: 50
     permissions:
       contents: read
     env:
