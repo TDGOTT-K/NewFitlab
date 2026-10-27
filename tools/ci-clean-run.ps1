@@ -28,6 +28,10 @@ foreach ($path in $paths) {
   }
   if (@($tree.Items | Where-Object Name -eq '.git').Count) { throw "Retain registered source: $path" }
 }
+if (Test-Path -LiteralPath (Join-Path $paths[0] 'VBCSCompiler')) {
+  . (Join-Path $PSScriptRoot 'ci-compiler.ps1')
+  Stop-CiRunCompiler $paths[0]
+}
 $snapshot = { @{ Available=$true; ProtectedPaths=@((Join-Path $root '_not_a_run')) } }
 foreach ($path in $paths) {
   if (!(Test-Path -LiteralPath $path)) { continue }

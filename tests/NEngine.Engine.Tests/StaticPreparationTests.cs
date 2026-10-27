@@ -7,7 +7,7 @@ namespace NEngine.Engine.Tests;
 public sealed class StaticPreparationTests
 {
     [Fact]
-    public void CheckPreflightKeepsAValidOverrideWithoutImportingLocalData()
+    public void PreflightPreservesAValidOverrideAndImportDisablesTheSharedCompiler()
     {
         var root = new DirectoryInfo(AppContext.BaseDirectory);
         while (!File.Exists(Path.Combine(root.FullName, "NEngine.slnx"))) root = root.Parent!;
@@ -30,6 +30,18 @@ public sealed class StaticPreparationTests
             $env:NENGINE_STATIC='valid-external-library.bin'
             Initialize-StaticData $PWD FakeDotnet
             if ($script:validations -ne 1 -or $env:NENGINE_STATIC -ne 'valid-external-library.bin') { exit 1 }
+            # Isolated command-contract control: no import, download or library copy actually runs.
+            . ./tools/prepare-static.ps1
+            $env:GITHUB_ACTIONS=''
+            $env:NENGINE_SDE_ZIP="$PWD/global.json"
+            function Get-FileHash { @{ Hash=(Get-Content data/source-lock.json -Raw | ConvertFrom-Json).sha256 } }
+            function Copy-Item { }
+            function ImportDotnet {
+              if ($args[0] -ne 'run' -or $args.IndexOf('-p:UseSharedCompilation=false') -lt 1 -or
+                $args.IndexOf('-p:UseSharedCompilation=false') -ge $args.IndexOf('--')) { throw 'Shared compiler' }
+              $global:LASTEXITCODE=0
+            }
+            Import-PinnedStaticData $PWD ImportDotnet
             """);
         using var process = Process.Start(start)!;
         var error = process.StandardError.ReadToEnd();

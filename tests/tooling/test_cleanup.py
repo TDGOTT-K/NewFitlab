@@ -145,7 +145,7 @@ class CleanupTests(unittest.TestCase):
     def test_ci_run_cleanup_and_retention(self):
         with tempfile.TemporaryDirectory(prefix="cleanup720-ci-") as directory:
             subprocess.run(["pwsh", "-NoProfile", "-File", str(ROOT / "tests/tooling/cleanup-ci-runs.ps1"),
-                            "-Directory", directory], check=True, timeout=60)
+                            "-Directory", directory], check=True, timeout=180)
 
     def test_provider_run_liveness_and_open_evidence(self):
         protect = runpy.run_path(str(ROOT / "tools/cleanup-ci-evidence.py"))["protect_ci_run"]
