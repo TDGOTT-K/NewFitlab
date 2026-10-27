@@ -13,6 +13,9 @@ internal static class McpToolCatalog
         Tool("fit.capacitorAverage", "Constant own-load equilibrium; NOT discrete stability or depletion time.",
             Required(["schemaVersion", "fit"],
                 ("schemaVersion", new JsonObject { ["const"] = "capacitor-average-v1" }), ("fit", FitSchema()))),
+        Tool("fit.capacitorDiscrete", "Uncharged own-load Pyfa six-hour profile; NOT perpetual or combat stability.",
+            Required(["schemaVersion", "fit"],
+                ("schemaVersion", new JsonObject { ["const"] = "capacitor-discrete-v1" }), ("fit", FitSchema()))),
         Tool("catalog.search", "Search published types by name, group, or category.", Shape(
             ("query", String()), ("prefix", Boolean()), ("groupId", CatalogFilterId()),
             ("categoryId", CatalogFilterId()), ("publishedOnly", Boolean()), ("offset", Integer()),
