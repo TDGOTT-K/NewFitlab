@@ -94,10 +94,17 @@ public static class FitMissileApplication
             cruise: true, torpedoes: true, rapid: true, advancedLight: true, autoLight: true, autoHeavy: true,
             autoCruise: true);
 
+    /// <summary>V12 adds rapid-light FoF initial impact, not acquisition, reload or sustained output.</summary>
+    public static FitMissileApplicationResult ComputeWithRapidAutoTargetingLightMissiles(CompiledFit compiled,
+        FitResult result, FitItem source, MissileApplicationTarget target)
+        => Compute(compiled, result, source, target, rockets: true, heavy: true, heavyAssault: true,
+            cruise: true, torpedoes: true, rapid: true, advancedLight: true, autoLight: true, autoHeavy: true,
+            autoCruise: true, rapidAutoLight: true);
+
     private static FitMissileApplicationResult Compute(CompiledFit compiled, FitResult result, FitItem source,
         MissileApplicationTarget target, bool rockets, bool heavy, bool heavyAssault = false, bool cruise = false,
         bool torpedoes = false, bool rapid = false, bool advancedLight = false, bool autoLight = false,
-        bool autoHeavy = false, bool autoCruise = false)
+        bool autoHeavy = false, bool autoCruise = false, bool rapidAutoLight = false)
     {
         FitMissileApplicationResult Unavailable(MissileApplicationReason reason)
             => new(MissileApplicationStatus.Unavailable, reason, null);
@@ -128,7 +135,9 @@ public static class FitMissileApplication
                 || (autoCruise && AutoTargetingCharge(compiled.Data, source, charge, 506, 396)),
             508 => ConventionalCharge(compiled.Data, source, charge, 89, 657),
             // Only these rapid branches use the charge's declared NORMAL launcher group.
-            511 => ConventionalCharge(compiled.Data, source, charge, 384, 653, mappedLauncherGroup: 509),
+            511 => ConventionalCharge(compiled.Data, source, charge, 384, 653, mappedLauncherGroup: 509)
+                || (rapidAutoLight && AutoTargetingCharge(compiled.Data, source, charge, 511, 394,
+                    mappedLauncherGroup: 509)),
             1245 => ConventionalCharge(compiled.Data, source, charge, 385, 655, mappedLauncherGroup: 510),
             _ => false,
         };
@@ -168,7 +177,7 @@ public static class FitMissileApplication
     private static bool Positive(double value) => double.IsFinite(value) && value > 0;
 
     private static bool AutoTargetingCharge(StaticData data, FitItem source, FitItem charge,
-        int launcherFamily, int chargeFamily)
+        int launcherFamily, int chargeFamily, int? mappedLauncherGroup = null)
     {
         ref readonly var launcher = ref data.Type(source.TypeId);
         ref readonly var type = ref data.Type(charge.TypeId);
@@ -178,7 +187,8 @@ public static class FitMissileApplication
             && DefaultEffect(data, type, 104)
             && data.Effect(104) is { Category: EffectCategory.Active, DurationAttributeId: -1,
                 DischargeAttributeId: -1, RangeAttributeId: -1, FalloffAttributeId: -1 }
-            && data.TryGetTypeAttribute(type, 137, out var launcherGroup) && launcherGroup == launcherFamily
+            && data.TryGetTypeAttribute(type, 137, out var launcherGroup)
+            && launcherGroup == (mappedLauncherGroup ?? launcherFamily)
             && FitCharges.DeclaredCompatible(data, launcher, type);
     }
 

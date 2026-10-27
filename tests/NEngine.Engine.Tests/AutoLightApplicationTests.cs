@@ -10,7 +10,8 @@ public sealed class AutoLightApplicationTests
     public static IEnumerable<object[]> InvalidTargets()
     {
         foreach (var version in new[] { MissileApplication.AutoTargetingLightVersion,
-            MissileApplication.AutoTargetingHeavyVersion, MissileApplication.AutoTargetingCruiseVersion })
+            MissileApplication.AutoTargetingHeavyVersion, MissileApplication.AutoTargetingCruiseVersion,
+            MissileApplication.RapidAutoTargetingLightVersion })
             foreach (var (signature, speed) in new[] { (double.NaN, 0d), (double.PositiveInfinity, 0d),
                 (40d, double.PositiveInfinity), (40d, double.NaN), (40d, -1d) })
                 yield return [version, signature, speed];
@@ -30,7 +31,8 @@ public sealed class AutoLightApplicationTests
     public static IEnumerable<object[]> MetadataCases()
     {
         foreach (var version in new[] { MissileApplication.AutoTargetingLightVersion,
-            MissileApplication.AutoTargetingHeavyVersion, MissileApplication.AutoTargetingCruiseVersion })
+            MissileApplication.AutoTargetingHeavyVersion, MissileApplication.AutoTargetingCruiseVersion,
+            MissileApplication.RapidAutoTargetingLightVersion })
             foreach (var corruption in new[] { "default", "category", "duration", "discharge", "range", "falloff" })
                 yield return [version, corruption];
     }

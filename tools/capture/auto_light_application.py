@@ -35,7 +35,7 @@ def cases():
                "states": {"high:0": state, **({"med:0": "active"} if boosted else {})}}
 
 
-def support(sde, launcher=509, charge=394, counts=(11, 8), excluded=(32461,)):
+def support(sde, launcher=509, charge=394, counts=(11, 8), excluded=(32461,), mapped_launcher=None):
     with zipfile.ZipFile(sde) as archive:
         tables = {name: {r["_key"]: r for r in map(json.loads, archive.open(name + ".jsonl"))}
                   for name in ("types", "groups", "typeDogma", "dogmaEffects")}
@@ -58,7 +58,8 @@ def support(sde, launcher=509, charge=394, counts=(11, 8), excluded=(32461,)):
                 assert any(e["effectID"] == 40 for e in row["dogmaEffects"]) == (tid not in excluded)
                 assert any(attrs.get(a) == charge for a in (604, 605, 606, 609, 610))
             else:
-                assert attrs[137] == launcher and all(attrs[a] > 0 for a in (653, 654, 1353))
+                normal = launcher if mapped_launcher is None else mapped_launcher
+                assert attrs[137] == normal and all(attrs[a] > 0 for a in (653, 654, 1353))
             rows.append({"typeId": tid, "name": item["name"]["en"], "defaultEffect": effect,
                          "compatibility": {str(a): attrs[a] for a in (128, 137, 604, 605, 606, 609, 610)
                                            if a in attrs}})

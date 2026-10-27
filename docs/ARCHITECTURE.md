@@ -673,6 +673,20 @@ No older recapture or extra ne-check credit, ARCH12.1/reference/tolerance/thresh
 selection/lock/range/flight/arrival/resists, payment/reload/exhaustion/sustainable/whole-ship or runtime support;
 rapid-FoF/special/XL/bombs and unestablished families remain excluded. Existing provenance/issues are retained.
 
+#930 adds explicit opt-in `missile-application-v12` for rapid-light FoF initial-cycle successful impact only.
+V1-v11 schemas/admission/results, conventional light/heavy/cruise FoF, default fit and shared DTO/math remain unchanged.
+Require published category7/group511 rapid-light source/default101 ACTIVE duration51/discharge6/no range-falloff,
+compiled Missile output, and declared-compatible published category8/group394 LIGHT FoF/default104 ACTIVE
+without attribute bindings. All12 pinned rapid-light launchers declare chargeGroup2/605=394; all eight compatible
+charges declare NORMAL launcherGroup137=509, not rapid511. Only this new branch explicitly maps511->509;
+conventional-family gates are unchanged, and rapid-heavy FoF remains excluded. No implicit version upgrade.
+`tools/capture/rapid_auto_light_application.py` calls the verified pinned native fitted APIs/scalar, read-only
+gamedata/in-memory saveddata, before adapter changes, for six new Caracal fits/30 controls: rapid I/II, ordinary/Legion,
+four channels, All0/All5 hull/skills/damage/application modifiers/overload and stationary/fast small/large targets.
+No earlier recapture/ne-check credit, ARCH12.1/reference/tolerance/threshold changes. Final attributes/units/provenance,
+fit issues and unavailable/null reasons are retained. This is NOT acquisition/selection/lock/range/flight/arrival,
+geometry/resists/payment/reload/exhaustion/sustainable/whole-fit/runtime or unestablished special/XL/bomb support.
+
 #### 8.1.1 角色技能适配 `character-skills-v1`
 
 #851 增加独立方法及 `Fitting/character-skills-v1.schema.json`，不改既有 fit/catalog 响应。
