@@ -139,8 +139,8 @@ public sealed class FittingRpcServer
     private object Dispatch(string method, JsonElement parameters) => method switch
     {
         "fit.evaluate" => evaluator.Evaluate(Read<FitEvalRequest>(parameters)),
-        "fit.turretApplication" => turretApplication.Project(
-            CharacterSkillContract.Read<TurretApplicationRequest>(parameters)),
+        "fit.turretApplication" => TurretApplicationJson.Serialize(turretApplication.Project(
+            CharacterSkillContract.Read<TurretApplicationRequest>(parameters))),
         "fit.capacitorUsage" => capacitorUsage.Project(
             CharacterSkillContract.Read<CapacitorUsageRequest>(parameters)),
         "fit.capacitorAverage" => capacitorAverage.Project(

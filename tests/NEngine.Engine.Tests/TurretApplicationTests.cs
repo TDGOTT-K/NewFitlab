@@ -121,7 +121,7 @@ public sealed class TurretApplicationTests
             (new(Rack.High, 0, 10678, ModuleState.Active), "unsupportedFamily"),
             (new(Rack.High, 0, 3017, ModuleState.Active, 246), "unsupportedFamily"),
             (new(Rack.High, 0, 499, ModuleState.Active, 210), "unsupportedFamily"),
-            (new(Rack.High, 0, 47272, ModuleState.Active), "unsupportedFamily"),
+            (new(Rack.High, 0, 47272, ModuleState.Active), "notAdmitted"),
             (new(Rack.Low, 0, 2048, ModuleState.Online), "unsupportedFamily") })
         {
             var request = baseline with { Fit = baseline.Fit with { Modules = [module] },
@@ -135,6 +135,25 @@ public sealed class TurretApplicationTests
             if (status == "notAdmitted" || module.ChargeTypeId is 230 or 193)
                 Assert.Contains(actual.Issues, issue => issue.Severity == IssueSeverity.Error);
         }
+        // The disintegrator is admitted only on its SDE-declared hulls, but remains outside this family.
+        var disintegrator = Project(baseline with { Fit = baseline.Fit with { HullTypeId = 47269,
+            Modules = [new(Rack.High, 0, 47272, ModuleState.Active)] } });
+        Assert.Equal("unsupportedFamily", disintegrator.Status);
+        Assert.Equal(47272, disintegrator.Source!.ModuleTypeId);
+        Assert.Null(disintegrator.ExpectedShot); Assert.Null(disintegrator.ExpectedHpPerSecond);
+    }
+
+    [Fact]
+    public void ProbabilityPowerOfTwoRoundTripsExactlyThroughTheResponseBoundary()
+    {
+        var response = Project(Request(Artillery["samples"]![2]));
+        Assert.Equal(BitConverter.Int64BitsToDouble(0x3e60000000000000), response.HitProbability);
+        var roundTrip = TurretApplicationJson.Serialize(response)
+            .Deserialize<TurretApplicationResponse>(FitEvalContract.Json)!;
+        Assert.Equal(response.HitProbability, roundTrip.HitProbability);
+        Assert.Equal(response.MeanDamageMultiplier, roundTrip.MeanDamageMultiplier);
+        Assert.Equal(response.ExpectedShot, roundTrip.ExpectedShot);
+        Assert.Equal(response.ExpectedHpPerSecond, roundTrip.ExpectedHpPerSecond);
     }
 
     [Theory]
@@ -205,7 +224,7 @@ public sealed class TurretApplicationTests
                 Assert.True(JsonNode.DeepEquals(constraint.Value,
                     schema["properties"]!["target"]!["properties"]![target.Key]![constraint.Key]));
         var baseline = Request();
-        foreach (var request in new[] { baseline, Request(Artillery["samples"]![0]),
+        foreach (var request in new[] { baseline, Request(Artillery["samples"]![0]), Request(Artillery["samples"]![2]),
             Request(Artillery["samples"]![12]), baseline with { Fit = baseline.Fit with
             { Modules = [baseline.Fit.Modules[0] with { ChargeTypeId = null }] } } })
         {
