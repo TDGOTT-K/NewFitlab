@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:newfitlab:attribute-info-v1",
+  "title": "Official static Dogma attribute definition, not a fitted value or evaluated constraint",
+  "$defs": {
+    "id": { "type": "integer", "minimum": 0, "maximum": 2147483647 },
+    "reference": {
+      "description": "Raw nonnegative imported ID, not a numeric bound. Null means no imported declaration.",
+      "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }]
+    },
+    "version": { "const": "attribute-info-v1" },
+    "request": {
+      "type": "object", "additionalProperties": false, "required": ["schemaVersion", "attributeId"],
+      "properties": {
+        "schemaVersion": { "$ref": "#/$defs/version" }, "attributeId": { "$ref": "#/$defs/id" }
+      }
+    },
+    "names": {
+      "description": "Existing six-language source maps; missing keys and empty strings are not synthesized.",
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "en": { "type": "string" }, "zh": { "type": "string" }, "ja": { "type": "string" },
+        "de": { "type": "string" }, "ru": { "type": "string" }, "fr": { "type": "string" }
+      }
+    },
+    "unit": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "object", "additionalProperties": false, "required": ["displayName"],
+          "properties": { "displayName": { "$ref": "#/$defs/names" } } }
+      ]
+    },
+    "info": {
+      "type": "object", "additionalProperties": false, "required": ["name", "displayName", "unitId", "unit"],
+      "properties": {
+        "name": { "type": "string" }, "displayName": { "$ref": "#/$defs/names" },
+        "unitId": { "$ref": "#/$defs/reference" }, "unit": { "$ref": "#/$defs/unit" }
+      },
+      "allOf": [
+        { "if": { "properties": { "unitId": { "type": "null" } } },
+          "then": { "properties": { "unit": { "type": "null" } } },
+          "else": { "properties": { "unit": { "type": "object" } } } }
+      ]
+    },
+    "definition": {
+      "type": "object", "additionalProperties": false,
+      "required": ["defaultValue", "stackable", "highIsGood", "minAttributeId", "maxAttributeId"],
+      "properties": {
+        "defaultValue": { "type": "number", "description": "Imported default, not a missing fitted-value substitute." },
+        "stackable": { "type": "boolean", "description": "Raw flag; not source stacking-penalty eligibility." },
+        "highIsGood": { "type": "boolean", "description": "Raw flag; not a global rating or mutation-source override." },
+        "minAttributeId": { "$ref": "#/$defs/reference" }, "maxAttributeId": { "$ref": "#/$defs/reference" }
+      }
+    },
+    "response": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schemaVersion", "engineVersion", "dataBuild", "dataSourceSha256", "attributeId",
+                   "source", "semantics", "info", "definition"],
+      "properties": {
+        "schemaVersion": { "$ref": "#/$defs/version" }, "engineVersion": { "type": "string", "minLength": 1 },
+        "dataBuild": { "type": "integer", "minimum": 1 },
+        "dataSourceSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "attributeId": { "$ref": "#/$defs/id" },
+        "source": { "const": "official-sde:dogmaAttributes+dogmaUnits" },
+        "semantics": { "const": "static-attribute-definition" },
+        "info": { "$ref": "#/$defs/info" }, "definition": { "$ref": "#/$defs/definition" }
+      }
+    }
+  }
+}
