@@ -18,6 +18,7 @@ public sealed class FittingRpcServer
     private readonly CapacitorAverage capacitorAverage;
     private readonly TurretApplication turretApplication;
     private readonly SentryApplication sentryApplication;
+    private readonly MobileDroneApplication mobileDroneApplication;
     private readonly FittingCatalog catalog;
     private readonly CharacterSkills skills;
     private readonly SkillPointProjection skillPoints;
@@ -35,6 +36,7 @@ public sealed class FittingRpcServer
         capacitorAverage = new(session);
         turretApplication = new(session);
         sentryApplication = new(session);
+        mobileDroneApplication = new(session);
         skillPoints = new(session.Data);
         market = new(session.Data);
         descriptions = new(session.Data);
@@ -139,6 +141,8 @@ public sealed class FittingRpcServer
             CharacterSkillContract.Read<TurretApplicationRequest>(parameters)),
         "fit.sentryApplication" => sentryApplication.Project(
             CharacterSkillContract.Read<SentryApplicationRequest>(parameters)),
+        "fit.mobileDroneApplication" => mobileDroneApplication.Project(
+            CharacterSkillContract.Read<MobileDroneApplicationRequest>(parameters)),
         "fit.capacitorUsage" => capacitorUsage.Project(
             CharacterSkillContract.Read<CapacitorUsageRequest>(parameters)),
         "fit.capacitorAverage" => capacitorAverage.Project(

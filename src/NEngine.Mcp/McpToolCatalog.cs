@@ -11,6 +11,8 @@ internal static class McpToolCatalog
             TurretApplicationSchema()),
         Tool("fit.sentryApplication", "Selected stationary sentry mean before resistances; explicit effective stack.",
             SentryApplicationSchema()),
+        Tool("fit.mobileDroneApplication", "Selected mobile-drone static graph assumptions; NOT pursuit or combat.",
+            MobileDroneApplicationSchema()),
         Tool("fit.capacitorUsage", "Initial-cycle own activation consumption; NOT net balance or stability.",
             Required(["schemaVersion", "fit"],
                 ("schemaVersion", new JsonObject { ["const"] = "capacitor-usage-v1" }), ("fit", FitSchema()))),
@@ -105,6 +107,27 @@ internal static class McpToolCatalog
                 ["signatureRadiusMeters", "rangeMeters", "transverseSpeedMetersPerSecond", "radiusMeters"],
                 ("signatureRadiusMeters", Scalar(true)), ("rangeMeters", Scalar()),
                 ("transverseSpeedMetersPerSecond", Scalar()), ("radiusMeters", Scalar()))));
+    }
+
+    private static JsonObject MobileDroneApplicationSchema()
+    {
+        JsonObject Scalar(bool positive = false, double maximum = double.MaxValue)
+        {
+            var number = Number(); number[positive ? "exclusiveMinimum" : "minimum"] = 0;
+            number["maximum"] = maximum;
+            return number;
+        }
+        var path = String(); path["pattern"] = "^drone:(0|[1-9][0-9]*)$";
+        return Required(["schemaVersion", "fit", "dronePath", "graphMode", "attacker", "target"],
+            ("schemaVersion", new JsonObject { ["const"] = "mobile-drone-application-v1" }),
+            ("fit", FitSchema()), ("dronePath", path), ("graphMode", Enum("auto", "followAttacker", "followTarget")),
+            ("attacker", Required(["speedMetersPerSecond", "angleDegrees"],
+                ("speedMetersPerSecond", Scalar()), ("angleDegrees", Scalar(maximum: 360)))),
+            ("target", Required(
+                ["signatureRadiusMeters", "rangeMeters", "speedMetersPerSecond", "angleDegrees", "radiusMeters"],
+                ("signatureRadiusMeters", Scalar(true)), ("rangeMeters", Scalar()),
+                ("speedMetersPerSecond", Scalar()), ("angleDegrees", Scalar(maximum: 360)),
+                ("radiusMeters", Scalar()))));
     }
 
     private static JsonObject CharacterDescribeSchema()
