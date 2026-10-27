@@ -24,6 +24,7 @@ public sealed class FittingRpcServer
     private readonly TypeEffects effects;
     private readonly TypeTraits traits;
     private readonly MutationCatalog mutations;
+    private readonly MutationCatalogV2 mutationsV2;
     private readonly ScenarioRpc scenarios;
     private readonly object outputGate = new();
 
@@ -38,6 +39,7 @@ public sealed class FittingRpcServer
         effects = new(session.Data);
         traits = new(session.Data);
         mutations = new(session.Data);
+        mutationsV2 = new(session.Data);
         scenarios = new(session.Data, rules);
     }
 
@@ -142,7 +144,7 @@ public sealed class FittingRpcServer
         "catalog.description" => descriptions.Describe(CharacterSkillContract.Read<TypeDescriptionRequest>(parameters)),
         "catalog.effects" => effects.Describe(CharacterSkillContract.Read<TypeEffectsRequest>(parameters)),
         "catalog.traits" => traits.Describe(CharacterSkillContract.Read<TypeTraitsRequest>(parameters)),
-        "catalog.mutations" => mutations.Describe(CharacterSkillContract.Read<MutationCatalogRequest>(parameters)),
+        "catalog.mutations" => Mutations(parameters),
         "catalog.charges" => catalog.Charges(Read<CatalogChargesRequest>(parameters)),
         "catalog.marketGroups" => market.Groups(CharacterSkillContract.Read<MarketGroupsRequest>(parameters)),
         "catalog.marketMembership" => market.Membership(
@@ -153,6 +155,13 @@ public sealed class FittingRpcServer
         "engine.info" => Info(parameters),
         _ => throw new RpcFault(-32601, "Method not found."),
     };
+
+    private object Mutations(JsonElement parameters)
+    {
+        var request = CharacterSkillContract.Read<MutationCatalogRequest>(parameters);
+        return request.SchemaVersion == MutationCatalogV2.Version
+            ? mutationsV2.Describe(request) : mutations.Describe(request);
+    }
 
     private EngineInfo Info(JsonElement parameters)
     {

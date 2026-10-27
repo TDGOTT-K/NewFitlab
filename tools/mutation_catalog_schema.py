@@ -20,7 +20,7 @@ def load(path):
     return json.loads((ROOT / path).read_text("utf-8"))
 
 
-def source_catalog(archive):
+def source_catalog(archive, version=VERSION):
     def rows(table):
         return {r["_key"]: r for line in archive.open(table + ".jsonl") if (r := json.loads(line))}
 
@@ -59,9 +59,12 @@ def source_catalog(archive):
                 own.setdefault(native_id, types[base_id][field])
         value = own.get(attribute_id)
         endpoints = [value * source[k] for k in ("min", "max")] if value is not None else None
-        return {"attributeId": attribute_id, "info": info, "definition": meta,
+        result = {"attributeId": attribute_id, "info": info, "definition": meta,
                 "multiplierMin": source["min"], "multiplierMax": source["max"], "baseValue": value,
                 "minimum": min(endpoints) if endpoints else None, "maximum": max(endpoints) if endpoints else None}
+        if version == "mutation-catalog-v2":
+            result["sourceHighIsGoodOverride"] = source.get("highIsGood")
+        return result
 
     by_base = {}
     for mutaplasmid_id, row in sorted(mutations.items()):
@@ -78,18 +81,52 @@ def source_catalog(archive):
     return summary, by_base
 
 
+def preference_contract(schema, by_base):
+    """Source declarations and strict additive shape; never infer an effective preference."""
+    explicit, absent = {}, set()
+    for options in by_base.values():
+        for option in options:
+            for attribute in option["attributes"]:
+                key = (option["mutaplasmid"]["typeId"], attribute["attributeId"])
+                value = attribute["sourceHighIsGoodOverride"]
+                if value is None:
+                    absent.add(key)
+                else:
+                    explicit[key] = value
+                    assert value != attribute["definition"]["highIsGood"], key
+    expected = {(m, 20): False for m in (47699, 47700, 47701, 85557, 85558, 85559)}
+    expected.update({(m, 73): True for m in (52228, 52229, 52231, 85490, 85492, 85493)})
+    assert explicit == expected and len(absent) == 2112 and not absent.intersection(explicit)
+    sample = next(a for options in by_base.values() for o in options for a in o["attributes"])
+    check = validator(schema, "attribute")
+    old = validator(load("src/NEngine.Host/Fitting/mutation-catalog-v1.schema.json"), "attribute")
+    field = "sourceHighIsGoodOverride"
+    for value in (None, False, True):
+        candidate = dict(sample, **{field: value})
+        check.validate(candidate)
+        assert not old.is_valid(candidate)
+    for value in (0, 1, "false", [], {}):
+        assert not check.is_valid(dict(sample, **{field: value}))
+    without = {key: value for key, value in sample.items() if key != field}
+    old.validate(without)
+    assert not check.is_valid(without) and not check.is_valid(dict(sample, effectiveHighIsGood=True))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dotnet", type=Path, required=True)
     parser.add_argument("--sde", type=Path)
+    parser.add_argument("--version", choices=(VERSION, "mutation-catalog-v2"), default=VERSION)
     args = parser.parse_args()
     lock = load("data/source-lock.json")
     path = args.sde or Path(os.environ.get("NENGINE_SDE_ZIP", ROOT / ".cache/sde" / lock["sourceUrl"].split("/")[-1]))
     assert hashlib.sha256(path.read_bytes()).hexdigest() == lock["sha256"]
     with zipfile.ZipFile(path) as archive:
-        summary, by_base = source_catalog(archive)
-    schema = load("src/NEngine.Host/Fitting/mutation-catalog-v1.schema.json")
+        summary, by_base = source_catalog(archive, args.version)
+    schema = load(f"src/NEngine.Host/Fitting/{args.version}.schema.json")
     Draft202012Validator.check_schema(schema)
+    if args.version == "mutation-catalog-v2":
+        preference_contract(schema, by_base)
     request_schema, response_schema = (validator(schema, key) for key in ("request", "response"))
     legacy = load("src/NEngine.Host/Fitting/fit-eval-v1.schema.json")
     count = 0
@@ -127,14 +164,15 @@ def main():
                 discovered = next(t["inputSchema"] for t in tools if t["name"] == METHOD)
                 Draft202012Validator.check_schema(discovered)
                 assert discovered["required"] == ["schemaVersion", "baseTypeId"]
+                assert discovered["properties"]["schemaVersion"]["enum"] == [VERSION, "mutation-catalog-v2"]
                 discovery = Draft202012Validator(discovered)
             engine = invoke("engine.info", {})
-            identity = {"schemaVersion": VERSION, "engineVersion": engine["engineVersion"],
+            identity = {"schemaVersion": args.version, "engineVersion": engine["engineVersion"],
                         "dataBuild": lock["buildNumber"], "dataSourceSha256": lock["sha256"],
                         "source": "official-sde:dynamicItemAttributes+typeDogma+dogmaAttributes",
                         "semantics": "native-absolute-before-fitting"}
             for base_id in sorted(set(by_base) | {0, 587, 47700, 47702, 60478}):
-                request = {"schemaVersion": VERSION, "baseTypeId": base_id}
+                request = {"schemaVersion": args.version, "baseTypeId": base_id}
                 request_schema.validate(request)
                 if discovery:
                     discovery.validate(request)
@@ -143,6 +181,7 @@ def main():
                 assert result == dict(identity, base=summary(base_id), options=by_base.get(base_id, [])), base_id
                 count += 1
             for raw in load("tests/fixtures/mutation-catalog-v1/invalid.json"):
+                raw = raw.replace(VERSION, args.version)
                 bad = json.loads(raw)
                 semantic = isinstance(bad, dict) and (bad.get("baseTypeId") == 2147483647
                            or raw.count('"baseTypeId"') > 1 or raw.count('"schemaVersion"') > 1)
@@ -174,7 +213,8 @@ def main():
             error = process.stderr.read()
             assert process.returncode == 0 and not error, (process.returncode, error)
     pairs = sum(len(options) for options in by_base.values())
-    print(f"{count} actual Host/MCP catalog responses match all {pairs} official SDE pairs, complete attributes, "
+    print(f"{args.version}: {count} actual Host/MCP catalog responses match all {pairs} official SDE pairs, "
+          "complete attributes, "
           "identities/native ranges/metadata; strict schema/discovery/errors and old catalog/evaluate defaults pass. "
           "No rolls generated, player captures or GUI/native/E2E acceptance claimed.")
 

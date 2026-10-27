@@ -61,7 +61,8 @@ public sealed class MutationCatalogTests
         Assert.False((bool)schema["additionalProperties"]!);
         Assert.Equal(new[] { "schemaVersion", "baseTypeId" },
             schema["required"]!.AsArray().Select(n => (string)n!));
-        Assert.Equal(MutationCatalog.Version, (string)schema["properties"]!["schemaVersion"]!["const"]!);
+        Assert.Equal(new[] { MutationCatalog.Version, MutationCatalogV2.Version },
+            schema["properties"]!["schemaVersion"]!["enum"]!.AsArray().Select(n => (string)n!));
         Assert.Equal(int.MaxValue, (int)schema["properties"]!["baseTypeId"]!["maximum"]!);
         foreach (var id in new[] { 527, 2456, 438, 587, 0, 47700, 47702, 60478 })
         {
