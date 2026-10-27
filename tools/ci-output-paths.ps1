@@ -20,6 +20,39 @@ function Set-CiPerformancePaths {
   Write-Output "Performance paths: TEMP=$env:TEMP TMP=$env:TMP diagnostics=$env:NENGINE_DIAGNOSTICS_DIR"
 }
 
+function Get-CiFitTestFilter {
+  param([string]$Filter = '', [switch]$Functional)
+  $names=@('CompilingAFitIsFast', 'FirstFitCompilationMeetsStartupLimit')
+  $operator=if ($Functional) { '!=' } else { '=' }
+  $join=if ($Functional) { '&' } else { '|' }
+  $selection=($names | ForEach-Object { "FullyQualifiedName${operator}NEngine.Engine.Tests.FitTests.$_" }) -join $join
+  if ($Filter) { return "($Filter)&($selection)" }
+  return $selection
+}
+
+function Set-CiRunPerformancePaths {
+  if (!$env:NENGINE_CI_SCRATCH_ROOT) { return }
+  # This is the existing transition, now before ALL measured gates, including the fit-only test process.
+  Stop-RunMonitor
+  Set-CiPerformancePaths
+  Set-RunStorageArguments
+  Assert-RunStorage 'before-performance-paths'
+  if (!$priorMonitor) { Start-RunMonitor }
+}
+
+function Invoke-CiFitGateTests {
+  param([string]$Dotnet, [string]$Results, [string]$Filter = '', [string[]]$CrashOptions = @())
+  $selection=Get-CiFitTestFilter -Filter $Filter
+  $fitResults=Join-Path $Results 'fit-performance'
+  Assert-RunStorage 'before-fit-performance'
+  # Runtime diagnostics sets startup EventPipe before xUnit AND its fresh FitBench child are created.
+  Invoke-RuntimeDiagnostics 'fit-performance' {
+    & $Dotnet test tests/NEngine.Engine.Tests/NEngine.Engine.Tests.csproj -c Release --no-build --nologo `
+      -v:minimal --logger trx --results-directory $fitResults --filter $selection @CrashOptions
+  }
+  if ($LASTEXITCODE -eq 0) { Assert-RunStorage 'after-fit-performance' }
+}
+
 if ($Initialize) {
   $ErrorActionPreference='Stop'
   foreach ($key in @('GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_JOB')) {
