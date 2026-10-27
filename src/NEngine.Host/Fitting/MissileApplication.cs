@@ -29,18 +29,19 @@ public sealed class MissileApplication(FittingSession session)
     public const string AutoTargetingHeavyVersion = "missile-application-v10";
     public const string AutoTargetingCruiseVersion = "missile-application-v11";
     public const string RapidAutoTargetingLightVersion = "missile-application-v12";
+    public const string RapidAutoTargetingHeavyVersion = "missile-application-v13";
 
     public MissileApplicationResponse Project(MissileApplicationRequest request)
     {
         if (request.SchemaVersion is not
             (Version or RocketVersion or HeavyVersion or HeavyAssaultVersion or CruiseVersion or TorpedoVersion
                 or RapidVersion or AdvancedLightVersion or AutoTargetingLightVersion or AutoTargetingHeavyVersion
-                or AutoTargetingCruiseVersion or RapidAutoTargetingLightVersion))
+                or AutoTargetingCruiseVersion or RapidAutoTargetingLightVersion or RapidAutoTargetingHeavyVersion))
             throw RpcFault.InvalidParams(
                 $"Expected schemaVersion {Version}, {RocketVersion}, {HeavyVersion}, {HeavyAssaultVersion}"
                 + $", {CruiseVersion}, {TorpedoVersion}, {RapidVersion}, {AdvancedLightVersion}"
                 + $", {AutoTargetingLightVersion}, {AutoTargetingHeavyVersion}, {AutoTargetingCruiseVersion}"
-                + $" or {RapidAutoTargetingLightVersion}.");
+                + $", {RapidAutoTargetingLightVersion} or {RapidAutoTargetingHeavyVersion}.");
         var target = request.Target;
         if (!double.IsFinite(target.SignatureRadiusMeters) || target.SignatureRadiusMeters <= 0
             || !double.IsFinite(target.SpeedMetersPerSecond) || target.SpeedMetersPerSecond < 0)
@@ -58,6 +59,8 @@ public sealed class MissileApplication(FittingSession session)
         var conditions = new MissileApplicationTarget(target.SignatureRadiusMeters, target.SpeedMetersPerSecond);
         var application = request.SchemaVersion switch
         {
+            RapidAutoTargetingHeavyVersion => FitMissileApplication.ComputeWithRapidAutoTargetingHeavyMissiles(
+                compiled, result, source, conditions),
             RapidAutoTargetingLightVersion => FitMissileApplication.ComputeWithRapidAutoTargetingLightMissiles(
                 compiled, result, source, conditions),
             AutoTargetingCruiseVersion => FitMissileApplication.ComputeWithAutoTargetingCruiseMissiles(

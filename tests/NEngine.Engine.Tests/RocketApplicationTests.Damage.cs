@@ -8,16 +8,19 @@ namespace NEngine.Engine.Tests;
 
 public sealed partial class RocketApplicationTests
 {
-    private static IEnumerable<(string Version, int Index)> Sources()
-        => versions.SelectMany(v => (v == MissileApplication.RapidVersion ? new[] { 0, 6 } : new[] { 0 })
-            .Select(index => (v, index)));
-
     private static void AssertCompatibleDamage(MissileApplicationResponse old, MissileApplicationResponse latest)
     {
-        var cruiseTransition = old.SchemaVersion != MissileApplication.AutoTargetingCruiseVersion
-            && old.Source is { ModuleTypeId: 13320, ChargeTypeId: 1826, State: ModuleState.Active };
-        var rapidTransition = old.Source is { ModuleTypeId: 1875, ChargeTypeId: 1810, State: ModuleState.Active };
-        if (cruiseTransition || rapidTransition)
+        var introduced = old.Source switch
+        {
+            { ModuleTypeId: 13320, ChargeTypeId: 1826, State: ModuleState.Active }
+                => MissileApplication.AutoTargetingCruiseVersion,
+            { ModuleTypeId: 1875, ChargeTypeId: 1810, State: ModuleState.Active }
+                => MissileApplication.RapidAutoTargetingLightVersion,
+            { ModuleTypeId: 33448, ChargeTypeId: 1818, State: ModuleState.Active }
+                => MissileApplication.RapidAutoTargetingHeavyVersion,
+            _ => null,
+        };
+        if (introduced is not null && Array.IndexOf(versions, old.SchemaVersion) < Array.IndexOf(versions, introduced))
         {
             Assert.Equal("unsupported", old.Status); Assert.Equal("unsupportedSourceFamily", old.Reason);
             Assert.Null(old.Values);

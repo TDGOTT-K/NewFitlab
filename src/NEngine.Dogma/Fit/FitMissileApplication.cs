@@ -101,10 +101,17 @@ public static class FitMissileApplication
             cruise: true, torpedoes: true, rapid: true, advancedLight: true, autoLight: true, autoHeavy: true,
             autoCruise: true, rapidAutoLight: true);
 
+    /// <summary>V13 adds rapid-heavy FoF initial impact; no reload, sustainability or targeting model.</summary>
+    public static FitMissileApplicationResult ComputeWithRapidAutoTargetingHeavyMissiles(CompiledFit compiled,
+        FitResult result, FitItem source, MissileApplicationTarget target)
+        => Compute(compiled, result, source, target, rockets: true, heavy: true, heavyAssault: true,
+            cruise: true, torpedoes: true, rapid: true, advancedLight: true, autoLight: true, autoHeavy: true,
+            autoCruise: true, rapidAutoLight: true, rapidAutoHeavy: true);
+
     private static FitMissileApplicationResult Compute(CompiledFit compiled, FitResult result, FitItem source,
         MissileApplicationTarget target, bool rockets, bool heavy, bool heavyAssault = false, bool cruise = false,
         bool torpedoes = false, bool rapid = false, bool advancedLight = false, bool autoLight = false,
-        bool autoHeavy = false, bool autoCruise = false, bool rapidAutoLight = false)
+        bool autoHeavy = false, bool autoCruise = false, bool rapidAutoLight = false, bool rapidAutoHeavy = false)
     {
         FitMissileApplicationResult Unavailable(MissileApplicationReason reason)
             => new(MissileApplicationStatus.Unavailable, reason, null);
@@ -138,7 +145,9 @@ public static class FitMissileApplication
             511 => ConventionalCharge(compiled.Data, source, charge, 384, 653, mappedLauncherGroup: 509)
                 || (rapidAutoLight && AutoTargetingCharge(compiled.Data, source, charge, 511, 394,
                     mappedLauncherGroup: 509)),
-            1245 => ConventionalCharge(compiled.Data, source, charge, 385, 655, mappedLauncherGroup: 510),
+            1245 => ConventionalCharge(compiled.Data, source, charge, 385, 655, mappedLauncherGroup: 510)
+                || (rapidAutoHeavy && AutoTargetingCharge(compiled.Data, source, charge, 1245, 395,
+                    mappedLauncherGroup: 510)),
             _ => false,
         };
         if (!supportedCharge

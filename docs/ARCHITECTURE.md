@@ -687,6 +687,20 @@ No earlier recapture/ne-check credit, ARCH12.1/reference/tolerance/threshold cha
 fit issues and unavailable/null reasons are retained. This is NOT acquisition/selection/lock/range/flight/arrival,
 geometry/resists/payment/reload/exhaustion/sustainable/whole-fit/runtime or unestablished special/XL/bomb support.
 
+#932 adds explicit opt-in `missile-application-v13` for rapid-heavy FoF initial-cycle successful impact only.
+V1-v12 contracts/schemas/families/results, default fit, DTO/units/provenance/null reasons and shared math are unchanged.
+Require published category7/group1245 rapid-heavy source/default101 ACTIVE duration51/discharge6/no range-falloff,
+compiled Missile output, and declared-compatible published category8/group395 HEAVY FoF/default104 ACTIVE
+without attribute bindings. All20 pinned rapid-heavy launchers declare chargeGroup2/605=395; all eight compatible
+charges declare NORMAL launcherGroup137=510, not rapid1245. Only this new branch explicitly maps1245->510;
+conventional-family and rapid-light gates remain unchanged. No implicit version upgrade or unestablished support.
+`tools/capture/rapid_auto_heavy_application.py` reuses the verified pinned native fitted APIs/scalar, read-only
+gamedata/in-memory saveddata before adapter changes: six new Raven fits/30 controls, rapid I/II, ordinary/Legion,
+four channels, All0/All5 hull/skills/damage/application modifiers/overload and stationary/fast small/large targets.
+No earlier recapture/ne-check credit, reference/tolerance/threshold or ARCH12.1 changes. This is NOT acquisition,
+selection/locking/range/flight/arrival/geometry/resists/payment/reload/exhaustion/sustainable/whole-fit/runtime
+or special/XL/bomb support. Existing final-attribute/issue provenance and unsupported/unavailable reasons are retained.
+
 #### 8.1.1 角色技能适配 `character-skills-v1`
 
 #851 增加独立方法及 `Fitting/character-skills-v1.schema.json`，不改既有 fit/catalog 响应。

@@ -10,20 +10,6 @@ namespace NEngine.Engine.Tests;
 
 public sealed partial class RocketApplicationTests
 {
-    private static readonly string[] versions = [MissileApplication.RocketVersion, MissileApplication.HeavyVersion,
-        MissileApplication.HeavyAssaultVersion, MissileApplication.CruiseVersion, MissileApplication.TorpedoVersion,
-        MissileApplication.RapidVersion, MissileApplication.AdvancedLightVersion,
-        MissileApplication.AutoTargetingLightVersion, MissileApplication.AutoTargetingHeavyVersion,
-        MissileApplication.AutoTargetingCruiseVersion, MissileApplication.RapidAutoTargetingLightVersion];
-    internal static JsonNode Fixture(string version = MissileApplication.RocketVersion)
-        => JsonNode.Parse(File.ReadAllText(Path.Join(ScenarioStdioClient.Root,
-            $"tests/fixtures/{version}/pyfa.json")))!;
-    internal static MissileApplicationRequest Request(JsonNode sample, JsonNode? target = null,
-        string version = MissileApplication.RocketVersion)
-        => new(version, sample["fit"]!.Deserialize<FitEvalRequest>(FitEvalContract.Json)!,
-            "high:0", (target ?? sample["targets"]![0]!["target"])!
-                .Deserialize<MissileApplicationTargetRequest>(FitEvalContract.Json)!);
-
     [Theory]
     [InlineData(MissileApplication.RocketVersion)]
     [InlineData(MissileApplication.HeavyVersion)]
@@ -36,6 +22,7 @@ public sealed partial class RocketApplicationTests
     [InlineData(MissileApplication.AutoTargetingHeavyVersion)]
     [InlineData(MissileApplication.AutoTargetingCruiseVersion)]
     [InlineData(MissileApplication.RapidAutoTargetingLightVersion)]
+    [InlineData(MissileApplication.RapidAutoTargetingHeavyVersion)]
     public void GenuineFittedNativeControlsMatchAndOlderVersionsPreserveEligibility(string version)
     {
         var fixture = Fixture(version);
@@ -103,6 +90,8 @@ public sealed partial class RocketApplicationTests
             .SelectMany(s => s!["targets"]!.AsArray().Select(t => Request(s, t!["target"], v)))).ToList();
         requests.Add(Request(Fixture(MissileApplication.RapidAutoTargetingLightVersion)["samples"]![0]!,
             version: MissileApplication.AutoTargetingCruiseVersion));
+        requests.Add(Request(Fixture(MissileApplication.RapidAutoTargetingHeavyVersion)["samples"]![0]!,
+            version: MissileApplication.RapidAutoTargetingLightVersion));
         var light = requests[0] with { Fit = requests[0].Fit with
             { Modules = [new(Rack.High, 0, 499, ModuleState.Active, 210)] } };
         requests.AddRange(versions.Prepend(MissileApplication.Version).Select(v => light with { SchemaVersion = v }));
@@ -152,11 +141,11 @@ public sealed partial class RocketApplicationTests
         }
         var projector = new MissileApplication(new(Shared.Data));
         foreach (var request in requests.Where(r =>
-            r.SchemaVersion != MissileApplication.RapidAutoTargetingLightVersion))
+            r.SchemaVersion != MissileApplication.RapidAutoTargetingHeavyVersion))
         {
             var old = projector.Project(request);
             var latest = projector.Project(request with
-                { SchemaVersion = MissileApplication.RapidAutoTargetingLightVersion });
+                { SchemaVersion = MissileApplication.RapidAutoTargetingHeavyVersion });
             AssertCompatibleDamage(old, latest);
         }
     }
@@ -172,6 +161,7 @@ public sealed partial class RocketApplicationTests
     [InlineData(MissileApplication.AutoTargetingHeavyVersion)]
     [InlineData(MissileApplication.AutoTargetingCruiseVersion)]
     [InlineData(MissileApplication.RapidAutoTargetingLightVersion)]
+    [InlineData(MissileApplication.RapidAutoTargetingHeavyVersion)]
     public void NewSchemaRetainsEveryStrictV1ConstraintExceptExplicitVersionScopeAndTitle(string version)
     {
         var folder = Path.Join(ScenarioStdioClient.Root, "src/NEngine.Host/Fitting");
@@ -296,6 +286,9 @@ public sealed partial class RocketApplicationTests
         var source = compiled.Items.Single(i => i.Path == "high:0");
         var actual = version switch
         {
+            MissileApplication.RapidAutoTargetingHeavyVersion =>
+                FitMissileApplication.ComputeWithRapidAutoTargetingHeavyMissiles(
+                    compiled, result, source, new(40, 100)),
             MissileApplication.RapidAutoTargetingLightVersion =>
                 FitMissileApplication.ComputeWithRapidAutoTargetingLightMissiles(
                     compiled, result, source, new(40, 100)),
@@ -327,7 +320,8 @@ public sealed partial class RocketApplicationTests
         foreach (var (version, index) in Sources())
             foreach (var corruption in new[] { "default", "category", "duration", "compatibility", "launcherMapping",
                 "selfMapping" }.Where(c => c != "selfMapping" || version is MissileApplication.RapidVersion
-                    or MissileApplication.RapidAutoTargetingLightVersion))
+                    or MissileApplication.RapidAutoTargetingLightVersion
+                    or MissileApplication.RapidAutoTargetingHeavyVersion))
                 yield return [corruption, version, index];
     }
 
