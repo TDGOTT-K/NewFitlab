@@ -81,9 +81,16 @@ public static class FitMissileApplication
         => Compute(compiled, result, source, target, rockets: true, heavy: true, heavyAssault: true,
             cruise: true, torpedoes: true, rapid: true, advancedLight: true, autoLight: true);
 
+    /// <summary>V10 adds conventional heavy FoF successful-impact output; no acquisition or flight.</summary>
+    public static FitMissileApplicationResult ComputeWithAutoTargetingHeavyMissiles(CompiledFit compiled,
+        FitResult result, FitItem source, MissileApplicationTarget target)
+        => Compute(compiled, result, source, target, rockets: true, heavy: true, heavyAssault: true,
+            cruise: true, torpedoes: true, rapid: true, advancedLight: true, autoLight: true, autoHeavy: true);
+
     private static FitMissileApplicationResult Compute(CompiledFit compiled, FitResult result, FitItem source,
         MissileApplicationTarget target, bool rockets, bool heavy, bool heavyAssault = false, bool cruise = false,
-        bool torpedoes = false, bool rapid = false, bool advancedLight = false, bool autoLight = false)
+        bool torpedoes = false, bool rapid = false, bool advancedLight = false, bool autoLight = false,
+        bool autoHeavy = false)
     {
         FitMissileApplicationResult Unavailable(MissileApplicationReason reason)
             => new(MissileApplicationStatus.Unavailable, reason, null);
@@ -105,9 +112,10 @@ public static class FitMissileApplication
         {
             509 => charge.GroupId == 384 || (advancedLight && ConventionalLauncher(compiled.Data, source, 509)
                 && ConventionalCharge(compiled.Data, source, charge, 384, 653))
-                || (autoLight && AutoTargetingLightCharge(compiled.Data, source, charge)),
+                || (autoLight && AutoTargetingCharge(compiled.Data, source, charge, 509, 394)),
             507 => ConventionalCharge(compiled.Data, source, charge, 387, 648),
-            510 => ConventionalCharge(compiled.Data, source, charge, 385, 655),
+            510 => ConventionalCharge(compiled.Data, source, charge, 385, 655)
+                || (autoHeavy && AutoTargetingCharge(compiled.Data, source, charge, 510, 395)),
             771 => ConventionalCharge(compiled.Data, source, charge, 772, 654),
             506 => ConventionalCharge(compiled.Data, source, charge, 386, 656),
             508 => ConventionalCharge(compiled.Data, source, charge, 89, 657),
@@ -151,16 +159,18 @@ public static class FitMissileApplication
 
     private static bool Positive(double value) => double.IsFinite(value) && value > 0;
 
-    private static bool AutoTargetingLightCharge(StaticData data, FitItem source, FitItem charge)
+    private static bool AutoTargetingCharge(StaticData data, FitItem source, FitItem charge,
+        int launcherFamily, int chargeFamily)
     {
         ref readonly var launcher = ref data.Type(source.TypeId);
         ref readonly var type = ref data.Type(charge.TypeId);
         // FoF uses ACTIVE104, not the ordinary/advanced TARGET9 declaration. No target selection is inferred.
-        return ConventionalLauncher(data, source, 509) && type.CategoryId == 8 && type.GroupId == 394
+        return ConventionalLauncher(data, source, launcherFamily)
+            && type.CategoryId == 8 && type.GroupId == chargeFamily
             && DefaultEffect(data, type, 104)
             && data.Effect(104) is { Category: EffectCategory.Active, DurationAttributeId: -1,
                 DischargeAttributeId: -1, RangeAttributeId: -1, FalloffAttributeId: -1 }
-            && data.TryGetTypeAttribute(type, 137, out var launcherGroup) && launcherGroup == 509
+            && data.TryGetTypeAttribute(type, 137, out var launcherGroup) && launcherGroup == launcherFamily
             && FitCharges.DeclaredCompatible(data, launcher, type);
     }
 

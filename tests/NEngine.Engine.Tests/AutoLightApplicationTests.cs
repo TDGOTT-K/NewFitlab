@@ -7,36 +7,43 @@ namespace NEngine.Engine.Tests;
 
 public sealed class AutoLightApplicationTests
 {
+    public static IEnumerable<object[]> InvalidTargets()
+    {
+        foreach (var version in new[] { MissileApplication.AutoTargetingLightVersion,
+            MissileApplication.AutoTargetingHeavyVersion })
+            foreach (var (signature, speed) in new[] { (double.NaN, 0d), (double.PositiveInfinity, 0d),
+                (40d, double.PositiveInfinity), (40d, double.NaN), (40d, -1d) })
+                yield return [version, signature, speed];
+    }
+
     [Theory]
-    [InlineData(double.NaN, 0)]
-    [InlineData(double.PositiveInfinity, 0)]
-    [InlineData(40, double.PositiveInfinity)]
-    [InlineData(40, double.NaN)]
-    [InlineData(40, -1)]
-    public void NonfiniteOrNegativeTargetsCannotReachTheProducer(double signature, double speed)
+    [MemberData(nameof(InvalidTargets))]
+    public void NonfiniteOrNegativeTargetsCannotReachTheProducer(string version, double signature, double speed)
     {
         var request = RocketApplicationTests.Request(
-            RocketApplicationTests.Fixture(MissileApplication.AutoTargetingLightVersion)["samples"]![0]!,
-            version: MissileApplication.AutoTargetingLightVersion) with { Target = new(signature, speed) };
+            RocketApplicationTests.Fixture(version)["samples"]![0]!, version: version)
+            with { Target = new(signature, speed) };
         Assert.Equal(-32602, Assert.Throws<RpcFault>(() => new MissileApplication(new(Shared.Data))
             .Project(request)).Code);
     }
 
+    public static IEnumerable<object[]> MetadataCases()
+    {
+        foreach (var version in new[] { MissileApplication.AutoTargetingLightVersion,
+            MissileApplication.AutoTargetingHeavyVersion })
+            foreach (var corruption in new[] { "default", "category", "duration", "discharge", "range", "falloff" })
+                yield return [version, corruption];
+    }
+
     [Theory]
-    [InlineData("default")]
-    [InlineData("category")]
-    [InlineData("duration")]
-    [InlineData("discharge")]
-    [InlineData("range")]
-    [InlineData("falloff")]
-    public void AutoTargetingRequiresItsOwnActiveChargeEffectNotOrdinaryTargetEffect(string corruption)
+    [MemberData(nameof(MetadataCases))]
+    public void AutoTargetingRequiresItsOwnActiveChargeEffectNotOrdinaryTargetEffect(string version, string corruption)
     {
         var path = Environment.GetEnvironmentVariable(StaticData.PathVariable)
             ?? Path.Join(ScenarioStdioClient.Root, ".cache/static/current.bin");
         var tables = StaticFormat.Read(File.ReadAllBytes(path));
         var request = RocketApplicationTests.Request(
-            RocketApplicationTests.Fixture(MissileApplication.AutoTargetingLightVersion)["samples"]![0]!,
-            version: MissileApplication.AutoTargetingLightVersion);
+            RocketApplicationTests.Fixture(version)["samples"]![0]!, version: version);
         var charge = Shared.Data.Type(request.Fit.Modules[0].ChargeTypeId!.Value);
         if (corruption == "default")
             for (var i = charge.EffectStart; i < charge.EffectStart + charge.EffectCount; i++)

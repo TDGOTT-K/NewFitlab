@@ -26,16 +26,17 @@ public sealed class MissileApplication(FittingSession session)
     public const string RapidVersion = "missile-application-v7";
     public const string AdvancedLightVersion = "missile-application-v8";
     public const string AutoTargetingLightVersion = "missile-application-v9";
+    public const string AutoTargetingHeavyVersion = "missile-application-v10";
 
     public MissileApplicationResponse Project(MissileApplicationRequest request)
     {
         if (request.SchemaVersion is not
             (Version or RocketVersion or HeavyVersion or HeavyAssaultVersion or CruiseVersion or TorpedoVersion
-                or RapidVersion or AdvancedLightVersion or AutoTargetingLightVersion))
+                or RapidVersion or AdvancedLightVersion or AutoTargetingLightVersion or AutoTargetingHeavyVersion))
             throw RpcFault.InvalidParams(
                 $"Expected schemaVersion {Version}, {RocketVersion}, {HeavyVersion}, {HeavyAssaultVersion}"
                 + $", {CruiseVersion}, {TorpedoVersion}, {RapidVersion}, {AdvancedLightVersion}"
-                + $" or {AutoTargetingLightVersion}.");
+                + $", {AutoTargetingLightVersion} or {AutoTargetingHeavyVersion}.");
         var target = request.Target;
         if (!double.IsFinite(target.SignatureRadiusMeters) || target.SignatureRadiusMeters <= 0
             || !double.IsFinite(target.SpeedMetersPerSecond) || target.SpeedMetersPerSecond < 0)
@@ -53,6 +54,8 @@ public sealed class MissileApplication(FittingSession session)
         var conditions = new MissileApplicationTarget(target.SignatureRadiusMeters, target.SpeedMetersPerSecond);
         var application = request.SchemaVersion switch
         {
+            AutoTargetingHeavyVersion => FitMissileApplication.ComputeWithAutoTargetingHeavyMissiles(
+                compiled, result, source, conditions),
             AutoTargetingLightVersion => FitMissileApplication.ComputeWithAutoTargetingLightMissiles(
                 compiled, result, source, conditions),
             AdvancedLightVersion => FitMissileApplication.ComputeWithAdvancedLightMissiles(

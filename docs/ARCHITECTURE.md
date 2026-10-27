@@ -646,6 +646,20 @@ No earlier recapture/ne-check credit, default-fit/runtime/ARCH12.1, reference/to
 Rapid-light FoF, heavy/cruise FoF, bombs/XL/special, resists/target-fit/payment/reload/exhaustion/sustained or whole-fit
 output/combat remain excluded. Strict v9 schema and Host/MCP parity preserve all earlier boundaries.
 
+#927 adds explicit opt-in `missile-application-v10` for conventional auto-targeting heavy initial impact only.
+V1-v9 schemas/admission/results remain unchanged, including their heavy-FoF exclusion; v9 light FoF is retained.
+Add published category7/group510 heavy launchers with compiled Missile output and compatible published
+category8/group395 charges (launcherGroup137=510), actual sole default104 ACTIVE/no attribute bindings.
+Launchers require sole default101 ACTIVE duration51/discharge6/no range-falloff and declared group/size compatibility.
+The pinned inventory has twelve launchers and eight charges; all declare the corresponding explicit group mapping.
+Final attributes, shared scalar, DTO fields, units, provenance, issues and unavailable/null reasons are unchanged.
+`tools/capture/auto_heavy_application.py` reuses the verified fitted native APIs/scalar and FoF declaration audit,
+read-only gamedata/in-memory saveddata for six new Caracal fits/30 controls: ordinary/Legion, four channels,
+All0/All5 hull/skill/damage/application modifiers, overload, stationary/fast small/large targets.
+No earlier recapture/ne-check credit, default-fit/runtime/ARCH12.1, reference/tolerance/threshold change.
+V10 is successful-impact/pre-resistance/initial-cycle, NOT targeting/lock/range/flight/arrival/geometry or resists,
+payment/reload/exhaustion/sustainable/whole-ship output. Rapid-heavy FoF/cruise FoF/bombs/XL/special remain excluded.
+
 #### 8.1.1 角色技能适配 `character-skills-v1`
 
 #851 增加独立方法及 `Fitting/character-skills-v1.schema.json`，不改既有 fit/catalog 响应。
