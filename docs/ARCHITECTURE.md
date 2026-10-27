@@ -532,7 +532,6 @@ never names. V2 uses the same DTO fields/units and unchanged target/statistical 
 `selectedConventionalTurretBeforeResistances`; its strict schema reuses v1 definitions without changing them.
 V1 remains projectile-only with unchanged scope/results. Energy turrets and all other excluded families remain
 unsupported. New native fitted hybrid controls supplement, not replace or recapture, the retained projectile controls.
-
 #### 8.1.0 自身电容耗用 `capacitor-usage-v1`
 
 #866 新增独立 `fit.capacitorUsage`，参数为 `{schemaVersion:"capacitor-usage-v1",fit:<fit-eval-v1请求>}`。
