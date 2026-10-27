@@ -51,7 +51,8 @@ public sealed class CapacitorDiscreteReferenceTests
         else
         {
             Assert.Equal(native["depletionTimeSeconds"]?.GetValue<double>(), actual.Outcome.DepletionTimeSeconds);
-            Assert.Equal(native["depletionTimeSeconds"]?.GetValue<double>(), actual.Outcome.FirstUnaffordablePulseSeconds);
+            Assert.Equal(native["depletionTimeSeconds"]?.GetValue<double>(),
+                actual.Outcome.FirstUnaffordablePulseSeconds);
             Assert.Equal((double)native["simulatedSeconds"]!, actual.Outcome.SimulatedSeconds);
         }
         Near(native["lowWatermarkGj"], actual.Outcome.LowWatermarkGj);
