@@ -6,7 +6,7 @@ using System.Text;
 
 namespace NEngine.Data;
 
-/// <summary>V1 prefix, then versioned text/market extensions. Old readers ignore the tail.</summary>
+/// <summary>V1 prefix, then required versioned extensions. Old readers ignore the tail.</summary>
 internal static class StaticFormat
 {
     public const int Version = 1;
@@ -19,6 +19,8 @@ internal static class StaticFormat
     private const int DescriptionVersion = 1;
     private const uint TraitsMagic = 0x5454464E; // "NFTT"
     private const int TraitsVersion = 1;
+    private const uint MutationPreferenceMagic = 0x504D464E; // "NFMP"
+    private const int MutationPreferenceVersion = 1;
 
     public static void Write(StaticTables t, Stream stream)
     {
@@ -58,6 +60,9 @@ internal static class StaticFormat
         Table(w, t.TraitBonuses);
         Table(w, t.TraitTranslations);
         Table(w, t.TraitBytes);
+        w.Write(MutationPreferenceMagic);
+        w.Write(MutationPreferenceVersion);
+        Table(w, t.MutaPreferences);
     }
 
     public static StaticTables Read(ReadOnlySpan<byte> bytes)
@@ -95,6 +100,9 @@ internal static class StaticFormat
         tables.TraitBonuses = r.Table<TraitBonusRow>();
         tables.TraitTranslations = r.Table<TraitTranslationRow>();
         tables.TraitBytes = r.Table<byte>();
+        if (r.Remaining < 8 || r.UInt32() != MutationPreferenceMagic || r.Int32() != MutationPreferenceVersion)
+            throw new InvalidDataException("Static data needs mutation preference extension v1. Re-run import.");
+        tables.MutaPreferences = r.Table<MutaPreferenceRow>();
         return tables;
     }
 

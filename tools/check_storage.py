@@ -49,9 +49,19 @@ def scratch_snapshot(root, expected):
     total = 0
     pending = [root]
     while pending:
-        with os.scandir(pending.pop()) as entries:
+        directory = pending.pop()
+        try:
+            iterator = os.scandir(directory)
+        except FileNotFoundError:
+            # Concurrent cleanup may remove a directory after it was queued.
+            continue
+        with iterator as entries:
             for entry in entries:
-                stat = entry.stat(follow_symlinks=False)
+                try:
+                    stat = entry.stat(follow_symlinks=False)
+                except FileNotFoundError:
+                    # A vanished entry contributes no bytes; other I/O failures still reject admission.
+                    continue
                 if entry.is_symlink() or getattr(stat, "st_file_attributes", 0) & 0x400:
                     raise OSError(f"Scratch reparse point is not admitted: {entry.path}")
                 if entry.is_dir(follow_symlinks=False):
