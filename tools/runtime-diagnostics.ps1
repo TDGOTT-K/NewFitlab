@@ -3,6 +3,19 @@
 # .NET 10 expands {pid} in EventPipeOutputPath before enabling the startup session.
 . (Join-Path $PSScriptRoot 'ci-output-paths.ps1')
 
+function Get-RuntimeDiagnosticSettings {
+  param([string]$Prefix)
+  return [ordered]@{
+    DOTNET_EnableEventPipe='1'
+    # GC, loader, JIT, contention and threading (including thread-pool adjustment events), verbose.
+    DOTNET_EventPipeConfig='Microsoft-Windows-DotNETRuntime:0x14019:5'
+    DOTNET_EventPipeOutputPath="$Prefix-{pid}.nettrace"
+    DOTNET_EventPipeOutputStreaming='1'
+    DOTNET_EventPipeCircularMB='4'
+    DOTNET_EventPipeEnableStackwalk='0'
+  }
+}
+
 function Invoke-RuntimeDiagnostics {
   param([string]$Name, [scriptblock]$Action)
 
@@ -12,15 +25,7 @@ function Invoke-RuntimeDiagnostics {
   }
   $prefix=Join-Path ([IO.Path]::GetFullPath($env:NENGINE_DIAGNOSTICS_DIR)) (
     'runtime-' + $Name + '-' + [guid]::NewGuid().ToString('N'))
-  $settings=[ordered]@{
-    DOTNET_EnableEventPipe='1'
-    # GC, loader, JIT, contention and threading (including thread-pool adjustment events), verbose.
-    DOTNET_EventPipeConfig='Microsoft-Windows-DotNETRuntime:0x14019:5'
-    DOTNET_EventPipeOutputPath="$prefix-{pid}.nettrace"
-    DOTNET_EventPipeOutputStreaming='1'
-    DOTNET_EventPipeCircularMB='4'
-    DOTNET_EventPipeEnableStackwalk='0'
-  }
+  $settings=Get-RuntimeDiagnosticSettings -Prefix $prefix
   $previous=@{}
   foreach ($key in $settings.Keys) { $previous[$key]=[Environment]::GetEnvironmentVariable($key) }
   try {
