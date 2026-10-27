@@ -32,6 +32,9 @@ jobs:
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
       DOTNET_NOLOGO: '1'
       NENGINE_BENCHMARK_DIAGNOSTICS: '1'
+      # Implicit head/base ne-check builds must not start an SDK/user-wide compiler in this run's TEMP.
+      # Static import explicitly selects the private run compiler that final cleanup can shut down.
+      UseSharedCompilation: 'false'
     steps:
       - name: Reject untrusted execution
         if: runner.environment != 'self-hosted'
@@ -67,6 +70,11 @@ jobs:
           python tools/ci_pr_refs.py "$env:GITHUB_EVENT_PATH" >> $env:GITHUB_OUTPUT
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+      - name: Future-job output paths
+        id: output_paths
+        shell: pwsh
+        run: ./tools/ci-output-paths.ps1 -Initialize
+
       # checkout's clean -ffdx erases .tools/ and .cache/ every job, and actions/cache restores from this host stall at
       # 0 bytes until their timeout, so every job re-downloaded the SDK, SDE zip and NuGet packages (10-25 minutes, and
       # each network hiccup turned red). Keep them in the runner tool cache instead (runner context is step-only, hence
@@ -93,23 +101,28 @@ jobs:
       - name: Build and test (no oracle)
         shell: pwsh
         run: |
-          $env:NENGINE_DIAGNOSTICS_DIR="$env:RUNNER_TEMP/newfitlab-diagnostics"
-          ./ne.ps1 ci -Results "$env:RUNNER_TEMP/newfitlab-diagnostics/tests" 2>&1 |
-            Tee-Object "$env:RUNNER_TEMP/ci.log"
+          . ./tools/ci-output-paths.ps1
+          Assert-CiScratchStorage
+          $ciLog=Join-Path $env:NENGINE_DIAGNOSTICS_DIR 'ci.log'
+          ./ne.ps1 ci -Results "$env:NENGINE_DIAGNOSTICS_DIR/tests" 2>&1 |
+            Tee-Object $ciLog
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: ne check
         shell: pwsh
-        run: ./ne.ps1 check --json "$env:RUNNER_TEMP/check-head.json"
+        run: ./ne.ps1 check --json "$env:NENGINE_DIAGNOSTICS_DIR/check-head.json"
 
       - name: ne check on base
         if: github.event_name == 'pull_request'
         shell: pwsh
         run: |
+          python tools/check_storage.py --stage before-base --ci-workspace --workspace "$pwd" `
+            --temporary "$env:TEMP" --scratch-root "$env:NENGINE_CI_SCRATCH_ROOT"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           git worktree add --detach "$env:RUNNER_TEMP/base" "${{ steps.comparison.outputs.base }}"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $env:NENGINE_STATIC = "$pwd/.cache/static/current.bin"
-          & "$env:RUNNER_TEMP/base/ne.ps1" check --json "$env:RUNNER_TEMP/check-base.json"
+          & "$env:RUNNER_TEMP/base/ne.ps1" check --json "$env:NENGINE_DIAGNOSTICS_DIR/check-base.json"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: PR quotas
@@ -120,24 +133,40 @@ jobs:
         run: >-
           python tools/check_budget.py "${{ steps.comparison.outputs.base }}"
           --head "${{ steps.comparison.outputs.head }}" --labels "$env:LABELS"
-          --check "$env:RUNNER_TEMP/check-base.json" "$env:RUNNER_TEMP/check-head.json"
+          --check "$env:NENGINE_DIAGNOSTICS_DIR/check-base.json" "$env:NENGINE_DIAGNOSTICS_DIR/check-head.json"
 
       - name: Collect failure diagnostics
-        if: failure()
+        if: failure() && steps.output_paths.outcome == 'success'
         shell: pwsh
-        run: ./tools/ci-diagnostics.ps1 -OutputDirectory "$env:RUNNER_TEMP/newfitlab-diagnostics"
+        run: |
+          . ./tools/ci-output-paths.ps1
+          if (!$env:NENGINE_CI_SCRATCH_ROOT) { throw 'CI output initialization failed; no fallback collection.' }
+          Assert-CiScratchStorage
+          ./tools/ci-diagnostics.ps1 -OutputDirectory "$env:NENGINE_DIAGNOSTICS_DIR"
 
       - name: Upload failure diagnostics
-        if: failure()
+        if: failure() && steps.output_paths.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: newfitlab-ci-diagnostics-${{ github.run_id }}
-          path: |
-            ${{ runner.temp }}/ci.log
-            ${{ runner.temp }}/newfitlab-diagnostics/
+          path: ${{ env.NENGINE_DIAGNOSTICS_DIR }}/
+          if-no-files-found: warn
+
+      # Artifact roots cannot span volumes, including when the performance directory was never created.
+      - name: Upload failure performance diagnostics
+        if: failure() && steps.output_paths.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: newfitlab-ci-performance-${{ github.run_id }}
+          path: ${{ env.NENGINE_CI_PERFORMANCE_DIR }}/
           if-no-files-found: warn
 
       - name: Clean base worktree after success or failure
         if: always() && steps.checkout.outcome == 'success'
         shell: pwsh
         run: ./tools/ci-clean-base.ps1
+
+      - name: Clean successful run scratch outputs
+        if: success() && steps.output_paths.outcome == 'success'
+        shell: pwsh
+        run: ./tools/ci-clean-run.ps1 -JobStatus '${{ job.status }}'

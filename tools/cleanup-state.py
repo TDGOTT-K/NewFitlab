@@ -2,17 +2,19 @@
 
 AO has no dependency registry: keep unresolved operator-supplied dependencies indefinitely,
 also retaining paths mentioned in other live sessions' stored context. No session is messaged.
+For exact CI candidates only, configured scratch parents in context are not per-run evidence.
 """
 import argparse
 from contextlib import closing
 import json
 from pathlib import Path
 import re
+import runpy
 import sqlite3
 import urllib.request
 
 
-def snapshot(state, endpoint, cleanup_session=""):
+def snapshot(state, endpoint, cleanup_session="", ci_path="", fixture_root=None):
     with urllib.request.urlopen(endpoint.rstrip("/") + "/api/v1/sessions", timeout=15) as response:
         sessions = json.load(response)["sessions"]
     api_live = {s["id"] for s in sessions if not s["isTerminated"]}
@@ -28,6 +30,7 @@ def snapshot(state, endpoint, cleanup_session=""):
             raise ValueError("AO API/database live sessions disagree or are empty")
         paths = set()
         references = set()
+        context = []
         for session in live:
             if not session["workspace_path"]:
                 raise ValueError("Live session workspace unavailable: " + session["id"])
@@ -37,6 +40,7 @@ def snapshot(state, endpoint, cleanup_session=""):
             # The maintenance worker's task lists its deletion targets; these are not dependencies.
             if session["id"] != cleanup_session:
                 for column in ("prompt", "latest_user_prompt", "latest_assistant_update"):
+                    context.append(session[column])
                     found = re.findall(r"(?<![A-Za-z0-9:])[A-Za-z]:[/\\](?![/\\])[^\s`\"'<>|]+",
                                        session[column])
                     references.update(p.rstrip(".,;:)]}") for p in found)
@@ -55,9 +59,17 @@ def snapshot(state, endpoint, cleanup_session=""):
         "D:/AI/Temp/newfitlabgui-42-issue87-validation-20261021",
         "D:/AI/ar-gui/_work/NewFitLabGui/NewFitLabGui",
     ])
+    if ci_path:
+        evidence = runpy.run_path(str(Path(__file__).with_name("cleanup-ci-evidence.py")))
+        references = evidence["context_references"](ci_path, references, context)
     workspaces = [{"id": r["id"], "Path": r["workspace_path"]} for r in rows if r["workspace_path"]]
-    return {"Available": True, "ProtectedPaths": sorted(paths | references), "Sessions": sessions,
-            "Workspaces": workspaces, "ReferencePrefixes": sorted(references)}
+    result = {"Available": True, "ProtectedPaths": sorted(paths | references), "Sessions": sessions,
+              "Workspaces": workspaces, "ReferencePrefixes": sorted(references)}
+    if ci_path:
+        provider = evidence["protect_ci_run"](ci_path, fixture_root)
+        result["CiRunCompleted"] = provider["CiRunCompleted"]
+        result["ProtectedPaths"].extend(provider["ProtectedPaths"])
+    return result
 
 
 if __name__ == "__main__":
@@ -65,5 +77,7 @@ if __name__ == "__main__":
     parser.add_argument("--state", required=True)
     parser.add_argument("--endpoint", default="http://127.0.0.1:43172")
     parser.add_argument("--cleanup-session", default="")
+    parser.add_argument("--ci-path", default="")
+    parser.add_argument("--fixture-root")
     args = parser.parse_args()
-    print(json.dumps(snapshot(args.state, args.endpoint, args.cleanup_session)))
+    print(json.dumps(snapshot(args.state, args.endpoint, args.cleanup_session, args.ci_path, args.fixture_root)))
