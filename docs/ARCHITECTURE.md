@@ -660,6 +660,19 @@ No earlier recapture/ne-check credit, default-fit/runtime/ARCH12.1, reference/to
 V10 is successful-impact/pre-resistance/initial-cycle, NOT targeting/lock/range/flight/arrival/geometry or resists,
 payment/reload/exhaustion/sustainable/whole-ship output. Rapid-heavy FoF/cruise FoF/bombs/XL/special remain excluded.
 
+#929 adds opt-in `missile-application-v11` for conventional cruise FoF successful impact only, preserving every
+v1-v10 schema/admission/result, existing light/heavy FoF, default fit and unchanged DTO/math/units/null reasons.
+Add published category7/group506 launchers with compiled Missile output and declared-compatible published
+category8/group396 charges, launcherGroup137=506. Require sole launcher default101 ACTIVE duration51/discharge6,
+no range/falloff, and charge default104 ACTIVE with no attribute bindings; all20 launchers declare chargeGroup2=396.
+The eight ordinary/Legion cruise-FoF charges are not admitted by older versions. Strict v11 schema/MCP discovery
+does not implicitly upgrade requests. `tools/capture/auto_cruise_application.py` calls the verified unchanged native
+fitted APIs/scalar with read-only gamedata/in-memory saveddata, before adapter changes, for six new Raven fits/30
+controls: four channels, ordinary/Legion, All0/All5 hull/skills/modifiers/overload and stationary/fast small/large targets.
+No older recapture or extra ne-check credit, ARCH12.1/reference/tolerance/threshold changes. This is not acquisition,
+selection/lock/range/flight/arrival/resists, payment/reload/exhaustion/sustainable/whole-ship or runtime support;
+rapid-FoF/special/XL/bombs and unestablished families remain excluded. Existing provenance/issues are retained.
+
 #### 8.1.1 角色技能适配 `character-skills-v1`
 
 #851 增加独立方法及 `Fitting/character-skills-v1.schema.json`，不改既有 fit/catalog 响应。

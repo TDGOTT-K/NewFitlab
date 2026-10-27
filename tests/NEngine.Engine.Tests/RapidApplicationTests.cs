@@ -13,11 +13,13 @@ public sealed class RapidApplicationTests
     [InlineData(MissileApplication.AdvancedLightVersion)]
     [InlineData(MissileApplication.AutoTargetingLightVersion)]
     [InlineData(MissileApplication.AutoTargetingHeavyVersion)]
+    [InlineData(MissileApplication.AutoTargetingCruiseVersion)]
     public async Task PhysicalBoundariesAndErrorsAgreeAcrossRealHostAndMcp(string version)
     {
         var basis = RocketApplicationTests.Request(
             RocketApplicationTests.Fixture(version)["samples"]![0]!, version: version);
-        var autoHeavy = version == MissileApplication.AutoTargetingHeavyVersion;
+        var autoCruise = version == MissileApplication.AutoTargetingCruiseVersion;
+        var autoHeavy = autoCruise || version == MissileApplication.AutoTargetingHeavyVersion;
         var auto = autoHeavy || version == MissileApplication.AutoTargetingLightVersion;
         var advanced = auto || version == MissileApplication.AdvancedLightVersion;
         (int Module, int? Charge, ModuleState State, string Status, string? Reason, int Hull)[] cases = [
@@ -48,7 +50,15 @@ public sealed class RapidApplicationTests
             (2410, 1818, ModuleState.Offline, "unavailable", "inactiveSource", 621),
             (2410, null, ModuleState.Active, "unavailable", "unloadedSource", 621),
             (2410, 1810, ModuleState.Active, "invalid", null, 621),
-            (13320, 1826, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 638),
+            (13320, 1826, ModuleState.Active, autoCruise ? "available" : "unsupported",
+                autoCruise ? null : "unsupportedSourceFamily", 638),
+            (19739, 1826, ModuleState.Active, autoCruise ? "available" : "unsupported",
+                autoCruise ? null : "unsupportedSourceFamily", 638),
+            (19739, 1826, ModuleState.Online, "unavailable", "inactiveSource", 638),
+            (19739, 1826, ModuleState.Offline, "unavailable", "inactiveSource", 638),
+            (19739, null, ModuleState.Active, "unavailable", "unloadedSource", 638),
+            (19739, 1818, ModuleState.Active, "invalid", null, 638),
+            (32444, 1826, ModuleState.Active, "invalid", null, 19726),
             (32461, 1810, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 32876),
             (32461, 210, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 32876),
             (27914, 27912, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 12032),

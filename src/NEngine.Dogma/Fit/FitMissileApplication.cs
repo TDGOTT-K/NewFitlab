@@ -87,10 +87,17 @@ public static class FitMissileApplication
         => Compute(compiled, result, source, target, rockets: true, heavy: true, heavyAssault: true,
             cruise: true, torpedoes: true, rapid: true, advancedLight: true, autoLight: true, autoHeavy: true);
 
+    /// <summary>V11 adds conventional cruise FoF impact only; earlier contracts and arithmetic are unchanged.</summary>
+    public static FitMissileApplicationResult ComputeWithAutoTargetingCruiseMissiles(CompiledFit compiled,
+        FitResult result, FitItem source, MissileApplicationTarget target)
+        => Compute(compiled, result, source, target, rockets: true, heavy: true, heavyAssault: true,
+            cruise: true, torpedoes: true, rapid: true, advancedLight: true, autoLight: true, autoHeavy: true,
+            autoCruise: true);
+
     private static FitMissileApplicationResult Compute(CompiledFit compiled, FitResult result, FitItem source,
         MissileApplicationTarget target, bool rockets, bool heavy, bool heavyAssault = false, bool cruise = false,
         bool torpedoes = false, bool rapid = false, bool advancedLight = false, bool autoLight = false,
-        bool autoHeavy = false)
+        bool autoHeavy = false, bool autoCruise = false)
     {
         FitMissileApplicationResult Unavailable(MissileApplicationReason reason)
             => new(MissileApplicationStatus.Unavailable, reason, null);
@@ -117,7 +124,8 @@ public static class FitMissileApplication
             510 => ConventionalCharge(compiled.Data, source, charge, 385, 655)
                 || (autoHeavy && AutoTargetingCharge(compiled.Data, source, charge, 510, 395)),
             771 => ConventionalCharge(compiled.Data, source, charge, 772, 654),
-            506 => ConventionalCharge(compiled.Data, source, charge, 386, 656),
+            506 => ConventionalCharge(compiled.Data, source, charge, 386, 656)
+                || (autoCruise && AutoTargetingCharge(compiled.Data, source, charge, 506, 396)),
             508 => ConventionalCharge(compiled.Data, source, charge, 89, 657),
             // Only these rapid branches use the charge's declared NORMAL launcher group.
             511 => ConventionalCharge(compiled.Data, source, charge, 384, 653, mappedLauncherGroup: 509),

@@ -8,12 +8,13 @@ using Xunit;
 
 namespace NEngine.Engine.Tests;
 
-public sealed class RocketApplicationTests
+public sealed partial class RocketApplicationTests
 {
     private static readonly string[] versions = [MissileApplication.RocketVersion, MissileApplication.HeavyVersion,
         MissileApplication.HeavyAssaultVersion, MissileApplication.CruiseVersion, MissileApplication.TorpedoVersion,
         MissileApplication.RapidVersion, MissileApplication.AdvancedLightVersion,
-        MissileApplication.AutoTargetingLightVersion, MissileApplication.AutoTargetingHeavyVersion];
+        MissileApplication.AutoTargetingLightVersion, MissileApplication.AutoTargetingHeavyVersion,
+        MissileApplication.AutoTargetingCruiseVersion];
     private static IEnumerable<(string Version, int Index)> Sources()
         => versions.SelectMany(v => (v == MissileApplication.RapidVersion ? new[] { 0, 6 } : new[] { 0 })
             .Select(index => (v, index)));
@@ -36,6 +37,7 @@ public sealed class RocketApplicationTests
     [InlineData(MissileApplication.AdvancedLightVersion)]
     [InlineData(MissileApplication.AutoTargetingLightVersion)]
     [InlineData(MissileApplication.AutoTargetingHeavyVersion)]
+    [InlineData(MissileApplication.AutoTargetingCruiseVersion)]
     public void GenuineFittedNativeControlsMatchAndOlderVersionsPreserveEligibility(string version)
     {
         var fixture = Fixture(version);
@@ -149,14 +151,12 @@ public sealed class RocketApplicationTests
             Assert.True(JsonNode.DeepEquals(response["error"], tool["structuredContent"]));
         }
         var projector = new MissileApplication(new(Shared.Data));
-        foreach (var request in requests.Where(r => r.SchemaVersion != MissileApplication.AutoTargetingHeavyVersion))
+        foreach (var request in requests.Where(r => r.SchemaVersion != MissileApplication.AutoTargetingCruiseVersion))
         {
             var old = projector.Project(request);
             var latest = projector.Project(request with
-                { SchemaVersion = MissileApplication.AutoTargetingHeavyVersion });
-            Assert.True(JsonNode.DeepEquals(JsonSerializer.SerializeToNode(old, FitEvalContract.Json),
-                JsonSerializer.SerializeToNode(latest with { SchemaVersion = old.SchemaVersion, Scope = old.Scope },
-                    FitEvalContract.Json)));
+                { SchemaVersion = MissileApplication.AutoTargetingCruiseVersion });
+            AssertCompatibleDamage(old, latest);
         }
     }
     [Theory]
@@ -169,6 +169,7 @@ public sealed class RocketApplicationTests
     [InlineData(MissileApplication.AdvancedLightVersion)]
     [InlineData(MissileApplication.AutoTargetingLightVersion)]
     [InlineData(MissileApplication.AutoTargetingHeavyVersion)]
+    [InlineData(MissileApplication.AutoTargetingCruiseVersion)]
     public void NewSchemaRetainsEveryStrictV1ConstraintExceptExplicitVersionScopeAndTitle(string version)
     {
         var folder = Path.Join(ScenarioStdioClient.Root, "src/NEngine.Host/Fitting");
@@ -293,6 +294,8 @@ public sealed class RocketApplicationTests
         var source = compiled.Items.Single(i => i.Path == "high:0");
         var actual = version switch
         {
+            MissileApplication.AutoTargetingCruiseVersion =>
+                FitMissileApplication.ComputeWithAutoTargetingCruiseMissiles(compiled, result, source, new(40, 100)),
             MissileApplication.AutoTargetingHeavyVersion => FitMissileApplication.ComputeWithAutoTargetingHeavyMissiles(
                 compiled, result, source, new(40, 100)),
             MissileApplication.AutoTargetingLightVersion => FitMissileApplication.ComputeWithAutoTargetingLightMissiles(
@@ -388,13 +391,4 @@ public sealed class RocketApplicationTests
         }
     }
 
-    private static void Channels(JsonNode expected, MissileDamageChannels actual)
-    {
-        Near((double)expected["em"]!, actual.Em); Near((double)expected["explosive"]!, actual.Explosive);
-        Near((double)expected["kinetic"]!, actual.Kinetic); Near((double)expected["thermal"]!, actual.Thermal);
-        Near((double)expected["total"]!, actual.Total);
-    }
-    private static void Near(double expected, double actual)
-        => Assert.True(Math.Abs(expected - actual) <= 1e-9 * Math.Max(1, Math.Abs(expected)),
-            $"Expected {expected:R}, actual {actual:R}");
 }
