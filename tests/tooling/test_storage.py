@@ -16,6 +16,18 @@ import check_trx as trx
 
 
 class StorageTests(unittest.TestCase):
+    def test_scratch_vanishing_entries_and_pending_directories(self):
+        for at_stat in (True, False):
+            with self.subTest(at_stat=at_stat), patch.object(storage.os, "scandir") as scan, \
+                    patch.object(storage.shutil, "disk_usage") as usage, contextlib.redirect_stdout(io.StringIO()):
+                usage.return_value.free = storage.SCRATCH_FREE
+                stat = unittest.mock.Mock(side_effect=FileNotFoundError() if at_stat else lambda **_: ROOT.stat())
+                entry = SimpleNamespace(path=ROOT, is_symlink=lambda: False, is_dir=lambda **_: True, stat=stat)
+                scan.return_value.__enter__.return_value = [entry]
+                if not at_stat: scan.side_effect = [scan.return_value, FileNotFoundError()]
+                storage.scratch_snapshot(ROOT, 0)
+                self.assertEqual((1, 1 if at_stat else 2), (stat.call_count, scan.call_count))
+
     def test_ci_workspace_retains_three_gib_without_diagnostics_on_its_volume(self):
         with tempfile.TemporaryDirectory() as root, patch.object(storage.shutil, "disk_usage") as usage:
             usage.return_value.free = 3 * storage.GIB - 1
