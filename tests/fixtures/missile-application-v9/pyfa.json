@@ -1,0 +1,1353 @@
+{
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "revision": "075d5c4585b48de6401cb52f74c679c6f994cf19",
+    "sourceArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
+    "dataBuild": 3503375,
+    "dataSourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+    "sources": {
+      "graphs/data/fitDamageStats/calc/application.py": "388c7f6559181ed72ac8fecd47f051af480f1877706498a4b1920a34f04c97d5",
+      "eos/saveddata/module.py": "79f89d8a4a2a9785e371a7129fb2896398c4fd822afcd0237db05bf2e1a39ad3",
+      "eos/saveddata/fit.py": "666f954eb0a3028d61d1b5941c5813a63c53b9bf3018f9d453948b2369bb1d36",
+      "eos/effects.py": "b7b730ce7ce2646ef0dfc570ca0326725de87da1c645012c85ceab0d2143a153"
+    },
+    "collectorSha256": "0e39e4681e3cde0f143d0f4b77085d8162945261e35c3f4da72eeda7ea4d50ff",
+    "parserSha256": "2643de0fd740430441e14afd64bd8b96404c137d1a0d64c3dacb04fee11b2705"
+  },
+  "scope": "selectedConventionalMissileSource",
+  "assumption": "successfulImpactBeforeResistances",
+  "cyclePolicy": "initialCycleIgnoreReload",
+  "support": {
+    "families": {
+      "509": [
+        {
+          "typeId": 499,
+          "name": "Light Missile Launcher I",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 384.0,
+            "605": 394.0
+          }
+        },
+        {
+          "typeId": 2404,
+          "name": "Light Missile Launcher II",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 384.0,
+            "605": 394.0,
+            "609": 653.0
+          }
+        },
+        {
+          "typeId": 8089,
+          "name": "Arbalest Compact Light Missile Launcher",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 384.0,
+            "605": 394.0
+          }
+        },
+        {
+          "typeId": 8091,
+          "name": "TE-2100 Ample Light Missile Launcher",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 384.0,
+            "605": 394.0
+          }
+        },
+        {
+          "typeId": 13925,
+          "name": "Domination Light Missile Launcher",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 384.0,
+            "605": 394.0,
+            "609": 653.0
+          }
+        },
+        {
+          "typeId": 13926,
+          "name": "Dread Guristas Light Missile Launcher",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 384.0,
+            "605": 394.0,
+            "609": 653.0
+          }
+        },
+        {
+          "typeId": 16068,
+          "name": "Caldari Navy Light Missile Launcher",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 384.0,
+            "605": 394.0,
+            "609": 653.0
+          }
+        },
+        {
+          "typeId": 17491,
+          "name": "Republic Fleet Light Missile Launcher",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 384.0,
+            "605": 394.0,
+            "609": 653.0
+          }
+        },
+        {
+          "typeId": 20595,
+          "name": "'Gallows' Light Missile Launcher",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 384.0,
+            "605": 394.0,
+            "609": 653.0
+          }
+        },
+        {
+          "typeId": 22565,
+          "name": "True Sansha Light Missile Launcher",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 384.0,
+            "605": 394.0,
+            "609": 653.0
+          }
+        },
+        {
+          "typeId": 32461,
+          "name": "Civilian Light Missile Launcher",
+          "defaultEffect": 101,
+          "compatibility": {
+            "604": 384.0,
+            "605": 394.0
+          }
+        }
+      ],
+      "394": [
+        {
+          "typeId": 269,
+          "name": "Mjolnir Auto-Targeting Light Missile I",
+          "defaultEffect": 104,
+          "compatibility": {
+            "137": 509.0
+          }
+        },
+        {
+          "typeId": 1810,
+          "name": "Scourge Auto-Targeting Light Missile I",
+          "defaultEffect": 104,
+          "compatibility": {
+            "137": 509.0
+          }
+        },
+        {
+          "typeId": 1814,
+          "name": "Nova Auto-Targeting Light Missile I",
+          "defaultEffect": 104,
+          "compatibility": {
+            "137": 509.0
+          }
+        },
+        {
+          "typeId": 1816,
+          "name": "Inferno Auto-Targeting Light Missile I",
+          "defaultEffect": 104,
+          "compatibility": {
+            "137": 509.0
+          }
+        },
+        {
+          "typeId": 27507,
+          "name": "Legion Mjolnir Auto-Targeting Light Missile",
+          "defaultEffect": 104,
+          "compatibility": {
+            "137": 509.0
+          }
+        },
+        {
+          "typeId": 27513,
+          "name": "Legion Scourge Auto-Targeting Light Missile",
+          "defaultEffect": 104,
+          "compatibility": {
+            "137": 509.0
+          }
+        },
+        {
+          "typeId": 27519,
+          "name": "Legion Inferno Auto-Targeting Light Missile",
+          "defaultEffect": 104,
+          "compatibility": {
+            "137": 509.0
+          }
+        },
+        {
+          "typeId": 27525,
+          "name": "Legion Nova Auto-Targeting Light Missile",
+          "defaultEffect": 104,
+          "compatibility": {
+            "137": 509.0
+          }
+        }
+      ]
+    },
+    "launcherEffect": {
+      "_key": 101,
+      "disallowAutoRepeat": false,
+      "dischargeAttributeID": 6,
+      "distribution": 2,
+      "durationAttributeID": 51,
+      "effectCategoryID": 1,
+      "electronicChance": false,
+      "guid": "",
+      "isAssistance": false,
+      "isOffensive": false,
+      "isWarpSafe": false,
+      "name": "useMissiles",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "chargeEffect": {
+      "_key": 104,
+      "disallowAutoRepeat": false,
+      "distribution": 2,
+      "effectCategoryID": 1,
+      "electronicChance": false,
+      "guid": "effects.MissileDeployment",
+      "isAssistance": false,
+      "isOffensive": true,
+      "isWarpSafe": false,
+      "name": "fofMissileLaunching",
+      "propulsionChance": false,
+      "published": false,
+      "rangeChance": false
+    },
+    "excludedWithoutLauncherMarker": [
+      32461
+    ]
+  },
+  "samples": [
+    {
+      "id": "auto-light-basic",
+      "input": {
+        "id": "auto-light-basic",
+        "eft": "[Corax, auto-light-basic]\nLight Missile Launcher I, Scourge Auto-Targeting Light Missile I",
+        "skills": {
+          "default": 0,
+          "levels": {}
+        },
+        "states": {
+          "high:0": "active"
+        }
+      },
+      "inputSha256": "366ec44213ae33ee3f27a6afaebcd9b104041b0ea8e2be34e7fdb1af4bb0bfec",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 32876,
+        "modules": [
+          {
+            "rack": "high",
+            "index": 0,
+            "typeId": 499,
+            "state": "active",
+            "chargeTypeId": 1810
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 0,
+          "levels": {}
+        }
+      },
+      "source": {
+        "modulePath": "high:0",
+        "moduleTypeId": 499,
+        "state": "active",
+        "chargePath": "high:0/charge",
+        "chargeTypeId": 1810
+      },
+      "finalCharge": {
+        "4": 700.0,
+        "9": 70.0,
+        "37": 5625.0,
+        "70": 0.00014449800378457667,
+        "108": 35.0,
+        "114": 0.0,
+        "116": 0.0,
+        "117": 62.0,
+        "118": 0.0,
+        "137": 509.0,
+        "161": 0.015,
+        "162": 300.0,
+        "182": 3322.0,
+        "183": 3321.0,
+        "184": 3319.0,
+        "277": 1.0,
+        "278": 1.0,
+        "279": 1.0,
+        "281": 5000.0,
+        "422": 1.0,
+        "525": 1.0,
+        "644": 1.0,
+        "653": 170.0,
+        "654": 40.0,
+        "655": 1500.0,
+        "1353": 0.604,
+        "2700": 100000.0
+      },
+      "cycleSeconds": 16.0,
+      "baseVolley": {
+        "em": 0.0,
+        "explosive": 0.0,
+        "kinetic": 62.0,
+        "thermal": 0.0,
+        "total": 62.0
+      },
+      "targets": [
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 0.25,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 15.5,
+            "thermal": 0.0,
+            "total": 15.5
+          },
+          "appliedDamagePerSecond": 0.96875
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 62.0,
+            "thermal": 0.0,
+            "total": 62.0
+          },
+          "appliedDamagePerSecond": 3.875
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 0.09766181616544785,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 6.055032602257767,
+            "thermal": 0.0,
+            "total": 6.055032602257767
+          },
+          "appliedDamagePerSecond": 0.37843953764111044
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 0.906502552137019,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 56.20315823249518,
+            "thermal": 0.0,
+            "total": 56.20315823249518
+          },
+          "appliedDamagePerSecond": 3.5126973895309486
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 40,
+            "speedMetersPerSecond": 100
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 62.0,
+            "thermal": 0.0,
+            "total": 62.0
+          },
+          "appliedDamagePerSecond": 3.875
+        }
+      ]
+    },
+    {
+      "id": "auto-light-skills",
+      "input": {
+        "id": "auto-light-skills",
+        "eft": "[Corax, auto-light-skills]\nLight Missile Launcher II, Scourge Auto-Targeting Light Missile I\nBallistic Control System II\nMissile Guidance Enhancer II\nMissile Guidance Computer II, Missile Precision Script\nSmall Warhead Rigor Catalyst I\nSmall Warhead Flare Catalyst I",
+        "skills": {
+          "default": 5,
+          "levels": {}
+        },
+        "states": {
+          "high:0": "active",
+          "med:0": "active"
+        }
+      },
+      "inputSha256": "837429dba7cd49b995ad550ce12f22885037327fc462ee40f3c9dc1088fe44e4",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 32876,
+        "modules": [
+          {
+            "rack": "high",
+            "index": 0,
+            "typeId": 2404,
+            "state": "active",
+            "chargeTypeId": 1810
+          },
+          {
+            "rack": "low",
+            "index": 0,
+            "typeId": 22291,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "low",
+            "index": 1,
+            "typeId": 35771,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 35790,
+            "state": "active",
+            "chargeTypeId": 35795
+          },
+          {
+            "rack": "rig",
+            "index": 0,
+            "typeId": 31644,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "rig",
+            "index": 1,
+            "typeId": 31632,
+            "state": "online",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "source": {
+        "modulePath": "high:0",
+        "moduleTypeId": 2404,
+        "state": "active",
+        "chargePath": "high:0/charge",
+        "chargeTypeId": 1810
+      },
+      "finalCharge": {
+        "4": 700.0,
+        "9": 70.0,
+        "37": 8943.75,
+        "70": 0.00014449800378457667,
+        "108": 35.0,
+        "114": 0.0,
+        "116": 0.0,
+        "117": 146.52343750000006,
+        "118": 0.0,
+        "137": 509.0,
+        "161": 0.015,
+        "162": 300.0,
+        "182": 3322.0,
+        "183": 3321.0,
+        "184": 3319.0,
+        "277": 1.0,
+        "278": 1.0,
+        "279": 1.0,
+        "281": 7950.0,
+        "422": 1.0,
+        "525": 1.0,
+        "644": 1.0,
+        "653": 520.950482025378,
+        "654": 21.03849703720587,
+        "655": 1500.0,
+        "1353": 0.604,
+        "2700": 100000.0
+      },
+      "cycleSeconds": 7.887455999999999,
+      "baseVolley": {
+        "em": 0.0,
+        "explosive": 0.0,
+        "kinetic": 146.52343750000006,
+        "thermal": 0.0,
+        "total": 146.52343750000006
+      },
+      "targets": [
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 0.4753191248555131,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 69.6453920833215,
+            "thermal": 0.0,
+            "total": 69.6453920833215
+          },
+          "appliedDamagePerSecond": 8.829892944356395
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 146.52343750000006,
+            "thermal": 0.0,
+            "total": 146.52343750000006
+          },
+          "appliedDamagePerSecond": 18.576767654868704
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 0.28315357508619843,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 41.48863516204417,
+            "thermal": 0.0,
+            "total": 41.48863516204417
+          },
+          "appliedDamagePerSecond": 5.260078175021728
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 146.52343750000006,
+            "thermal": 0.0,
+            "total": 146.52343750000006
+          },
+          "appliedDamagePerSecond": 18.576767654868704
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 40,
+            "speedMetersPerSecond": 100
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 146.52343750000006,
+            "thermal": 0.0,
+            "total": 146.52343750000006
+          },
+          "appliedDamagePerSecond": 18.576767654868704
+        }
+      ]
+    },
+    {
+      "id": "auto-light-legion",
+      "input": {
+        "id": "auto-light-legion",
+        "eft": "[Corax, auto-light-legion]\nLight Missile Launcher II, Legion Mjolnir Auto-Targeting Light Missile\nBallistic Control System II\nMissile Guidance Enhancer II\nMissile Guidance Computer II, Missile Precision Script\nSmall Warhead Rigor Catalyst I\nSmall Warhead Flare Catalyst I",
+        "skills": {
+          "default": 5,
+          "levels": {}
+        },
+        "states": {
+          "high:0": "active",
+          "med:0": "active"
+        }
+      },
+      "inputSha256": "5733948f5eb72102a2887335d53bc09256ae8fe9befd04bb4f1a91e9bd15fd7f",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 32876,
+        "modules": [
+          {
+            "rack": "high",
+            "index": 0,
+            "typeId": 2404,
+            "state": "active",
+            "chargeTypeId": 27507
+          },
+          {
+            "rack": "low",
+            "index": 0,
+            "typeId": 22291,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "low",
+            "index": 1,
+            "typeId": 35771,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 35790,
+            "state": "active",
+            "chargeTypeId": 35795
+          },
+          {
+            "rack": "rig",
+            "index": 0,
+            "typeId": 31644,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "rig",
+            "index": 1,
+            "typeId": 31632,
+            "state": "online",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "source": {
+        "modulePath": "high:0",
+        "moduleTypeId": 2404,
+        "state": "active",
+        "chargePath": "high:0/charge",
+        "chargeTypeId": 27507
+      },
+      "finalCharge": {
+        "4": 700.0,
+        "9": 70.0,
+        "37": 8943.75,
+        "70": 0.000144498003785,
+        "108": 35.0,
+        "114": 132.34375000000003,
+        "116": 0.0,
+        "117": 0.0,
+        "118": 0.0,
+        "137": 509.0,
+        "161": 0.015,
+        "162": 300.0,
+        "182": 3322.0,
+        "183": 3321.0,
+        "184": 3319.0,
+        "277": 1.0,
+        "278": 1.0,
+        "279": 1.0,
+        "281": 7950.0,
+        "422": 1.0,
+        "525": 1.0,
+        "644": 1.0,
+        "653": 520.950482025378,
+        "654": 21.03849703720587,
+        "655": 1500.0,
+        "1353": 0.604,
+        "1692": 4.0,
+        "2700": 100000.0
+      },
+      "cycleSeconds": 7.887455999999999,
+      "baseVolley": {
+        "em": 132.34375000000003,
+        "explosive": 0.0,
+        "kinetic": 0.0,
+        "thermal": 0.0,
+        "total": 132.34375000000003
+      },
+      "targets": [
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 0.4753191248555131,
+          "appliedVolley": {
+            "em": 62.90551543009683,
+            "explosive": 0.0,
+            "kinetic": 0.0,
+            "thermal": 0.0,
+            "total": 62.90551543009683
+          },
+          "appliedDamagePerSecond": 7.975387175547709
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 132.34375000000003,
+            "explosive": 0.0,
+            "kinetic": 0.0,
+            "thermal": 0.0,
+            "total": 132.34375000000003
+          },
+          "appliedDamagePerSecond": 16.77901594633302
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 0.28315357508619843,
+          "appliedVolley": {
+            "em": 37.47360595281408,
+            "explosive": 0.0,
+            "kinetic": 0.0,
+            "thermal": 0.0,
+            "total": 37.47360595281408
+          },
+          "appliedDamagePerSecond": 4.751038351632527
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 132.34375000000003,
+            "explosive": 0.0,
+            "kinetic": 0.0,
+            "thermal": 0.0,
+            "total": 132.34375000000003
+          },
+          "appliedDamagePerSecond": 16.77901594633302
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 40,
+            "speedMetersPerSecond": 100
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 132.34375000000003,
+            "explosive": 0.0,
+            "kinetic": 0.0,
+            "thermal": 0.0,
+            "total": 132.34375000000003
+          },
+          "appliedDamagePerSecond": 16.77901594633302
+        }
+      ]
+    },
+    {
+      "id": "auto-light-thermal",
+      "input": {
+        "id": "auto-light-thermal",
+        "eft": "[Corax, auto-light-thermal]\nLight Missile Launcher II, Inferno Auto-Targeting Light Missile I\nBallistic Control System II\nMissile Guidance Enhancer II\nMissile Guidance Computer II, Missile Precision Script\nSmall Warhead Rigor Catalyst I\nSmall Warhead Flare Catalyst I",
+        "skills": {
+          "default": 5,
+          "levels": {}
+        },
+        "states": {
+          "high:0": "active",
+          "med:0": "active"
+        }
+      },
+      "inputSha256": "0bc7b298450cef972ac20180c830c204652913fda4230e56fb2033f7ea838e75",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 32876,
+        "modules": [
+          {
+            "rack": "high",
+            "index": 0,
+            "typeId": 2404,
+            "state": "active",
+            "chargeTypeId": 1816
+          },
+          {
+            "rack": "low",
+            "index": 0,
+            "typeId": 22291,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "low",
+            "index": 1,
+            "typeId": 35771,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 35790,
+            "state": "active",
+            "chargeTypeId": 35795
+          },
+          {
+            "rack": "rig",
+            "index": 0,
+            "typeId": 31644,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "rig",
+            "index": 1,
+            "typeId": 31632,
+            "state": "online",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "source": {
+        "modulePath": "high:0",
+        "moduleTypeId": 2404,
+        "state": "active",
+        "chargePath": "high:0/charge",
+        "chargeTypeId": 1816
+      },
+      "finalCharge": {
+        "4": 700.0,
+        "9": 70.0,
+        "37": 8943.75,
+        "70": 0.00014449800378457667,
+        "108": 35.0,
+        "114": 0.0,
+        "116": 0.0,
+        "117": 0.0,
+        "118": 117.21875000000003,
+        "137": 509.0,
+        "161": 0.015,
+        "162": 300.0,
+        "182": 3322.0,
+        "183": 3321.0,
+        "184": 3319.0,
+        "277": 1.0,
+        "278": 1.0,
+        "279": 1.0,
+        "281": 7950.0,
+        "422": 1.0,
+        "525": 1.0,
+        "644": 1.0,
+        "653": 520.950482025378,
+        "654": 21.03849703720587,
+        "655": 1500.0,
+        "1353": 0.604,
+        "2700": 100000.0
+      },
+      "cycleSeconds": 7.887455999999999,
+      "baseVolley": {
+        "em": 0.0,
+        "explosive": 0.0,
+        "kinetic": 0.0,
+        "thermal": 117.21875000000003,
+        "total": 117.21875000000003
+      },
+      "targets": [
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 0.4753191248555131,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 0.0,
+            "thermal": 55.716313666657186,
+            "total": 55.716313666657186
+          },
+          "appliedDamagePerSecond": 7.063914355485114
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 0.0,
+            "thermal": 117.21875000000003,
+            "total": 117.21875000000003
+          },
+          "appliedDamagePerSecond": 14.86141412389496
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 0.28315357508619843,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 0.0,
+            "thermal": 33.19090812963533,
+            "total": 33.19090812963533
+          },
+          "appliedDamagePerSecond": 4.208062540017381
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 0.0,
+            "thermal": 117.21875000000003,
+            "total": 117.21875000000003
+          },
+          "appliedDamagePerSecond": 14.86141412389496
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 40,
+            "speedMetersPerSecond": 100
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 0.0,
+            "thermal": 117.21875000000003,
+            "total": 117.21875000000003
+          },
+          "appliedDamagePerSecond": 14.86141412389496
+        }
+      ]
+    },
+    {
+      "id": "auto-light-explosive",
+      "input": {
+        "id": "auto-light-explosive",
+        "eft": "[Corax, auto-light-explosive]\nLight Missile Launcher II, Nova Auto-Targeting Light Missile I\nBallistic Control System II\nMissile Guidance Enhancer II\nMissile Guidance Computer II, Missile Precision Script\nSmall Warhead Rigor Catalyst I\nSmall Warhead Flare Catalyst I",
+        "skills": {
+          "default": 5,
+          "levels": {}
+        },
+        "states": {
+          "high:0": "active",
+          "med:0": "active"
+        }
+      },
+      "inputSha256": "0340c9268feee1b8f6165fc4c5c6f005c6bb0543d32b2054cc276935ffc0b11a",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 32876,
+        "modules": [
+          {
+            "rack": "high",
+            "index": 0,
+            "typeId": 2404,
+            "state": "active",
+            "chargeTypeId": 1814
+          },
+          {
+            "rack": "low",
+            "index": 0,
+            "typeId": 22291,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "low",
+            "index": 1,
+            "typeId": 35771,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 35790,
+            "state": "active",
+            "chargeTypeId": 35795
+          },
+          {
+            "rack": "rig",
+            "index": 0,
+            "typeId": 31644,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "rig",
+            "index": 1,
+            "typeId": 31632,
+            "state": "online",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "source": {
+        "modulePath": "high:0",
+        "moduleTypeId": 2404,
+        "state": "active",
+        "chargePath": "high:0/charge",
+        "chargeTypeId": 1814
+      },
+      "finalCharge": {
+        "4": 700.0,
+        "9": 70.0,
+        "37": 8943.75,
+        "70": 0.00014449800378457667,
+        "108": 35.0,
+        "114": 0.0,
+        "116": 117.21875000000003,
+        "117": 0.0,
+        "118": 0.0,
+        "137": 509.0,
+        "161": 0.015,
+        "162": 300.0,
+        "182": 3322.0,
+        "183": 3321.0,
+        "184": 3319.0,
+        "277": 1.0,
+        "278": 1.0,
+        "279": 1.0,
+        "281": 7950.0,
+        "422": 1.0,
+        "525": 1.0,
+        "644": 1.0,
+        "653": 520.950482025378,
+        "654": 21.03849703720587,
+        "655": 1500.0,
+        "1353": 0.604,
+        "2700": 100000.0
+      },
+      "cycleSeconds": 7.887455999999999,
+      "baseVolley": {
+        "em": 0.0,
+        "explosive": 117.21875000000003,
+        "kinetic": 0.0,
+        "thermal": 0.0,
+        "total": 117.21875000000003
+      },
+      "targets": [
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 0.4753191248555131,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 55.716313666657186,
+            "kinetic": 0.0,
+            "thermal": 0.0,
+            "total": 55.716313666657186
+          },
+          "appliedDamagePerSecond": 7.063914355485114
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 117.21875000000003,
+            "kinetic": 0.0,
+            "thermal": 0.0,
+            "total": 117.21875000000003
+          },
+          "appliedDamagePerSecond": 14.86141412389496
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 0.28315357508619843,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 33.19090812963533,
+            "kinetic": 0.0,
+            "thermal": 0.0,
+            "total": 33.19090812963533
+          },
+          "appliedDamagePerSecond": 4.208062540017381
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 117.21875000000003,
+            "kinetic": 0.0,
+            "thermal": 0.0,
+            "total": 117.21875000000003
+          },
+          "appliedDamagePerSecond": 14.86141412389496
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 40,
+            "speedMetersPerSecond": 100
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 117.21875000000003,
+            "kinetic": 0.0,
+            "thermal": 0.0,
+            "total": 117.21875000000003
+          },
+          "appliedDamagePerSecond": 14.86141412389496
+        }
+      ]
+    },
+    {
+      "id": "auto-light-overload",
+      "input": {
+        "id": "auto-light-overload",
+        "eft": "[Corax, auto-light-overload]\nLight Missile Launcher II, Scourge Auto-Targeting Light Missile I\nBallistic Control System II\nMissile Guidance Enhancer II\nMissile Guidance Computer II, Missile Precision Script\nSmall Warhead Rigor Catalyst I\nSmall Warhead Flare Catalyst I",
+        "skills": {
+          "default": 5,
+          "levels": {}
+        },
+        "states": {
+          "high:0": "overload",
+          "med:0": "active"
+        }
+      },
+      "inputSha256": "2d58f8f457ecffef35e7ef118c1dd7ac3ae99f65172e82d1118741c676e2a462",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 32876,
+        "modules": [
+          {
+            "rack": "high",
+            "index": 0,
+            "typeId": 2404,
+            "state": "overload",
+            "chargeTypeId": 1810
+          },
+          {
+            "rack": "low",
+            "index": 0,
+            "typeId": 22291,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "low",
+            "index": 1,
+            "typeId": 35771,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 35790,
+            "state": "active",
+            "chargeTypeId": 35795
+          },
+          {
+            "rack": "rig",
+            "index": 0,
+            "typeId": 31644,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "rig",
+            "index": 1,
+            "typeId": 31632,
+            "state": "online",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "source": {
+        "modulePath": "high:0",
+        "moduleTypeId": 2404,
+        "state": "overload",
+        "chargePath": "high:0/charge",
+        "chargeTypeId": 1810
+      },
+      "finalCharge": {
+        "4": 700.0,
+        "9": 70.0,
+        "37": 8943.75,
+        "70": 0.00014449800378457667,
+        "108": 35.0,
+        "114": 0.0,
+        "116": 0.0,
+        "117": 146.52343750000006,
+        "118": 0.0,
+        "137": 509.0,
+        "161": 0.015,
+        "162": 300.0,
+        "182": 3322.0,
+        "183": 3321.0,
+        "184": 3319.0,
+        "277": 1.0,
+        "278": 1.0,
+        "279": 1.0,
+        "281": 7950.0,
+        "422": 1.0,
+        "525": 1.0,
+        "644": 1.0,
+        "653": 520.950482025378,
+        "654": 21.03849703720587,
+        "655": 1500.0,
+        "1353": 0.604,
+        "2700": 100000.0
+      },
+      "cycleSeconds": 6.7043376,
+      "baseVolley": {
+        "em": 0.0,
+        "explosive": 0.0,
+        "kinetic": 146.52343750000006,
+        "thermal": 0.0,
+        "total": 146.52343750000006
+      },
+      "targets": [
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 0.4753191248555131,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 69.6453920833215,
+            "thermal": 0.0,
+            "total": 69.6453920833215
+          },
+          "appliedDamagePerSecond": 10.38810934630164
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 0
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 146.52343750000006,
+            "thermal": 0.0,
+            "total": 146.52343750000006
+          },
+          "appliedDamagePerSecond": 21.855020770433768
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 10,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 0.28315357508619843,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 41.48863516204417,
+            "thermal": 0.0,
+            "total": 41.48863516204417
+          },
+          "appliedDamagePerSecond": 6.188327264731444
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 400,
+            "speedMetersPerSecond": 2000
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 146.52343750000006,
+            "thermal": 0.0,
+            "total": 146.52343750000006
+          },
+          "appliedDamagePerSecond": 21.855020770433768
+        },
+        {
+          "target": {
+            "signatureRadiusMeters": 40,
+            "speedMetersPerSecond": 100
+          },
+          "applicationFactor": 1,
+          "appliedVolley": {
+            "em": 0.0,
+            "explosive": 0.0,
+            "kinetic": 146.52343750000006,
+            "thermal": 0.0,
+            "total": 146.52343750000006
+          },
+          "appliedDamagePerSecond": 21.855020770433768
+        }
+      ]
+    }
+  ]
+}

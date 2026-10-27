@@ -25,15 +25,17 @@ public sealed class MissileApplication(FittingSession session)
     public const string TorpedoVersion = "missile-application-v6";
     public const string RapidVersion = "missile-application-v7";
     public const string AdvancedLightVersion = "missile-application-v8";
+    public const string AutoTargetingLightVersion = "missile-application-v9";
 
     public MissileApplicationResponse Project(MissileApplicationRequest request)
     {
         if (request.SchemaVersion is not
             (Version or RocketVersion or HeavyVersion or HeavyAssaultVersion or CruiseVersion or TorpedoVersion
-                or RapidVersion or AdvancedLightVersion))
+                or RapidVersion or AdvancedLightVersion or AutoTargetingLightVersion))
             throw RpcFault.InvalidParams(
                 $"Expected schemaVersion {Version}, {RocketVersion}, {HeavyVersion}, {HeavyAssaultVersion}"
-                + $", {CruiseVersion}, {TorpedoVersion}, {RapidVersion} or {AdvancedLightVersion}.");
+                + $", {CruiseVersion}, {TorpedoVersion}, {RapidVersion}, {AdvancedLightVersion}"
+                + $" or {AutoTargetingLightVersion}.");
         var target = request.Target;
         if (!double.IsFinite(target.SignatureRadiusMeters) || target.SignatureRadiusMeters <= 0
             || !double.IsFinite(target.SpeedMetersPerSecond) || target.SpeedMetersPerSecond < 0)
@@ -51,6 +53,8 @@ public sealed class MissileApplication(FittingSession session)
         var conditions = new MissileApplicationTarget(target.SignatureRadiusMeters, target.SpeedMetersPerSecond);
         var application = request.SchemaVersion switch
         {
+            AutoTargetingLightVersion => FitMissileApplication.ComputeWithAutoTargetingLightMissiles(
+                compiled, result, source, conditions),
             AdvancedLightVersion => FitMissileApplication.ComputeWithAdvancedLightMissiles(
                 compiled, result, source, conditions),
             RapidVersion => FitMissileApplication.ComputeWithRapidMissiles(compiled, result, source, conditions),

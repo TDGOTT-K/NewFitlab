@@ -12,8 +12,8 @@ public sealed class RocketApplicationTests
 {
     private static readonly string[] versions = [MissileApplication.RocketVersion, MissileApplication.HeavyVersion,
         MissileApplication.HeavyAssaultVersion, MissileApplication.CruiseVersion, MissileApplication.TorpedoVersion,
-        MissileApplication.RapidVersion, MissileApplication.AdvancedLightVersion];
-
+        MissileApplication.RapidVersion, MissileApplication.AdvancedLightVersion,
+        MissileApplication.AutoTargetingLightVersion];
     private static IEnumerable<(string Version, int Index)> Sources()
         => versions.SelectMany(v => (v == MissileApplication.RapidVersion ? new[] { 0, 6 } : new[] { 0 })
             .Select(index => (v, index)));
@@ -34,6 +34,7 @@ public sealed class RocketApplicationTests
     [InlineData(MissileApplication.TorpedoVersion)]
     [InlineData(MissileApplication.RapidVersion)]
     [InlineData(MissileApplication.AdvancedLightVersion)]
+    [InlineData(MissileApplication.AutoTargetingLightVersion)]
     public void GenuineFittedNativeControlsMatchAndOlderVersionsPreserveEligibility(string version)
     {
         var fixture = Fixture(version);
@@ -148,10 +149,11 @@ public sealed class RocketApplicationTests
             Assert.True(JsonNode.DeepEquals(response["error"], tool["structuredContent"]));
         }
         var projector = new MissileApplication(new(Shared.Data));
-        foreach (var request in requests.Where(r => r.SchemaVersion != MissileApplication.AdvancedLightVersion))
+        foreach (var request in requests.Where(r => r.SchemaVersion != MissileApplication.AutoTargetingLightVersion))
         {
             var old = projector.Project(request);
-            var latest = projector.Project(request with { SchemaVersion = MissileApplication.AdvancedLightVersion });
+            var latest = projector.Project(request with
+                { SchemaVersion = MissileApplication.AutoTargetingLightVersion });
             Assert.True(JsonNode.DeepEquals(JsonSerializer.SerializeToNode(old, FitEvalContract.Json),
                 JsonSerializer.SerializeToNode(latest with { SchemaVersion = old.SchemaVersion, Scope = old.Scope },
                     FitEvalContract.Json)));
@@ -166,6 +168,7 @@ public sealed class RocketApplicationTests
     [InlineData(MissileApplication.TorpedoVersion)]
     [InlineData(MissileApplication.RapidVersion)]
     [InlineData(MissileApplication.AdvancedLightVersion)]
+    [InlineData(MissileApplication.AutoTargetingLightVersion)]
     public void NewSchemaRetainsEveryStrictV1ConstraintExceptExplicitVersionScopeAndTitle(string version)
     {
         var folder = Path.Join(ScenarioStdioClient.Root, "src/NEngine.Host/Fitting");
@@ -292,6 +295,8 @@ public sealed class RocketApplicationTests
         var source = compiled.Items.Single(i => i.Path == "high:0");
         var actual = version switch
         {
+            MissileApplication.AutoTargetingLightVersion => FitMissileApplication.ComputeWithAutoTargetingLightMissiles(
+                compiled, result, source, new(40, 100)),
             MissileApplication.AdvancedLightVersion => FitMissileApplication.ComputeWithAdvancedLightMissiles(
                 compiled, result, source, new(40, 100)),
             MissileApplication.RapidVersion => FitMissileApplication.ComputeWithRapidMissiles(
@@ -309,7 +314,6 @@ public sealed class RocketApplicationTests
         Assert.Equal(MissileApplicationStatus.Unavailable, actual.Status);
         Assert.Equal(reason, actual.Reason); Assert.Null(actual.Values);
     }
-
     public static IEnumerable<object[]> MetadataCases()
     {
         foreach (var (version, index) in Sources())
@@ -368,7 +372,7 @@ public sealed class RocketApplicationTests
         }
         var extra = good.DeepClone(); extra["target"]!["distanceMeters"] = 1; invalid.Add(extra.ToJsonString());
         var badCharges = new[] { 210, 24471, 24511, 2679, 2811, 2801, int.MaxValue };
-        if (version == MissileApplication.AdvancedLightVersion
+        if (version is MissileApplication.AdvancedLightVersion or MissileApplication.AutoTargetingLightVersion
             || (version == MissileApplication.RapidVersion && sampleIndex == 0)) badCharges[0] = 209;
         foreach (var charge in badCharges)
         {

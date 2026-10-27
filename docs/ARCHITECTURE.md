@@ -631,6 +631,21 @@ Strict v8 schema and real Host/MCP parity preserve successful-impact/pre-resista
 fit/runtime/ARCH12.1, reference/tolerance/threshold, reload/sustainability, flight/range/arrival/geometry, resists,
 target-fit/payment/whole-ship/combat changes; bomb/auto-targeting/XL/special exclusions remain.
 
+#925 adds opt-in `missile-application-v9` on the unchanged DTO, preserving v1-v8 schemas, eligibility and values.
+Only compatible published category8/group394 auto-targeting light charges (launcherGroup137=509) on published
+category7/group509 conventional light launchers are added. Require compiled Missile output, actual launcher
+default101 active duration51/discharge6/no range-falloff and declared chargeGroup/chargeSize compatibility.
+FoF charge default104/fofMissileLaunching is ACTIVE with no attribute bindings, not ordinary TARGET9.
+Final fitted explosion/damage/cycle attributes, shared scalar, units, identity, issues and unavailable-null reasons
+stay unchanged. The explicit target describes a successful impact before resistances, initial cycle ignoring reload;
+this is NOT target acquisition/selection/permission or a lock/range/flight/arrival/geometry projection.
+`tools/capture/auto_light_application.py` reuses the verified pinned native parser/scalar with read-only gamedata
+and in-memory saveddata for six new Corax fits/30 controls: ordinary/Legion light FoF, four damage channels,
+All0/All5 hull/skill/application/damage modifiers and overload, small/large stationary/fast targets.
+No earlier recapture/ne-check credit, default-fit/runtime/ARCH12.1, reference/tolerance/threshold changes.
+Rapid-light FoF, heavy/cruise FoF, bombs/XL/special, resists/target-fit/payment/reload/exhaustion/sustained or whole-fit
+output/combat remain excluded. Strict v9 schema and Host/MCP parity preserve all earlier boundaries.
+
 #### 8.1.1 角色技能适配 `character-skills-v1`
 
 #851 增加独立方法及 `Fitting/character-skills-v1.schema.json`，不改既有 fit/catalog 响应。

@@ -11,11 +11,13 @@ public sealed class RapidApplicationTests
     [Theory]
     [InlineData(MissileApplication.RapidVersion)]
     [InlineData(MissileApplication.AdvancedLightVersion)]
+    [InlineData(MissileApplication.AutoTargetingLightVersion)]
     public async Task PhysicalBoundariesAndErrorsAgreeAcrossRealHostAndMcp(string version)
     {
         var basis = RocketApplicationTests.Request(
             RocketApplicationTests.Fixture(version)["samples"]![0]!, version: version);
-        var advanced = version == MissileApplication.AdvancedLightVersion;
+        var auto = version == MissileApplication.AutoTargetingLightVersion;
+        var advanced = auto || version == MissileApplication.AdvancedLightVersion;
         (int Module, int? Charge, ModuleState State, string Status, string? Reason, int Hull)[] cases = [
             (1875, 210, ModuleState.Online, "unavailable", "inactiveSource", 621),
             (1875, 210, ModuleState.Offline, "unavailable", "inactiveSource", 621),
@@ -30,7 +32,15 @@ public sealed class RapidApplicationTests
             (2404, 24495, ModuleState.Online, "unavailable", "inactiveSource", 32876),
             (2404, 24495, ModuleState.Offline, "unavailable", "inactiveSource", 32876),
             (2404, null, ModuleState.Active, "unavailable", "unloadedSource", 32876),
-            (2404, 1810, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 32876),
+            (2404, 1810, ModuleState.Active, auto ? "available" : "unsupported",
+                auto ? null : "unsupportedSourceFamily", 32876),
+            (499, 1810, ModuleState.Active, auto ? "available" : "unsupported",
+                auto ? null : "unsupportedSourceFamily", 32876),
+            (2404, 1810, ModuleState.Online, "unavailable", "inactiveSource", 32876),
+            (2404, 1810, ModuleState.Offline, "unavailable", "inactiveSource", 32876),
+            (501, 1818, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 621),
+            (13320, 1826, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 638),
+            (32461, 1810, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 32876),
             (32461, 210, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 32876),
             (27914, 27912, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 12032),
             (20539, 17859, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 19726),
