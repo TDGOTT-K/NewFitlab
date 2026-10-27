@@ -32,6 +32,9 @@ jobs:
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
       DOTNET_NOLOGO: '1'
       NENGINE_BENCHMARK_DIAGNOSTICS: '1'
+      # Implicit head/base ne-check builds must not start an SDK/user-wide compiler in this run's TEMP.
+      # Static import explicitly selects the private run compiler that final cleanup can shut down.
+      UseSharedCompilation: 'false'
     steps:
       - name: Reject untrusted execution
         if: runner.environment != 'self-hosted'
@@ -162,3 +165,8 @@ jobs:
         if: always() && steps.checkout.outcome == 'success'
         shell: pwsh
         run: ./tools/ci-clean-base.ps1
+
+      - name: Clean successful run scratch outputs
+        if: success() && steps.output_paths.outcome == 'success'
+        shell: pwsh
+        run: ./tools/ci-clean-run.ps1 -JobStatus '${{ job.status }}'
