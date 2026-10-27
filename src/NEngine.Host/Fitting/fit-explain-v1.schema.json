@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:newfitlab:fit-explain-v1",
+  "title": "Canonical initial fitted-attribute replay evidence, not runtime history or a second evaluator",
+  "$defs": {
+    "version": {"const": "fit-explain-v1"},
+    "target": {
+      "type": "string",
+      "pattern": "^(ship|char|(drone|high|med|low|rig|sub):(0|[1-9][0-9]{0,8}|1[0-9]{9}|20[0-9]{8}|21[0-3][0-9]{7}|214[0-6][0-9]{6}|2147[0-3][0-9]{5}|21474[0-7][0-9]{4}|214748[0-2][0-9]{3}|2147483[0-5][0-9]{2}|21474836[0-3][0-9]|214748364[0-7])):(0|[1-9][0-9]{0,8}|1[0-9]{9}|20[0-9]{8}|21[0-3][0-9]{7}|214[0-6][0-9]{6}|2147[0-3][0-9]{5}|21474[0-7][0-9]{4}|214748[0-2][0-9]{3}|2147483[0-5][0-9]{2}|21474836[0-3][0-9]|214748364[0-7])(?![\\s\\S])",
+      "description": "Canonical nonnegative Int32 index/attribute IDs; unavailable is not numeric zero."
+    },
+    "request": {
+      "type": "object", "additionalProperties": false, "required": ["schemaVersion", "fit", "target"],
+      "properties": {
+        "schemaVersion": {"$ref": "#/$defs/version"},
+        "fit": {"$ref": "urn:newfitlab:fit-eval-v1#/$defs/request"}, "target": {"$ref": "#/$defs/target"}
+      }
+    },
+    "id": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+    "optionalId": {"oneOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+    "number": {"type": ["number", "null"], "minimum": -1.7976931348623157e308,
+      "maximum": 1.7976931348623157e308},
+    "string": {"type": ["string", "null"]},
+    "item": {
+      "type": ["object", "null"], "additionalProperties": false, "required": ["path", "index", "typeId", "name"],
+      "properties": {
+        "path": {"type": "string"}, "index": {"$ref": "#/$defs/id"},
+        "typeId": {"$ref": "#/$defs/id"}, "name": {"type": "string"}
+      }
+    },
+    "read": {
+      "description": "The actual replay slot identity. Skill item paths may be null; indexes identify this compilation.",
+      "type": ["object", "null"], "additionalProperties": false,
+      "required": ["slot", "itemIndex", "path", "typeId", "kind", "attributeId"],
+      "properties": {
+        "slot": {"$ref": "#/$defs/id"}, "itemIndex": {"$ref": "#/$defs/id"},
+        "path": {"$ref": "#/$defs/string"}, "typeId": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["Character", "Hull", "Module", "Charge", "Drone", "Implant", "Booster", "Skill", "Mode"]},
+        "attributeId": {"$ref": "#/$defs/id"}
+      }
+    },
+    "operation": {"enum": [null, "PreAssign", "PreMultiply", "PreDivide", "ModAdd", "ModSubtract",
+      "PostMultiply", "PostDivide", "PostPercent", "PostAssign"]},
+    "event": {
+      "description": "Actual replay order, no re-sorting or derived arithmetic. Null operands were not obtained/used.",
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "modifierId", "operation", "sourceKind", "relatedTarget", "nodeIndex", "formulaOperation",
+        "group", "rank", "input", "operand", "factor", "penalty", "result", "fault", "sourceItemPath",
+        "sourceItemIndex", "sourceTypeId", "sourceTypeName", "effectId", "effectName", "sourceEligible",
+        "configuredGroup"],
+      "properties": {
+        "kind": {"enum": ["SlotStart", "SlotEnd", "Source", "Formula", "PenaltyFactor", "Factor", "Penalty",
+          "AssignmentCheck", "Apply", "LowerRead", "UpperRead", "LowerApply", "UpperApply", "BoundRangeCheck"]},
+        "modifierId": {"$ref": "#/$defs/string"}, "operation": {"$ref": "#/$defs/operation"},
+        "sourceKind": {"enum": [null, "Slot", "Formula", "Constant"]},
+        "relatedTarget": {"$ref": "#/$defs/read"}, "nodeIndex": {"$ref": "#/$defs/optionalId"},
+        "formulaOperation": {"enum": [null, "Constant", "Slot", "Add", "Multiply", "Divide", "Minimum", "Maximum"]},
+        "group": {"type": ["integer", "null"]}, "rank": {"$ref": "#/$defs/optionalId"},
+        "input": {"$ref": "#/$defs/number"}, "operand": {"$ref": "#/$defs/number"},
+        "factor": {"$ref": "#/$defs/number"}, "penalty": {"$ref": "#/$defs/number"},
+        "result": {"$ref": "#/$defs/number"},
+        "fault": {"enum": ["None", "DefaultMissing", "NonFinite", "DivideByZero", "AssignmentConflict",
+          "BoundRange", "FormulaDomain"]},
+        "sourceItemPath": {"$ref": "#/$defs/string"}, "sourceItemIndex": {"$ref": "#/$defs/optionalId"},
+        "sourceTypeId": {"$ref": "#/$defs/optionalId"}, "sourceTypeName": {"$ref": "#/$defs/string"},
+        "effectId": {"$ref": "#/$defs/optionalId"}, "effectName": {"$ref": "#/$defs/string"},
+        "sourceEligible": {"type": ["boolean", "null"],
+          "description": "Compiler policy on Source events only; NOT proof that a penalty was applied."},
+        "configuredGroup": {"type": ["integer", "null"],
+          "description": "Compiler policy on Source events only; group/rank/penalty are actual replay evidence."}
+      }
+    },
+    "response": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schemaVersion", "engineVersion", "dataBuild", "dataSourceSha256", "target", "item", "status",
+        "unavailableReason", "finalValue", "slot", "stackable", "events", "replayFinal", "replayMatchesFinalBits",
+        "issues"],
+      "properties": {
+        "schemaVersion": {"$ref": "#/$defs/version"}, "engineVersion": {"type": "string"},
+        "dataBuild": {"type": "integer"}, "dataSourceSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "target": {"$ref": "#/$defs/target"}, "item": {"$ref": "#/$defs/item"},
+        "status": {"enum": ["available", "unavailable", "notAdmitted"]},
+        "unavailableReason": {"$ref": "#/$defs/string"}, "finalValue": {"$ref": "#/$defs/number"},
+        "slot": {"$ref": "#/$defs/optionalId"}, "stackable": {"type": ["boolean", "null"]},
+        "events": {"type": "array", "items": {"$ref": "#/$defs/event"}},
+        "replayFinal": {"$ref": "#/$defs/number"}, "replayMatchesFinalBits": {"type": ["boolean", "null"]},
+        "issues": {"type": "array", "items": {"$ref": "urn:newfitlab:fit-eval-v1#/$defs/issue"}}
+      },
+      "allOf": [{
+        "if": {"properties": {"status": {"const": "available"}}},
+        "then": {"properties": {
+          "item": {"type": "object"}, "unavailableReason": {"type": "null"},
+          "finalValue": {"type": "number"}, "slot": {"type": "integer"}, "stackable": {"type": "boolean"},
+          "events": {"minItems": 2}, "replayFinal": {"type": "number"}, "replayMatchesFinalBits": {"const": true}
+        }},
+        "else": {"properties": {"unavailableReason": {"type": "string", "minLength": 1}}}
+      }, {
+        "if": {"properties": {"status": {"const": "notAdmitted"}}},
+        "then": {"properties": {
+          "item": {"type": "null"}, "finalValue": {"type": "null"}, "slot": {"type": "null"},
+          "stackable": {"type": "null"}, "events": {"maxItems": 0}, "replayFinal": {"type": "null"},
+          "replayMatchesFinalBits": {"type": "null"}
+        }}
+      }]
+    }
+  }
+}

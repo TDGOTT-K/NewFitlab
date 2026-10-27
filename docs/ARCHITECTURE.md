@@ -364,7 +364,9 @@ Host 的机器可读 JSON Schema 位于 `src/NEngine.Host/Fitting/fit-eval-v1.sc
 仅 stdio，无网络端口。UTF-8，每行一个 JSON-RPC 2.0 消息；stdout 只写响应，构建诊断走 stderr。
 进程只加载一次 StaticData（沿用 `NENGINE_STATIC`），每次调用重编译整个配装；`fit.*` 无会话、修订号或 fit hash（`scenario.*` 有会话，见 8.2）。
 EOF 正常退出；通知不响应；非空 batch 在一行内处理，全部为通知的 batch 不响应。
-请求 ID 为字符串、数字或 null，原样回显。不提供脚本或解释方法；战斗方法见 8.2。
+请求 ID 为字符串、数字或 null，原样回显。不提供脚本方法；战斗方法见 8.2。
+`fit.explainAttribute` 使用独立 `fit-explain-v1` 契约，返回单个最终物品属性的初始求值 replay 证据，
+不提供运行期历史、递归依赖解释或另一套计算；普通 `fit.evaluate` 不变。
 
 | 方法 | named params | result |
 |---|---|---|

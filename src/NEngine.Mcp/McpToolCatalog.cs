@@ -1,4 +1,5 @@
 using System.Text.Json.Nodes;
+using NEngine.Host.Fitting;
 
 namespace NEngine.Mcp;
 
@@ -7,6 +8,8 @@ internal static class McpToolCatalog
     private static readonly JsonObject[] tools =
     [
         Tool("fit.evaluate", "Evaluate a fit with fit-eval-v1.", FitSchema()),
+        Tool("fit.explainAttribute", "Canonical initial replay for one fitted attribute; NOT runtime history.",
+            AttributeExplanationSchema()),
         Tool("fit.capacitorUsage", "Initial-cycle own activation consumption; NOT net balance or stability.",
             Required(["schemaVersion", "fit"],
                 ("schemaVersion", new JsonObject { ["const"] = "capacitor-usage-v1" }), ("fit", FitSchema()))),
@@ -70,6 +73,16 @@ internal static class McpToolCatalog
 
     internal static bool Contains(string name)
         => tools.Any(tool => tool["name"]!.GetValue<string>() == name);
+
+    private static JsonObject AttributeExplanationSchema()
+    {
+        var target = String();
+        target["pattern"] = AttributeExplanation.TargetPattern;
+        target["description"] = "Canonical nonnegative Int32 index/attribute IDs; unavailable is not numeric zero.";
+        return Required(["schemaVersion", "fit", "target"],
+            ("schemaVersion", new JsonObject { ["const"] = "fit-explain-v1" }),
+            ("fit", FitSchema()), ("target", target));
+    }
 
     private static JsonObject CharacterDescribeSchema()
     {
