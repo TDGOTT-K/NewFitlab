@@ -49,7 +49,7 @@ public sealed class CapacitorCurveTests
         Assert.Equal(0, outcome.SimulatedSeconds);
         Assert.Equal(new DiscreteCapacitorSample(1, 100, DiscreteCapacitorSamplePhase.Recharge),
             trace.Samples![^1]);
-        Assert.Single(trace.Samples!.Where(s => s.Phase == DiscreteCapacitorSamplePhase.AfterPayment));
+        Assert.Single(trace.Samples!, s => s.Phase == DiscreteCapacitorSamplePhase.AfterPayment);
     }
 
     [Fact]
