@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json;
+using NEngine.Dogma.Fit;
 using NEngine.Host.CombatReplay;
 using NEngine.Rules.Eve.Combat;
 using Xunit;
@@ -8,6 +9,34 @@ namespace NEngine.Engine.Tests;
 
 public sealed class CombatReplayBoundaryTests(ITestOutputHelper output)
 {
+    [Fact]
+    public void Published_launcher_magazines_match_existing_decimal_floor_and_report_every_raw_count_change()
+    {
+        Assert.Equal(46, MagazineCapacity.FromVolumes(2.3, 0.05));
+        var data = Shared.Data;
+        var pairs = 0;
+        foreach (var launcher in data.Types)
+        {
+            if (!launcher.Published || launcher.CategoryId != 7
+                || !data.TypeEffects(launcher).ToArray().Any(e => e.EffectId == 40)) continue;
+            Assert.True(data.TryGetTypeAttribute(launcher, 38, out var capacity));
+            foreach (var charge in data.Types)
+            {
+                if (!charge.Published || charge.CategoryId != 8
+                    || !FitCharges.DeclaredCompatible(data, launcher, charge)) continue;
+                Assert.True(data.TryGetTypeAttribute(charge, 161, out var volume));
+                var expected = checked((int)decimal.Floor((decimal)capacity / (decimal)volume));
+                Assert.Equal(expected, MagazineCapacity.FromVolumes(capacity, volume));
+                var raw = checked((int)(capacity / volume));
+                if (raw != expected) output.WriteLine($"{launcher.TypeId} x {charge.TypeId}: "
+                    + $"capacity={capacity:R} volume={volume:R} raw={raw} decimal={expected}; binary boundary");
+                pairs++;
+            }
+        }
+        output.WriteLine($"Published compatible launcher/charge pairs compared: {pairs}");
+        Assert.True(pairs > 0);
+    }
+
     [Fact]
     public async Task Close_cancels_inflight_step_at_complete_tick_and_preserves_its_immutable_response()
     {
