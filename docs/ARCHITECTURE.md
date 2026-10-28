@@ -552,6 +552,19 @@ knownOwnUsageSubtotalGjPerSecond 仅累加已知行，不冒充完整负载；�
 合成损坏/歧义测试不是独立参考。此方法没有净回充、稳定百分比、耗尽时间或持续维修结论，
 `cap.stability` 仍 unsupported。消费者须显式采用新方法/schema，不将耗用率标成稳定性。
 
+#### 8.1.0b 有界离散电容观测 `capacitor-discrete-v2`
+
+`fit.capacitorDiscrete` 以显式 v2 参数返回 `{schemaVersion,summary,curve}`；嵌套 summary 保留 v1
+完整响应及相同一次准入/编译/求值。`capacitor-discrete-v2.schema.json` 定义实际契约；旧 v1 与
+默认 fit.evaluate 不变。曲线来自既有六小时自身无弹药负载模型的原始状态，不从平均根、水位或耗尽时间重建。
+samples 为 `{timeSeconds,amountGj,phase}`，单位 s/GJ；phase 区分 initial/recharge/beforePayment/
+afterPayment/unaffordablePayment，同刻点保留模型顺序。失败支付只报告真实支付前电量，不输出负数或伪造零点。
+最多保留前 4096 点，截断只影响观测、不终止模型；status=partial、truncated=true、sampleLimit 明确披露。
+coveredThroughSeconds 仅是实际观测前缀终点，不冒充 21600s 完整曲线；周期收敛的回充观测可晚于最后支付时刻。
+空负载只有满电初始点，早停后不外推；unsupported 时 samples=null，未知/操作上限/精确零参考边界保留 partial
+或 unavailable 及原因。原 3824/3825 窄参考缺口不转化为取整规则。模型、分组、付款/回充顺序、准入、数值及
+cap.stability unsupported 不扩展；GUI 只做坐标/单位显示，不能将有界轨迹标成永久稳定或完整战斗模拟。
+
 #### 8.1.0a 条件轻型导弹应用 `missile-application-v1`
 
 #893 独立方法 `fit.missileApplication` 接受 `{schemaVersion:"missile-application-v1",fit:<fit-eval-v1请求>,

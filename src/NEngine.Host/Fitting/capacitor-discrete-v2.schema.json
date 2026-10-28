@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:newfitlab:capacitor-discrete-v2",
+  "title": "Observed bounded own-load capacitor samples; not perpetual or combat stability",
+  "$defs": {
+    "request": {
+      "type": "object", "additionalProperties": false, "required": ["schemaVersion", "fit"],
+      "properties": {
+        "schemaVersion": {"const": "capacitor-discrete-v2"},
+        "fit": {"$ref": "urn:newfitlab:fit-eval-v1#/$defs/request"}
+      }
+    },
+    "sample": {
+      "type": "object", "additionalProperties": false,
+      "required": ["timeSeconds", "amountGj", "phase"],
+      "properties": {
+        "timeSeconds": {"type": "number", "minimum": 0, "exclusiveMaximum": 21600},
+        "amountGj": {"type": "number", "minimum": 0},
+        "phase": {"enum": ["initial", "recharge", "beforePayment", "afterPayment", "unaffordablePayment"]}
+      }
+    },
+    "curve": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "samplePolicy", "maximumSamples", "truncated", "coveredThroughSeconds",
+        "units", "samples", "unavailableReasons"],
+      "properties": {
+        "status": {"enum": ["available", "partial", "unavailable"]},
+        "samplePolicy": {"const": "initialAndObservedRechargeAndPayments"},
+        "maximumSamples": {"const": 4096}, "truncated": {"type": "boolean"},
+        "coveredThroughSeconds": {"type": ["number", "null"], "minimum": 0, "exclusiveMaximum": 21600},
+        "units": {
+          "type": "object", "additionalProperties": false, "required": ["time", "amount"],
+          "properties": {"time": {"const": "s"}, "amount": {"const": "GJ"}}
+        },
+        "samples": {"type": ["array", "null"], "minItems": 1, "maxItems": 4096,
+          "items": {"$ref": "#/$defs/sample"}},
+        "unavailableReasons": {"type": "array", "items": {"type": "string"}}
+      },
+      "allOf": [{
+        "if": {"properties": {"status": {"const": "unavailable"}}},
+        "then": {"properties": {"samples": {"type": "null"}, "coveredThroughSeconds": {"type": "null"},
+          "truncated": {"const": false}, "unavailableReasons": {"minItems": 1}}},
+        "else": {"properties": {"samples": {"type": "array"}, "coveredThroughSeconds": {"type": "number"}}}
+      }, {
+        "if": {"properties": {"status": {"const": "available"}}},
+        "then": {"properties": {"truncated": {"const": false}, "unavailableReasons": {"maxItems": 0}}},
+        "else": {"properties": {"unavailableReasons": {"minItems": 1}}}
+      }, {
+        "if": {"properties": {"truncated": {"const": true}}},
+        "then": {"properties": {"status": {"const": "partial"}, "samples": {"minItems": 4096},
+          "unavailableReasons": {"contains": {"const": "sampleLimit"}}}}
+      }]
+    },
+    "response": {
+      "type": "object", "additionalProperties": false, "required": ["schemaVersion", "summary", "curve"],
+      "properties": {
+        "schemaVersion": {"const": "capacitor-discrete-v2"},
+        "summary": {"$ref": "urn:newfitlab:capacitor-discrete-v1#/$defs/response"},
+        "curve": {"$ref": "#/$defs/curve"}
+      }
+    }
+  }
+}

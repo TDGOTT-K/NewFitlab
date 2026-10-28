@@ -30,6 +30,11 @@ public sealed class CapacitorDiscrete(FittingSession session)
             if (issue.Severity == IssueSeverity.Error)
                 throw RpcFault.InvalidParams($"Fit admission failed: {issue.Code} at {issue.Path}.");
         var discrete = FitCapacitorDiscrete.Compute(compiled, result);
+        return Project(discrete, result);
+    }
+
+    internal CapacitorDiscreteResponse Project(FitDiscreteCapacitorResult discrete, FitResult result)
+    {
         var model = discrete.Outcome;
         var outcome = new CapacitorDiscreteOutcome(Name(model.Termination), model.ModelStable,
             model.ModelStablePercent, model.DepletionTimeSeconds, model.FirstUnaffordablePulseSeconds,
