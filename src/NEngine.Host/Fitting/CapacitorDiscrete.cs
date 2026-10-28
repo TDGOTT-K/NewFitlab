@@ -26,9 +26,6 @@ public sealed class CapacitorDiscrete(FittingSession session)
         if (request.SchemaVersion != Version) throw RpcFault.InvalidParams($"Expected schemaVersion {Version}.");
         var input = new FitEvaluator(session).Admit(request.Fit);
         var result = session.EvaluateFit(input, out var compiled);
-        foreach (var issue in result.Issues)
-            if (issue.Severity == IssueSeverity.Error)
-                throw RpcFault.InvalidParams($"Fit admission failed: {issue.Code} at {issue.Path}.");
         var discrete = FitCapacitorDiscrete.Compute(compiled, result);
         return Project(discrete, result);
     }

@@ -1,0 +1,98 @@
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using NEngine.Data;
+using NEngine.Host;
+using NEngine.Host.Fitting;
+
+namespace NEngine.Check;
+
+/// <summary>Only reference files present on main; no synthetic controls or unmerged feature discovery.</summary>
+internal static partial class DerivedCases
+{
+    internal static readonly string[] Groups = ["capacitor-usage", "capacitor-average", "capacitor-discrete",
+        "turret-application", "missile-application", "fighter-application"];
+
+    internal static IEnumerable<DerivedVerdict> Run(string root, string? only, StaticData data)
+    {
+        var server = new FittingRpcServer(new FittingSession(data));
+        foreach (var verdict in Usage(root, only, data, server).Concat(Capacitor(root, only, data, server))
+            .Concat(Turret(root, only, data, server))) yield return verdict;
+        // No fitted missile/fighter reference fixtures exist in this main lineage. Zero rows, zero pass credit.
+    }
+
+    private static JsonNode Capture(string root, string relative, string generator, StaticData data)
+    {
+        var capture = JsonNode.Parse(File.ReadAllText(Path.Combine(root, "tests/fixtures", relative)))!;
+        if ((string?)capture["revision"] != TurretApplication.ReferenceRevision
+            || (string?)capture["generator"] != generator || (int?)capture["dataBuild"] != data.Build
+            || (string?)capture["dataSourceSha256"] != data.SourceSha256)
+            throw new InvalidDataException("Derived reference provenance mismatch: " + relative);
+        return capture;
+    }
+
+    private static JsonNode Call(FittingRpcServer server, string method, object request)
+    {
+        var reply = JsonNode.Parse(server.ProcessLine(JsonSerializer.Serialize(
+            new { jsonrpc = "2.0", id = 1, method, @params = request }, FitEvalContract.Json))!)!;
+        return reply["result"] ?? throw new InvalidDataException(method + ": " + reply["error"]);
+    }
+
+    private static IEnumerable<DerivedVerdict> Turret(string root, string? only, StaticData data,
+        FittingRpcServer server)
+    {
+        foreach (var file in new[] { "pyfa.json", "artillery-pyfa.json" })
+        {
+            var capture = Capture(root, "turret-application-v1/" + file,
+                "unchanged-pyfa-native-turret-application", data);
+            foreach (var sample in capture["samples"]!.AsArray())
+            {
+                var id = "derived/turret-application/" + sample!["id"]!.GetValue<string>();
+                if (only is not null && only != id) continue;
+                var request = sample["request"]!.Deserialize<TurretApplicationRequest>(FitEvalContract.Json)!;
+                var actual = Call(server, "fit.turretApplication", request);
+                var comparison = new DerivedComparison();
+                comparison.Require((string?)actual["status"] == "available", "Expected an available source");
+                foreach (var key in new[] { "attributes", "hitProbability", "meanDamageMultiplier", "expectedShot",
+                    "expectedHpPerSecond" }) comparison.Numbers(sample[key]!, actual[key], key);
+                if (request.Target.AngularSpeedRadPerSecond == 0)
+                    comparison.Numbers(sample["rangeOnlyAppliedVolley"]!, actual["expectedShot"], "rangeOnlyVolley");
+                yield return comparison.Finish(id, "turret-application");
+            }
+        }
+    }
+
+    private static IEnumerable<DerivedVerdict> Usage(string root, string? only, StaticData data,
+        FittingRpcServer server)
+    {
+        var capture = Capture(root, "capacitor-usage-v1/pyfa.json", "unchanged-pyfa-native-capUse", data);
+        foreach (var sample in capture["samples"]!.AsArray())
+        {
+            var id = "derived/capacitor-usage/" + sample!["id"]!.GetValue<string>();
+            if (only is not null && only != id) continue;
+            var fit = sample["request"]!.Deserialize<FitEvalRequest>(FitEvalContract.Json)!;
+            var actual = Call(server, "fit.capacitorUsage", new CapacitorUsageRequest(CapacitorUsage.Version, fit))
+                .Deserialize<CapacitorUsageResponse>(FitEvalContract.Json)!;
+            var comparison = new DerivedComparison();
+            comparison.Require(actual.Complete, "Expected complete own usage");
+            foreach (var expected in sample["modules"]!.AsArray())
+            {
+                var row = actual.Modules.Single(m => m.Path == (string?)expected!["path"]);
+                if ((int?)expected!["effectId"] is 48 or 6197)
+                {
+                    // Negative native receipt is not an own-load reference. Keep its explicit exclusion.
+                    comparison.Require(row.OwnUsageGjPerSecond == 0, "Receipt must not become own load");
+                    comparison.ReferenceGaps++;
+                    continue;
+                }
+                comparison.Number(row.Path + "/rate", (double)expected["nativeCapUse"]!, row.OwnUsageGjPerSecond);
+                if (row.Status != "available") continue;
+                comparison.Require(row.Source?.EffectId == (int?)expected["effectId"], "Default effect mismatch");
+                comparison.Number(row.Path + "/cost", (double)expected["finalCapacitorNeed"]!,
+                    row.CostGjPerActivation);
+                comparison.Number(row.Path + "/cycle", (double)expected["nativeRawCycleMilliseconds"]! / 1000,
+                    row.CycleSeconds);
+            }
+            yield return comparison.Finish(id, "capacitor-usage");
+        }
+    }
+}

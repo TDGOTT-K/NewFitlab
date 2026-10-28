@@ -1,3 +1,4 @@
+using System.Globalization;
 using NEngine.Data;
 using NEngine.Dogma.Fit;
 
@@ -69,6 +70,14 @@ public sealed class FitEvaluator(FittingSession session)
         {
             Cargo = cargoStacks,
         };
+    }
+
+    internal static void RequireSelectedInputModule(FitInput input, string modulePath)
+    {
+        foreach (var module in input.Modules)
+            if (module.Index >= 0 && modulePath == module.Rack.ToString().ToLowerInvariant() + ":"
+                + module.Index.ToString(CultureInfo.InvariantCulture)) return;
+        throw RpcFault.InvalidParams("modulePath must select a module in fit.modules.");
     }
 
     // Shared by fitting, capacitor usage and scenario admission; cargo remains a type-only stack.

@@ -497,6 +497,13 @@ speed.max 采用 Speed10（原始37引用 Acceleration11，但数值是速度）
 
 #### 8.1.0a Selected projectile application `turret-application-v1`
 
+#941 aligns all existing static fit projections with fit.evaluate physical admission: excluded items do not
+abort the request; admitted items are evaluated and fit issues are returned (average keeps usage.issues).
+Malformed schemas/versions/input roles/targets still fail admission. A selected missile input that is physically
+excluded returns unavailable/notAdmitted with null source/values; an absent input modulePath is still invalid.
+This additive error-to-result compatibility change requires consumers to handle nullable missile source.
+Admitted outputs, default fit stats, serializer exactness and domain arithmetic are unchanged.
+
 #906 adds opt-in `fit.turretApplication`, with strict request/response definitions in
 `Fitting/turret-application-v1.schema.json`. Request is `{schemaVersion,fit,modulePath,target}`;
 fit remains the unchanged fit-eval-v1 object. Target explicitly supplies positive finite
@@ -1309,6 +1316,18 @@ tools/capture/        生成参考的脚本（Pyfa 在独立 Python 环境里跑
 - `ne check` 输出一屏以内：静态/战斗/待判定的通过数，加上失败分组前 10 名。
   分组按"统计量 × 解释里贡献最大的效果"聚类，每组附一个最小复现案例 ID。
 - 新增覆盖等于加案例数据，不需要写新测试代码。手写单元测试只用于 Kernel、DetMath 和难以经案例覆盖的边界。
+
+#941 adds separate derived groups to ne check/JSON without changing legacy static/combat subtotals.
+Each derived row runs the existing Host projection against retained fixture values before receiving a verdict;
+only real numeric comparisons can earn a pass. Metadata-only/no-reference rows do not earn pass credit.
+Groups report executed comparisons and reference gaps; --case derived/<group>/<sample-id> selects a row.
+Capacitor usage compares native initial-cycle rates/cost/cycle, excluding negative native receipt rates.
+Average compares only genuinely captured fitted capacity/recharge, NOT uncaptured average roots/stability.
+Discrete retains the existing native schedule/outcome comparisons and the narrow #895 option-B 3824/3825
+time boundary as an explicit reference gap; existing exact engine-schedule regressions remain mandatory.
+Turret compares retained fitted attributes/probability/mean/damage, not synthetic scalar controls.
+Missile/fighter groups currently have zero rows: this main contains no fitted reference fixtures for them.
+No unmerged weapon-family fixtures are imported, and reference bytes/tolerances/bitwise records/12.1 are unchanged.
 ## 10. 现有代码怎么处理
 
 | 代码 | 处理 | 理由 |
