@@ -1352,21 +1352,27 @@ Admission 的静态配装替换与通用、战斗准入迁移均已完成。
 同时由 Sol 并行（不依赖地基细节）：Pyfa 的 Python 环境和 eve.db、Pyfa 采集脚本、
 旧引擎采集脚本、仓库清理与归档、GitHub 仓库推送与自托管 runner。
 
-以上地基及下表 S1–S5、C1–C12、R1 的原定有边界完成标志均已交付；表中链接指向关闭的 issue 与已合入 PR，
+以上地基及下表 S1–S5、C1–C12、R1 的原定工程里程碑均已交付；表中链接指向关闭的 issue 与已合入 PR，
 仅核对既定切片，不表示全部 EVE 机制、全部脚本接线或参考缺口均已完成。
 当前工作按用户 2026-10-25 优先级：先完成 [#848 非战斗产品与 GUI 接口](https://github.com/TDGOTT-K/NewFitlab/issues/848)，
 再继续 [#847 战斗机制与脚本 API](https://github.com/TDGOTT-K/NewFitlab/issues/847)。
 coordinator 从对应入口选取有边界的 `ready` issue，不因旧阶段表已完成而推断当前产品已齐全。
 
-阶段 1 收尾（静态配装）：
+阶段 1 静态配装工程里程碑（不等于阶段 1 产品交付）：
+
+阶段 1 **产品状态：未完成**。S1–S5 只核销原定工程里程碑，不核销第 5 节的产品目标。
+产品只有在 [#848](https://github.com/TDGOTT-K/NewFitlab/issues/848) 与
+[GUI #134](https://github.com/TDGOTT-K/NewFitLabGui/issues/134) 跟踪的派生输出经 GUI 端到端交付后才算完成。
+默认 `fit.evaluate` 仍将 `cap.stability`、`damage.applied`、`fighters` 列为 unsupported；
+独立派生端点合入不等于 GUI 已展示或完整产品已验收，持续 tank 等余项仍按 #848 跟踪。
 
 | # | 工作 | 完成标志 | 交付状态与依据 |
 |---|---|---|---|
-| S1 | 工具生成 `effects-coverage.json`：所有已发布可装配类型（舰船、模块、弹药、无人机、植入体、增效剂、子系统、建筑物）引用的效果，分已实现、无属性作用、未实现 | CI 校验文件最新；未实现项按引用它的已发布类型数排序 | 已完成；[#136](https://github.com/TDGOTT-K/NewFitlab/issues/136) → [PR #137](https://github.com/TDGOTT-K/NewFitlab/pull/137) |
-| S2 | 按 S1 缺口从大到小实现效果，每个效果配采集生成的案例 | 按引用数加权覆盖 ≥ 99%，剩余项在文件里写明原因 | 已完成阈值与余项分类，不是全部机制实现；[#253](https://github.com/TDGOTT-K/NewFitlab/issues/253) → [PR #255](https://github.com/TDGOTT-K/NewFitlab/pull/255)，后续有界补齐如 [#677](https://github.com/TDGOTT-K/NewFitlab/issues/677) → [PR #756](https://github.com/TDGOTT-K/NewFitlab/pull/756) |
-| S3 | 争议值逐类判定（第 12.1 节），判定进 `cases/DEVIATIONS.md` 并编码进比对 | disputed = 0，或剩余项都是 `needs-user` | 已完成；末项 [#352](https://github.com/TDGOTT-K/NewFitlab/issues/352) → [PR #353](https://github.com/TDGOTT-K/NewFitlab/pull/353)；后续问题仍按第 12.1 节 |
-| S4 | 案例扩充：每个已发布舰船组和建筑物组至少一个代表配装，含战略巡洋（子系统组合）、旗舰、超旗舰 | 每组 ≥ 1 例，全部 pass | 已完成（含下述 Starbase 例外）；[#483](https://github.com/TDGOTT-K/NewFitlab/issues/483) → [PR #484](https://github.com/TDGOTT-K/NewFitlab/pull/484)，[#486](https://github.com/TDGOTT-K/NewFitlab/issues/486) → [PR #491](https://github.com/TDGOTT-K/NewFitlab/pull/491) |
-| S5 | 参考缺口审计：能补参考的补采集，不能补的按类写原因 | 每类 gap 都有原因 | 已完成原因审计，不是零 gap；[#465](https://github.com/TDGOTT-K/NewFitlab/issues/465) → [PR #466](https://github.com/TDGOTT-K/NewFitlab/pull/466)，[#467](https://github.com/TDGOTT-K/NewFitlab/issues/467) 与 [#489](https://github.com/TDGOTT-K/NewFitlab/issues/489) 以既有证据核销、无新增 PR |
+| S1 | 工具生成 `effects-coverage.json`：所有已发布可装配类型（舰船、模块、弹药、无人机、植入体、增效剂、子系统、建筑物）引用的效果，分已实现、无属性作用、未实现 | CI 校验文件最新；未实现项按引用它的已发布类型数排序 | milestone complete；[#136](https://github.com/TDGOTT-K/NewFitlab/issues/136) → [PR #137](https://github.com/TDGOTT-K/NewFitlab/pull/137) |
+| S2 | 按 S1 缺口从大到小实现效果，每个效果配采集生成的案例 | 按引用数加权覆盖 ≥ 99%，剩余项在文件里写明原因 | milestone complete（阈值与余项分类，不是全部机制实现）；[#253](https://github.com/TDGOTT-K/NewFitlab/issues/253) → [PR #255](https://github.com/TDGOTT-K/NewFitlab/pull/255)，后续有界补齐如 [#677](https://github.com/TDGOTT-K/NewFitlab/issues/677) → [PR #756](https://github.com/TDGOTT-K/NewFitlab/pull/756) |
+| S3 | 争议值逐类判定（第 12.1 节），判定进 `cases/DEVIATIONS.md` 并编码进比对 | disputed = 0，或剩余项都是 `needs-user` | milestone complete；末项 [#352](https://github.com/TDGOTT-K/NewFitlab/issues/352) → [PR #353](https://github.com/TDGOTT-K/NewFitlab/pull/353)；后续问题仍按第 12.1 节 |
+| S4 | 案例扩充：每个已发布舰船组和建筑物组至少一个代表配装，含战略巡洋（子系统组合）、旗舰、超旗舰 | 每组 ≥ 1 例，全部 pass | milestone complete（含下述 Starbase 例外）；[#483](https://github.com/TDGOTT-K/NewFitlab/issues/483) → [PR #484](https://github.com/TDGOTT-K/NewFitlab/pull/484)，[#486](https://github.com/TDGOTT-K/NewFitlab/issues/486) → [PR #491](https://github.com/TDGOTT-K/NewFitlab/pull/491) |
+| S5 | 参考缺口审计：能补参考的补采集，不能补的按类写原因 | 每类 gap 都有原因 | milestone complete（原因审计，不是零 gap）；[#465](https://github.com/TDGOTT-K/NewFitlab/issues/465) → [PR #466](https://github.com/TDGOTT-K/NewFitlab/pull/466)，[#467](https://github.com/TDGOTT-K/NewFitlab/issues/467) 与 [#489](https://github.com/TDGOTT-K/NewFitlab/issues/489) 以既有证据核销、无新增 PR |
 
 S4 的 category23 Starbases 按[用户裁决 #486](https://github.com/TDGOTT-K/NewFitlab/issues/486#issuecomment-6131103508)
 以一个已记录的原生参考缺口完成：锁定 SDE3503375 的全部 26 个已发布组、195 个已发布类型，
