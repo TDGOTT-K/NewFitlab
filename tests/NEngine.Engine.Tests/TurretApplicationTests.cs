@@ -22,8 +22,7 @@ public sealed class TurretApplicationTests
         => new TurretApplication(new(data ?? Shared.Data)).Project(request);
 
     [Theory]
-    [InlineData("v1")]
-    [InlineData("v2")]
+    [InlineData("v1"), InlineData("v2")]
     public async Task RealHostMatchesPinnedNativeControlsAndExactFinalAttributeProvenance(string version)
     {
         await using var client = new ScenarioStdioClient();
@@ -118,11 +117,10 @@ public sealed class TurretApplicationTests
     }
 
     [Theory]
-    [InlineData("v1")]
-    [InlineData("v2")]
+    [InlineData("v1"), InlineData("v2")]
     public void ExcludedSourcesPreserveFitIssuesAndNeverReturnZeroAsAnUnavailableAggregate(string version)
     {
-        var baseline = Request(Controls(version)["samples"]![0]);
+        var baseline = Request() with { SchemaVersion = "turret-application-" + version };
         var hybrid = version == "v2";
         foreach (var (module, status) in new (FitModuleRequest, string)[] {
             (new(Rack.High, 0, 2889, ModuleState.Offline, 185), "inactive"),
@@ -156,6 +154,10 @@ public sealed class TurretApplicationTests
                 || (module.TypeId == 10680 && module.ChargeTypeId == 185))
                 Assert.Contains(actual.Issues, issue => issue.Severity == IssueSeverity.Error);
         }
+        var rejected = Project(baseline with { Fit = baseline.Fit with { HullTypeId = 603,
+            Modules = [new(Rack.High, 0, 499, ModuleState.Active, 210)] } });
+        Assert.Equal("notAdmitted", rejected.Status); Assert.Null(rejected.ExpectedShot);
+        Assert.Contains(rejected.Issues, issue => issue.Code == "LAUNCHER_OVERFLOW");
         // The disintegrator is admitted only on its SDE-declared hulls, but remains outside this family.
         var disintegrator = Project(baseline with { Fit = baseline.Fit with { HullTypeId = 47269,
             Modules = [new(Rack.High, 0, 47272, ModuleState.Active)] } });
@@ -165,8 +167,7 @@ public sealed class TurretApplicationTests
     }
 
     [Theory]
-    [InlineData("v1")]
-    [InlineData("v2")]
+    [InlineData("v1"), InlineData("v2")]
     public void ProbabilityPowerOfTwoRoundTripsExactlyThroughTheResponseBoundary(string version)
     {
         var response = Project(Request(Artillery["samples"]![2]) with
@@ -248,8 +249,7 @@ public sealed class TurretApplicationTests
     }
 
     [Theory]
-    [InlineData("v1")]
-    [InlineData("v2")]
+    [InlineData("v1"), InlineData("v2")]
     public async Task RealMcpDiscoverySchemaAndBothContentFormsMatchHostIncludingUnavailableResults(string version)
     {
         await using var host = new ScenarioStdioClient();
