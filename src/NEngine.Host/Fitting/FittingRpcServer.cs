@@ -18,6 +18,7 @@ public sealed class FittingRpcServer
     private readonly CapacitorAverage capacitorAverage;
     private readonly CapacitorDiscrete capacitorDiscrete;
     private readonly TurretApplication turretApplication;
+    private readonly MissileApplication missileApplication;
     private readonly FittingCatalog catalog;
     private readonly CharacterSkills skills;
     private readonly SkillPointProjection skillPoints;
@@ -37,6 +38,7 @@ public sealed class FittingRpcServer
         capacitorAverage = new(session);
         capacitorDiscrete = new(session);
         turretApplication = new(session);
+        missileApplication = new(session);
         skillPoints = new(session.Data);
         market = new(session.Data);
         descriptions = new(session.Data);
@@ -129,7 +131,10 @@ public sealed class FittingRpcServer
             var result = name.StartsWith("scenario.", StringComparison.Ordinal)
                 ? await scenarios.Dispatch(name, parameters, delivered).ConfigureAwait(false)
                 : Dispatch(name, parameters);
-            return hasId ? new { jsonrpc = "2.0", id = identity, result } : null;
+            if (!hasId) return null;
+            if (!name.StartsWith("scenario.", StringComparison.Ordinal))
+                result = FittingOutputJson.Element(result);
+            return new { jsonrpc = "2.0", id = identity, result };
         }
         catch (ScenarioFault fault) { return hasId ? ScenarioRpc.Error(identity, fault) : null; }
         catch (RpcFault fault) { return hasId ? Error(identity, fault.Code, fault.Message) : null; }
@@ -147,6 +152,8 @@ public sealed class FittingRpcServer
             CharacterSkillContract.Read<CapacitorAverageRequest>(parameters)),
         "fit.capacitorDiscrete" => capacitorDiscrete.Project(
             CharacterSkillContract.Read<CapacitorDiscreteRequest>(parameters)),
+        "fit.missileApplication" => missileApplication.Project(
+            CharacterSkillContract.Read<MissileApplicationRequest>(parameters)),
         "catalog.search" => catalog.Search(Read<CatalogSearchRequest>(parameters, optional: true)),
         "catalog.type" => catalog.Type(Read<CatalogTypeRequest>(parameters).TypeId),
         "catalog.description" => descriptions.Describe(CharacterSkillContract.Read<TypeDescriptionRequest>(parameters)),

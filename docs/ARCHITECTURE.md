@@ -559,6 +559,25 @@ knownOwnUsageSubtotalGjPerSecond 仅累加已知行，不冒充完整负载；�
 合成损坏/歧义测试不是独立参考。此方法没有净回充、稳定百分比、耗尽时间或持续维修结论，
 `cap.stability` 仍 unsupported。消费者须显式采用新方法/schema，不将耗用率标成稳定性。
 
+#### 8.1.0a 条件轻型导弹应用 `missile-application-v1`
+
+#893 独立方法 `fit.missileApplication` 接受 `{schemaVersion:"missile-application-v1",fit:<fit-eval-v1请求>,
+modulePath:"high:0",target:{signatureRadiusMeters:40,speedMetersPerSecond:100}}`；两目标值必填，
+签名有限正数（m）、速度有限非负数（m/s），是目标绝对速率，不是相对或横向速度。
+Host/MCP/schema 共用一次准入与求值；未知路径/坏目标/坏 fit 为 -32602，重复/未知字段拒绝。
+只选已发布 group509 发射器和 group384 弹药的 active/overload 单一源；T2 弹药、rapid/rocket/heavy/
+cruise/torpedo 和其他家族为 unsupported；inactive/unloaded、最终属性缺失/损坏为 unavailable。
+不可用时 `values:null` 并给出 reason，不以 0 或基础伤害代替；无整船/部分和字段。
+Dogma 从最终 charge654/653/1353、char212、module51 和四伤害通道生产结果，沿用 #147 已裁决的
+爆炸 scalar；runtime 两个 Application 入口只委托同一数学，原运算顺序及飞行模型不变。
+响应绑定引擎/SDE与模块/弹药身份，回显 target、issues，以及 scope=`selectedLightMissileSource`、
+assumption=`successfulImpactBeforeResistances`、cyclePolicy=`initialCycleIgnoreReload`。
+available 的 values 给基础四通道/total HP/launch、0..1 applicationFactor、应用四通道/total HP/impact、
+cycleSeconds（s/launch）及 appliedDamagePerSecond（HP/s）；后者只是所选源假定每发成功命中的初周期率。
+不包含飞行、距离/射程、接触概率、抵达时序、抗性/防御层、EWAR、锁定、支付、热损伤、装填/耗尽或可持续性。
+不是目标舰体模拟或战斗接口。普通 fit.evaluate 的默认输出与 `damage.applied` unsupported 保持不变。
+严格 schema 位于 `Fitting/missile-application-v1.schema.json`，不改旧参考、容差或 ne check 通过数。
+
 #### 8.1.1 角色技能适配 `character-skills-v1`
 
 #851 增加独立方法及 `Fitting/character-skills-v1.schema.json`，不改既有 fit/catalog 响应。
