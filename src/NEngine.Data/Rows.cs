@@ -67,3 +67,7 @@ public readonly record struct MutaRange(int AttributeId, double Min, double Max)
 
 [StructLayout(LayoutKind.Sequential, Pack = 4)]
 public readonly record struct MutaMapping(int InputTypeId, int ResultTypeId);
+
+/// <summary>An explicit dynamicItemAttributes display declaration, not an effective roll preference.</summary>
+[StructLayout(LayoutKind.Sequential, Pack = 4)]
+public readonly record struct MutaPreferenceRow(int MutaplasmidTypeId, int AttributeId, bool HighIsGood);
