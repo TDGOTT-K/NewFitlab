@@ -1,0 +1,2258 @@
+{
+  "generator": "unchanged-pyfa-native-turret-application",
+  "revision": "075d5c4585b48de6401cb52f74c679c6f994cf19",
+  "sourceArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
+  "sources": {
+    "eos/calc.py": "bb8ef6c32681e538c3c09b640c3541d67cba9fc73fc361bf1e0daa70e9ec7652",
+    "graphs/data/fitApplicationProfile/calc/turret.py": "5eb7467e18d72e295f339f612d4ef666c1fa077d6743b68ac641faa26822fc47",
+    "eos/saveddata/module.py": "79f89d8a4a2a9785e371a7129fb2896398c4fd822afcd0237db05bf2e1a39ad3"
+  },
+  "dataBuild": 3503375,
+  "dataSourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "samples": [
+    {
+      "id": "projectile-0-active-EMP S-False-near",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "active",
+              "chargeTypeId": 185
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 0,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 315.0,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 600.0,
+        "falloffMeters": 5160.0,
+        "damageMultiplier": 3.465,
+        "cycleSeconds": 3.75,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 0,
+          "kinetic": 1.0,
+          "explosive": 2.0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 0.999993014414114,
+      "meanDamageMultiplier": 1.015039591501429,
+      "expectedShot": {
+        "em": 31.65400966097206,
+        "thermal": 0.0,
+        "kinetic": 3.517112184552451,
+        "explosive": 7.034224369104902,
+        "total": 42.205346214629415
+      },
+      "expectedHpPerSecond": {
+        "em": 8.441069242925883,
+        "thermal": 0.0,
+        "kinetic": 0.9378965825473203,
+        "explosive": 1.8757931650946407,
+        "total": 11.254758990567844
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 31.654334249999998,
+        "thermal": 0.0,
+        "kinetic": 3.51714825,
+        "explosive": 7.0342965,
+        "total": 42.205779
+      }
+    },
+    {
+      "id": "projectile-0-active-EMP S-False-far",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "active",
+              "chargeTypeId": 185
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 0,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 20000,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 315.0,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 600.0,
+        "falloffMeters": 5160.0,
+        "damageMultiplier": 3.465,
+        "cycleSeconds": 3.75,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 0,
+          "kinetic": 1.0,
+          "explosive": 2.0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 5.557215100671451e-05,
+      "meanDamageMultiplier": 0.00016671645302014353,
+      "expectedShot": {
+        "em": 0.005199052587433176,
+        "thermal": 0.0,
+        "kinetic": 0.0005776725097147973,
+        "explosive": 0.0011553450194295945,
+        "total": 0.006932070116577567
+      },
+      "expectedHpPerSecond": {
+        "em": 0.0013864140233155137,
+        "thermal": 0.0,
+        "kinetic": 0.00015404600259061262,
+        "explosive": 0.00030809200518122523,
+        "total": 0.0018485520310873513
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 0.0051990889061152585,
+        "thermal": 0.0,
+        "kinetic": 0.0005776765451239175,
+        "explosive": 0.001155353090247835,
+        "total": 0.006932118541487011
+      }
+    },
+    {
+      "id": "projectile-0-active-EMP S-False-high-angular",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "active",
+              "chargeTypeId": 185
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 0,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.5
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 315.0,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 600.0,
+        "falloffMeters": 5160.0,
+        "damageMultiplier": 3.465,
+        "cycleSeconds": 3.75,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 0,
+          "kinetic": 1.0,
+          "explosive": 2.0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 0.17440020861384797,
+      "meanDamageMultiplier": 0.12571381860306236,
+      "expectedShot": {
+        "em": 3.9203854331364996,
+        "thermal": 0.0,
+        "kinetic": 0.43559838145961105,
+        "explosive": 0.8711967629192221,
+        "total": 5.227180577515332
+      },
+      "expectedHpPerSecond": {
+        "em": 1.0454361155030665,
+        "thermal": 0.0,
+        "kinetic": 0.11615956838922961,
+        "explosive": 0.23231913677845922,
+        "total": 1.3939148206707552
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 31.654334249999998,
+        "thermal": 0.0,
+        "kinetic": 3.51714825,
+        "explosive": 7.0342965,
+        "total": 42.205779
+      }
+    },
+    {
+      "id": "projectile-0-active-EMP S-False-small-signature",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "active",
+              "chargeTypeId": 185
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 0,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 5,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.02
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 315.0,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 600.0,
+        "falloffMeters": 5160.0,
+        "damageMultiplier": 3.465,
+        "cycleSeconds": 3.75,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 0,
+          "kinetic": 1.0,
+          "explosive": 2.0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 0.8362466919986865,
+      "meanDamageMultiplier": 0.7844651440187295,
+      "expectedShot": {
+        "em": 24.463545516224077,
+        "thermal": 0.0,
+        "kinetic": 2.7181717240248977,
+        "explosive": 5.436343448049795,
+        "total": 32.61806068829877
+      },
+      "expectedHpPerSecond": {
+        "em": 6.523612137659754,
+        "thermal": 0.0,
+        "kinetic": 0.7248457930733061,
+        "explosive": 1.4496915861466122,
+        "total": 8.698149516879672
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 31.654334249999998,
+        "thermal": 0.0,
+        "kinetic": 3.51714825,
+        "explosive": 7.0342965,
+        "total": 42.205779
+      }
+    },
+    {
+      "id": "projectile-0-active-EMP S-False-zero-angular",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "active",
+              "chargeTypeId": 185
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 0,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 0,
+          "angularSpeedRadPerSecond": 0
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 315.0,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 600.0,
+        "falloffMeters": 5160.0,
+        "damageMultiplier": 3.465,
+        "cycleSeconds": 3.75,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 0,
+          "kinetic": 1.0,
+          "explosive": 2.0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "expectedShot": {
+        "em": 31.654334249999998,
+        "thermal": 0.0,
+        "kinetic": 3.51714825,
+        "explosive": 7.0342965,
+        "total": 42.205779
+      },
+      "expectedHpPerSecond": {
+        "em": 8.441155799999999,
+        "thermal": 0.0,
+        "kinetic": 0.9379062,
+        "explosive": 1.8758124,
+        "total": 11.2548744
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 31.654334249999998,
+        "thermal": 0.0,
+        "kinetic": 3.51714825,
+        "explosive": 7.0342965,
+        "total": 42.205779
+      }
+    },
+    {
+      "id": "projectile-0-active-EMP S-False-beyond-three-falloff",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "active",
+              "chargeTypeId": 185
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 0,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 100000,
+          "angularSpeedRadPerSecond": 0
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 315.0,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 600.0,
+        "falloffMeters": 5160.0,
+        "damageMultiplier": 3.465,
+        "cycleSeconds": 3.75,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 0,
+          "kinetic": 1.0,
+          "explosive": 2.0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 1.960165912587756e-112,
+      "meanDamageMultiplier": 5.880497737763267e-112,
+      "expectedShot": {
+        "em": 1.8338332195214748e-110,
+        "thermal": 0.0,
+        "kinetic": 2.037592466134972e-111,
+        "explosive": 4.075184932269944e-111,
+        "total": 2.4451109593619665e-110
+      },
+      "expectedHpPerSecond": {
+        "em": 4.890221918723933e-111,
+        "thermal": 0.0,
+        "kinetic": 5.433579909693258e-112,
+        "explosive": 1.0867159819386516e-111,
+        "total": 6.520295891631911e-111
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 1.8338332195214748e-110,
+        "thermal": 0.0,
+        "kinetic": 2.037592466134972e-111,
+        "explosive": 4.075184932269944e-111,
+        "total": 2.4451109593619665e-110
+      }
+    },
+    {
+      "id": "projectile-5-active-EMP S-False-near",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "active",
+              "chargeTypeId": 185
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 393.75,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 750.0,
+        "falloffMeters": 9675.0,
+        "damageMultiplier": 5.47903125,
+        "cycleSeconds": 1.6875000000000002,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 0,
+          "kinetic": 1.0,
+          "explosive": 2.0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 0.9999955292194114,
+      "meanDamageMultiplier": 1.0150433385469169,
+      "expectedShot": {
+        "em": 50.053087548025985,
+        "thermal": 0.0,
+        "kinetic": 5.561454172002887,
+        "explosive": 11.122908344005774,
+        "total": 66.73745006403466
+      },
+      "expectedHpPerSecond": {
+        "em": 29.661088917348728,
+        "thermal": 0.0,
+        "kinetic": 3.2956765463720807,
+        "explosive": 6.5913530927441615,
+        "total": 39.54811855646498
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 50.0534160328125,
+        "thermal": 0.0,
+        "kinetic": 5.561490670312501,
+        "explosive": 11.122981340625001,
+        "total": 66.73788804375
+      }
+    },
+    {
+      "id": "projectile-5-active-EMP S-False-far",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "active",
+              "chargeTypeId": 185
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 20000,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 393.75,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 750.0,
+        "falloffMeters": 9675.0,
+        "damageMultiplier": 5.47903125,
+        "cycleSeconds": 1.6875000000000002,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 0,
+          "kinetic": 1.0,
+          "explosive": 2.0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 0.06431193857984084,
+      "meanDamageMultiplier": 0.05863086262607062,
+      "expectedShot": {
+        "em": 2.891162956884282,
+        "thermal": 0.0,
+        "kinetic": 0.321240328542698,
+        "explosive": 0.642480657085396,
+        "total": 3.854883942512376
+      },
+      "expectedHpPerSecond": {
+        "em": 1.7132817522277224,
+        "thermal": 0.0,
+        "kinetic": 0.1903646391364136,
+        "explosive": 0.3807292782728272,
+        "total": 2.2843756696369635
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 2.891170816069629,
+        "thermal": 0.0,
+        "kinetic": 0.32124120178551435,
+        "explosive": 0.6424824035710287,
+        "total": 3.854894421426173
+      }
+    },
+    {
+      "id": "projectile-5-active-EMP S-False-high-angular",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "active",
+              "chargeTypeId": 185
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.5
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 393.75,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 750.0,
+        "falloffMeters": 9675.0,
+        "damageMultiplier": 5.47903125,
+        "cycleSeconds": 1.6875000000000002,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 0,
+          "kinetic": 1.0,
+          "explosive": 2.0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 0.32703187176943077,
+      "meanDamageMultiplier": 0.23877053974352977,
+      "expectedShot": {
+        "em": 11.774081239507499,
+        "thermal": 0.0,
+        "kinetic": 1.3082312488341667,
+        "explosive": 2.6164624976683335,
+        "total": 15.698774986010001
+      },
+      "expectedHpPerSecond": {
+        "em": 6.977233327115554,
+        "thermal": 0.0,
+        "kinetic": 0.7752481474572839,
+        "explosive": 1.5504962949145678,
+        "total": 9.302977769487407
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 50.0534160328125,
+        "thermal": 0.0,
+        "kinetic": 5.561490670312501,
+        "explosive": 11.122981340625001,
+        "total": 66.73788804375
+      }
+    },
+    {
+      "id": "projectile-5-active-EMP S-False-small-signature",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "active",
+              "chargeTypeId": 185
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 5,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.02
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 393.75,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 750.0,
+        "falloffMeters": 9675.0,
+        "damageMultiplier": 5.47903125,
+        "cycleSeconds": 1.6875000000000002,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 0,
+          "kinetic": 1.0,
+          "explosive": 2.0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 0.8918545333415219,
+      "meanDamageMultiplier": 0.8597609756582576,
+      "expectedShot": {
+        "em": 42.395915278458745,
+        "thermal": 0.0,
+        "kinetic": 4.710657253162083,
+        "explosive": 9.421314506324165,
+        "total": 56.527887037945
+      },
+      "expectedHpPerSecond": {
+        "em": 25.12350535019777,
+        "thermal": 0.0,
+        "kinetic": 2.791500594466419,
+        "explosive": 5.583001188932838,
+        "total": 33.498007133597035
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 50.0534160328125,
+        "thermal": 0.0,
+        "kinetic": 5.561490670312501,
+        "explosive": 11.122981340625001,
+        "total": 66.73788804375
+      }
+    },
+    {
+      "id": "projectile-5-active-EMP S-False-zero-angular",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "active",
+              "chargeTypeId": 185
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 0,
+          "angularSpeedRadPerSecond": 0
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 393.75,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 750.0,
+        "falloffMeters": 9675.0,
+        "damageMultiplier": 5.47903125,
+        "cycleSeconds": 1.6875000000000002,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 0,
+          "kinetic": 1.0,
+          "explosive": 2.0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "expectedShot": {
+        "em": 50.0534160328125,
+        "thermal": 0.0,
+        "kinetic": 5.561490670312501,
+        "explosive": 11.122981340625001,
+        "total": 66.73788804375
+      },
+      "expectedHpPerSecond": {
+        "em": 29.661283574999995,
+        "thermal": 0.0,
+        "kinetic": 3.295698175,
+        "explosive": 6.59139635,
+        "total": 39.5483781
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 50.0534160328125,
+        "thermal": 0.0,
+        "kinetic": 5.561490670312501,
+        "explosive": 11.122981340625001,
+        "total": 66.73788804375
+      }
+    },
+    {
+      "id": "projectile-5-active-EMP S-False-beyond-three-falloff",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "active",
+              "chargeTypeId": 185
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 100000,
+          "angularSpeedRadPerSecond": 0
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 393.75,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 750.0,
+        "falloffMeters": 9675.0,
+        "damageMultiplier": 5.47903125,
+        "cycleSeconds": 1.6875000000000002,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 0,
+          "kinetic": 1.0,
+          "explosive": 2.0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 2.0950299789243682e-32,
+      "meanDamageMultiplier": 6.285089936773105e-32,
+      "expectedShot": {
+        "em": 3.099258375537633e-30,
+        "thermal": 0.0,
+        "kinetic": 3.4436204172640367e-31,
+        "explosive": 6.8872408345280735e-31,
+        "total": 4.1323445007168444e-30
+      },
+      "expectedHpPerSecond": {
+        "em": 1.8365975558741526e-30,
+        "thermal": 0.0,
+        "kinetic": 2.040663950971281e-31,
+        "explosive": 4.081327901942562e-31,
+        "total": 2.448796741165537e-30
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 3.099258375537633e-30,
+        "thermal": 0.0,
+        "kinetic": 3.4436204172640367e-31,
+        "explosive": 6.8872408345280735e-31,
+        "total": 4.1323445007168444e-30
+      }
+    },
+    {
+      "id": "projectile-5-active-Hail S-True-near",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "active",
+              "chargeTypeId": 12608
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 519,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31668,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 415.60400629976954,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 825.0000000000001,
+        "falloffMeters": 8707.5,
+        "damageMultiplier": 6.026934375000001,
+        "cycleSeconds": 1.3790482228997403,
+        "chargeDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 3.8,
+          "explosive": 13.9,
+          "total": 17.7
+        }
+      },
+      "hitProbability": 0.9999959870371535,
+      "meanDamageMultiplier": 1.0150440206934106,
+      "expectedShot": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 23.246894061730245,
+        "explosive": 85.03469143632907,
+        "total": 108.2815854980593
+      },
+      "expectedHpPerSecond": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 16.85720171035697,
+        "explosive": 61.66186941420052,
+        "total": 78.51907112455747
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 23.24703100190625,
+        "explosive": 85.03519234907813,
+        "total": 108.28222335098438
+      }
+    },
+    {
+      "id": "projectile-5-active-Hail S-True-far",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "active",
+              "chargeTypeId": 12608
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 519,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31668,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 20000,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 415.60400629976954,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 825.0000000000001,
+        "falloffMeters": 8707.5,
+        "damageMultiplier": 6.026934375000001,
+        "cycleSeconds": 1.3790482228997403,
+        "chargeDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 3.8,
+          "explosive": 13.9,
+          "total": 17.7
+        }
+      },
+      "hitProbability": 0.03468946578344684,
+      "meanDamageMultiplier": 0.04264951775205941,
+      "expectedShot": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 0.9767742095448265,
+        "explosive": 3.572937240177129,
+        "total": 4.549711449721955
+      },
+      "expectedHpPerSecond": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 0.708295905338939,
+        "explosive": 2.5908718642661195,
+        "total": 3.299167769605058
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 0.9767758823561332,
+        "explosive": 3.5729433591448037,
+        "total": 4.549719241500937
+      }
+    },
+    {
+      "id": "projectile-5-active-Hail S-True-high-angular",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "active",
+              "chargeTypeId": 12608
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 519,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31668,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.5
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 415.60400629976954,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 825.0000000000001,
+        "falloffMeters": 8707.5,
+        "damageMultiplier": 6.026934375000001,
+        "cycleSeconds": 1.3790482228997403,
+        "chargeDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 3.8,
+          "explosive": 13.9,
+          "total": 17.7
+        }
+      },
+      "hitProbability": 0.36668844154186064,
+      "meanDamageMultiplier": 0.27195754293571095,
+      "expectedShot": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 6.228467003427144,
+        "explosive": 22.783076670430873,
+        "total": 29.011543673858014
+      },
+      "expectedHpPerSecond": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 4.516496885315929,
+        "explosive": 16.520870185760902,
+        "total": 21.03736707107683
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 23.24703100190625,
+        "explosive": 85.03519234907813,
+        "total": 108.28222335098438
+      }
+    },
+    {
+      "id": "projectile-5-active-Hail S-True-small-signature",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "active",
+              "chargeTypeId": 12608
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 519,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31668,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 5,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.02
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 415.60400629976954,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 825.0000000000001,
+        "falloffMeters": 8707.5,
+        "damageMultiplier": 6.026934375000001,
+        "cycleSeconds": 1.3790482228997403,
+        "chargeDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 3.8,
+          "explosive": 13.9,
+          "total": 17.7
+        }
+      },
+      "hitProbability": 0.9023687262807207,
+      "meanDamageMultiplier": 0.8743453349622983,
+      "expectedShot": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 20.024563428639627,
+        "explosive": 73.2477451731818,
+        "total": 93.27230860182142
+      },
+      "expectedHpPerSecond": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 14.520567951230706,
+        "explosive": 53.114709084764954,
+        "total": 67.63527703599566
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 23.24703100190625,
+        "explosive": 85.03519234907813,
+        "total": 108.28222335098438
+      }
+    },
+    {
+      "id": "projectile-5-active-Hail S-True-zero-angular",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "active",
+              "chargeTypeId": 12608
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 519,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31668,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 0,
+          "angularSpeedRadPerSecond": 0
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 415.60400629976954,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 825.0000000000001,
+        "falloffMeters": 8707.5,
+        "damageMultiplier": 6.026934375000001,
+        "cycleSeconds": 1.3790482228997403,
+        "chargeDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 3.8,
+          "explosive": 13.9,
+          "total": 17.7
+        }
+      },
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "expectedShot": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 23.24703100190625,
+        "explosive": 85.03519234907813,
+        "total": 108.28222335098438
+      },
+      "expectedHpPerSecond": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 16.857301010855483,
+        "explosive": 61.662232644971375,
+        "total": 78.51953365582686
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 23.24703100190625,
+        "explosive": 85.03519234907813,
+        "total": 108.28222335098438
+      }
+    },
+    {
+      "id": "projectile-5-active-Hail S-True-beyond-three-falloff",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "active",
+              "chargeTypeId": 12608
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 519,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31668,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 100000,
+          "angularSpeedRadPerSecond": 0
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 415.60400629976954,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 825.0000000000001,
+        "falloffMeters": 8707.5,
+        "damageMultiplier": 6.026934375000001,
+        "cycleSeconds": 1.3790482228997403,
+        "chargeDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 3.8,
+          "explosive": 13.9,
+          "total": 17.7
+        }
+      },
+      "hitProbability": 8.90110166111991e-40,
+      "meanDamageMultiplier": 2.6703304983359727e-39,
+      "expectedShot": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 6.115684535752142e-38,
+        "explosive": 2.237053027551442e-37,
+        "total": 2.848621481126656e-37
+      },
+      "expectedHpPerSecond": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 4.434714054373402e-38,
+        "explosive": 1.6221717198892184e-37,
+        "total": 2.0656431253265586e-37
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 6.115684535752142e-38,
+        "explosive": 2.237053027551442e-37,
+        "total": 2.848621481126656e-37
+      }
+    },
+    {
+      "id": "projectile-5-overload-EMP S-True-near",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "overload",
+              "chargeTypeId": 185
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 519,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31668,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 554.1386750663594,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 825.0000000000001,
+        "falloffMeters": 11610.0,
+        "damageMultiplier": 6.93097453125,
+        "cycleSeconds": 1.3790482228997403,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 0,
+          "kinetic": 1.0,
+          "explosive": 2.0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 0.9999977427064173,
+      "meanDamageMultiplier": 1.0150466366351094,
+      "expectedShot": {
+        "em": 63.317361478940256,
+        "thermal": 0.0,
+        "kinetic": 7.035262386548917,
+        "explosive": 14.070524773097834,
+        "total": 84.423148638587
+      },
+      "expectedHpPerSecond": {
+        "em": 45.91381245958327,
+        "thermal": 0.0,
+        "kinetic": 5.101534717731473,
+        "explosive": 10.203069435462947,
+        "total": 61.21841661277768
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 63.31757128150782,
+        "thermal": 0.0,
+        "kinetic": 7.035285697945313,
+        "explosive": 14.070571395890626,
+        "total": 84.42342837534375
+      }
+    },
+    {
+      "id": "projectile-5-overload-EMP S-True-far",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "overload",
+              "chargeTypeId": 185
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 519,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31668,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 20000,
+          "angularSpeedRadPerSecond": 0.001
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 554.1386750663594,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 825.0000000000001,
+        "falloffMeters": 11610.0,
+        "damageMultiplier": 6.93097453125,
+        "cycleSeconds": 1.3790482228997403,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 0,
+          "kinetic": 1.0,
+          "explosive": 2.0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 0.15095974606783946,
+      "meanDamageMultiplier": 0.11041469803967463,
+      "expectedShot": {
+        "em": 6.887533139897798,
+        "thermal": 0.0,
+        "kinetic": 0.7652814599886442,
+        "explosive": 1.5305629199772883,
+        "total": 9.18337751986373
+      },
+      "expectedHpPerSecond": {
+        "em": 4.994410656224409,
+        "thermal": 0.0,
+        "kinetic": 0.5549345173582677,
+        "explosive": 1.1098690347165354,
+        "total": 6.659214208299213
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 6.8875467643129085,
+        "thermal": 0.0,
+        "kinetic": 0.7652829738125454,
+        "explosive": 1.5305659476250908,
+        "total": 9.183395685750543
+      }
+    },
+    {
+      "id": "projectile-5-overload-EMP S-True-high-angular",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "overload",
+              "chargeTypeId": 185
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 519,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31668,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.5
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 554.1386750663594,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 825.0000000000001,
+        "falloffMeters": 11610.0,
+        "damageMultiplier": 6.93097453125,
+        "cycleSeconds": 1.3790482228997403,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 0,
+          "kinetic": 1.0,
+          "explosive": 2.0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 0.5687444695743101,
+      "meanDamageMultiplier": 0.4654699259270936,
+      "expectedShot": {
+        "em": 29.035441814971588,
+        "thermal": 0.0,
+        "kinetic": 3.2261602016635096,
+        "explosive": 6.452320403327019,
+        "total": 38.71392241996212
+      },
+      "expectedHpPerSecond": {
+        "em": 21.05469651664424,
+        "thermal": 0.0,
+        "kinetic": 2.339410724071582,
+        "explosive": 4.678821448143164,
+        "total": 28.072928688858983
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 63.31757128150782,
+        "thermal": 0.0,
+        "kinetic": 7.035285697945313,
+        "explosive": 14.070571395890626,
+        "total": 84.42342837534375
+      }
+    },
+    {
+      "id": "projectile-5-overload-EMP S-True-small-signature",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "overload",
+              "chargeTypeId": 185
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 519,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31668,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 5,
+          "rangeMeters": 500,
+          "angularSpeedRadPerSecond": 0.02
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 554.1386750663594,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 825.0000000000001,
+        "falloffMeters": 11610.0,
+        "damageMultiplier": 6.93097453125,
+        "cycleSeconds": 1.3790482228997403,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 0,
+          "kinetic": 1.0,
+          "explosive": 2.0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 0.9438511730460273,
+      "meanDamageMultiplier": 0.9329645932227343,
+      "expectedShot": {
+        "em": 58.197184507663096,
+        "thermal": 0.0,
+        "kinetic": 6.466353834184788,
+        "explosive": 12.932707668369575,
+        "total": 77.59624601021746
+      },
+      "expectedHpPerSecond": {
+        "em": 42.2009785744049,
+        "thermal": 0.0,
+        "kinetic": 4.688997619378322,
+        "explosive": 9.377995238756643,
+        "total": 56.267971432539866
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 63.31757128150782,
+        "thermal": 0.0,
+        "kinetic": 7.035285697945313,
+        "explosive": 14.070571395890626,
+        "total": 84.42342837534375
+      }
+    },
+    {
+      "id": "projectile-5-overload-EMP S-True-zero-angular",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "overload",
+              "chargeTypeId": 185
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 519,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31668,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 0,
+          "angularSpeedRadPerSecond": 0
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 554.1386750663594,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 825.0000000000001,
+        "falloffMeters": 11610.0,
+        "damageMultiplier": 6.93097453125,
+        "cycleSeconds": 1.3790482228997403,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 0,
+          "kinetic": 1.0,
+          "explosive": 2.0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "expectedShot": {
+        "em": 63.31757128150782,
+        "thermal": 0.0,
+        "kinetic": 7.035285697945313,
+        "explosive": 14.070571395890626,
+        "total": 84.42342837534375
+      },
+      "expectedHpPerSecond": {
+        "em": 45.91396459535638,
+        "thermal": 0.0,
+        "kinetic": 5.101551621706265,
+        "explosive": 10.20310324341253,
+        "total": 61.218619460475175
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 63.31757128150782,
+        "thermal": 0.0,
+        "kinetic": 7.035285697945313,
+        "explosive": 14.070571395890626,
+        "total": 84.42342837534375
+      }
+    },
+    {
+      "id": "projectile-5-overload-EMP S-True-beyond-three-falloff",
+      "request": {
+        "schemaVersion": "turret-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 587,
+          "modules": [
+            {
+              "rack": "high",
+              "index": 0,
+              "typeId": 2889,
+              "state": "overload",
+              "chargeTypeId": 185
+            },
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 519,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 1999,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 1978,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "rig",
+              "index": 0,
+              "typeId": 31668,
+              "state": "online"
+            }
+          ],
+          "drones": [],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {}
+          }
+        },
+        "modulePath": "high:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 100000,
+          "angularSpeedRadPerSecond": 0
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 554.1386750663594,
+        "signatureResolutionMeters": 40000.0,
+        "optimalMeters": 825.0000000000001,
+        "falloffMeters": 11610.0,
+        "damageMultiplier": 6.93097453125,
+        "cycleSeconds": 1.3790482228997403,
+        "chargeDamage": {
+          "em": 9.0,
+          "thermal": 0,
+          "kinetic": 1.0,
+          "explosive": 2.0,
+          "total": 12.0
+        }
+      },
+      "hitProbability": 1.081588636241259e-22,
+      "meanDamageMultiplier": 3.244765908723777e-22,
+      "expectedShot": {
+        "em": 2.0240450885909487e-20,
+        "thermal": 0.0,
+        "kinetic": 2.2489389873232764e-21,
+        "explosive": 4.497877974646553e-21,
+        "total": 2.6987267847879314e-20
+      },
+      "expectedHpPerSecond": {
+        "em": 1.467711610791221e-20,
+        "thermal": 0.0,
+        "kinetic": 1.6307906786569124e-21,
+        "explosive": 3.261581357313825e-21,
+        "total": 1.9569488143882945e-20
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 2.0240450885909487e-20,
+        "thermal": 0.0,
+        "kinetic": 2.2489389873232764e-21,
+        "explosive": 4.497877974646553e-21,
+        "total": 2.6987267847879314e-20
+      }
+    }
+  ],
+  "synthetic": [
+    {
+      "label": "synthetic-zero-falloff-tracking-limit",
+      "attributes": {
+        "trackingRadPerSecond": 1,
+        "signatureResolutionMeters": 40,
+        "optimalMeters": 1000,
+        "falloffMeters": 0,
+        "cycleSeconds": 2,
+        "damageMultiplier": 1,
+        "chargeDamage": {
+          "em": 1,
+          "thermal": 2,
+          "kinetic": 3,
+          "explosive": 4,
+          "total": 10
+        }
+      },
+      "target": {
+        "signatureRadiusMeters": 40,
+        "rangeMeters": 1000,
+        "angularSpeedRadPerSecond": 0
+      },
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "expectedShot": {
+        "em": 1.01505,
+        "thermal": 2.0301,
+        "kinetic": 3.04515,
+        "explosive": 4.0602,
+        "total": 10.150500000000001
+      },
+      "expectedHpPerSecond": {
+        "em": 0.507525,
+        "thermal": 1.01505,
+        "kinetic": 1.522575,
+        "explosive": 2.0301,
+        "total": 5.0752500000000005
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 1.01505,
+        "thermal": 2.0301,
+        "kinetic": 3.04515,
+        "explosive": 4.0602,
+        "total": 10.150500000000001
+      }
+    },
+    {
+      "label": "synthetic-zero-falloff-tracking-limit",
+      "attributes": {
+        "trackingRadPerSecond": 1,
+        "signatureResolutionMeters": 40,
+        "optimalMeters": 1000,
+        "falloffMeters": 0,
+        "cycleSeconds": 2,
+        "damageMultiplier": 1,
+        "chargeDamage": {
+          "em": 1,
+          "thermal": 2,
+          "kinetic": 3,
+          "explosive": 4,
+          "total": 10
+        }
+      },
+      "target": {
+        "signatureRadiusMeters": 40,
+        "rangeMeters": 1001,
+        "angularSpeedRadPerSecond": 0
+      },
+      "hitProbability": 0.0,
+      "meanDamageMultiplier": 0.0,
+      "expectedShot": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 0.0
+      },
+      "expectedHpPerSecond": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 0.0
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 0.0
+      }
+    },
+    {
+      "label": "synthetic-zero-falloff-tracking-limit",
+      "attributes": {
+        "trackingRadPerSecond": 1,
+        "signatureResolutionMeters": 40,
+        "optimalMeters": 1000,
+        "falloffMeters": 0,
+        "cycleSeconds": 2,
+        "damageMultiplier": 1,
+        "chargeDamage": {
+          "em": 1,
+          "thermal": 2,
+          "kinetic": 3,
+          "explosive": 4,
+          "total": 10
+        }
+      },
+      "target": {
+        "signatureRadiusMeters": 40,
+        "rangeMeters": 500,
+        "angularSpeedRadPerSecond": 2
+      },
+      "hitProbability": 0.0625,
+      "meanDamageMultiplier": 0.057628125,
+      "expectedShot": {
+        "em": 0.057628125,
+        "thermal": 0.11525625,
+        "kinetic": 0.172884375,
+        "explosive": 0.2305125,
+        "total": 0.5762812500000001
+      },
+      "expectedHpPerSecond": {
+        "em": 0.0288140625,
+        "thermal": 0.057628125,
+        "kinetic": 0.0864421875,
+        "explosive": 0.11525625,
+        "total": 0.28814062500000004
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 1.01505,
+        "thermal": 2.0301,
+        "kinetic": 3.04515,
+        "explosive": 4.0602,
+        "total": 10.150500000000001
+      }
+    },
+    {
+      "label": "synthetic-zero-falloff-tracking-limit",
+      "attributes": {
+        "trackingRadPerSecond": 1,
+        "signatureResolutionMeters": 40,
+        "optimalMeters": 1000,
+        "falloffMeters": 0,
+        "cycleSeconds": 2,
+        "damageMultiplier": 1,
+        "chargeDamage": {
+          "em": 1,
+          "thermal": 2,
+          "kinetic": 3,
+          "explosive": 4,
+          "total": 10
+        }
+      },
+      "target": {
+        "signatureRadiusMeters": 40,
+        "rangeMeters": 500,
+        "angularSpeedRadPerSecond": 3
+      },
+      "hitProbability": 0.001953125,
+      "meanDamageMultiplier": 0.005859375,
+      "expectedShot": {
+        "em": 0.005859375,
+        "thermal": 0.01171875,
+        "kinetic": 0.017578125,
+        "explosive": 0.0234375,
+        "total": 0.05859375
+      },
+      "expectedHpPerSecond": {
+        "em": 0.0029296875,
+        "thermal": 0.005859375,
+        "kinetic": 0.0087890625,
+        "explosive": 0.01171875,
+        "total": 0.029296875
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 1.01505,
+        "thermal": 2.0301,
+        "kinetic": 3.04515,
+        "explosive": 4.0602,
+        "total": 10.150500000000001
+      }
+    },
+    {
+      "label": "synthetic-zero-falloff-tracking-limit",
+      "attributes": {
+        "trackingRadPerSecond": 1,
+        "signatureResolutionMeters": 40,
+        "optimalMeters": 1000,
+        "falloffMeters": 0,
+        "cycleSeconds": 2,
+        "damageMultiplier": 1,
+        "chargeDamage": {
+          "em": 1,
+          "thermal": 2,
+          "kinetic": 3,
+          "explosive": 4,
+          "total": 10
+        }
+      },
+      "target": {
+        "signatureRadiusMeters": 40,
+        "rangeMeters": 500,
+        "angularSpeedRadPerSecond": 1000000.0
+      },
+      "hitProbability": 0.0,
+      "meanDamageMultiplier": 0.0,
+      "expectedShot": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 0.0
+      },
+      "expectedHpPerSecond": {
+        "em": 0.0,
+        "thermal": 0.0,
+        "kinetic": 0.0,
+        "explosive": 0.0,
+        "total": 0.0
+      },
+      "rangeOnlyAppliedVolley": {
+        "em": 1.01505,
+        "thermal": 2.0301,
+        "kinetic": 3.04515,
+        "explosive": 4.0602,
+        "total": 10.150500000000001
+      }
+    }
+  ],
+  "syntheticMeanControls": [
+    {
+      "label": "synthetic-probability",
+      "probability": 0,
+      "meanDamageMultiplier": 0
+    },
+    {
+      "label": "synthetic-probability",
+      "probability": 0.009999999,
+      "meanDamageMultiplier": 0.029999997
+    },
+    {
+      "label": "synthetic-probability",
+      "probability": 0.01,
+      "meanDamageMultiplier": 0.03
+    },
+    {
+      "label": "synthetic-probability",
+      "probability": 0.010000001,
+      "meanDamageMultiplier": 0.0300000005
+    },
+    {
+      "label": "synthetic-probability",
+      "probability": 0.5,
+      "meanDamageMultiplier": 0.39505
+    },
+    {
+      "label": "synthetic-probability",
+      "probability": 1,
+      "meanDamageMultiplier": 1.01505
+    }
+  ]
+}
