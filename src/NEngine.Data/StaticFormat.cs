@@ -6,7 +6,7 @@ using System.Text;
 
 namespace NEngine.Data;
 
-/// <summary>V1 prefix, then versioned metadata extensions. Old readers ignore the tail.</summary>
+/// <summary>V1 prefix, then required versioned extensions. Old readers ignore the tail.</summary>
 internal static class StaticFormat
 {
     public const int Version = 1;
@@ -19,6 +19,8 @@ internal static class StaticFormat
     private const int DescriptionVersion = 1;
     private const uint TraitsMagic = 0x5454464E; // "NFTT"
     private const int TraitsVersion = 1;
+    private const uint MutationPreferenceMagic = 0x504D464E; // "NFMP"
+    private const int MutationPreferenceVersion = 1;
     private const uint VariationsMagic = 0x5256464E; // "NFVR"
     private const int VariationsVersion = 1;
 
@@ -60,6 +62,9 @@ internal static class StaticFormat
         Table(w, t.TraitBonuses);
         Table(w, t.TraitTranslations);
         Table(w, t.TraitBytes);
+        w.Write(MutationPreferenceMagic);
+        w.Write(MutationPreferenceVersion);
+        Table(w, t.MutaPreferences);
         w.Write(VariationsMagic);
         w.Write(VariationsVersion);
         Table(w, t.TypeVariations);
@@ -100,6 +105,9 @@ internal static class StaticFormat
         tables.TraitBonuses = r.Table<TraitBonusRow>();
         tables.TraitTranslations = r.Table<TraitTranslationRow>();
         tables.TraitBytes = r.Table<byte>();
+        if (r.Remaining < 8 || r.UInt32() != MutationPreferenceMagic || r.Int32() != MutationPreferenceVersion)
+            throw new InvalidDataException("Static data needs mutation preference extension v1. Re-run import.");
+        tables.MutaPreferences = r.Table<MutaPreferenceRow>();
         if (r.Remaining < 8 || r.UInt32() != VariationsMagic || r.Int32() != VariationsVersion)
             throw new InvalidDataException("Static data needs type variations extension v1. Re-run import.");
         tables.TypeVariations = r.RequiredTable<TypeVariationRow>("type variations extension v1");

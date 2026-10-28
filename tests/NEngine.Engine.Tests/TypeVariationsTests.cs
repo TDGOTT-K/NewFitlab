@@ -185,14 +185,17 @@ public sealed class TypeVariationsTests
     [Fact]
     public void RequiredVersionedTailRetainsEarlierPrefixAndRejectsMissingBadOrTruncatedCaches()
     {
-        var tables = new StaticTables();
+        // The accepted mutation-preference tail stays before variations, including nonempty false/true rows.
+        var tables = new StaticTables { MutaPreferences = [new(47699, 20, false), new(52228, 73, true)] };
         using var empty = new MemoryStream(); StaticFormat.Write(tables, empty);
         var at = (int)empty.Length - 12;
         tables.TypeVariations = [new(1, 0, 0)];
         using var output = new MemoryStream(); StaticFormat.Write(tables, output);
         var bytes = output.ToArray();
         Assert.Equal(empty.ToArray()[..at], bytes[..at]);
-        Assert.Equal(tables.TypeVariations, StaticFormat.Read(bytes).TypeVariations);
+        var decoded = StaticFormat.Read(bytes);
+        Assert.Equal(tables.TypeVariations, decoded.TypeVariations);
+        Assert.Equal(tables.MutaPreferences, decoded.MutaPreferences);
         foreach (var length in new[] { at, at + 4, at + 8, at + 11, bytes.Length - 1 })
             Assert.Contains("Re-run import", Assert.Throws<InvalidDataException>(
                 () => StaticFormat.Read(bytes.AsSpan(0, length))).Message);
