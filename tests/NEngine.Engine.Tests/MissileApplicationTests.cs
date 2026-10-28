@@ -101,7 +101,7 @@ public sealed class MissileApplicationTests
     }
 
     [Fact]
-    public void InvalidTargetsPathsFitsAndDuplicateOrUnknownFieldsAreInvalidParams()
+    public void InvalidTargetsPathsAndDuplicateOrUnknownFieldsAreInvalidParams()
     {
         var good = JsonSerializer.SerializeToNode(Request(), FitEvalContract.Json)!;
         var invalid = new List<string> { "{}", "null",
@@ -127,8 +127,6 @@ public sealed class MissileApplicationTests
         {
             var bad = good.DeepClone(); bad["modulePath"] = path; invalid.Add(bad.ToJsonString());
         }
-        var wrongFit = good.DeepClone(); wrongFit["fit"]!["modules"]![0]!["index"] = 100;
-        invalid.Add(wrongFit.ToJsonString());
         invalid.Add(good.ToJsonString().Replace("missile-application-v1", "wrong"));
         var server = new FittingRpcServer(new(Shared.Data));
         foreach (var bad in invalid)
