@@ -16,7 +16,9 @@ public sealed class FittingRpcServer
     private readonly FitEvaluator evaluator;
     private readonly CapacitorUsage capacitorUsage;
     private readonly CapacitorAverage capacitorAverage;
+    private readonly CapacitorDiscrete capacitorDiscrete;
     private readonly TurretApplication turretApplication;
+    private readonly MissileApplication missileApplication;
     private readonly FittingCatalog catalog;
     private readonly CharacterSkills skills;
     private readonly SkillPointProjection skillPoints;
@@ -24,6 +26,8 @@ public sealed class FittingRpcServer
     private readonly TypeDescriptions descriptions;
     private readonly TypeEffects effects;
     private readonly TypeTraits traits;
+    private readonly MutationCatalog mutations;
+    private readonly MutationCatalogV2 mutationsV2;
     private readonly ScenarioRpc scenarios;
     private readonly object outputGate = new();
 
@@ -32,12 +36,16 @@ public sealed class FittingRpcServer
         evaluator = new(session); catalog = new(session.Data); skills = new(session.Data);
         capacitorUsage = new(session);
         capacitorAverage = new(session);
+        capacitorDiscrete = new(session);
         turretApplication = new(session);
+        missileApplication = new(session);
         skillPoints = new(session.Data);
         market = new(session.Data);
         descriptions = new(session.Data);
         effects = new(session.Data);
         traits = new(session.Data);
+        mutations = new(session.Data);
+        mutationsV2 = new(session.Data);
         scenarios = new(session.Data, rules);
     }
 
@@ -123,7 +131,10 @@ public sealed class FittingRpcServer
             var result = name.StartsWith("scenario.", StringComparison.Ordinal)
                 ? await scenarios.Dispatch(name, parameters, delivered).ConfigureAwait(false)
                 : Dispatch(name, parameters);
-            return hasId ? new { jsonrpc = "2.0", id = identity, result } : null;
+            if (!hasId) return null;
+            if (!name.StartsWith("scenario.", StringComparison.Ordinal))
+                result = FittingOutputJson.Element(result);
+            return new { jsonrpc = "2.0", id = identity, result };
         }
         catch (ScenarioFault fault) { return hasId ? ScenarioRpc.Error(identity, fault) : null; }
         catch (RpcFault fault) { return hasId ? Error(identity, fault.Code, fault.Message) : null; }
@@ -133,17 +144,22 @@ public sealed class FittingRpcServer
     private object Dispatch(string method, JsonElement parameters) => method switch
     {
         "fit.evaluate" => evaluator.Evaluate(Read<FitEvalRequest>(parameters)),
-        "fit.turretApplication" => turretApplication.Project(
-            CharacterSkillContract.Read<TurretApplicationRequest>(parameters)),
+        "fit.turretApplication" => TurretApplicationJson.Serialize(turretApplication.Project(
+            CharacterSkillContract.Read<TurretApplicationRequest>(parameters))),
         "fit.capacitorUsage" => capacitorUsage.Project(
             CharacterSkillContract.Read<CapacitorUsageRequest>(parameters)),
         "fit.capacitorAverage" => capacitorAverage.Project(
             CharacterSkillContract.Read<CapacitorAverageRequest>(parameters)),
+        "fit.capacitorDiscrete" => capacitorDiscrete.Project(
+            CharacterSkillContract.Read<CapacitorDiscreteRequest>(parameters)),
+        "fit.missileApplication" => missileApplication.Project(
+            CharacterSkillContract.Read<MissileApplicationRequest>(parameters)),
         "catalog.search" => catalog.Search(Read<CatalogSearchRequest>(parameters, optional: true)),
         "catalog.type" => catalog.Type(Read<CatalogTypeRequest>(parameters).TypeId),
         "catalog.description" => descriptions.Describe(CharacterSkillContract.Read<TypeDescriptionRequest>(parameters)),
         "catalog.effects" => effects.Describe(CharacterSkillContract.Read<TypeEffectsRequest>(parameters)),
         "catalog.traits" => traits.Describe(CharacterSkillContract.Read<TypeTraitsRequest>(parameters)),
+        "catalog.mutations" => Mutations(parameters),
         "catalog.charges" => catalog.Charges(Read<CatalogChargesRequest>(parameters)),
         "catalog.marketGroups" => market.Groups(CharacterSkillContract.Read<MarketGroupsRequest>(parameters)),
         "catalog.marketMembership" => market.Membership(
@@ -154,6 +170,13 @@ public sealed class FittingRpcServer
         "engine.info" => Info(parameters),
         _ => throw new RpcFault(-32601, "Method not found."),
     };
+
+    private object Mutations(JsonElement parameters)
+    {
+        var request = CharacterSkillContract.Read<MutationCatalogRequest>(parameters);
+        return request.SchemaVersion == MutationCatalogV2.Version
+            ? mutationsV2.Describe(request) : mutations.Describe(request);
+    }
 
     private EngineInfo Info(JsonElement parameters)
     {

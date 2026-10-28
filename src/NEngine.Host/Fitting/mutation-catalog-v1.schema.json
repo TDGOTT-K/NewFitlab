@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:newfitlab:mutation-catalog-v1",
+  "title": "Explicit official mutation pairs and native input roll metadata; not generated rolls or fitted values",
+  "$defs": {
+    "id": { "type": "integer", "minimum": 0, "maximum": 2147483647 },
+    "nullableId": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
+    "nullableNumber": { "type": ["number", "null"] },
+    "version": { "const": "mutation-catalog-v1" },
+    "request": {
+      "type": "object", "additionalProperties": false, "required": ["schemaVersion", "baseTypeId"],
+      "properties": {
+        "schemaVersion": { "$ref": "#/$defs/version" }, "baseTypeId": { "$ref": "#/$defs/id" }
+      },
+      "description": "Unknown base IDs and malformed/version/duplicate-member requests reject with -32602 (MCP isError). Known ordinary, result-only or mutaplasmid types without explicit base mappings succeed with options:[]. Publication does not restrict this read-only catalog or change admission."
+    },
+    "names": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "en": { "type": "string" }, "zh": { "type": "string" }, "ja": { "type": "string" },
+        "de": { "type": "string" }, "ru": { "type": "string" }, "fr": { "type": "string" }
+      },
+      "description": "Existing imported catalog languages only. Missing labels remain absent; no fallback or translation."
+    },
+    "type": {
+      "type": "object", "additionalProperties": false,
+      "required": ["typeId", "name", "groupId", "categoryId", "published", "names", "groupNames", "categoryNames"],
+      "properties": {
+        "typeId": { "$ref": "#/$defs/id" }, "name": { "type": "string" },
+        "groupId": { "$ref": "#/$defs/id" }, "categoryId": { "$ref": "#/$defs/id" },
+        "published": { "type": "boolean" }, "names": { "$ref": "#/$defs/names" },
+        "groupNames": { "$ref": "#/$defs/names" }, "categoryNames": { "$ref": "#/$defs/names" }
+      }
+    },
+    "unit": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "object", "additionalProperties": false, "required": ["displayName"],
+          "properties": { "displayName": { "$ref": "#/$defs/names" } } }
+      ]
+    },
+    "info": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "object", "additionalProperties": false,
+          "required": ["name", "displayName", "unitId", "unit"],
+          "properties": {
+            "name": { "type": "string" }, "displayName": { "$ref": "#/$defs/names" },
+            "unitId": { "$ref": "#/$defs/nullableId" }, "unit": { "$ref": "#/$defs/unit" }
+          } }
+      ]
+    },
+    "definition": {
+      "description": "Complete imported AttributeDef metadata, not additional admission bounds. min/maxAttributeId reference other attributes, not numeric limits. Missing references become null; unresolved positive IDs remain IDs. info/definition are null only for an unresolved definition. No source fields that were not imported are invented.",
+      "oneOf": [
+        { "type": "null" },
+        { "type": "object", "additionalProperties": false,
+          "required": ["defaultValue", "stackable", "highIsGood", "minAttributeId", "maxAttributeId"],
+          "properties": {
+            "defaultValue": { "type": "number" }, "stackable": { "type": "boolean" },
+            "highIsGood": { "type": "boolean" }, "minAttributeId": { "$ref": "#/$defs/nullableId" },
+            "maxAttributeId": { "$ref": "#/$defs/nullableId" }
+          } }
+      ]
+    },
+    "attribute": {
+      "type": "object", "additionalProperties": false,
+      "required": ["attributeId", "info", "definition", "multiplierMin", "multiplierMax",
+                   "baseValue", "minimum", "maximum"],
+      "properties": {
+        "attributeId": { "$ref": "#/$defs/id" }, "info": { "$ref": "#/$defs/info" },
+        "definition": { "$ref": "#/$defs/definition" }, "multiplierMin": { "type": "number" },
+        "multiplierMax": { "type": "number" }, "baseValue": { "$ref": "#/$defs/nullableNumber" },
+        "minimum": { "$ref": "#/$defs/nullableNumber" }, "maximum": { "$ref": "#/$defs/nullableNumber" }
+      },
+      "oneOf": [
+        { "properties": { "baseValue": { "type": "null" }, "minimum": { "type": "null" },
+                          "maximum": { "type": "null" } } },
+        { "properties": { "baseValue": { "type": "number" }, "minimum": { "type": "number" },
+                          "maximum": { "type": "number" } } }
+      ],
+      "description": "Native absolute raw inputs before skills/fitting effects. multiplierMin/Max preserve source values. minimum=min(baseValue*multiplierMin,baseValue*multiplierMax), maximum=max(...), inclusive endpoints; negative baseValue reverses numerical order. Missing explicit base attribute makes all three native values null, never AttributeDef.defaultValue. No clamp/round or best/worst inference."
+    },
+    "option": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mutaplasmid", "result", "status", "attributes"],
+      "properties": {
+        "mutaplasmid": { "$ref": "#/$defs/type" }, "result": { "$ref": "#/$defs/type" },
+        "status": { "enum": ["available", "missingBaseAttribute"] },
+        "attributes": { "type": "array", "items": { "$ref": "#/$defs/attribute" } }
+      },
+      "description": "One explicit MutaMappings pair. available means complete base-range metadata only, not publication, physical fitting or supported mechanisms. missingBaseAttribute retains all attributes, with null native values only on missing entries. Attributes are ascending attributeId: supply exactly this complete set once per ID with finite values to existing FitMutation.TryCreate. fit-eval-v1 item.typeId must be this result.typeId, not base.typeId. Omitted/null mutation retains existing ordinary/MUTATION_REQUIRED behavior."
+    },
+    "response": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schemaVersion", "engineVersion", "dataBuild", "dataSourceSha256", "source",
+                   "semantics", "base", "options"],
+      "properties": {
+        "schemaVersion": { "$ref": "#/$defs/version" }, "engineVersion": { "type": "string", "minLength": 1 },
+        "dataBuild": { "type": "integer", "minimum": 1 },
+        "dataSourceSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "source": { "const": "official-sde:dynamicItemAttributes+typeDogma+dogmaAttributes" },
+        "semantics": { "const": "native-absolute-before-fitting" }, "base": { "$ref": "#/$defs/type" },
+        "options": { "type": "array", "items": { "$ref": "#/$defs/option" },
+                     "description": "Complete explicit base choices in ascending mutaplasmid/result ID order. Includes unpublished identities with published:false; no name/category inference, paging, generated roll or implicit selection. Empty for known bases without mappings. Upgrade and pin the validated Host/schema/DTO; old Hosts do not implement this method. Existing contracts/defaults remain unchanged."
+        }
+      }
+    }
+  }
+}

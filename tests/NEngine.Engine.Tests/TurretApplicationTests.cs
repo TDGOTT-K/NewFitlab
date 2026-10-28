@@ -31,10 +31,7 @@ public sealed class TurretApplicationTests
     private static TurretApplicationResponse Project(TurretApplicationRequest request, StaticData? data = null)
         => new TurretApplication(new(data ?? Shared.Data)).Project(request);
 
-    [Theory]
-    [InlineData("v1")]
-    [InlineData("v2")]
-    [InlineData("v3")]
+    [Theory, InlineData("v1"), InlineData("v2"), InlineData("v3")]
     public async Task RealHostMatchesPinnedNativeControlsAndExactFinalAttributeProvenance(string version)
     {
         await using var client = new ScenarioStdioClient();
@@ -135,10 +132,7 @@ public sealed class TurretApplicationTests
         }
     }
 
-    [Theory]
-    [InlineData("v1")]
-    [InlineData("v2")]
-    [InlineData("v3")]
+    [Theory, InlineData("v1"), InlineData("v2"), InlineData("v3")]
     public void ExcludedSourcesPreserveFitIssuesAndNeverReturnZeroAsAnUnavailableAggregate(string version)
     {
         var baseline = Request(Controls(version)["samples"]![0]);
@@ -167,7 +161,7 @@ public sealed class TurretApplicationTests
             (new(Rack.High, 0, 3033, ModuleState.Active, 12563), energy ? "unloaded" : "unsupportedFamily"),
             (new(Rack.High, 0, 3041, ModuleState.Active, 12559), energy ? "unloaded" : "unsupportedFamily"),
             (new(Rack.High, 0, 499, ModuleState.Active, 210), "unsupportedFamily"),
-            (new(Rack.High, 0, 47272, ModuleState.Active), "unsupportedFamily"),
+            (new(Rack.High, 0, 47272, ModuleState.Active), "notAdmitted"),
             (new(Rack.Low, 0, 2048, ModuleState.Online), "unsupportedFamily") })
         {
             var request = baseline with { Fit = baseline.Fit with { Modules = [module] },
@@ -182,6 +176,27 @@ public sealed class TurretApplicationTests
                 || (module.TypeId is 10680 or 3017 && module.ChargeTypeId == 185))
                 Assert.Contains(actual.Issues, issue => issue.Severity == IssueSeverity.Error);
         }
+        // The disintegrator is admitted only on its SDE-declared hulls, but remains outside this family.
+        var disintegrator = Project(baseline with { Fit = baseline.Fit with { HullTypeId = 47269,
+            Modules = [new(Rack.High, 0, 47272, ModuleState.Active)] } });
+        Assert.Equal("unsupportedFamily", disintegrator.Status);
+        Assert.Equal(47272, disintegrator.Source!.ModuleTypeId);
+        Assert.Null(disintegrator.ExpectedShot); Assert.Null(disintegrator.ExpectedHpPerSecond);
+    }
+
+    [Theory]
+    [InlineData("v1"), InlineData("v2"), InlineData("v3")]
+    public void ProbabilityPowerOfTwoRoundTripsExactlyThroughTheResponseBoundary(string version)
+    {
+        var response = Project(Request(Artillery["samples"]![2]) with
+            { SchemaVersion = "turret-application-" + version });
+        Assert.Equal(BitConverter.Int64BitsToDouble(0x3e60000000000000), response.HitProbability);
+        var roundTrip = TurretApplicationJson.Serialize(response)
+            .Deserialize<TurretApplicationResponse>(FitEvalContract.Json)!;
+        Assert.Equal(response.HitProbability, roundTrip.HitProbability);
+        Assert.Equal(response.MeanDamageMultiplier, roundTrip.MeanDamageMultiplier);
+        Assert.Equal(response.ExpectedShot, roundTrip.ExpectedShot);
+        Assert.Equal(response.ExpectedHpPerSecond, roundTrip.ExpectedHpPerSecond);
     }
 
     [Theory]
@@ -260,16 +275,12 @@ public sealed class TurretApplicationTests
             var request = Request(sample);
             var original = Project(request);
             var additive = Project(request with { SchemaVersion = next });
-            Assert.Equal(JsonSerializer.Serialize(original, FitEvalContract.Json), JsonSerializer.Serialize(
-                additive with { SchemaVersion = original.SchemaVersion, Scope = original.Scope },
-                FitEvalContract.Json));
+            Assert.Equal(TurretApplicationJson.Serialize(original).GetRawText(), TurretApplicationJson.Serialize(
+                additive with { SchemaVersion = original.SchemaVersion, Scope = original.Scope }).GetRawText());
         }
     }
 
-    [Theory]
-    [InlineData("v1")]
-    [InlineData("v2")]
-    [InlineData("v3")]
+    [Theory, InlineData("v1"), InlineData("v2"), InlineData("v3")]
     public async Task RealMcpDiscoverySchemaAndBothContentFormsMatchHostIncludingUnavailableResults(string version)
     {
         await using var host = new ScenarioStdioClient();
@@ -299,6 +310,7 @@ public sealed class TurretApplicationTests
         var baseline = Request(Controls(version)["samples"]![0]);
         foreach (var request in new[] { baseline, Request(Controls(version)["samples"]![20]),
             Request(Artillery["samples"]![0]) with { SchemaVersion = baseline.SchemaVersion },
+            Request(Artillery["samples"]![2]) with { SchemaVersion = baseline.SchemaVersion },
             Request(Artillery["samples"]![12]) with { SchemaVersion = baseline.SchemaVersion },
             baseline with { Fit = baseline.Fit with
             { Modules = [baseline.Fit.Modules[0] with { ChargeTypeId = null }] } } })
@@ -313,10 +325,7 @@ public sealed class TurretApplicationTests
         }
     }
 
-    [Theory]
-    [InlineData("v1")]
-    [InlineData("v2")]
-    [InlineData("v3")]
+    [Theory, InlineData("v1"), InlineData("v2"), InlineData("v3")]
     public async Task StrictInvalidRequestsFailOnHostAndMcpWithoutChangingOrdinaryFitBehavior(string version)
     {
         var baseline = Request(Controls(version)["samples"]![0]);
