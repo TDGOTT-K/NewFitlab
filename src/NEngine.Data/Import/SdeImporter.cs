@@ -123,7 +123,7 @@ public static partial class SdeImporter
             descriptions.Add(r);
         }
 
-        var (mutas, ranges, maps) = Mutaplasmids(zip);
+        var (mutas, ranges, maps, preferences) = Mutaplasmids(zip);
         var marketGroups = MarketGroups(zip, names, localized);
         ValidateMarket(marketGroups, typeMarkets);
         var tables = new StaticTables
@@ -131,7 +131,7 @@ public static partial class SdeImporter
             Build = build, SourceSha256 = sha, Types = [.. types], TypeAttributes = [.. typeAttributes],
             TypeEffects = [.. typeEffects], Skills = [.. skills], Groups = [.. groups], Attributes = [.. attributes],
             Effects = [.. effects], Modifiers = [.. modifiers], Mutaplasmids = mutas, MutaRanges = ranges,
-            MutaMappings = maps, Names = names.ToArray(),
+            MutaMappings = maps, MutaPreferences = preferences, Names = names.ToArray(),
             MarketGroups = marketGroups, TypeMarkets = [.. typeMarkets],
             TypeDescriptions = [.. descriptions.Types], DescriptionTranslations = [.. descriptions.Translations],
             DescriptionBytes = descriptions.Bytes(),
@@ -141,16 +141,21 @@ public static partial class SdeImporter
         return tables;
     }
 
-    private static (MutaplasmidRow[], MutaRange[], MutaMapping[]) Mutaplasmids(ZipArchive zip)
+    private static (MutaplasmidRow[], MutaRange[], MutaMapping[], MutaPreferenceRow[]) Mutaplasmids(ZipArchive zip)
     {
         var rows = new List<MutaplasmidRow>();
         var ranges = new List<MutaRange>();
         var maps = new List<MutaMapping>();
+        var preferences = new List<MutaPreferenceRow>();
         foreach (var r in Rows(zip, "dynamicItemAttributes").OrderBy(Id))
         {
             var rangeStart = ranges.Count;
             foreach (var a in r.GetProperty("attributeIDs").EnumerateArray().OrderBy(Id))
+            {
                 ranges.Add(new(Id(a), a.GetProperty("min").GetDouble(), a.GetProperty("max").GetDouble()));
+                if (a.TryGetProperty("highIsGood", out var preference))
+                    preferences.Add(new(Id(r), Id(a), preference.GetBoolean()));
+            }
             var mapStart = maps.Count;
             foreach (var m in r.GetProperty("inputOutputMapping").EnumerateArray())
             {
@@ -161,7 +166,7 @@ public static partial class SdeImporter
             }
             rows.Add(new(Id(r), rangeStart, ranges.Count - rangeStart, mapStart, maps.Count - mapStart));
         }
-        return ([.. rows], [.. ranges], [.. maps]);
+        return ([.. rows], [.. ranges], [.. maps], [.. preferences]);
     }
 
     private static void RecordSkillPair(SortedDictionary<int, (int Skill, int Level)> pairs, string name, int id)
