@@ -4,6 +4,7 @@ $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'cleanup-paths.ps1')
 $state = 'D:/AI/Workspaces/OrchestratorPilot/newfitlab/state'
 $roots = @('C:/ci-diag', (Join-Path $state 'validation'))
+$ciRoots = @('E:/AO-Scratch-NewFitlab/engine/diagnostics', 'E:/AO-Scratch-NewFitlab/engine/temp')
 $endpoint = 'http://127.0.0.1:43172'
 # Confined integration fixtures exercise this exact entrypoint without production data or a second hook.
 if ($FixtureRoot) {
@@ -16,10 +17,17 @@ if ($FixtureRoot) {
   $endpoint = $FixtureEndpoint
   $state = Join-Path $fixture 'state'
   $roots = @((Join-Path $fixture 'diagnostics'), (Join-Path $state 'validation'))
+  $ciRoots = @((Join-Path $fixture 'engine/diagnostics'), (Join-Path $fixture 'engine/temp'))
 } elseif ($FixtureEndpoint) { throw 'Fixture endpoint requires confined fixture root.' }
 $snapshot = {
+  param([string]$Candidate)
+  $ciArguments = @()
+  if ($Candidate -match '[/\\]engine[/\\](diagnostics|temp)[/\\]ci-[a-zA-Z0-9_-]+[/\\][1-9][0-9]*-[1-9][0-9]*$') {
+    $ciArguments = @('--ci-path', $Candidate)
+    if ($FixtureRoot) { $ciArguments += @('--fixture-root', $fixture) }
+  }
   $json = & python (Join-Path $PSScriptRoot 'cleanup-state.py') --state $state `
-    --endpoint $endpoint --cleanup-session $CleanupSession
+    --endpoint $endpoint --cleanup-session $CleanupSession @ciArguments
   if ($LASTEXITCODE -ne 0) { throw 'Read-only AO liveness query failed; no deletion.' }
   $current = $json | ConvertFrom-Json
   $worktrees = & git -C (Split-Path $PSScriptRoot) worktree list --porcelain
@@ -35,5 +43,5 @@ $snapshot = {
   }
   return $current
 }
-Invoke-CleanupRetention -Roots $roots `
+Invoke-CleanupRetention -Roots $roots -CiRunRoots $ciRoots `
   -GetSnapshot $snapshot -Apply:$Apply | ForEach-Object { $_ | ConvertTo-Json -Compress }

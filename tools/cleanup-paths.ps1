@@ -84,10 +84,17 @@ function Test-CleanupProtected([string]$Path, $Snapshot) {
 
 function Remove-CleanupTree {
   param([string]$Root, [string]$Path, [scriptblock]$GetSnapshot,
-    [datetime]$OlderThanUtc = [datetime]::MaxValue, [switch]$Apply, [switch]$BuildOutput)
+    [datetime]$OlderThanUtc = [datetime]::MaxValue, [switch]$Apply, [switch]$BuildOutput,
+    [switch]$RejectReparse)
   $fullPath = Assert-CleanupPath $Root $Path
-  if (Test-CleanupProtected $fullPath (& $GetSnapshot)) { return @{ Path=$fullPath; State='protected' } }
+  if (Test-CleanupProtected $fullPath (& $GetSnapshot $fullPath)) {
+    return @{ Path=$fullPath; State='protected' }
+  }
   $tree = Get-CleanupTree $Root $fullPath
+  if ($RejectReparse -and
+    @($tree.Items | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint }).Count) {
+    throw "Retain linked run evidence: $fullPath"
+  }
   $evidence = @($tree.Items | Where-Object {
     $_.Name -eq '.git' -or ($BuildOutput -and $_.Name -in @('cases', 'raw', 'src', 'source', '.cache', '.tools'))
   })
@@ -95,7 +102,9 @@ function Remove-CleanupTree {
   if ($tree.NewestUtc -ge $OlderThanUtc) { return @{ Path=$fullPath; State='fresh' } }
   if (!$Apply) { return @{ Path=$fullPath; State='eligible'; Bytes=$tree.Bytes } }
   # Refresh authoritative liveness immediately before the first destructive operation, not once per pass.
-  if (Test-CleanupProtected $fullPath (& $GetSnapshot)) { return @{ Path=$fullPath; State='protected' } }
+  if (Test-CleanupProtected $fullPath (& $GetSnapshot $fullPath)) {
+    return @{ Path=$fullPath; State='protected' }
+  }
   $links = @($tree.Items | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint })
   foreach ($link in $links) {
     $null = Assert-CleanupPath $Root $link.FullName
@@ -120,10 +129,25 @@ function Remove-CleanupTree {
   return @{ Path=$fullPath; State='removed'; Bytes=$tree.Bytes }
 }
 
+function Get-CleanupCandidates([string]$Root, [switch]$CiRuns) {
+  foreach ($child in Get-ChildItem -LiteralPath $Root -Force -Directory -ErrorAction Stop) {
+    if (!$CiRuns) { $child; continue }
+    # Only the output router's engine CI layout, never sibling AO evidence or GUI trees.
+    if ($child.Name -notmatch '^ci-[a-zA-Z0-9_-]+$' -or
+      $child.Attributes -band [IO.FileAttributes]::ReparsePoint) { continue }
+    $null = Assert-CleanupPath $Root (Join-Path $child.FullName '_cleanup_job_check')
+    foreach ($run in Get-ChildItem -LiteralPath $child.FullName -Force -Directory -ErrorAction Stop) {
+      if ($run.Name -match '^[1-9][0-9]*-[1-9][0-9]*$' -and
+        !($run.Attributes -band [IO.FileAttributes]::ReparsePoint)) { $run }
+    }
+  }
+}
+
 function Invoke-CleanupRetention {
   [CmdletBinding()]
-  param([string[]]$Roots, [scriptblock]$GetSnapshot, [datetime]$NowUtc = [datetime]::UtcNow, [switch]$Apply)
-  foreach ($root in $Roots) {
+  param([string[]]$Roots, [scriptblock]$GetSnapshot, [datetime]$NowUtc = [datetime]::UtcNow,
+    [switch]$Apply, [string[]]$CiRunRoots = @())
+  foreach ($root in @($Roots) + @($CiRunRoots)) {
     try {
       $null = Assert-CleanupPath $root (Join-Path $root '_cleanup_root_check')
     } catch {
@@ -132,22 +156,27 @@ function Invoke-CleanupRetention {
       continue
     }
     $decisions = [Collections.Generic.List[object]]::new()
-    foreach ($candidate in Get-ChildItem -LiteralPath $root -Force -Directory -ErrorAction Stop) {
+    $ciRuns = $root -in $CiRunRoots
+    foreach ($candidate in Get-CleanupCandidates $root -CiRuns:$ciRuns) {
       $decision = @{ Path=$candidate.FullName; State='unknown-owner' }
       try {
-        $snapshot = & $GetSnapshot
+        $snapshot = & $GetSnapshot $candidate.FullName
         if (Test-CleanupProtected $candidate.FullName $snapshot) {
           $decision.State = 'protected'
           continue
         }
-        # Unowned names, unresolved evidence and live sessions are deliberately not guessed disposable.
-        $owner = @($snapshot.Sessions | Where-Object {
-          $candidate.Name -eq $_.id -or $candidate.Name.StartsWith($_.id + '-', 'OrdinalIgnoreCase')
-        } | Sort-Object { $_.id.Length } -Descending | Select-Object -First 1)
-        if (!$owner.Count -or !$owner[0].isTerminated) { continue }
-        if (@($owner[0].prs | Where-Object { $_.state -eq 'open' }).Count) {
-          $decision.State = 'open-pr'
-          continue
+        if ($ciRuns) {
+          if ($snapshot.CiRunCompleted -ne $true) { $decision.State = 'active-or-unknown-run'; continue }
+        } else {
+          # Unowned names, unresolved evidence and live sessions are deliberately not guessed disposable.
+          $owner = @($snapshot.Sessions | Where-Object {
+            $candidate.Name -eq $_.id -or $candidate.Name.StartsWith($_.id + '-', 'OrdinalIgnoreCase')
+          } | Sort-Object { $_.id.Length } -Descending | Select-Object -First 1)
+          if (!$owner.Count -or !$owner[0].isTerminated) { continue }
+          if (@($owner[0].prs | Where-Object { $_.state -eq 'open' }).Count) {
+            $decision.State = 'open-pr'
+            continue
+          }
         }
         $tree = Get-CleanupTree $root $candidate.FullName
         $retained = @($tree.Items | Where-Object {
@@ -158,7 +187,8 @@ function Invoke-CleanupRetention {
           $decision.State = 'retained-source-cache'
           continue
         }
-        $decision = Remove-CleanupTree $root $candidate.FullName $GetSnapshot $NowUtc.AddDays(-3) -Apply:$Apply
+        $decision = Remove-CleanupTree $root $candidate.FullName $GetSnapshot $NowUtc.AddDays(-3) `
+          -Apply:$Apply -RejectReparse:$ciRuns
       } catch {
         $decision = @{ Path=$candidate.FullName; State='skipped-error'; Detail="$_" }
         Write-Warning "Cleanup skipped $($candidate.FullName): $_"
