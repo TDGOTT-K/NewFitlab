@@ -13,6 +13,7 @@ public sealed partial class StaticData
     private readonly int[] typeIndex, attributeIndex, effectIndex;
     private readonly Dictionary<int, int> groupIndex = [], mutaIndex = [];
     private readonly HashSet<int> mutationResultTypes = [];
+    private readonly Dictionary<(int MutaplasmidTypeId, int AttributeId), bool> mutaPreferences = [];
     private Dictionary<string, int>? typeByName;
 
     private StaticData(StaticTables tables)
@@ -24,6 +25,8 @@ public sealed partial class StaticData
         for (var i = 0; i < t.Groups.Length; i++) groupIndex.Add(t.Groups[i].GroupId, i);
         for (var i = 0; i < t.Mutaplasmids.Length; i++) mutaIndex.Add(t.Mutaplasmids[i].TypeId, i);
         foreach (var mapping in t.MutaMappings) mutationResultTypes.Add(mapping.ResultTypeId);
+        foreach (var preference in t.MutaPreferences)
+            mutaPreferences.Add((preference.MutaplasmidTypeId, preference.AttributeId), preference.HighIsGood);
     }
 
     /// <summary>The environment variable that overrides the static data file location.</summary>
@@ -119,6 +122,10 @@ public sealed partial class StaticData
         => t.MutaRanges.AsSpan(row.RangeStart, row.RangeCount);
     public ReadOnlySpan<MutaMapping> MutaMappings(in MutaplasmidRow row)
         => t.MutaMappings.AsSpan(row.MapStart, row.MapCount);
+
+    /// <summary>Explicit source override only. Null means absent; AttributeDef is never substituted.</summary>
+    public bool? MutaHighIsGoodOverride(int mutaplasmidTypeId, int attributeId)
+        => mutaPreferences.TryGetValue((mutaplasmidTypeId, attributeId), out var value) ? value : null;
 
     /// <summary>Explicit dynamicItemAttributes mapping result; never inferred from names or categories.</summary>
     public bool IsMutationResultType(int typeId) => mutationResultTypes.Contains(typeId);
