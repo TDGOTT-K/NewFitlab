@@ -40,10 +40,11 @@ internal static partial class DerivedCases
     private static IEnumerable<DerivedVerdict> Turret(string root, string? only, StaticData data,
         FittingRpcServer server)
     {
-        foreach (var file in new[] { "pyfa.json", "artillery-pyfa.json" })
+        foreach (var (file, generator) in new[] {
+            ("pyfa.json", "unchanged-pyfa-native-turret-application"),
+            ("artillery-pyfa.json", "unchanged-pyfa-native-artillery-turret-application") })
         {
-            var capture = Capture(root, "turret-application-v1/" + file,
-                "unchanged-pyfa-native-turret-application", data);
+            var capture = Capture(root, "turret-application-v1/" + file, generator, data);
             foreach (var sample in capture["samples"]!.AsArray())
             {
                 var id = "derived/turret-application/" + sample!["id"]!.GetValue<string>();

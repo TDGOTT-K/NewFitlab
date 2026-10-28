@@ -90,9 +90,16 @@ internal static partial class DerivedCases
         }
         comparison.Number("lowWatermark", (double)native["lowWatermarkGj"]!, actual.Outcome.LowWatermarkGj);
         comparison.Number("highWatermark", (double)native["highWatermarkGj"]!, actual.Outcome.HighWatermarkGj);
-        comparison.Require(actual.Sources.Count == sample["modules"]!.AsArray().Count, "Source count mismatch");
+        // Captures include inactive fitted modules; only active, positive own loads enter the schedule.
+        var activePaths = sample["request"]!["modules"]!.AsArray()
+            .Where(m => (string?)m!["state"] is "active" or "overload")
+            .Select(m => (string)m!["rack"]! + ":" + (int)m["index"]!).ToHashSet(StringComparer.Ordinal);
+        var expectedSources = sample["modules"]!.AsArray().Count(m => activePaths.Contains((string)m!["path"]!)
+            && (double)m["finalCapacitorNeed"]! > 0);
+        comparison.Require(actual.Sources.Count == expectedSources, "Scheduled source count mismatch");
         foreach (var source in actual.Sources)
         {
+            comparison.Require(activePaths.Contains(source.Path), "Inactive module must not be scheduled");
             var module = sample["modules"]!.AsArray().Single(m => (string?)m!["path"] == source.Path)!;
             comparison.Number(source.Path + "/cost", (double)module["finalCapacitorNeed"]!,
                 source.CostGjPerActivation);

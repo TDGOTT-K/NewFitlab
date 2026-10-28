@@ -43,4 +43,16 @@ public sealed class DerivedComparisonTests
         var empty = new DerivedGroup();
         Assert.Equal(0, empty.Pass + empty.Fail + empty.NoRef + empty.Comparisons);
     }
+
+    [Theory]
+    [InlineData("derived/capacitor-discrete/repair-online")]
+    [InlineData("derived/capacitor-discrete/propulsion-online")]
+    [InlineData("derived/capacitor-discrete/shield-online")]
+    [InlineData("derived/turret-application/artillery-0-active-Quake S-False-far")]
+    public void GroupedCheckerExecutesInactiveAndArtilleryReferences(string id)
+    {
+        var verdict = Assert.Single(DerivedCases.Run(ScenarioStdioClient.Root, id, Shared.Data));
+        Assert.Equal("pass", verdict.Verdict); Assert.Empty(verdict.Failures);
+        Assert.True(verdict.Comparisons > 0);
+    }
 }
