@@ -123,12 +123,21 @@ try {
       $filter=@()
       $reportOptions=@()
       if ($Rest.Count -gt 0) { $filter=@('--filter',$Rest[0]); $reportOptions=@('--filtered') }
+      if ($env:NENGINE_CI_SCRATCH_ROOT) {
+        $requestedFilter=if ($Rest.Count -gt 0) { $Rest[0] } else { '' }
+        $filter=@('--filter', (Get-CiFitTestFilter -Filter $requestedFilter -Functional))
+      }
       Assert-RunStorage 'before-test'
       Invoke-RuntimeDiagnostics 'test' {
         & $exe test NEngine.slnx -c Release -m:1 --nologo -v:minimal -p:RestoreLockedMode=true `
           -p:UseSharedCompilation=false --logger trx --results-directory $Results @filter @crashOptions
       }
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      if ($env:NENGINE_CI_SCRATCH_ROOT) {
+        Set-CiRunPerformancePaths
+        Invoke-CiFitGateTests -Dotnet $exe -Results $Results -Filter $requestedFilter -CrashOptions $crashOptions
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      }
       & python tools/check_trx.py $Results @reportOptions
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       Assert-RunStorage 'after-test'
@@ -150,10 +159,14 @@ try {
       # FrozenBoundaryTests reads oracle/raw sources, so it stays with the local oracle suite.
       $ciFilter='FullyQualifiedName!~FrozenBoundaryTests'
       foreach ($project in $projects | Where-Object { $_ -like 'tests/*.Tests/*' }) {
+        $projectFilter=$ciFilter
+        if ($project -eq 'tests/NEngine.Engine.Tests/NEngine.Engine.Tests.csproj') {
+          $projectFilter=Get-CiFitTestFilter -Filter $ciFilter -Functional
+        }
         Assert-RunStorage "before-test:$project"
         Invoke-RuntimeDiagnostics 'ci-test' {
           & $exe test $project -c Release --no-build --nologo -v:minimal --logger trx --results-directory $Results `
-            --filter $ciFilter @crashOptions
+            --filter $projectFilter @crashOptions
         }
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         & python tools/check_trx.py $Results
@@ -163,13 +176,11 @@ try {
       & $exe tools/NEngine.DataTool/bin/Release/net10.0/NEngine.DataTool.dll `
         coverage --check data/effects-coverage.json
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      if ($env:NENGINE_CI_SCRATCH_ROOT) {
-        Stop-RunMonitor
-        Set-CiPerformancePaths
-        Set-RunStorageArguments
-        Assert-RunStorage 'before-performance-paths'
-        if (!$priorMonitor) { Start-RunMonitor }
-      }
+      Set-CiRunPerformancePaths
+      Invoke-CiFitGateTests -Dotnet $exe -Results $Results -CrashOptions $crashOptions
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      & python tools/check_trx.py (Join-Path $Results 'fit-performance')
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       Assert-RunStorage 'before-static-load'
       Invoke-RuntimeDiagnostics 'static-load' {
         & $exe tools/NEngine.DataTool/bin/Release/net10.0/NEngine.DataTool.dll load-benchmark
