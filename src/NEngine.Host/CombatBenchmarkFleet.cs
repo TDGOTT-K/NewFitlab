@@ -72,7 +72,7 @@ internal static class CombatBenchmarkFleet
             {
                 var charge = path + "/charge";
                 var profile = new DamageVector(A(charge, 114), A(charge, 116), A(charge, 117), A(charge, 118));
-                var magazine = (int)(A(path, 38) / A(charge, 161));
+                var magazine = MagazineCapacity.FromVolumes(A(path, 38), A(charge, 161));
                 modules.Add(new(path, ModuleKind.Turret, true, Id(target), A(path, 64) * profile.Total,
                     Us(A(path, 51)), A(path, 54), A(path, 6), profile, Tracking: A(path, 160),
                     SignatureResolution: A(path, 620), Falloff: A(path, 158), Ammo: magazine, AmmoPerActivation: 1,
