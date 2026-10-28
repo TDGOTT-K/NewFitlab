@@ -103,6 +103,12 @@ public sealed class CapacitorCurveTests
             "src/NEngine.Host/Fitting/capacitor-discrete-v2.schema.json")))!;
         Assert.Equal(CapacitorDiscreteCurve.Version, (string?)schema["$defs"]!["request"]!["properties"]!
             ["schemaVersion"]!["const"]);
+        Assert.Equal(1, (int)schema["$defs"]!["curve"]!["properties"]!["unavailableReasons"]!["items"]!
+            ["minLength"]!);
+        var availability = schema["$defs"]!["response"]!["allOf"]![0]!;
+        Assert.False((bool)availability["if"]!["properties"]!["summary"]!["properties"]!["complete"]!["const"]!);
+        Assert.Equal(new[] { "partial", "unavailable" }, availability["then"]!["properties"]!["curve"]!
+            ["properties"]!["status"]!["enum"]!.AsArray().Select(v => (string)v!).ToArray());
         foreach (var bad in new object[] { new { schemaVersion = "capacitor-discrete-v3", fit },
             new { schemaVersion = CapacitorDiscreteCurve.Version, fit, extra = true } })
             Assert.Equal(-32602, (int)(await host.Query("fit.capacitorDiscrete", bad))["error"]!["code"]!);

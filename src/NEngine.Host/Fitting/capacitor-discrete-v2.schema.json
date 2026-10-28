@@ -34,7 +34,7 @@
         },
         "samples": {"type": ["array", "null"], "minItems": 1, "maxItems": 4096,
           "items": {"$ref": "#/$defs/sample"}},
-        "unavailableReasons": {"type": "array", "items": {"type": "string"}}
+        "unavailableReasons": {"type": "array", "items": {"type": "string", "minLength": 1}}
       },
       "allOf": [{
         "if": {"properties": {"status": {"const": "unavailable"}}},
@@ -57,7 +57,11 @@
         "schemaVersion": {"const": "capacitor-discrete-v2"},
         "summary": {"$ref": "urn:newfitlab:capacitor-discrete-v1#/$defs/response"},
         "curve": {"$ref": "#/$defs/curve"}
-      }
+      },
+      "allOf": [{
+        "if": {"properties": {"summary": {"properties": {"complete": {"const": false}}}}},
+        "then": {"properties": {"curve": {"properties": {"status": {"enum": ["partial", "unavailable"]}}}}}
+      }]
     }
   }
 }
