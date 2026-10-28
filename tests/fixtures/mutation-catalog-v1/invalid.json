@@ -1,0 +1,21 @@
+[
+  "{}",
+  "null",
+  "[]",
+  "{\"schemaVersion\":\"wrong\",\"baseTypeId\":527}",
+  "{\"schemaVersion\":\"mutation-catalog-v1\"}",
+  "{\"baseTypeId\":527}",
+  "{\"schemaVersion\":null,\"baseTypeId\":527}",
+  "{\"schemaVersion\":1,\"baseTypeId\":527}",
+  "{\"schemaVersion\":\"mutation-catalog-v1\",\"baseTypeId\":null}",
+  "{\"schemaVersion\":\"mutation-catalog-v1\",\"baseTypeId\":\"527\"}",
+  "{\"schemaVersion\":\"mutation-catalog-v1\",\"baseTypeId\":true}",
+  "{\"schemaVersion\":\"mutation-catalog-v1\",\"baseTypeId\":-1}",
+  "{\"schemaVersion\":\"mutation-catalog-v1\",\"baseTypeId\":1.5}",
+  "{\"schemaVersion\":\"mutation-catalog-v1\",\"baseTypeId\":2147483648}",
+  "{\"schemaVersion\":\"mutation-catalog-v1\",\"baseTypeId\":2147483647}",
+  "{\"schemaVersion\":\"mutation-catalog-v1\",\"baseTypeId\":527,\"extra\":true}",
+  "{\"schemaVersion\":\"mutation-catalog-v1\",\"BaseTypeId\":527}",
+  "{\"schemaVersion\":\"mutation-catalog-v1\",\"baseTypeId\":527,\"baseTypeId\":2456}",
+  "{\"schemaVersion\":\"mutation-catalog-v1\",\"schemaVersion\":\"mutation-catalog-v1\",\"baseTypeId\":527}"
+]
