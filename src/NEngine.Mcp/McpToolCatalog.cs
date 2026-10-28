@@ -7,12 +7,17 @@ internal static class McpToolCatalog
     private static readonly JsonObject[] tools =
     [
         Tool("fit.evaluate", "Evaluate a fit with fit-eval-v1.", FitSchema()),
+        Tool("fit.turretApplication", "Selected projectile initial-cycle mean before resistances; not runtime DPS.",
+            TurretApplicationSchema()),
         Tool("fit.capacitorUsage", "Initial-cycle own activation consumption; NOT net balance or stability.",
             Required(["schemaVersion", "fit"],
                 ("schemaVersion", new JsonObject { ["const"] = "capacitor-usage-v1" }), ("fit", FitSchema()))),
         Tool("fit.capacitorAverage", "Constant own-load equilibrium; NOT discrete stability or depletion time.",
             Required(["schemaVersion", "fit"],
                 ("schemaVersion", new JsonObject { ["const"] = "capacitor-average-v1" }), ("fit", FitSchema()))),
+        Tool("fit.capacitorDiscrete", "Uncharged own-load Pyfa six-hour profile; NOT perpetual or combat stability.",
+            Required(["schemaVersion", "fit"],
+                ("schemaVersion", new JsonObject { ["const"] = "capacitor-discrete-v1" }), ("fit", FitSchema()))),
         Tool("fit.missileApplication",
             "Assumed impact: V1 light; V2 rocket; V3 heavy; V4 HAM; V5 cruise; V6 torpedo. Not ship DPS.",
             Required(["schemaVersion", "fit", "modulePath", "target"],
@@ -44,6 +49,10 @@ internal static class McpToolCatalog
         Tool("catalog.charges", "List compatible charges by module type.",
             Required(["moduleTypeId"], ("moduleTypeId", Integer()), ("publishedOnly", Boolean()),
                 ("offset", Integer()), ("limit", Integer(1, 500)))),
+        Tool("catalog.mutations", "Read explicit official mutation pairs and complete native raw-roll metadata.",
+            Required(["schemaVersion", "baseTypeId"],
+                ("schemaVersion", Enum("mutation-catalog-v1", "mutation-catalog-v2")),
+                ("baseTypeId", Integer(0, int.MaxValue)))),
         Tool("engine.info", "Read engine and static-data identity.", Shape()),
         Tool("catalog.marketGroups", "Read the complete official market graph, not GUI canonical paths.",
             Required(["schemaVersion"], ("schemaVersion", MarketVersion()))),
@@ -76,6 +85,20 @@ internal static class McpToolCatalog
         var result = new JsonArray();
         foreach (var tool in tools) result.Add(tool.DeepClone());
         return result;
+    }
+
+    private static JsonObject TurretApplicationSchema()
+    {
+        var signature = Number(); signature["exclusiveMinimum"] = 0;
+        var range = Number(); range["minimum"] = 0;
+        var angular = Number(); angular["minimum"] = 0;
+        foreach (var number in new[] { signature, range, angular }) number["maximum"] = double.MaxValue;
+        var path = String(); path["pattern"] = "^(high|med|low|rig|sub):(0|[1-9][0-9]*)$";
+        return Required(["schemaVersion", "fit", "modulePath", "target"],
+            ("schemaVersion", new JsonObject { ["const"] = "turret-application-v1" }),
+            ("fit", FitSchema()), ("modulePath", path),
+            ("target", Required(["signatureRadiusMeters", "rangeMeters", "angularSpeedRadPerSecond"],
+                ("signatureRadiusMeters", signature), ("rangeMeters", range), ("angularSpeedRadPerSecond", angular))));
     }
 
     internal static bool Contains(string name)

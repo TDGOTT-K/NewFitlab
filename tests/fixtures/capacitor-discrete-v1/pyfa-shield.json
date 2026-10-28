@@ -1,0 +1,219 @@
+{
+  "generator": "unchanged-pyfa-native-discrete-capacitor",
+  "revision": "075d5c4585b48de6401cb52f74c679c6f994cf19",
+  "sourceArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
+  "sources": {
+    "eos/capSim.py": "e6ff5584c7fedb52944267a7fad3ff1fa916f8f047a1b6008c98cbf2277b7e04",
+    "eos/saveddata/fit.py": "666f954eb0a3028d61d1b5941c5813a63c53b9bf3018f9d453948b2369bb1d36",
+    "eos/saveddata/module.py": "79f89d8a4a2a9785e371a7129fb2896398c4fd822afcd0237db05bf2e1a39ad3"
+  },
+  "dataBuild": 3503375,
+  "dataSourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "horizonMilliseconds": 21600000,
+  "factorReload": false,
+  "samples": [
+    {
+      "id": "shield-0",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 399,
+            "state": "active",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 0,
+          "levels": {}
+        }
+      },
+      "supported": true,
+      "capacityGj": 250.0,
+      "rechargeMilliseconds": 125000.0,
+      "modules": [
+        {
+          "path": "med:0",
+          "finalCapacitorNeed": 20.0,
+          "rawCycleMilliseconds": 2000.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        }
+      ],
+      "native": {
+        "modelStable": false,
+        "modelStablePercent": null,
+        "depletionTimeSeconds": 38.0,
+        "termination": "unaffordablePulse",
+        "simulatedSeconds": 38.0,
+        "processedGroupPulses": 20,
+        "lowWatermarkGj": 0.0,
+        "highWatermarkGj": 0.0,
+        "scheduledGroups": [
+          [
+            2000,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shield-5",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 399,
+            "state": "active",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "supported": true,
+      "capacityGj": 312.5,
+      "rechargeMilliseconds": 93750.0,
+      "modules": [
+        {
+          "path": "med:0",
+          "finalCapacitorNeed": 18.0,
+          "rawCycleMilliseconds": 2000.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        }
+      ],
+      "native": {
+        "modelStable": false,
+        "modelStablePercent": null,
+        "depletionTimeSeconds": 168.0,
+        "termination": "unaffordablePulse",
+        "simulatedSeconds": 168.0,
+        "processedGroupPulses": 85,
+        "lowWatermarkGj": 0.0,
+        "highWatermarkGj": 0.0,
+        "scheduledGroups": [
+          [
+            2000,
+            18.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shield-overload",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 399,
+            "state": "overload",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "supported": true,
+      "capacityGj": 312.5,
+      "rechargeMilliseconds": 93750.0,
+      "modules": [
+        {
+          "path": "med:0",
+          "finalCapacitorNeed": 18.0,
+          "rawCycleMilliseconds": 1700.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        }
+      ],
+      "native": {
+        "modelStable": false,
+        "modelStablePercent": null,
+        "depletionTimeSeconds": 76.5,
+        "termination": "unaffordablePulse",
+        "simulatedSeconds": 76.5,
+        "processedGroupPulses": 46,
+        "lowWatermarkGj": 0.0,
+        "highWatermarkGj": 0.0,
+        "scheduledGroups": [
+          [
+            1700,
+            18.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shield-online",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 399,
+            "state": "online",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "supported": true,
+      "capacityGj": 312.5,
+      "rechargeMilliseconds": 93750.0,
+      "modules": [
+        {
+          "path": "med:0",
+          "finalCapacitorNeed": 18.0,
+          "rawCycleMilliseconds": 2000.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        }
+      ],
+      "native": {
+        "modelStable": true,
+        "modelStablePercent": 100.0,
+        "depletionTimeSeconds": null,
+        "termination": "emptyLoad",
+        "simulatedSeconds": 0,
+        "processedGroupPulses": 0,
+        "lowWatermarkGj": 312.5,
+        "highWatermarkGj": 312.5,
+        "scheduledGroups": []
+      }
+    }
+  ]
+}
