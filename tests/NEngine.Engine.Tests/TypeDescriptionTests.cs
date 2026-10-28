@@ -121,7 +121,7 @@ public sealed class TypeDescriptionTests
             TypeDescriptions = [.. buffer.Types], DescriptionTranslations = [.. buffer.Translations],
             DescriptionBytes = buffer.Bytes() };
         using var output = new MemoryStream(); StaticFormat.Write(tables, output);
-        var bytes = output.ToArray(); var extensionAt = bytes.Length - 28 - 20 - buffer.Types.Count * 12
+        var bytes = output.ToArray(); var extensionAt = bytes.Length - 12 - 28 - 20 - buffer.Types.Count * 12
             - buffer.Translations.Count * 16 - buffer.Bytes().Length;
         var data = StaticData.FromTables(StaticFormat.Read(bytes));
         await using var host = new ScenarioStdioClient(new FittingRpcServer(new FittingSession(data)));
