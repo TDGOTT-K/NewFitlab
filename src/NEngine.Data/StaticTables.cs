@@ -16,6 +16,7 @@ internal sealed class StaticTables
     public MutaplasmidRow[] Mutaplasmids = [];
     public MutaRange[] MutaRanges = [];
     public MutaMapping[] MutaMappings = [];
+    public MutaPreferenceRow[] MutaPreferences = [];
     public LocalizedNameRow[] LocalizedNames = [];
     public MarketGroupRow[] MarketGroups = [];
     public TypeMarketRow[] TypeMarkets = [];
