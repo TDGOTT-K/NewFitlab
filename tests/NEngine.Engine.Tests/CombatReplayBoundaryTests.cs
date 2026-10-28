@@ -6,32 +6,64 @@ using Xunit;
 
 namespace NEngine.Engine.Tests;
 
-public sealed class CombatReplayBoundaryTests
+public sealed class CombatReplayBoundaryTests(ITestOutputHelper output)
 {
     [Fact]
     public async Task Close_cancels_inflight_step_at_complete_tick_and_preserves_its_immutable_response()
     {
         var session = CombatReplaySession.Open(Shared.Data,
             CombatReplaySessionTests.Webs() with { DurationSeconds = 3600 });
-        var step = Task.Run(() => session.Step("long", 0, 3600, 30000));
-        Assert.True(SpinWait.SpinUntil(() => session.Revision == 1, 10000));
-        Assert.Equal("SESSION_BUSY", Assert.Throws<ScenarioFault>(() => session.Step("long", 0)).Code);
+        using var release = new ManualResetEventSlim();
+        var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var boundary = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var snapshot = session.Frames(0, session.Tick);
         var original = ReplayJson.Bytes(snapshot);
-        var close = session.CloseAsync();
-        Assert.Same(close, session.CloseAsync());
-        var result = await step;
-        await close;
-        Assert.False(result.Completed);
-        Assert.Equal("CANCELED", result.StopReason);
-        Assert.InRange(result.Tick, 1, 3599);
-        Assert.Equal(result.Tick, result.Frames.Count);
-        Assert.Equal(result.Tick, result.Records.Count);
-        Assert.Equal(result.Tick * 1_000_000L, result.Frames.Last().TimeUs);
-        Assert.Equal(original, ReplayJson.Bytes(snapshot));
-        Assert.Throws<NotSupportedException>(() => ((IList<ReplayFrame>)result.Frames).Clear());
-        Assert.Throws<NotSupportedException>(() => session.InitialFrame.Events[0].Details.Clear());
-        Assert.Equal("SESSION_NOT_FOUND", Assert.Throws<ScenarioFault>(() => session.Step("after", 1)).Code);
+        // The existing observer runs after publication, outside the gate, before the cancellation check.
+        session.MeasureTick = (_, _) => { boundary.TrySetResult(); release.Wait(); };
+        var step = Task.Factory.StartNew(() =>
+        {
+            started.SetResult();
+            return session.Step("long", 0, 3600, 30000);
+        }, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+        try
+        {
+            var reached = await Task.WhenAny(boundary.Task, step)
+                .WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
+            await reached; // Surface an early worker fault instead of reporting only a rendezvous timeout.
+            Assert.Same(boundary.Task, reached);
+            Assert.Equal(1, session.Revision);
+            Assert.Equal(1, session.Tick);
+            Assert.Single(snapshot.Frames); // The live session has published a later frame.
+            Assert.False(step.IsCompleted);
+            Assert.Equal("SESSION_BUSY", Assert.Throws<ScenarioFault>(() => session.Step("long", 0)).Code);
+            var close = session.CloseAsync();
+            Assert.Same(close, session.CloseAsync());
+            Assert.False(close.IsCompleted);
+            release.Set();
+            var result = await step;
+            await close;
+            Assert.False(result.Completed);
+            Assert.Equal("CANCELED", result.StopReason);
+            Assert.Equal(1, result.Tick);
+            Assert.InRange(result.Tick, 1, 3599);
+            Assert.Equal(result.Tick, result.Frames.Count);
+            Assert.Equal(result.Tick, result.Records.Count);
+            Assert.Equal(result.Tick * 1_000_000L, result.Frames.Last().TimeUs);
+            Assert.Equal(original, ReplayJson.Bytes(snapshot));
+            Assert.Throws<NotSupportedException>(() => ((IList<ReplayFrame>)result.Frames).Clear());
+            Assert.Throws<NotSupportedException>(() => session.InitialFrame.Events[0].Details.Clear());
+            Assert.Equal("SESSION_NOT_FOUND", Assert.Throws<ScenarioFault>(() => session.Step("after", 1)).Code);
+        }
+        finally
+        {
+            output.WriteLine($"Replay-close rendezvous: worker={started.Task.Status}, "
+                + $"boundary={boundary.Task.Status}, step={step.Status}.");
+            release.Set();
+            await session.CloseAsync();
+            // Observe the worker even after a failed assertion, without masking that original failure.
+            var error = await Record.ExceptionAsync(async () => { await step; });
+            if (error is not null) output.WriteLine(error.ToString());
+        }
     }
 
     [Fact]
