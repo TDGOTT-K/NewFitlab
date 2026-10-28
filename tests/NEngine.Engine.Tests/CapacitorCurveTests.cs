@@ -92,6 +92,13 @@ public sealed class CapacitorCurveTests
         Assert.True(JsonNode.DeepEquals(reply, tool["structuredContent"]));
         Assert.True(JsonNode.DeepEquals(reply, JsonNode.Parse((string)tool["content"]![0]!["text"]!)));
         Assert.True(JsonNode.DeepEquals(before, (await host.Query("fit.evaluate", fit))["result"]));
+        var invalid = fit with { Modules = [.. fit.Modules, fit.Modules[0] with { Index = 999 }] };
+        var invalidRequest = request with { Fit = invalid };
+        var remainder = (await host.Query("fit.capacitorDiscrete", invalidRequest))["result"]!;
+        Assert.Contains(remainder["summary"]!["issues"]!.AsArray(),
+            i => (string?)i!["severity"] == "error");
+        Assert.True(JsonNode.DeepEquals(remainder,
+            (await mcp.Tool("fit.capacitorDiscrete", invalidRequest))["structuredContent"]));
         var schema = JsonNode.Parse(File.ReadAllText(Path.Join(ScenarioStdioClient.Root,
             "src/NEngine.Host/Fitting/capacitor-discrete-v2.schema.json")))!;
         Assert.Equal(CapacitorDiscreteCurve.Version, (string?)schema["$defs"]!["request"]!["properties"]!

@@ -15,7 +15,7 @@ internal static class McpToolCatalog
         Tool("fit.capacitorAverage", "Constant own-load equilibrium; NOT discrete stability or depletion time.",
             Required(["schemaVersion", "fit"],
                 ("schemaVersion", new JsonObject { ["const"] = "capacitor-average-v1" }), ("fit", FitSchema()))),
-        Tool("fit.capacitorDiscrete", "Uncharged own-load six-hour profile; v2 adds bounded observed samples only.",
+        Tool("fit.capacitorDiscrete", "Own-load six-hour v1/v2; v2 samples. NOT perpetual or combat stability.",
             Required(["schemaVersion", "fit"],
                 ("schemaVersion", Enum("capacitor-discrete-v1", "capacitor-discrete-v2")), ("fit", FitSchema()))),
         Tool("fit.missileApplication", "One light-missile source, assumed impact before resists; NOT whole-fit DPS.",
