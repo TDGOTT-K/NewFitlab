@@ -44,11 +44,10 @@ public sealed class FitMutation
             error = "MUTATION_ATTRIBUTE: require exactly the mutaplasmid's complete attribute set";
             if (!values.TryGetValue(range.AttributeId, out var value)
                 || !data.TryGetTypeAttribute(baseType, range.AttributeId, out var own)) return false;
-            var a = own * range.Min;
-            var b = own * range.Max;
+            var (minimum, maximum) = FitMutationCatalog.NativeBounds(own, range);
             error = FormattableString.Invariant($"MUTATION_RANGE: attribute {range.AttributeId}, roll {value}, ")
-                + FormattableString.Invariant($"range [{Math.Min(a, b)}, {Math.Max(a, b)}]");
-            if (value < Math.Min(a, b) || value > Math.Max(a, b)) return false;
+                + FormattableString.Invariant($"range [{minimum}, {maximum}]");
+            if (value < minimum || value > maximum) return false;
         }
         mutation = new(basis, mutaplasmid, result, values);
         error = "";

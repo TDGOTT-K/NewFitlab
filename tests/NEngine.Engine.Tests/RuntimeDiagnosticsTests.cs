@@ -11,7 +11,8 @@ public sealed class RuntimeDiagnosticsTests
         var start = new ProcessStartInfo("pwsh")
         {
             WorkingDirectory = Path.GetFullPath("../../../../..", AppContext.BaseDirectory),
-            UseShellExecute = false, CreateNoWindow = true, RedirectStandardError = true,
+            UseShellExecute = false, CreateNoWindow = true,
+            RedirectStandardOutput = true, RedirectStandardError = true,
         };
         start.ArgumentList.Add("-NoProfile");
         start.ArgumentList.Add("-Command");
@@ -45,9 +46,28 @@ public sealed class RuntimeDiagnosticsTests
             exit 0
             """);
         using var process = Process.Start(start)!;
+        var output = process.StandardOutput.ReadToEndAsync(TestContext.Current.CancellationToken);
         var error = process.StandardError.ReadToEndAsync(TestContext.Current.CancellationToken);
         await process.WaitForExitAsync(TestContext.Current.CancellationToken);
-        Assert.Equal("", await error);
-        Assert.Equal(0, process.ExitCode);
+        AssertChildSucceeded(process.ExitCode, await output, await error);
     }
+
+    [Theory]
+    [InlineData(""), InlineData("allowed stdout\nλ")]
+    public void Child_success_requires_only_zero_exit_and_empty_stderr(string stdout)
+        => AssertChildSucceeded(0, stdout, "");
+
+    [Theory]
+    [InlineData(0, "long"), InlineData(0, " "), InlineData(7, ""), InlineData(7, "long")]
+    public void Child_failure_retains_complete_output_and_exit(int exitCode, string error)
+    {
+        var stdout = $"stdout head\n{new string('x', 131072)}\nstdout tail:λ";
+        var stderr = error == "long" ? $"stderr head\n{new string('y', 131072)}\nstderr tail:界" : error;
+        var failure = Assert.Throws<Xunit.Sdk.TrueException>(() => AssertChildSucceeded(exitCode, stdout, stderr));
+        Assert.Contains($"Child exit code: {exitCode}\nstdout:\n{stdout}\nstderr:\n{stderr}", failure.Message);
+    }
+
+    private static void AssertChildSucceeded(int exitCode, string stdout, string stderr)
+        => Assert.True(exitCode == 0 && stderr.Length == 0,
+            $"Child exit code: {exitCode}\nstdout:\n{stdout}\nstderr:\n{stderr}");
 }
