@@ -131,7 +131,10 @@ public sealed class FittingRpcServer
             var result = name.StartsWith("scenario.", StringComparison.Ordinal)
                 ? await scenarios.Dispatch(name, parameters, delivered).ConfigureAwait(false)
                 : Dispatch(name, parameters);
-            return hasId ? new { jsonrpc = "2.0", id = identity, result } : null;
+            if (!hasId) return null;
+            if (!name.StartsWith("scenario.", StringComparison.Ordinal))
+                result = FittingOutputJson.Element(result);
+            return new { jsonrpc = "2.0", id = identity, result };
         }
         catch (ScenarioFault fault) { return hasId ? ScenarioRpc.Error(identity, fault) : null; }
         catch (RpcFault fault) { return hasId ? Error(identity, fault.Code, fault.Message) : null; }
