@@ -13,7 +13,16 @@ function Import-PinnedStaticData {
     throw "SDE zip sha256 does not match data/source-lock.json: $zip"
   }
   $out = Join-Path $RepositoryRoot ".cache/static/$($lock.buildNumber).bin"
-  & $Dotnet run --project tools/NEngine.DataTool -c Release -- import $zip $lock.buildNumber $out
+  $compilerOptions = @('-p:UseSharedCompilation=false')
+  if ($env:GITHUB_ACTIONS -eq 'true' -and $env:NENGINE_CI_SCRATCH_ROOT) {
+    . (Join-Path $PSScriptRoot 'ci-compiler.ps1')
+    $compiler = Get-CiRunCompiler ([IO.Path]::GetTempPath())
+    if ([IO.Path]::GetFullPath($Dotnet) -ne $compiler.Dotnet) { throw 'CI compiler SDK mismatch.' }
+    $compilerOptions = @('-p:UseSharedCompilation=true', "-p:SharedCompilationId=$($compiler.Pipe)")
+  }
+  # CI's implicit build uses a private pipe that success cleanup can close without touching other sessions.
+  & $Dotnet run --project tools/NEngine.DataTool -c Release @compilerOptions `
+    -- import $zip $lock.buildNumber $out
   if ($LASTEXITCODE -ne 0) { throw "Static import failed (exit $LASTEXITCODE)." }
   Copy-Item -LiteralPath $out (Join-Path $RepositoryRoot '.cache/static/current.bin') -Force
   # A manual re-import also makes the new library the selected one for subsequent commands.
