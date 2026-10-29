@@ -60,7 +60,7 @@ if ($Initialize) {
       throw "Missing/invalid job identity: $key"
     }
   }
-  $env:NENGINE_CI_SCRATCH_ROOT='E:/AO-Scratch-NewFitlab'
+  $env:NENGINE_CI_SCRATCH_ROOT='D:/AO-Scratch-NewFitlab'
   Assert-CiScratchStorage
   & python "$PSScriptRoot/check_storage.py" --stage ci-launch --ci-workspace `
     --workspace $env:GITHUB_WORKSPACE --temporary $env:TEMP
