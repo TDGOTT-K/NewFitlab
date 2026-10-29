@@ -59,13 +59,13 @@ public sealed class SkillAdjustmentTests
     [InlineData(182, null, "incompletePair")]
     [InlineData(277, null, "incompletePair")]
     [InlineData(182, 3300.5, "invalidPair")]
-    [InlineData(182, 0, "invalidPair")]
+    [InlineData(182, 0d, "invalidPair")]
     [InlineData(182, double.NaN, "invalidPair")]
-    [InlineData(277, 0, "invalidPair")]
-    [InlineData(277, 6, "invalidPair")]
+    [InlineData(277, 0d, "invalidPair")]
+    [InlineData(277, 6d, "invalidPair")]
     [InlineData(277, 1.5, "invalidPair")]
-    [InlineData(182, int.MaxValue, "unknownPrerequisiteSkill")]
-    [InlineData(182, 587, "prerequisiteNotASkill")]
+    [InlineData(182, (double)int.MaxValue, "unknownPrerequisiteSkill")]
+    [InlineData(182, 587d, "prerequisiteNotASkill")]
     public void SyntheticMalformedRawPairsAreUnavailableNotDefaulted(int attribute, double? value, string reason)
     {
         var data = Alter(3302, new() { [attribute] = value });
