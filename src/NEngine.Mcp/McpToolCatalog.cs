@@ -63,6 +63,8 @@ internal static class McpToolCatalog
             CharacterSnapshotSchema()),
         Tool("skills.projectPoints", "Project sourced minimum SP for explicit local levels; not account progress.",
             SkillPointsSchema()),
+        Tool("skills.adjustPrerequisites", "Explicit raise-only adjustment of selected roots; never saves a profile.",
+            SkillAdjustmentSchema()),
         Tool("scenario.open", "Admit and open a combat scenario.", ScenarioOpenSchema()),
         Tool("scenario.step", "Advance a scenario by up to the requested ticks.", Required(
             ["sessionId", "opId", "expectedRevision"], ("sessionId", String()), ("opId", Uuid()),
@@ -153,6 +155,18 @@ internal static class McpToolCatalog
         ("defaultLevel", Integer(0, 5)),
         ("levels", new JsonObject { ["type"] = "object", ["additionalProperties"] = Integer(0, 5) }));
 
+    private static JsonObject SkillAdjustmentSchema()
+    {
+        var profile = ProfileSchema();
+        profile["properties"]!["levels"]!["propertyNames"] = new JsonObject { ["pattern"] = "^[1-9][0-9]*$" };
+        var ids = Array(Integer(1, int.MaxValue)); ids["uniqueItems"] = true; ids["maxItems"] = 2000;
+        return Required(["schemaVersion", "dataBuild", "dataSourceSha256", "typeIds", "profile"],
+            ("schemaVersion", new JsonObject { ["const"] = "skill-prerequisites-v1" }),
+            ("dataBuild", Integer(0, int.MaxValue)),
+            ("dataSourceSha256", new JsonObject { ["type"] = "string", ["pattern"] = "^[0-9a-f]{64}$" }),
+            ("typeIds", ids), ("profile", profile));
+    }
+
     private static JsonObject ScenarioOpenSchema()
     {
         var team = Required(["id", "name", "color"], ("id", String()), ("name", String()),
@@ -215,11 +229,18 @@ internal static class McpToolCatalog
         return result;
     }
 
-    private static JsonObject ReplayCommandSchema() => Required(["ship", "action"],
-        ("ship", String()), ("action", String()), ("module", Nullable(String())),
-        ("target", Nullable(String())), ("timeUs", Nullable(Integer())),
-        ("range", Nullable(Number())), ("quantity", Nullable(Integer(1, 100_000_000))),
-        ("enabled", Nullable(Boolean())));
+    private static JsonObject ReplayCommandSchema()
+    {
+        var charge = Nullable(Integer(1, int.MaxValue));
+        charge["description"] = "Required for action=reload: CURRENT admitted charge type only. "
+            + "No charge switching, injector/drone/group reload or new family admission. "
+            + "Rules retains cycle/reload/full-magazine/reserve eligibility and inventory ownership.";
+        return Required(["ship", "action"],
+            ("ship", String()), ("action", String()), ("module", Nullable(String())),
+            ("target", Nullable(String())), ("timeUs", Nullable(Integer())),
+            ("range", Nullable(Number())), ("quantity", Nullable(Integer(1, 100_000_000))),
+            ("enabled", Nullable(Boolean())), ("chargeTypeId", charge));
+    }
 
     private static JsonObject BundleSchema()
         => new() { ["type"] = "object", ["required"] = Strings("main.js"), ["additionalProperties"] = String() };

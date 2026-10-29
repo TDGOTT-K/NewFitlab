@@ -33,7 +33,8 @@ public sealed record ReplayCommand(string Ship, string Action, string? Module = 
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] long? TimeUs = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double? Range = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] long? Quantity = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? Enabled = null);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? Enabled = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? ChargeTypeId = null);
 public sealed record ScenarioCommand(int Tick, string Owner, ReplayCommand Command);
 public sealed record MissingField(string Field, string Scope, string Reason);
 public sealed record MechanismDiagnostic(string Path, int TypeId, int EffectId, string Reason);

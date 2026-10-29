@@ -1,5 +1,6 @@
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Defense;
+using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Turrets;
 
@@ -22,6 +23,7 @@ internal sealed partial class DroneModule(CombatDefinition definition) : ISimula
     private SpaceCommands kinematics = null!;
     private DefenseCommands damage = null!;
     private DefenseApi defense = null!;
+    private FittedApi fitted = null!;
 
     public void Initialize(ModuleContext context)
     {
@@ -50,6 +52,7 @@ internal sealed partial class DroneModule(CombatDefinition definition) : ISimula
         kinematics = SpaceCommands.BindKinematics(context);
         damage = DefenseCommands.Bind(context);
         defense = context.Api<DefenseApi>(EveModules.Id(EveModule.Defense));
+        fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         targeting = context.Api<Targeting.TargetingApi>(EveModules.Id(EveModule.Targeting));
     }
 
@@ -154,10 +157,13 @@ internal sealed partial class DroneModule(CombatDefinition definition) : ISimula
         if (row.Status is DroneStatus.Deployed or DroneStatus.Returning)
         {
             var target = row.Status == DroneStatus.Returning ? owner : space.Read(definition.Ship(drone.Target));
-            ref readonly var weapon = ref definition.Modules[drone.Weapon];
+            var weapon = fitted.Resolve(definition.Module(drone.Weapon));
             var distance = (target.Position - body.Position).Length();
-            var speed = now != 0 && distance > p.ChaseDistance ? p.MaxSpeed : p.CruiseSpeed;
-            var range = row.Status == DroneStatus.Returning ? 0 : Math.Min(p.FlyRange, weapon.Range * .8);
+            var module = definition.Module(drone.Weapon);
+            var speed = now != 0 && distance > fitted.Source(module, 665, p.ChaseDistance)
+                ? fitted.Source(module, 37, p.MaxSpeed) : fitted.Source(module, 508, p.CruiseSpeed);
+            var range = row.Status == DroneStatus.Returning ? 0
+                : Math.Min(fitted.Source(module, 416, p.FlyRange), weapon.Range * .8);
             var offset = body.Position - target.Position;
             var error = distance - range;
             if (row.Status == DroneStatus.Returning) error = Math.Max(0, error);
@@ -179,7 +185,7 @@ internal sealed partial class DroneModule(CombatDefinition definition) : ISimula
     private void Attack(EntityId entity, ModuleContext context)
     {
         ref readonly var drone = ref definition.Drones[definition.DroneOrdinal(entity)];
-        ref readonly var weapon = ref definition.Modules[drone.Weapon];
+        var weapon = fitted.Resolve(definition.Module(drone.Weapon));
         var row = rows.Read(entity);
         var target = definition.Ship(drone.Target);
         if (row.Status != DroneStatus.Deployed || definition.ReplayProjection && !defense.InSpace(target)) return;
@@ -188,7 +194,7 @@ internal sealed partial class DroneModule(CombatDefinition definition) : ISimula
         var ordinal = row.Activations + 1;
         var angular = TurretMath.Angular(body.Position, body.Velocity, victim.Position, victim.Velocity,
             out var distance);
-        var chance = TurretMath.Chance(distance, angular, definition.Body(target.Index).SignatureRadius,
+        var chance = TurretMath.Chance(distance, angular, fitted.Signature(target),
             weapon.Range, weapon.Tracking, weapon.SignatureResolution, weapon.Falloff);
         var shot = TurretMath.Roll(chance, weapon.HitSample!.Sample(ordinal), weapon.Damage);
         rows.Write(entity, row with { Activations = ordinal, ReadyAtUs = checked(context.TimeUs + weapon.CycleUs) });
