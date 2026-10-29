@@ -227,11 +227,18 @@ internal static class McpToolCatalog
         return result;
     }
 
-    private static JsonObject ReplayCommandSchema() => Required(["ship", "action"],
-        ("ship", String()), ("action", String()), ("module", Nullable(String())),
-        ("target", Nullable(String())), ("timeUs", Nullable(Integer())),
-        ("range", Nullable(Number())), ("quantity", Nullable(Integer(1, 100_000_000))),
-        ("enabled", Nullable(Boolean())));
+    private static JsonObject ReplayCommandSchema()
+    {
+        var charge = Nullable(Integer(1, int.MaxValue));
+        charge["description"] = "Required for action=reload: CURRENT admitted charge type only. "
+            + "No charge switching, injector/drone/group reload or new family admission. "
+            + "Rules retains cycle/reload/full-magazine/reserve eligibility and inventory ownership.";
+        return Required(["ship", "action"],
+            ("ship", String()), ("action", String()), ("module", Nullable(String())),
+            ("target", Nullable(String())), ("timeUs", Nullable(Integer())),
+            ("range", Nullable(Number())), ("quantity", Nullable(Integer(1, 100_000_000))),
+            ("enabled", Nullable(Boolean())), ("chargeTypeId", charge));
+    }
 
     private static JsonObject BundleSchema()
         => new() { ["type"] = "object", ["required"] = Strings("main.js"), ["additionalProperties"] = String() };
