@@ -54,17 +54,12 @@ public static partial class CombatAdmission
             || attributes[56] != 1 || !double.IsFinite(cycle) || cycle < 1000 || cycle > 3_600_000_000
             || cycle != Math.Truncate(cycle) || !double.IsFinite(reload) || reload < 1000
             || reload > 3_600_000_000 || reload != Math.Truncate(reload)) return CombatAdmissionError.Value;
-        var magazine = MagazineCapacity.FromVolumes(capacity, volume);
+        var prepared = FittedModuleParameters.Source(module, fit, item, result.Items, 48, 0);
         var hull = result.Items["ship"];
         ships[0] = source with
         {
             CapacitorCapacity = hull[482], CapacitorRechargeSeconds = hull[55] / 1000,
-            Modules = [module with
-            {
-                CycleUs = (long)cycle, Range = 0, CapacitorCost = 0, AmmoPerActivation = 1,
-                ReloadCapacity = magazine, ReloadDurationUs = (long)reload,
-                Injection = new(loaded[67], charge.TypeId),
-            }],
+            Modules = [FittedModuleParameters.Magazine(prepared, fit, item, result.Items)],
         };
         return CombatAdmissionError.None;
     }

@@ -61,10 +61,8 @@ public static partial class CombatAdmission
                     || (ship.Position - ships[1 - s].Position).Length() > a[54])
                     return CombatAdmissionError.Value;
                 if (module.Target != ships[1 - s].Id) return CombatAdmissionError.Target;
-                modules[m] = module with
-                {
-                    CycleUs = (long)cycle, Range = a[54], CapacitorCost = a[6], PainterPercent = a[554],
-                };
+                modules[m] = FittedModuleParameters.Source(module, fit, item, result.Items,
+                    6425, 0);
             }
             ships[s] = ship with
             {
