@@ -188,7 +188,8 @@ public sealed class CapacitorDiscreteTests
         await client.Query("initialize", new { protocolVersion = "2025-06-18" });
         var tools = (await client.Query("tools/list", new { }))["result"]!["tools"]!.AsArray();
         var schema = tools.Single(t => (string?)t!["name"] == "fit.capacitorDiscrete")!["inputSchema"]!;
-        Assert.Equal(CapacitorDiscrete.Version, (string?)schema["properties"]!["schemaVersion"]!["const"]);
+        Assert.Equal(new[] { CapacitorDiscrete.Version, CapacitorDiscreteCurve.Version },
+            schema["properties"]!["schemaVersion"]!["enum"]!.AsArray().Select(v => (string)v!).ToArray());
         var request = new CapacitorDiscreteRequest(CapacitorDiscrete.Version, Sample("repair-5"));
         var tool = await client.Tool("fit.capacitorDiscrete", request);
         Assert.False(tool["isError"]?.GetValue<bool>() ?? false);
@@ -199,7 +200,7 @@ public sealed class CapacitorDiscreteTests
             JsonNode.Parse(tool["content"]![0]!["text"]!.GetValue<string>())));
         var server = new FittingRpcServer(new(Shared.Data));
         var serialized = JsonSerializer.SerializeToNode(request, FitEvalContract.Json)!;
-        foreach (var bad in new[] { "{}", "null", serialized.ToJsonString().Replace("discrete-v1", "discrete-v2"),
+        foreach (var bad in new[] { "{}", "null", serialized.ToJsonString().Replace("discrete-v1", "discrete-v3"),
             serialized.ToJsonString().Replace("\"fit\":", "\"extra\":0,\"fit\":") })
         {
             var reply = JsonNode.Parse(server.ProcessLine("{\"jsonrpc\":\"2.0\",\"id\":1,"

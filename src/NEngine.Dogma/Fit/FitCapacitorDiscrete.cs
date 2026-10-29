@@ -28,8 +28,20 @@ public static class FitCapacitorDiscrete
 {
     public const int HorizonSeconds = DiscreteCapacitorModel.HorizonMilliseconds / 1000;
     public const int MaximumGroupPulses = DiscreteCapacitorModel.MaxGroupPulses;
+    public const int MaximumCurveSamples = DiscreteCapacitorTrace.MaximumSamples;
 
     public static FitDiscreteCapacitorResult Compute(CompiledFit compiled, FitResult result)
+        => Compute(compiled, result, null);
+
+    public static FitDiscreteCapacitorCurveResult ComputeCurve(CompiledFit compiled, FitResult result)
+    {
+        var trace = new DiscreteCapacitorTrace();
+        var summary = Compute(compiled, result, trace);
+        return new(summary, trace.Samples, trace.Truncated);
+    }
+
+    private static FitDiscreteCapacitorResult Compute(CompiledFit compiled, FitResult result,
+        DiscreteCapacitorTrace? trace)
     {
         var issues = new List<FitDiscreteCapacitorIssue>();
         var sources = new List<FitDiscreteCapacitorSource>();
@@ -82,7 +94,7 @@ public static class FitCapacitorDiscrete
         }
         var groups = Group(sources, issues);
         var outcome = issues.Count == 0
-            ? DiscreteCapacitorModel.Run(capacity!.Value, rechargeMilliseconds, groups)
+            ? DiscreteCapacitorModel.Run(capacity!.Value, rechargeMilliseconds, groups, trace: trace)
             : DiscreteCapacitorModel.Unknown(DiscreteCapacitorTermination.Unavailable);
         if (outcome.ModelStable is null && issues.Count == 0)
             issues.Add(new(null, DiscreteCapacitorUnavailable.IncompleteSimulation));
