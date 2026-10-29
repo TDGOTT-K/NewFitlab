@@ -19,7 +19,7 @@ public sealed class CombatRuleSet
     private readonly HashSet<int> disabled;
     private readonly int dataBuild;
     private readonly string sourceHash;
-    internal bool Supports(int effect) => !disabled.Contains(effect);
+    internal IReadOnlySet<int> DisabledEffects => disabled;
     internal void RequireData(StaticData data)
     {
         if (data.Build != dataBuild || data.SourceSha256 != sourceHash)
@@ -64,7 +64,7 @@ public sealed class CombatRuleSet
             staticCoverage = EffectCoverage.Generate(data).Select(e => disabled.Contains(e.EffectId)
                 ? e with { Status = Data.Export.EffectCoverageStatus.Unimplemented,
                     Reason = "disabled by this immutable rule-set coverage policy" } : e).ToArray(),
-            combatCoverage = ReplayMechanisms.Effects.Where(e => !disabled.Contains(e.Key))
+            combatCoverage = CombatMechanisms.Effects.Where(e => !disabled.Contains(e.Key))
                 .ToDictionary(e => e.Key, e => e.Value),
         };
         using var document = JsonDocument.Parse(ReplayJson.Bytes(package));
