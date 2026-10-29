@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Microsoft.ClearScript;
 using Microsoft.ClearScript.V8;
 
@@ -18,7 +19,9 @@ public static class SetupSource
             RuntimeHeapSizeViolationPolicy = V8RuntimeViolationPolicy.Interrupt,
         };
         engine.Execute("builder.js", Bootstrap);
-        var timeout = new Timer(_ => engine.Interrupt(), null, 1000, Timeout.Infinite);
+        // Setup interruption cannot wait behind busy script workers in the thread pool.
+        using var timeout = new TickWatchdog(engine.Interrupt);
+        timeout.Begin(Stopwatch.GetTimestamp(), 1000);
         try
         {
             engine.Execute("setup.js", source);
@@ -26,7 +29,7 @@ public static class SetupSource
         }
         catch (ScriptEngineException error) { throw new SetupSourceException(error.ErrorDetails); }
         catch (ScriptInterruptedException error) { throw new SetupSourceException(error.Message); }
-        finally { timeout.DisposeAsync().AsTask().GetAwaiter().GetResult(); }
+        finally { timeout.End(); }
     }
 
     private const string Bootstrap = """

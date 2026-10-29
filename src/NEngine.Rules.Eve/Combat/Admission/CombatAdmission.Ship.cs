@@ -25,7 +25,7 @@ public static partial class CombatAdmission
             || s.Hull.Hitpoints <= 0)
             return CombatAdmissionError.Value;
         var fittedDefinition = Fitted(s, seed);
-        var maxTargets = fittedDefinition?.MaxLockTargets ?? bodyIndexById.Count - 1;
+        var maxTargets = fittedDefinition?.LockStorageCapacity ?? bodyIndexById.Count - 1;
         if (s.LockedTargets.Count > maxTargets) return CombatAdmissionError.Target;
         var locks = new int[s.LockedTargets.Count];
         for (var i = 0; i < locks.Length; i++)

@@ -76,13 +76,17 @@ public sealed class ScriptOwnerTests
     {
         using var resumed = new ManualResetEventSlim();
         var attempts = 0;
+        var poolThread = true;
         using var watchdog = new TickWatchdog(() =>
         {
-            if (Interlocked.Increment(ref attempts) == 2) resumed.Set();
+            if (Interlocked.Increment(ref attempts) != 2) return;
+            poolThread = Thread.CurrentThread.IsThreadPoolThread;
+            resumed.Set();
         });
         watchdog.Begin(System.Diagnostics.Stopwatch.GetTimestamp(), 5);
         Assert.True(resumed.Wait(800, TestContext.Current.CancellationToken));
         Assert.True(watchdog.End());
+        Assert.False(poolThread);
     }
 
     [Fact]
