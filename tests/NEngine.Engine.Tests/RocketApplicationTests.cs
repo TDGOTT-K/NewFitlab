@@ -19,9 +19,7 @@ public sealed class RocketApplicationTests
             "high:0", (target ?? sample["targets"]![0]!["target"])!
                 .Deserialize<MissileApplicationTargetRequest>(FitEvalContract.Json)!);
 
-    [Theory]
-    [InlineData(MissileApplication.RocketVersion)]
-    [InlineData(MissileApplication.HeavyVersion)]
+    [Theory] [InlineData(MissileApplication.RocketVersion)] [InlineData(MissileApplication.HeavyVersion)]
     public void ThirtyGenuineFittedNativeControlsMatchAndOlderVersionsNeverAdmitNewFamily(string version)
     {
         var fixture = Fixture(version);
@@ -154,9 +152,7 @@ public sealed class RocketApplicationTests
         }
     }
 
-    [Theory]
-    [InlineData(MissileApplication.RocketVersion)]
-    [InlineData(MissileApplication.HeavyVersion)]
+    [Theory] [InlineData(MissileApplication.RocketVersion)] [InlineData(MissileApplication.HeavyVersion)]
     public void NewSchemaRetainsEveryStrictV1ConstraintExceptExplicitVersionScopeAndTitle(string version)
     {
         var folder = Path.Join(ScenarioStdioClient.Root, "src/NEngine.Host/Fitting");
@@ -278,8 +274,7 @@ public sealed class RocketApplicationTests
     }
 
     [Theory]
-    [InlineData(MissileApplication.RocketVersion)]
-    [InlineData(MissileApplication.HeavyVersion)]
+    [InlineData(MissileApplication.RocketVersion)] [InlineData(MissileApplication.HeavyVersion)]
     public void StrictBoundaryPreservesChargeIssuesAndRejectsBadTargetsAndUnknownFields(string version)
     {
         var good = JsonSerializer.SerializeToNode(Request(Fixture(version)["samples"]![0]!, version: version),
