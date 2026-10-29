@@ -5,9 +5,9 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 internal static class FittedModules
 {
     internal static FittedPreparation<List<CombatModuleInput>> Build(FittedScenario input, FittedShip ship,
-        CompiledFit fit)
+        CompiledFit fit, FitResult result)
     {
-        var values = fit.Evaluate().Items;
+        var values = result.Items;
         var modules = new List<CombatModuleInput>();
         foreach (var item in fit.Items)
         {
