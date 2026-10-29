@@ -101,10 +101,13 @@ internal sealed partial class DroneModule
                     && rows.Read(definition.Drone(i)).Status is DroneStatus.Deployed or DroneStatus.Returning)
                 {
                     active++;
-                    bandwidth += definition.Drones[i].Parameters.Bandwidth;
+                    bandwidth += fitted.Source(definition.Module(definition.Drones[i].Weapon), 1272,
+                        definition.Drones[i].Parameters.Bandwidth);
                 }
-            if (active >= drone.Parameters.ActiveLimit) return EveReason.DroneActiveLimit;
-            return bandwidth + drone.Parameters.Bandwidth > drone.Parameters.BandwidthLimit
+            if (active >= fitted.DroneCarrier(drone, 352, drone.Parameters.ActiveLimit))
+                return EveReason.DroneActiveLimit;
+            return bandwidth + fitted.Source(definition.Module(drone.Weapon), 1272, drone.Parameters.Bandwidth)
+                > fitted.DroneCarrier(drone, 1271, drone.Parameters.BandwidthLimit)
                 ? EveReason.DroneBandwidth : EveReason.None;
         }
         if (order == DroneOrder.ReturnToBay)
@@ -113,12 +116,13 @@ internal sealed partial class DroneModule
         if (row.Status == DroneStatus.InBay) return EveReason.DroneNotDeployed;
         if (row.Status == DroneStatus.Returning) return EveReason.DroneReturning;
         var owner = definition.Ship(drone.Owner);
-        if ((space.Read(owner).Position - body.Position).Length() > drone.Parameters.ControlRange)
+        var controlRange = fitted.DroneCarrier(drone, 458, drone.Parameters.ControlRange);
+        if ((space.Read(owner).Position - body.Position).Length() > controlRange)
             return EveReason.DroneControlRange;
         if (order == DroneOrder.ReturnAndOrbit) return EveReason.None;
         if (target == EntityId.None || !defense.InSpace(target)) return EveReason.TargetUnavailable;
         if (!targeting.Contains(owner, target)) return EveReason.DroneOwnerLockRequired;
-        return space.Distance(owner, target) > drone.Parameters.ControlRange
+        return space.Distance(owner, target) > controlRange
             ? EveReason.DroneTargetControlRange : EveReason.None;
     }
 

@@ -9,7 +9,7 @@ GIB = 1024 ** 3
 OPERATING_HEADROOM = GIB
 DIAGNOSTIC_HEADROOM = 2 * GIB
 SCRATCH_LIMIT = 40 * GIB
-SCRATCH_FREE = 50 * GIB
+SCRATCH_FREE = 10 * GIB
 RECOVERY = (
     "Preserve existing TRX/traces. Free capacity explicitly or select another results/temporary volume; "
     "set NENGINE_DIAGNOSTICS_DIR to a volume with diagnostic headroom. "
