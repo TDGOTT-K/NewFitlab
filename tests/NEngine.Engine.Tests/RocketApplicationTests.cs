@@ -116,6 +116,21 @@ public sealed class RocketApplicationTests
             Assert.True((bool)tool["isError"]!);
             Assert.True(JsonNode.DeepEquals(response["error"], tool["structuredContent"]));
         }
+        var excluded = requests[0] with { ModulePath = "high:99", Fit = requests[0].Fit with
+            { Modules = [new(Rack.High, 99, 10629, ModuleState.Active, 266)] } };
+        foreach (var version in new[] { MissileApplication.Version, MissileApplication.RocketVersion })
+        {
+            var request = excluded with { SchemaVersion = version };
+            var actual = (await host.Query("fit.missileApplication", request))["result"]!;
+            Assert.Equal(version, (string?)actual["schemaVersion"]);
+            Assert.Equal("unavailable", (string?)actual["status"]);
+            Assert.Equal("notAdmitted", (string?)actual["reason"]);
+            Assert.Null(actual["source"]); Assert.Null(actual["values"]);
+            Assert.Contains(actual["issues"]!.AsArray(), i => (string?)i!["path"] == "high:99");
+            var tool = await mcp.Tool("fit.missileApplication", request);
+            Assert.False((bool)tool["isError"]!);
+            Assert.True(JsonNode.DeepEquals(actual, tool["structuredContent"]));
+        }
         var projector = new MissileApplication(new(Shared.Data));
         var v2 = projector.Project(light);
         var v1 = projector.Project(light with { SchemaVersion = MissileApplication.Version });
