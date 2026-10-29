@@ -10,6 +10,7 @@ public static partial class CombatAdmission
     private static CombatAdmissionError Drones(CombatShipInput[] inputs, CombatShipInput[] ships,
         ShipDefinition[] owners,
         Dictionary<string, int> shipIndex, List<FittedModule> modules,
+        IReadOnlyDictionary<CompiledFit, FitResult> results,
         out DroneDefinition[] drones, out string location)
     {
         drones = new DroneDefinition[inputs.Length];
@@ -47,7 +48,7 @@ public static partial class CombatAdmission
                 return CombatAdmissionError.Value;
             var fit = ships[owner].DroneFit;
             if (fit?.Program is null) return CombatAdmissionError.Value;
-            var evaluated = fit.Evaluate();
+            var evaluated = results[fit];
             foreach (var issue in evaluated.Issues)
                 if (issue.Severity == IssueSeverity.Error) return CombatAdmissionError.Value;
             var item = -1;

@@ -10,13 +10,13 @@ namespace NEngine.Check;
 internal static partial class DerivedCases
 {
     internal static readonly string[] Groups = ["capacitor-usage", "capacitor-average", "capacitor-discrete",
-        "turret-application", "missile-application", "fighter-application"];
+        "capacitor-curve", "turret-application", "missile-application", "fighter-application"];
 
     internal static IEnumerable<DerivedVerdict> Run(string root, string? only, StaticData data)
     {
         var server = new FittingRpcServer(new FittingSession(data));
         foreach (var verdict in Usage(root, only, data, server).Concat(Capacitor(root, only, data, server))
-            .Concat(Turret(root, only, data, server))) yield return verdict;
+            .Concat(Curve(root, only, data, server)).Concat(Turret(root, only, data, server))) yield return verdict;
         // No fitted missile/fighter reference fixtures exist in this main lineage. Zero rows, zero pass credit.
     }
 
