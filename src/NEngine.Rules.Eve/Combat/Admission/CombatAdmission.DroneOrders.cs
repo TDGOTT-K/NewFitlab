@@ -1,3 +1,4 @@
+using NEngine.Dogma.Fit;
 using NEngine.Kernel.Admission;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Drones;
@@ -8,7 +9,7 @@ public static partial class CombatAdmission
 {
     private static CombatAdmissionError DroneOrders(CombatScenario input, DroneDefinition[] drones,
         int[] entities, ShipDefinition[] ships, Dictionary<string, int> shipIndex, List<FittedModule> modules,
-        ref EventSeed[] seeds)
+        IReadOnlyDictionary<CompiledFit, FitResult> results, ref EventSeed[] seeds)
     {
         var runtime = false;
         foreach (var drone in drones) runtime |= drone.Parameters.RuntimeOrders;
@@ -31,7 +32,7 @@ public static partial class CombatAdmission
             var volume = 0d;
             foreach (var drone in drones)
                 if (drone.Owner == owner) volume += drone.Parameters.Volume;
-            if (volume > fit.Evaluate().Items["ship"].GetValueOrDefault(283)) return CombatAdmissionError.Capacity;
+            if (volume > results[fit].Items["ship"].GetValueOrDefault(283)) return CombatAdmissionError.Capacity;
         }
         foreach (var drone in drones)
         {

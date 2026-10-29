@@ -6,7 +6,8 @@ public static partial class CombatAdmission
 {
     // Both typed fitted replay and the scalar captured controls reach this boundary. SessionFit is
     // no longer a blanket exemption from fitting, mechanism, binding or receiver admission.
-    private static CombatAdmissionError PreparedFits(CombatScenario input, CombatShipInput[] ships)
+    private static CombatAdmissionError PreparedFits(CombatScenario input, CombatShipInput[] ships,
+        IReadOnlyDictionary<CompiledFit, FitResult> results)
     {
         var fits = new Dictionary<string, CompiledFit>(StringComparer.Ordinal);
         foreach (var ship in ships)
@@ -16,9 +17,9 @@ public static partial class CombatAdmission
                 if (ship.SessionFit is not null) return CombatAdmissionError.Value;
                 continue;
             }
-            if (ship.SessionFit is not { } fit || !Usable(fit, fit.Evaluate())) return CombatAdmissionError.Value;
+            if (ship.SessionFit is not { } fit || !Usable(fit, results[fit])) return CombatAdmissionError.Value;
             if (!fits.TryAdd(ship.Id, fit)) return CombatAdmissionError.Identity;
-            if (CombatMechanisms.Check(fit, ship.Id).Count != 0) return CombatAdmissionError.Value;
+            if (CombatMechanisms.Check(fit, results[fit], ship.Id).Count != 0) return CombatAdmissionError.Value;
             if (input.Station is null && ship.StationFit is not null) return CombatAdmissionError.Value;
             foreach (var module in ship.Modules)
             {
@@ -48,7 +49,8 @@ public static partial class CombatAdmission
                 foreach (var source in ships)
                     foreach (var other in source.Modules)
                         if (other.Kind == ModuleKind.TrackingDisruption && other.Target == target.Id) disruptors++;
-                if (!CombatReceivers.Supported(module, ship, target, fits, disruptors))
+                if (!CombatReceivers.Supported(module, ship, target, results[fits[target.Id]],
+                    results[fits[ship.Id]], disruptors))
                     return CombatAdmissionError.Value;
             }
         }

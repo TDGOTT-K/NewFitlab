@@ -5,19 +5,19 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 
 internal static class FittedBodies
 {
-    internal static FittedPreparation<CombatShipInput> Build(FittedScenario input, FittedShip ship, CompiledFit fit)
+    internal static FittedPreparation<CombatShipInput> Build(FittedScenario input, FittedShip ship,
+        CompiledFit fit, FitResult result)
     {
         var state = ship.State;
-        var result = fit.Evaluate();
         double H(int a) => result.Items["ship"][a];
         CombatLayerInput Layer(int hp, double fraction, int em, int ex, int ki, int th) =>
             new(H(hp), H(hp) * fraction, new(H(em), H(ex), H(ki), H(th)));
-        var prepared = FittedModules.Build(input, ship, fit);
+        var prepared = FittedModules.Build(input, ship, fit, result);
         if (!prepared.Accepted) return new(null, prepared.Failure);
         StationFitInput? stationFit = null;
         if (input.Station is { } station)
         {
-            var admitted = Station(fit, ship.Id, station);
+            var admitted = Station(fit, result, ship.Id, station);
             if (!admitted.Accepted) return new(null, admitted.Failure);
             stationFit = admitted.Value;
         }
@@ -30,10 +30,11 @@ internal static class FittedBodies
             StationFit: stationFit, SessionFit: fit, DroneFit: ship.Fit.Drones.Count == 0 ? null : fit), null);
     }
 
-    internal static FittedPreparation<List<FittedStock>> Supplies(FittedInitialState state, CompiledFit fit)
+    internal static FittedPreparation<List<FittedStock>> Supplies(FittedInitialState state, CompiledFit fit,
+        FitResult result)
     {
         var supplies = new List<FittedStock>();
-        var values = fit.Evaluate().Items;
+        var values = result.Items;
         foreach (var item in fit.Items)
         {
             if (item.Kind != ItemKind.Module || item.Other < 0) continue;
@@ -52,7 +53,8 @@ internal static class FittedBodies
         return new(supplies, null);
     }
 
-    private static FittedPreparation<StationFitInput> Station(CompiledFit fit, string ship, FittedStation config)
+    private static FittedPreparation<StationFitInput> Station(CompiledFit fit, FitResult result, string ship,
+        FittedStation config)
     {
         var chargeType = config.ChargeTypeId;
         if (chargeType == 0)
@@ -67,7 +69,6 @@ internal static class FittedBodies
             if (item.Kind == ItemKind.Charge && item.TypeId == chargeType) { charge = item; break; }
         if (charge is null) return new(null, new(FittedAdmissionError.InvalidInput,
             ship + "/station/chargeTypeId", "Station service requires the configured charge to be fitted"));
-        var result = fit.Evaluate();
         var hull = result.Items["ship"];
         var volume = result.Items[charge.Path!][161];
         if (!Positive(hull[38]) || hull[38] > 1e9 || !hull.ContainsKey(2354) || !Positive(hull[564])

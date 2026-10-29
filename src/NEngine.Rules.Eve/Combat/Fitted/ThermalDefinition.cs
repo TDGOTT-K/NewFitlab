@@ -13,10 +13,10 @@ public sealed record LiveWeaponSlots(int Cycle, int Cost, int Damage, double Cha
 
 internal static class ThermalAdmission
 {
-    internal static ThermalDefinition? Build(CompiledFit fit, string ship, ulong seed,
+    internal static ThermalDefinition? Build(CompiledFit fit, FitResult result, string ship, ulong seed,
         IReadOnlyDictionary<string, double>? hitpoints, IReadOnlyDictionary<string, string>? identities)
     {
-        var values = fit.Evaluate().Items;
+        var values = result.Items;
         double H(int a) => values["ship"][a];
         var racks = new[] { new ThermalRack((int)H(14), H(1179), H(1259)),
             new ThermalRack((int)H(13), H(1196), H(1261)), new ThermalRack((int)H(12), H(1198), H(1262)) };

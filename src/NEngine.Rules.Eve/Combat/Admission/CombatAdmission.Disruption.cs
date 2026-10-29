@@ -5,7 +5,7 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 public static partial class CombatAdmission
 {
     private static CombatAdmissionError TrackingDisruption(CombatScenario input, CombatShipInput[] ships,
-        out bool present)
+        IReadOnlyDictionary<CompiledFit, FitResult> results, out bool present)
     {
         present = false;
         foreach (var ship in ships)
@@ -29,7 +29,7 @@ public static partial class CombatAdmission
                 || ship.NosFit is not null || ship.InjectionFit is not null || ship.EcmFit is not null
                 || ship.DampFit is not null
                 || ship.Modules.Count != 1) return CombatAdmissionError.Value;
-            var result = fit.Evaluate();
+            var result = results[fit];
             foreach (var issue in result.Issues)
                 if (issue.Severity == IssueSeverity.Error || issue.Code is "UNSUPPORTED" or "ATTRIBUTE_FAULT")
                     return CombatAdmissionError.Value;
@@ -54,7 +54,7 @@ public static partial class CombatAdmission
                 if (module.Target != recipient.Id || recipient.DisruptionFit?.Program is null
                     || recipient.Modules.Count != 1 || recipient.Modules[0].Kind != ModuleKind.Turret)
                     return CombatAdmissionError.Target;
-                var receiver = recipient.DisruptionFit.Evaluate().Items["ship"];
+                var receiver = results[recipient.DisruptionFit].Items["ship"];
                 // Only the captured unscripted, in-optimal, unresisted stationary experiment is admitted.
                 if (receiver[872] != 0 || receiver[2113] != 1
                     || (ship.Position - recipient.Position).Length() > a[54])
