@@ -27,8 +27,10 @@ internal sealed partial class FittedModuleState
                 LiveHullCommands.Refresh, 0, 0));
             context.Send(EveModules.Id(EveModule.Capacitor), new(ship, ship, EntityId.None,
                 LiveHullCommands.Refresh, 0, 0));
-            context.Send(EveModules.Id(EveModule.Targeting), new(ship, ship, EntityId.None,
-                LiveHullCommands.Refresh, 0, 0));
+            // Admit only reconciliation work; unrelated thermal changes must not expand the command batch.
+            if (targeting.HasExcessPending(ship))
+                context.Send(EveModules.Id(EveModule.Targeting), new(ship, ship, EntityId.None,
+                    LiveHullCommands.Refresh, 0, 0));
         }
     }
 }
