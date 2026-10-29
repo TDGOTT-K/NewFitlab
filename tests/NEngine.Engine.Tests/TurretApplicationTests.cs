@@ -135,7 +135,7 @@ public sealed class TurretApplicationTests
     [Theory, InlineData("v1"), InlineData("v2"), InlineData("v3")]
     public void ExcludedSourcesPreserveFitIssuesAndNeverReturnZeroAsAnUnavailableAggregate(string version)
     {
-        var baseline = Request(Controls(version)["samples"]![0]);
+        var baseline = Request() with { SchemaVersion = "turret-application-" + version };
         var hybrid = version != "v1";
         var energy = version == "v3";
         foreach (var (module, status) in new (FitModuleRequest, string)[] {
@@ -176,6 +176,10 @@ public sealed class TurretApplicationTests
                 || (module.TypeId is 10680 or 3017 && module.ChargeTypeId == 185))
                 Assert.Contains(actual.Issues, issue => issue.Severity == IssueSeverity.Error);
         }
+        var rejected = Project(baseline with { Fit = baseline.Fit with { HullTypeId = 603,
+            Modules = [new(Rack.High, 0, 499, ModuleState.Active, 210)] } });
+        Assert.Equal("notAdmitted", rejected.Status); Assert.Null(rejected.ExpectedShot);
+        Assert.Contains(rejected.Issues, issue => issue.Code == "LAUNCHER_OVERFLOW");
         // The disintegrator is admitted only on its SDE-declared hulls, but remains outside this family.
         var disintegrator = Project(baseline with { Fit = baseline.Fit with { HullTypeId = 47269,
             Modules = [new(Rack.High, 0, 47272, ModuleState.Active)] } });
@@ -184,8 +188,7 @@ public sealed class TurretApplicationTests
         Assert.Null(disintegrator.ExpectedShot); Assert.Null(disintegrator.ExpectedHpPerSecond);
     }
 
-    [Theory]
-    [InlineData("v1"), InlineData("v2"), InlineData("v3")]
+    [Theory, InlineData("v1"), InlineData("v2"), InlineData("v3")]
     public void ProbabilityPowerOfTwoRoundTripsExactlyThroughTheResponseBoundary(string version)
     {
         var response = Project(Request(Artillery["samples"]![2]) with

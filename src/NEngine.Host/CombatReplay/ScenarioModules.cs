@@ -77,7 +77,7 @@ internal static class ScenarioModules
         double C(int a) => charge.TryGetValue(a, out var v) ? v : fit.Data.Attribute(a).DefaultValue;
         double A(int a) => values[path].TryGetValue(a, out var v) ? v : fit.Data.Attribute(a).DefaultValue;
         var profile = new DamageVector(C(114), C(116), C(117), C(118));
-        var capacity = checked((int)(A(38) / C(161)));
+        var capacity = MagazineCapacity.FromVolumes(A(38), C(161));
         var supply = ship.Supplies?.GetValueOrDefault(path) ?? new(capacity, 0);
         if (supply.Loaded < 0 || supply.Reserve < 0 || supply.Loaded > capacity)
             throw new ScenarioFault("INVALID_INPUT", ship.Id + "/supplies/" + path);
@@ -101,7 +101,7 @@ internal static class ScenarioModules
         var charge = fit.Items[item.Other];
         var a = values[item.Path!];
         var c = values[item.Path! + "/charge"];
-        var capacity = checked((int)(a[38] / c[161]));
+        var capacity = MagazineCapacity.FromVolumes(a[38], c[161]);
         var supply = ship.Supplies?.GetValueOrDefault(item.Path!) ?? new(capacity, 0);
         if (supply.Loaded < 0 || supply.Reserve < 0 || supply.Loaded > capacity)
             throw new ScenarioFault("INVALID_INPUT", ship.Id + "/supplies/" + item.Path);
