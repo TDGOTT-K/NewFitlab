@@ -120,7 +120,7 @@ public sealed class RocketApplicationTests
             Assert.Null(actual["source"]); Assert.Null(actual["values"]);
             Assert.Contains(actual["issues"]!.AsArray(), i => (string?)i!["path"] == "high:99");
             var tool = await mcp.Tool("fit.missileApplication", request);
-            Assert.False((bool)tool["isError"]!);
+            Assert.False(tool["isError"]?.GetValue<bool>() ?? false);
             Assert.True(JsonNode.DeepEquals(actual, tool["structuredContent"]));
         }
         var projector = new MissileApplication(new(Shared.Data));
