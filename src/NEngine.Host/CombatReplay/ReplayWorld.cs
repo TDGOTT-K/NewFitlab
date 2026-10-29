@@ -323,7 +323,7 @@ internal sealed partial class ReplayWorld : IPartitionRules, IPartitionSimulatio
         for (var m = 0; m < Definition.Modules.Length; m++)
             if (m != ordinal && fitted.Resolve(Definition.Module(m)) is
                 { Kind: ModuleKind.TrackingDisruption } other && other.Target == target) count++;
-        return ScenarioReceivers.Supported(ship.Modules.Single(m => m.Id == module.Id),
+        return CombatReceivers.Supported(ship.Modules.Single(m => m.Id == module.Id),
             ship, Body(target), setup.Fits, count, checkRuntime);
     }
 

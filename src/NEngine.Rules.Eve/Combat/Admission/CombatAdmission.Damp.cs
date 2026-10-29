@@ -57,11 +57,8 @@ public static partial class CombatAdmission
                     || cycle < 1000 || cycle > 3_600_000_000 || cycle != Math.Truncate(cycle)
                     || delta.Length() > a[54] || a[309] <= -100 || a[309] >= 0 || a[566] <= -100 || a[566] >= 0)
                     return CombatAdmissionError.Value;
-                modules[m] = module with
-                {
-                    CycleUs = (long)cycle, Range = a[54], CapacitorCost = a[6],
-                    Damp = new(a[309], a[566], input.DampStopAtUs.Value),
-                };
+                modules[m] = FittedModuleParameters.Source(module, fit, item, result.Items,
+                    6422, input.DampStopAtUs.Value);
             }
             ships[s] = ship with
             {

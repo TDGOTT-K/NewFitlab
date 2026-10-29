@@ -65,13 +65,8 @@ public static partial class CombatAdmission
                 // This experiment captures full-strength delivery and out-of-range retry, not falloff math.
                 if (distance > a[54] && distance <= a[54] + 3 * a[2044])
                     return CombatAdmissionError.Value;
-                modules[m] = module with
-                {
-                    CycleUs = (long)cycle, Range = a[54], Falloff = a[2044], CapacitorCost = a[6],
-                    RepairAmount = a[armor ? 84 : 68], RepairAtEnd = armor,
-                    RepairLayer = armor ? RepairLayer.Armor : RepairLayer.Shield,
-                    RepairAmountSlot = fit.Slots[new(item.Index, armor ? 84 : 68)],
-                };
+                modules[m] = FittedModuleParameters.Source(module, fit, item, result.Items,
+                    armor ? 6188 : 6186, 0);
             }
             CombatLayerInput Layer(CombatLayerInput initial, int capacity, int em, int explosive,
                 int kinetic, int thermal) => new(hull[capacity], initial.Hitpoints,

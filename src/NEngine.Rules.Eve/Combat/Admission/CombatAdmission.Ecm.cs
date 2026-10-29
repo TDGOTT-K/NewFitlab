@@ -51,11 +51,8 @@ public static partial class CombatAdmission
                 if (!double.IsFinite(cycle) || cycle < 1000 || cycle > 3_600_000_000
                     || cycle != Math.Truncate(cycle) || attributes[2138] != 2253)
                     return CombatAdmissionError.Value;
-                modules[m] = module with
-                {
-                    CycleUs = (long)cycle, Range = attributes[54], CapacitorCost = attributes[6],
-                    Ecm = new(attributes[241], attributes[239], attributes[240], attributes[238], attributes[2044]),
-                };
+                modules[m] = FittedModuleParameters.Source(module, fit, item, result.Items,
+                    6470, 0);
             }
             ships[s] = ship with
             {
