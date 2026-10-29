@@ -53,6 +53,8 @@ NEngine.Host      EngineSession、CLI、MCP；只做输入输出投影
 Host 直接引用 Data、Dogma、Kernel 和 Rules.Eve；Rules.Eve 通过 Dogma 的编译结果拿属性，
 不自己从静态数据算属性。`NEngine.Admission` 已移除：静态数据归 Data，配装管线归 Dogma，
 战斗场景准入归 Rules.Eve，通用模拟输入准入归 Kernel（见第 10 节）。
+拟合回放经 Rules.Eve 的 typed `CompileFitted` 准入：机制覆盖、初态、模块/舰体/无人机参数、补给与接收者检查
+均在规则层；Host 仅转换协议与投影结果。捕获场景保留各自实验边界，共用拟合参数投影及最终 Ship/Module/Kernel 检查。
 ## 4. 静态数据（NEngine.Data）
 
 - 来源：官方 SDE jsonl zip，当前锁定 build 3503375，URL 和 sha256 见 `data/source-lock.json`。
@@ -560,6 +562,19 @@ knownOwnUsageSubtotalGjPerSecond 仅累加已知行，不冒充完整负载；�
 `tests/fixtures/capacitor-usage-v1/pyfa.json`，含技能/舰体/晶体/改装件、状态及收电边界；
 合成损坏/歧义测试不是独立参考。此方法没有净回充、稳定百分比、耗尽时间或持续维修结论，
 `cap.stability` 仍 unsupported。消费者须显式采用新方法/schema，不将耗用率标成稳定性。
+
+#### 8.1.0b 有界离散电容观测 `capacitor-discrete-v2`
+
+`fit.capacitorDiscrete` 以显式 v2 参数返回 `{schemaVersion,summary,curve}`；嵌套 summary 保留 v1
+完整响应及相同一次准入/编译/求值。`capacitor-discrete-v2.schema.json` 定义实际契约；旧 v1 与
+默认 fit.evaluate 不变。曲线来自既有六小时自身无弹药负载模型的原始状态，不从平均根、水位或耗尽时间重建。
+samples 为 `{timeSeconds,amountGj,phase}`，单位 s/GJ；phase 区分 initial/recharge/beforePayment/
+afterPayment/unaffordablePayment，同刻点保留模型顺序。失败支付只报告真实支付前电量，不输出负数或伪造零点。
+最多保留前 4096 点，截断只影响观测、不终止模型；status=partial、truncated=true、sampleLimit 明确披露。
+coveredThroughSeconds 仅是实际观测前缀终点，不冒充 21600s 完整曲线；周期收敛的回充观测可晚于最后支付时刻。
+空负载只有满电初始点，早停后不外推；unsupported 时 samples=null，未知/操作上限/精确零参考边界保留 partial
+或 unavailable 及原因。原 3824/3825 窄参考缺口不转化为取整规则。模型、分组、付款/回充顺序、准入、数值及
+cap.stability unsupported 不扩展；GUI 只做坐标/单位显示，不能将有界轨迹标成永久稳定或完整战斗模拟。
 
 #### 8.1.0a 条件轻型导弹应用 `missile-application-v1`
 
@@ -1494,14 +1509,24 @@ C10 后续脚本机制清单 [#607](https://github.com/TDGOTT-K/NewFitlab/issues
 导航/观察协议文字对齐 #631 已关闭。
 
 已验收 [#946 / PR #954](https://github.com/TDGOTT-K/NewFitlab/pull/954) 交付实时无人机接线和新锁定请求上限检查，
-不等于后续锁定生命周期规则已经验收。[#960](https://github.com/TDGOTT-K/NewFitlab/issues/960) 仍 OPEN，
-但已由[用户选择 B](https://github.com/TDGOTT-K/NewFitlab/issues/960#issuecomment-6489637864) 转为 ready，
-不是仍待研究：奖励撤销的同一事件边界保留全部已完成锁；按真实开始顺序保留额度内的 pending、正常取消其余项及完成计时器。
+后续锁定生命周期由 [#960 / PR #963](https://github.com/TDGOTT-K/NewFitlab/pull/963) 另行交付，
+已通过最终 canonical 与 [resulting-main 验收](https://github.com/TDGOTT-K/NewFitlab/actions/runs/40945900710)。
+其[用户选择 B](https://github.com/TDGOTT-K/NewFitlab/issues/960#issuecomment-6489637864) 保持不变：
+奖励撤销的同一事件边界保留全部已完成锁；按真实开始顺序保留额度内的 pending、正常取消其余项及完成计时器。
 已有完成锁即使超额也不驱逐，新请求仍遵守 #954 的实时总数限制。
-实现源码 `21f7d8d192f70ac7cceccc1e5d1f519257bcada4` 已完成聚焦验证与源码审查，但 **UNACCEPTED**，
-尚待正常最终 PR canonical / resulting-main 验收；本节不将它标为已交付。
 此为无适用 legacy/Pyfa 转换参考的用户规则选择；合成/回放回归不增加原生参考或 `ne check` 信用，
 原始 [#946 证据](https://github.com/TDGOTT-K/NewFitlab/issues/946#issuecomment-6474155628)、#847 与第 12.1 节边界不变。
+
+[#945](https://github.com/TDGOTT-K/NewFitlab/issues/945) 的三步交付均已通过 canonical 与 resulting-main 验收：
+共享十进制向下取整弹仓容量 [PR #952](https://github.com/TDGOTT-K/NewFitlab/pull/952)、
+拟合战斗准入归回 Rules.Eve [PR #967](https://github.com/TDGOTT-K/NewFitlab/pull/967)、
+单次准入内每份 fit 只求值一次 [PR #968](https://github.com/TDGOTT-K/NewFitlab/pull/968)。
+这不扩大已准入机制、原生参考或性能门槛。
+[#943 / PR #969](https://github.com/TDGOTT-K/NewFitlab/pull/969) 的有界离散电容曲线虽已合入，
+其 [resulting-main](https://github.com/TDGOTT-K/NewFitlab/actions/runs/40960448260) 尚未验收，
+已验证不可变产物及 GUI 交付仍待完成；不能仅凭 PR 绿色声称曲线产品已交付。
+[#912 / PR #913](https://github.com/TDGOTT-K/NewFitlab/pull/913) 的 rocket-v2 当前仅完成本地主分支源码组合与审查，
+不视为新组合的运行期验证、canonical 或 resulting-main 验收，也不计入已交付里程碑。
 
 C11 读取现有基准输出 `scenario=mixed ships=100` 的单项结果验收，范围限定为该 100 舰场景。
 整套基准的 CI 守卫作为仓库准入继续独立执行，既有场景、阈值和失败条件保持不变。

@@ -27,8 +27,10 @@ internal static class DiscreteCapacitorModel
         double last = 0, int pulses = 0) => new(termination, null, null, null, null, last / 1000, pulses, null, null);
 
     internal static DiscreteCapacitorOutcome Run(double capacity, double rechargeMilliseconds,
-        IReadOnlyList<DiscreteCapacitorGroup> groups, int maxPulses = MaxGroupPulses)
+        IReadOnlyList<DiscreteCapacitorGroup> groups, int maxPulses = MaxGroupPulses,
+        DiscreteCapacitorTrace? trace = null)
     {
+        trace?.Record(0, capacity, DiscreteCapacitorSamplePhase.Initial);
         if (groups.Count == 0)
             return new(DiscreteCapacitorTermination.EmptyLoad, true, 100, null, null, 0, 0, capacity, capacity);
         var queue = new PriorityQueue<DiscreteCapacitorGroup, (double Time, double Period, double Cost)>();
@@ -53,6 +55,7 @@ internal static class DiscreteCapacitorModel
                 var root = 1 + (DetMath.Sqrt(cap / capacity) - 1) * DetMath.Exp((last - now) / tau);
                 cap = root * root * capacity;
                 if (!double.IsFinite(cap)) return Unknown(DiscreteCapacitorTermination.NonFiniteOutcome, last, pulses);
+                trace?.Record(now, cap, DiscreteCapacitorSamplePhase.Recharge);
             }
             if (now != last)
             {
@@ -70,10 +73,16 @@ internal static class DiscreteCapacitorModel
             }
             last = now;
             pulses++;
+            var beforePayment = cap;
             cap -= group.CostGj;
             if (cap < 0)
+            {
+                trace?.Record(now, beforePayment, DiscreteCapacitorSamplePhase.UnaffordablePayment);
                 return new(DiscreteCapacitorTermination.UnaffordablePulse, false, null, last / 1000,
                     last / 1000, last / 1000, pulses, 0, 0);
+            }
+            trace?.Record(now, beforePayment, DiscreteCapacitorSamplePhase.BeforePayment);
+            trace?.Record(now, cap, DiscreteCapacitorSamplePhase.AfterPayment);
             if (cap < lowest) lowest = cap;
             queue.Enqueue(group, (now + group.PeriodMilliseconds, group.PeriodMilliseconds, group.CostGj));
         }
