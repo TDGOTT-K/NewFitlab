@@ -25,7 +25,8 @@ internal sealed partial class TargetingModule
     {
         var capacity = 0;
         for (var i = 0; i < definition.Ships.Length; i++)
-            capacity = Math.Max(capacity, Math.Min(api.Maximum(definition.Ship(i)), definition.BodyCount - 1));
+            capacity = Math.Max(capacity, Math.Min(checked((int)(definition.Ships[i].Fitted?.LockStorageCapacity
+                ?? definition.BodyCount - 1)), definition.BodyCount - 1));
         slots = new TableWriter<LockSlot>[capacity];
         var views = new ITableView<LockSlot>[capacity];
         for (var slot = 0; slot < capacity; slot++)
