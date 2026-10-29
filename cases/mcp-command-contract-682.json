@@ -78,7 +78,11 @@
               "timeUs":{"oneOf":[{"type":"integer"},{"type":"null"}]},
               "range":{"oneOf":[{"type":"number"},{"type":"null"}]},
               "quantity":{"oneOf":[{"type":"integer","minimum":1,"maximum":100000000},{"type":"null"}]},
-              "enabled":{"oneOf":[{"type":"boolean"},{"type":"null"}]}
+              "enabled":{"oneOf":[{"type":"boolean"},{"type":"null"}]},
+              "chargeTypeId":{
+                "oneOf":[{"type":"integer","minimum":1,"maximum":2147483647},{"type":"null"}],
+                "description":"Required for action=reload: CURRENT admitted charge type only. No charge switching, injector/drone/group reload or new family admission. Rules retains cycle/reload/full-magazine/reserve eligibility and inventory ownership."
+              }
             }
           }
         }
@@ -95,7 +99,11 @@
               "timeUs":{"oneOf":[{"type":"integer"},{"type":"null"}]},
               "range":{"oneOf":[{"type":"number"},{"type":"null"}]},
               "quantity":{"oneOf":[{"type":"integer","minimum":1,"maximum":100000000},{"type":"null"}]},
-              "enabled":{"oneOf":[{"type":"boolean"},{"type":"null"}]}
+              "enabled":{"oneOf":[{"type":"boolean"},{"type":"null"}]},
+              "chargeTypeId":{
+                "oneOf":[{"type":"integer","minimum":1,"maximum":2147483647},{"type":"null"}],
+                "description":"Required for action=reload: CURRENT admitted charge type only. No charge switching, injector/drone/group reload or new family admission. Rules retains cycle/reload/full-magazine/reserve eligibility and inventory ownership."
+              }
             }
           }
         }

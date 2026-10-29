@@ -40,8 +40,8 @@ public sealed class RapidApplicationTests
             (1877, 1810, ModuleState.Online, "unavailable", "inactiveSource", 621),
             (1877, 1810, ModuleState.Offline, "unavailable", "inactiveSource", 621),
             (1877, null, ModuleState.Active, "unavailable", "unloadedSource", 621),
-            (1877, 1818, ModuleState.Active, "invalid", null, 621),
-            (1877, 1826, ModuleState.Active, "invalid", null, 621),
+            (1877, 1818, ModuleState.Active, "unavailable", "unloadedSource", 621),
+            (1877, 1826, ModuleState.Active, "unavailable", "unloadedSource", 621),
             (33448, 1818, ModuleState.Active, rapidHeavyAuto ? "available" : "unsupported",
                 rapidHeavyAuto ? null : "unsupportedSourceFamily", 638),
             (33450, 1818, ModuleState.Active, rapidHeavyAuto ? "available" : "unsupported",
@@ -49,8 +49,8 @@ public sealed class RapidApplicationTests
             (33450, 1818, ModuleState.Online, "unavailable", "inactiveSource", 638),
             (33450, 1818, ModuleState.Offline, "unavailable", "inactiveSource", 638),
             (33450, null, ModuleState.Active, "unavailable", "unloadedSource", 638),
-            (33450, 1810, ModuleState.Active, "invalid", null, 638),
-            (33450, 1826, ModuleState.Active, "invalid", null, 638),
+            (33450, 1810, ModuleState.Active, "unavailable", "unloadedSource", 638),
+            (33450, 1826, ModuleState.Active, "unavailable", "unloadedSource", 638),
             (2404, 24495, ModuleState.Active, advanced ? "available" : "unsupported",
                 advanced ? null : "unsupportedSourceFamily", 32876),
             (2404, 24495, ModuleState.Online, "unavailable", "inactiveSource", 32876),
@@ -69,7 +69,7 @@ public sealed class RapidApplicationTests
             (2410, 1818, ModuleState.Online, "unavailable", "inactiveSource", 621),
             (2410, 1818, ModuleState.Offline, "unavailable", "inactiveSource", 621),
             (2410, null, ModuleState.Active, "unavailable", "unloadedSource", 621),
-            (2410, 1810, ModuleState.Active, "invalid", null, 621),
+            (2410, 1810, ModuleState.Active, "unavailable", "unloadedSource", 621),
             (13320, 1826, ModuleState.Active, autoCruise ? "available" : "unsupported",
                 autoCruise ? null : "unsupportedSourceFamily", 638),
             (19739, 1826, ModuleState.Active, autoCruise ? "available" : "unsupported",
@@ -77,17 +77,17 @@ public sealed class RapidApplicationTests
             (19739, 1826, ModuleState.Online, "unavailable", "inactiveSource", 638),
             (19739, 1826, ModuleState.Offline, "unavailable", "inactiveSource", 638),
             (19739, null, ModuleState.Active, "unavailable", "unloadedSource", 638),
-            (19739, 1818, ModuleState.Active, "invalid", null, 638),
-            (32444, 1826, ModuleState.Active, "invalid", null, 19726),
+            (19739, 1818, ModuleState.Active, "unavailable", "unloadedSource", 638),
+            (32444, 1826, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 19726),
             (32461, 1810, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 32876),
             (32461, 210, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 32876),
             (27914, 27912, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 12032),
             (20539, 17859, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 19726),
             (32444, 32436, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 19726),
             (37288, 267, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 19726),
-            (1877, 209, ModuleState.Active, "invalid", null, 621),
-            (33450, 210, ModuleState.Active, "invalid", null, 638),
-            (499, 24495, ModuleState.Active, "invalid", null, 32876) ];
+            (1877, 209, ModuleState.Active, "unavailable", "unloadedSource", 621),
+            (33450, 210, ModuleState.Active, "unavailable", "unloadedSource", 638),
+            (499, 24495, ModuleState.Active, "unavailable", "unloadedSource", 32876) ];
         var session = new FittingSession(Shared.Data);
         await using var host = new ScenarioStdioClient();
         await using var mcp = new McpStdioClient();
@@ -99,18 +99,20 @@ public sealed class RapidApplicationTests
             var admission = session.EvaluateFit(new FitEvaluator(session).Admit(request.Fit), out var compiled);
             var response = await host.Query("fit.missileApplication", request);
             var tool = await mcp.Tool("fit.missileApplication", request);
-            if (status == "invalid")
+            if ((reason == "unloadedSource" && charge.HasValue) || (module == 32444 && charge == 1826))
             {
-                Assert.Contains(admission.Issues, i => i.Severity == IssueSeverity.Error);
-                Assert.Equal(-32602, (int)response["error"]!["code"]!);
-                Assert.True((bool)tool["isError"]!);
-                Assert.True(JsonNode.DeepEquals(response["error"], tool["structuredContent"]));
-                continue;
+                Assert.Contains(admission.Issues, i => i.Severity == IssueSeverity.Error
+                    && i.Code == "CHARGE_GROUP_MISMATCH");
+                var source = Assert.Single(compiled.Items, i => i.Path == "high:0" && i.Kind == ItemKind.Module);
+                Assert.True(source.Other < 0);
             }
-            // Exclusions must reach the producer: bombs use Manticore, capital sources use Phoenix.
-            Assert.DoesNotContain(admission.Issues, i => i.Severity == IssueSeverity.Error);
-            var source = Assert.Single(compiled.Items, i => i.Path == "high:0" && i.Kind == ItemKind.Module);
-            if (charge.HasValue) Assert.True(source.Other >= 0);
+            else
+            {
+                // Exclusions must reach the producer: bombs use Manticore, capital sources use Phoenix.
+                Assert.DoesNotContain(admission.Issues, i => i.Severity == IssueSeverity.Error);
+                var source = Assert.Single(compiled.Items, i => i.Path == "high:0" && i.Kind == ItemKind.Module);
+                if (charge.HasValue) Assert.True(source.Other >= 0);
+            }
             Assert.Null(response["error"]); Assert.False(tool["isError"]?.GetValue<bool>() ?? false);
             var result = response["result"]!;
             if (status == "available") Assert.NotNull(result["values"]); else Assert.Null(result["values"]);

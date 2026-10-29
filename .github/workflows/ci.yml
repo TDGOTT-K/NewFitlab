@@ -119,7 +119,12 @@ jobs:
           python tools/check_storage.py --stage before-base --ci-workspace --workspace "$pwd" `
             --temporary "$env:TEMP" --scratch-root "$env:NENGINE_CI_SCRATCH_ROOT"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -I tests/tooling/test_base_policy.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           git worktree add --detach "$env:RUNNER_TEMP/base" "${{ steps.comparison.outputs.base }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/ci_base_policy.py --base-root "$env:RUNNER_TEMP/base" `
+            --base "${{ steps.comparison.outputs.base }}" --head "${{ steps.comparison.outputs.head }}"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $env:NENGINE_STATIC = "$pwd/.cache/static/current.bin"
           & "$env:RUNNER_TEMP/base/ne.ps1" check --json "$env:NENGINE_DIAGNOSTICS_DIR/check-base.json"
