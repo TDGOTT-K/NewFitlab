@@ -86,6 +86,19 @@ foreach (var c in CombatCases.Run(root, only, comparer).Concat(WarpCases.Run(roo
         foreach (var finding in outcome.Mismatches) Console.WriteLine("  MISMATCH " + finding.Detail);
 }
 
+// Preserve legacy static/combat accounting; derived rows are only credited after their comparisons execute.
+var derivedGroups = DerivedCases.Groups.ToDictionary(name => name, _ => new DerivedGroup(), StringComparer.Ordinal);
+foreach (var derived in DerivedCases.Run(root, only, data))
+{
+    derivedGroups[derived.Group].Add(derived);
+    verdicts[derived.Verdict] = verdicts.GetValueOrDefault(derived.Verdict) + 1;
+    perCase[derived.Id] = derived.Verdict;
+    gaps += derived.ReferenceGaps;
+    if (only is not null || derived.Verdict == "fail")
+        foreach (var failure in derived.Failures.Take(only is null ? top : int.MaxValue))
+            Console.WriteLine($"  derived MISMATCH {derived.Id}: {failure}");
+}
+
 Console.WriteLine(string.Join("  ", new[] { "pass", "fail", "input-error", "no-ref" }
         .Select(v => $"{v} {verdicts.GetValueOrDefault(v)}"))
     + $"   (values: {disputes} disputed, {gaps} reference gaps; " +
@@ -95,6 +108,9 @@ Console.WriteLine($"static: pass {staticVerdicts.GetValueOrDefault("pass")} "
 foreach (var (name, group) in combatGroups)
     Console.WriteLine($"combat {name}: pass {group.GetValueOrDefault("pass")} "
         + $"fail {group.GetValueOrDefault("fail")} no-ref {group.GetValueOrDefault("no-ref")}");
+foreach (var (name, group) in derivedGroups)
+    Console.WriteLine($"derived {name}: pass {group.Pass} fail {group.Fail} no-ref {group.NoRef} "
+        + $"comparisons {group.Comparisons} reference-gaps {group.ReferenceGaps}");
 Console.WriteLine("agreement with engine: " + string.Join("  ", agreement.Select(a =>
     $"{a.Key} {a.Value.Agree}/{a.Value.Total}")));
 var shown = Arg("--disputes") is not null || args.Contains("--disputes") ? disputeClusters : clusters;
@@ -103,7 +119,12 @@ foreach (var (key, count, example) in shown.Top(top))
 Console.WriteLine($"{perCase.Count} cases in {clock.Elapsed.TotalSeconds:F1} s");
 if (Arg("--json") is { } jsonOut)
     File.WriteAllText(jsonOut,
-        JsonSerializer.Serialize(new { verdicts, cases = perCase, staticVerdicts, combatGroups }));
+        JsonSerializer.Serialize(new { verdicts, cases = perCase, staticVerdicts, combatGroups,
+            derivedGroups = derivedGroups.ToDictionary(g => g.Key, g => new
+            {
+                pass = g.Value.Pass, fail = g.Value.Fail, noRef = g.Value.NoRef,
+                comparisons = g.Value.Comparisons, referenceGaps = g.Value.ReferenceGaps
+            }) }));
 return verdicts.GetValueOrDefault("fail") > 0 || verdicts.GetValueOrDefault("input-error") > 0 ? 1 : 0;
 
 // Hull attributes that skills pre-multiply by skillLevel (e.g. shipBonusMF). In SDE dogma the multiplied value
