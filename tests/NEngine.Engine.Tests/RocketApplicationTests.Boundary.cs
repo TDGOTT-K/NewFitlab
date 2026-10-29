@@ -36,6 +36,7 @@ public sealed partial class RocketApplicationTests
         }
         var badCharges = new[] { 210, 24471, 24511, 2679, 2811, 2801 };
         if (version is MissileApplication.AdvancedLightVersion or MissileApplication.AutoTargetingLightVersion
+            or MissileApplication.RapidAutoTargetingLightVersion
             || (version == MissileApplication.RapidVersion && sampleIndex == 0)) badCharges[0] = 209;
         foreach (var charge in badCharges)
         {
