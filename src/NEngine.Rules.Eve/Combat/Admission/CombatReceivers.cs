@@ -26,7 +26,7 @@ public static class CombatReceivers
         }
         rejected |= checkRuntime && module.Kind == ModuleKind.TrackingDisruption && disruptors > 1;
         rejected |= module.Kind == ModuleKind.Nos
-            && fits[ship.Id].Evaluate().Items[module.Id].GetValueOrDefault(1945) != 0;
+            && fits[ship.Id].Evaluate().Items[module.FitPath ?? module.Id].GetValueOrDefault(1945) != 0;
         rejected |= module.Kind is ModuleKind.RemoteRepair or ModuleKind.RemoteCapacitor
             && (target.Team != ship.Team || hull[854] != 0 || hull[872] != 0
                 || !double.IsFinite(hull[2116]) || hull[2116] < 0);

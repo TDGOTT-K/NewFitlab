@@ -129,4 +129,30 @@ public sealed class FittedCombatAdmissionTests
         source = source with { Modules = [source.Modules[0] with { FitPath = "med:99" }] };
         Assert.False(CombatAdmission.Compile(Pair(target), replayProjection: true).Accepted);
     }
+
+    [Theory]
+    [InlineData("eft-4", "high:0")]
+    [InlineData("high:0", null)]
+    public void Prepared_nos_receiver_uses_fitted_binding_and_retains_restrictions(string id, string? path)
+    {
+        var input = new FittedScenario(17, 30,
+            [Ship("a", "[Rifter, nos]\nSmall Energy Nosferatu II\n", "high:0", "b"),
+             Ship("b", "[Rifter, target]\n")], false, new HashSet<int>());
+        var typed = CombatAdmission.CompileFitted(Shared.Data, input);
+        Assert.True(typed.Accepted, typed.Failure?.ToString());
+        var value = typed.Value!;
+        var source = value.Bodies[0];
+        var target = value.Bodies[1];
+        var module = Assert.Single(source.Modules) with { Id = id, FitPath = path };
+        source = source with { Modules = [module] };
+        var admitted = CombatAdmission.Compile(new(17, [source, target]), replayProjection: true);
+        Assert.True(admitted.Accepted, admitted.Location);
+        Assert.Equal(1, admitted.Value!.Definition.Modules.Length);
+        Assert.Equal(id, admitted.Value.Definition.Modules[0].Id);
+
+        var restricted = FitCompiler.Compile(Shared.Data, Ship("a", "[Cruor, nos]\nSmall Energy Nosferatu II\n").Fit);
+        Assert.NotEqual(0, restricted.Evaluate().Items["high:0"][1945]);
+        var fits = new Dictionary<string, CompiledFit>(value.Fits) { ["a"] = restricted };
+        Assert.False(CombatReceivers.Supported(module, source, target, fits, 0));
+    }
 }
