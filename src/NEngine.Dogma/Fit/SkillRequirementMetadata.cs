@@ -1,6 +1,8 @@
+using System;
+using System.Collections.Generic;
 using NEngine.Data;
 
-namespace NEngine.Host.Fitting;
+namespace NEngine.Dogma.Fit;
 
 /// <summary>Raw explicit SDE pairs: normalized RequiredSkills cannot distinguish absent levels from zero.</summary>
 internal sealed class SkillRequirementMetadata
@@ -21,18 +23,18 @@ internal sealed class SkillRequirementMetadata
                 && Definition(Pairs[i].Level, $"requiredSkill{i + 1}Level");
     }
 
-    internal IReadOnlyList<SkillRequirement> Read(TypeRow type, List<SkillAdjustmentUnavailable> diagnostics)
+    internal IReadOnlyList<SkillRequirement> Read(TypeRow type, List<SkillPrerequisiteUnavailable> diagnostics)
     {
         var requirements = new List<SkillRequirement>();
         // 275 is never injected from a type field or AttributeDef default by the importer. Its explicit
         // presence establishes a skill Dogma declaration, not a rank formula or account/training proof.
         if (!hasSkillDeclaration || !data.TryGetTypeAttribute(type, 275, out _))
-            diagnostics.Add(new(type.TypeId, null, "missingSkillDeclaration"));
+            diagnostics.Add(new(type.TypeId, null, SkillPrerequisiteUnavailableReason.MissingSkillDeclaration));
         for (var i = 0; i < Pairs.Length; i++)
         {
             if (!available[i])
             {
-                diagnostics.Add(new(type.TypeId, i + 1, "unavailableSlotDefinitions"));
+                diagnostics.Add(new(type.TypeId, i + 1, SkillPrerequisiteUnavailableReason.UnavailableSlotDefinitions));
                 continue;
             }
             var (skillAttribute, levelAttribute) = Pairs[i];
@@ -40,14 +42,15 @@ internal sealed class SkillRequirementMetadata
             var hasLevel = data.TryGetTypeAttribute(type, levelAttribute, out var level);
             // Sparse available declarations omit unused slots. A one-sided declaration is NOT unused.
             if (!hasSkill && !hasLevel) continue;
-            string? reason = null;
-            if (!hasSkill || !hasLevel) reason = "incompletePair";
+            SkillPrerequisiteUnavailableReason? reason = null;
+            if (!hasSkill || !hasLevel) reason = SkillPrerequisiteUnavailableReason.IncompletePair;
             else if (!double.IsFinite(id) || id is < 1 or > int.MaxValue || id != Math.Truncate(id)
                 || !double.IsFinite(level) || level is < 1 or > 5 || level != Math.Truncate(level))
-                reason = "invalidPair";
-            else if (!data.TryGetType((int)id, out var target)) reason = "unknownPrerequisiteSkill";
-            else if (target.CategoryId != 16) reason = "prerequisiteNotASkill";
-            if (reason is not null) diagnostics.Add(new(type.TypeId, i + 1, reason));
+                reason = SkillPrerequisiteUnavailableReason.InvalidPair;
+            else if (!data.TryGetType((int)id, out var target))
+                reason = SkillPrerequisiteUnavailableReason.UnknownPrerequisiteSkill;
+            else if (target.CategoryId != 16) reason = SkillPrerequisiteUnavailableReason.PrerequisiteNotASkill;
+            if (reason is { } unavailable) diagnostics.Add(new(type.TypeId, i + 1, unavailable));
             else requirements.Add(new((int)id, (int)level));
         }
         return requirements;
