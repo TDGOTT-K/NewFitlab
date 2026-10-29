@@ -548,7 +548,9 @@ offline/online 行为 inactive、耗用 0；active/overload 从最终模块属�
 周期除 1000 后相除。按冻结 53ac `EveFitting.cs:937-987` 选择唯一 isDefault 效果并只支付一次；
 同绑定的非默认效果（如 projectile34/barrage263）不重复计费，不同耗电/周期绑定明确 unavailable。
 首批支持效果 4/9/10/27/34/6184/6197/6731；武器需选定弹药，非零再激活延迟、缺失属性/单位、
-特殊或未知主动机制明确 unavailable，不猜测、不以 0 填缺口。畸形输入及 Dogma Error 返回 -32602。
+特殊或未知主动机制明确 unavailable，不猜测、不以 0 填缺口。畸形 schema/版本/字段/输入角色仍返回 -32602。
+物理装配排除遵循[共享准入约定](#810a-selected-projectile-application-turret-application-v1)：
+不因被排除项的 Dogma Error 拒绝整请求，求值已准入余项并在 issues 返回装配问题。
 UNSUPPORTED/ATTRIBUTE_FAULT 或 unavailable 行使 complete=false，totalOwnUsageGjPerSecond=null；
 knownOwnUsageSubtotalGjPerSecond 仅累加已知行，不冒充完整负载；完整时总量等于逐模块之和。
 
@@ -564,7 +566,9 @@ knownOwnUsageSubtotalGjPerSecond 仅累加已知行，不冒充完整负载；�
 #893 独立方法 `fit.missileApplication` 接受 `{schemaVersion:"missile-application-v1",fit:<fit-eval-v1请求>,
 modulePath:"high:0",target:{signatureRadiusMeters:40,speedMetersPerSecond:100}}`；两目标值必填，
 签名有限正数（m）、速度有限非负数（m/s），是目标绝对速率，不是相对或横向速度。
-Host/MCP/schema 共用一次准入与求值；未知路径/坏目标/坏 fit 为 -32602，重复/未知字段拒绝。
+Host/MCP/schema 共用一次准入与求值；畸形 schema/版本/字段/输入角色、坏目标及不存在于输入模块的路径为 -32602。
+物理装配排除遵循[共享准入约定](#810a-selected-projectile-application-turret-application-v1)，求值已准入余项并返回 issues。
+选定输入模块若被排除，返回 status=`unavailable`、reason=`notAdmitted`、`source:null`、`values:null`，不报整请求错误。
 只选已发布 group509 发射器和 group384 弹药的 active/overload 单一源；T2 弹药、rapid/rocket/heavy/
 cruise/torpedo 和其他家族为 unsupported；inactive/unloaded、最终属性缺失/损坏为 unavailable。
 不可用时 `values:null` 并给出 reason，不以 0 或基础伤害代替；无整船/部分和字段。
