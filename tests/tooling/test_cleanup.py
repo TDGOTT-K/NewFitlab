@@ -3,6 +3,7 @@ import contextlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
+import os
 from pathlib import Path
 import runpy
 import sqlite3
@@ -144,8 +145,10 @@ class CleanupTests(unittest.TestCase):
 
     def test_ci_run_cleanup_and_retention(self):
         with tempfile.TemporaryDirectory(prefix="cleanup720-ci-") as directory:
+            # A direct csc invocation must not borrow an unrelated ambient host for its server.
+            environment = dict(os.environ, DOTNET_HOST_PATH=str(Path(directory) / "wrong-sdk/dotnet.exe"))
             subprocess.run(["pwsh", "-NoProfile", "-File", str(ROOT / "tests/tooling/cleanup-ci-runs.ps1"),
-                            "-Directory", directory], check=True, timeout=180)
+                            "-Directory", directory], check=True, timeout=180, env=environment)
 
     def test_provider_run_liveness_and_open_evidence(self):
         protect = runpy.run_path(str(ROOT / "tools/cleanup-ci-evidence.py"))["protect_ci_run"]
