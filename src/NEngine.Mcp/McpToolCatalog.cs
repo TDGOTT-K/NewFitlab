@@ -61,6 +61,8 @@ internal static class McpToolCatalog
             CharacterSnapshotSchema()),
         Tool("skills.projectPoints", "Project sourced minimum SP for explicit local levels; not account progress.",
             SkillPointsSchema()),
+        Tool("skills.adjustPrerequisites", "Explicit raise-only adjustment of selected roots; never saves a profile.",
+            SkillAdjustmentSchema()),
         Tool("scenario.open", "Admit and open a combat scenario.", ScenarioOpenSchema()),
         Tool("scenario.step", "Advance a scenario by up to the requested ticks.", Required(
             ["sessionId", "opId", "expectedRevision"], ("sessionId", String()), ("opId", Uuid()),
@@ -150,6 +152,18 @@ internal static class McpToolCatalog
     private static JsonObject ProfileSchema() => Required(["defaultLevel", "levels"],
         ("defaultLevel", Integer(0, 5)),
         ("levels", new JsonObject { ["type"] = "object", ["additionalProperties"] = Integer(0, 5) }));
+
+    private static JsonObject SkillAdjustmentSchema()
+    {
+        var profile = ProfileSchema();
+        profile["properties"]!["levels"]!["propertyNames"] = new JsonObject { ["pattern"] = "^[1-9][0-9]*$" };
+        var ids = Array(Integer(1, int.MaxValue)); ids["uniqueItems"] = true; ids["maxItems"] = 2000;
+        return Required(["schemaVersion", "dataBuild", "dataSourceSha256", "typeIds", "profile"],
+            ("schemaVersion", new JsonObject { ["const"] = "skill-prerequisites-v1" }),
+            ("dataBuild", Integer(0, int.MaxValue)),
+            ("dataSourceSha256", new JsonObject { ["type"] = "string", ["pattern"] = "^[0-9a-f]{64}$" }),
+            ("typeIds", ids), ("profile", profile));
+    }
 
     private static JsonObject ScenarioOpenSchema()
     {

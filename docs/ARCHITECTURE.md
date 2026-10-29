@@ -643,6 +643,36 @@ complete 仅表示选中 minima 全部已知；minimumTotal 为其和，否则 n
 未知版本/字段、缺必填、必填 null、重复 JSON 成员/技能 ID、非整数/越界/超过2000行均返回 -32602，无 result。
 无状态、无 OAuth/网络/训练队列/时长，不改变 reportedOnly 快照来源，不要求 GUI 实现公式。
 
+#### 8.1.2a 显式本地先修调整 `skill-prerequisites-v1`
+
+#944 adds `skills.adjustPrerequisites` with `Fitting/skill-prerequisites-v1.schema.json`, shared by CLI/MCP.
+Request: `{schemaVersion,dataBuild,dataSourceSha256,typeIds,profile}`. The build/SHA must match loaded SDE;
+`profile` is the already-intended caller state with unchanged SkillProfile default/explicit-zero interpretation.
+`typeIds` explicitly selects up to2000 unique known skills: a preset sends its selected catalog IDs.
+Only positive-effective roots and their reachable positive declarations are evaluated, not unselected dependents.
+To check a retained whole local profile, explicitly select all its positive roots; no implicit lowering/cascade.
+
+Return schema/engine/SDE identity, `semantics:"raiseSelectedPrerequisites"`, a separate `profile`, sorted
+`raisedSkills:[{typeId,fromLevel,toLevel,wasExplicit}]`, `evaluatedTypeIds`, `unavailable:[{typeId,slot,reason}]`
+and `complete`. Keep the original map and default untouched, preserve higher levels and unrelated zeros;
+raise an explicit zero only when a reachable declaration requires it, reporting every final increase.
+Repeated edges use maximum required level; each skill declaration is read once. Monotonic cycles terminate
+at the same fixed point, not a claim of feasible training order. Repeating adjusted input adds no further raises.
+
+Use raw explicit official SDE pairs182/277,183/278,184/279,1285/1286,1289/1287,1290/1288 with verified
+requiredSkillN/Level definitions, never normalized RequiredSkills (which substitutes0 for missing levels).
+Explicit275 is a conservative skill-Dogma availability marker, not an SP/rank formula or attribute default.
+Only in an available sparse declaration does an absent pair mean no declared edge. Missing275/definitions,
+one-sided/invalid pairs or unknown/non-skill targets produce diagnostics, not invented absence/completion.
+Valid edges may still raise a partial profile; `complete:false` whenever any selected/reachable metadata is
+unavailable. Complete is only scoped declaration coverage, never every skill, account or full511-skill credit.
+The retained GUI229 old-public helper and captured3302→3300I/11084→3302V support bounded raise-only behavior;
+official3503375 declarations are authoritative metadata. No new native oracle or dual-reference claim.
+
+Invalid/stale inputs, duplicate members/root IDs, noncanonical keys, unknown/non-skill input IDs and level
+violations return -32602 with no result. Existing character-skills-v1, projectPoints, raw edits, fitting,
+snapshots/provenance and all saved/shared/account state are unchanged. This explicit operation never saves.
+
 #### 8.1.3 官方市场分类 `market-taxonomy-v1`
 
 独立 additive 契约，schema 为 `src/NEngine.Host/Fitting/market-taxonomy-v1.schema.json`，
