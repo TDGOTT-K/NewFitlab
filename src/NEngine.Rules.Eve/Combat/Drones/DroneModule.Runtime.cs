@@ -24,6 +24,8 @@ internal sealed partial class DroneModule
     {
         ref readonly var drone = ref definition.Drones[definition.DroneOrdinal(entity)];
         var p = drone.Parameters;
+        var module = definition.Module(drone.Weapon);
+        var controlRange = fitted.DroneCarrier(drone, 458, p.ControlRange);
         var row = rows.Read(entity);
         if (row.Status == DroneStatus.Destroyed) return;
         var owner = space.Read(definition.Ship(drone.Owner));
@@ -42,7 +44,7 @@ internal sealed partial class DroneModule
         if (row.Status == DroneStatus.InBay) body = new(owner.Position, Vec3.Zero);
         if (row.Task == 1 && !defense.InSpace(definition.Ship(row.Target))
             || row.Task is 1 or 3 && (!defense.InSpace(definition.Ship(drone.Owner))
-                || (owner.Position - body.Position).Length() > p.ControlRange))
+                || (owner.Position - body.Position).Length() > controlRange))
             row = EndTask(entity, row, context);
         if (row.Status == DroneStatus.Deployed && now == 0)
             Lifecycle(entity, drone, row.Status, body, context);
@@ -51,12 +53,13 @@ internal sealed partial class DroneModule
             var returning = row.Status == DroneStatus.Returning;
             var orbit = row.Task == 3;
             var target = returning || orbit ? owner : space.Read(definition.Ship(row.Target));
-            ref readonly var weapon = ref definition.Modules[drone.Weapon];
+            var weapon = fitted.Resolve(definition.Module(drone.Weapon));
             var distance = (target.Position - body.Position).Length();
             // An accepted engage clears navigation before the frozen capability reconciliation. Its first
             // guidance sample uses cruise; subsequent samples (and recall) can use the chase speed.
-            var speed = now != 0 && !newTask && distance > p.ChaseDistance ? p.MaxSpeed : p.CruiseSpeed;
-            var range = returning ? 0 : Math.Min(p.FlyRange, weapon.Range * .8);
+            var speed = now != 0 && !newTask && distance > fitted.Source(module, 665, p.ChaseDistance)
+                ? fitted.Source(module, 37, p.MaxSpeed) : fitted.Source(module, 508, p.CruiseSpeed);
+            var range = returning ? 0 : Math.Min(fitted.Source(module, 416, p.FlyRange), weapon.Range * .8);
             var error = distance - range;
             if (returning) error = Math.Max(0, error);
             var direction = distance < 1e-9 ? new Vec3(1, 0, 0)
@@ -106,7 +109,7 @@ internal sealed partial class DroneModule
     private void RuntimeAttack(EntityId entity, ModuleContext context)
     {
         ref readonly var drone = ref definition.Drones[definition.DroneOrdinal(entity)];
-        ref readonly var weapon = ref definition.Modules[drone.Weapon];
+        var weapon = fitted.Resolve(definition.Module(drone.Weapon));
         var row = rows.Read(entity);
         if (!row.Active || row.Status != DroneStatus.Deployed || context.TimeUs < row.ReadyAtUs) return;
         var target = definition.Ship(row.Target);
@@ -116,7 +119,7 @@ internal sealed partial class DroneModule
         var ordinal = row.Activations + 1;
         var angular = TurretMath.Angular(body.Position, body.Velocity, victim.Position, victim.Velocity,
             out var distance);
-        var chance = TurretMath.Chance(distance, angular, definition.Body(target.Index).SignatureRadius,
+        var chance = TurretMath.Chance(distance, angular, fitted.Signature(target),
             weapon.Range, weapon.Tracking, weapon.SignatureResolution, weapon.Falloff);
         var shot = TurretMath.Roll(chance, weapon.TargetSamples![row.Target].Sample(ordinal), weapon.Damage);
         rows.Write(entity, row with { Activations = ordinal, ReadyAtUs = checked(context.TimeUs + weapon.CycleUs) });
