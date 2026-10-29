@@ -184,6 +184,7 @@ internal sealed partial class ReplayWorld : IPartitionRules, IPartitionSimulatio
         if (!deferEligibility && !Kernel.Api<DefenseApi>(EveModules.Id(EveModule.Defense))
             .InSpace(Definition.Ship(module.Ship)))
             return Reject(record, "ENTITY_NOT_IN_SPACE");
+        if (input.Action == "reload") return ReloadCommand(record, module, entity, time);
         var destination = module.Kind switch
         {
             ModuleKind.Turret or ModuleKind.Missile => EveModule.Turrets,
