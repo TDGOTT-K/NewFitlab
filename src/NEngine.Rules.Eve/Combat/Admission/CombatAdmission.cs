@@ -130,7 +130,8 @@ public static partial class CombatAdmission
             if (module.Missile is { } missile)
                 projectiles += 1 + ((long)Math.Ceiling(missile.FlightSeconds) * 1_000_000 - 1) / module.CycleUs + 1;
         if (projectiles > 100_000) return Reject(CombatAdmissionError.Capacity, "missiles");
-        var droneError = Drones(dronesInput, ships, shipIndex, modules, out var drones, out var droneLocation);
+        var droneError = Drones(dronesInput, ships, shipDefinitions, shipIndex, modules,
+            out var drones, out var droneLocation);
         if (droneError != CombatAdmissionError.None) return Reject(droneError, droneLocation);
         EventSeed[] seeds = [];
         var commandError = prepared ? SessionSamples(input.Seed, shipDefinitions, modules)

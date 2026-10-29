@@ -168,6 +168,7 @@ declare global {
     deactivate(address: string): 0 | -1 | -4 | -10 | -100;
     setAutoRepeat(address: string, enabled: boolean): 0 | -1 | -4 | -10 | -100;
     setOverload(address: string, enabled: boolean): 0 | -1 | -4 | -10 | -100 | -104;
+    reload(address: string, chargeType: number): 0 | -1 | -4 | -10 | -100;
     dock(target: Station | string): 0 | -1 | -4 | -7 | -100;
     undock(): 0 | -1 | -4 | -100;
     resupply(quantity: number): 0 | -1 | -4 | -10 | -100;
@@ -233,6 +234,7 @@ declare global {
     readonly hitpoints: number | null;
     readonly capacity: number | null;
     readonly canOverload: boolean;
+    readonly canReload: boolean;
     readonly charge: number | null;
     readonly charges: number | null;
     readonly cycleStartUs: number | null;
