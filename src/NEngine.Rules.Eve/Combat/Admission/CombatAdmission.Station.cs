@@ -5,7 +5,8 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 
 public static partial class CombatAdmission
 {
-    private static CombatAdmissionError StationFits(CombatScenario input, CombatShipInput[] ships)
+    private static CombatAdmissionError StationFits(CombatScenario input, CombatShipInput[] ships,
+        IReadOnlyDictionary<CompiledFit, FitResult> results)
     {
         if (input.Station is null)
         {
@@ -28,7 +29,7 @@ public static partial class CombatAdmission
                 || ship.WarpFit is not null || ship.WebFit is not null || ship.PainterFit is not null
                 || ship.RepairFit is not null || ship.RemoteCapacitorFit is not null || ship.ReloadFit is not null)
                 return CombatAdmissionError.Value;
-            var result = fit.Evaluate();
+            var result = results[fit];
             foreach (var issue in result.Issues)
                 if (issue.Severity == IssueSeverity.Error || issue.Code is "UNSUPPORTED" or "ATTRIBUTE_FAULT")
                     return CombatAdmissionError.Value;
@@ -55,11 +56,10 @@ public static partial class CombatAdmission
                 if (module.Kind == ModuleKind.LocalRepair && !module.Active && module.Target is null
                     && source is { Kind: ItemKind.Module, State: ModuleState.Online, GroupId: 40 })
                 {
-                    var attributes = result.Items[source.Path!];
-                    modules[m] = module with
+                    var repair = FittedModuleParameters.Source(module, fit, source, result.Items, 4, 0);
+                    modules[m] = repair with
                     {
-                        CycleUs = (long)(attributes[73] * 1000), CapacitorCost = attributes[6], Range = 0,
-                        RepairAmount = attributes[68], RepairLayer = RepairLayer.Shield, RepairAtEnd = false,
+                        Range = 0, RepairAmountSlot = module.RepairAmountSlot, Falloff = module.Falloff,
                         Ammo = 0, AmmoPerActivation = 0, AutomaticReload = false,
                     };
                     continue;
@@ -68,17 +68,11 @@ public static partial class CombatAdmission
                     || source is not { Kind: ItemKind.Module, State: ModuleState.Online }
                     || source.Other != charge.Index || source.GroupId is not (55 or 74))
                     return CombatAdmissionError.Value;
-                var a = result.Items[source.Path!];
-                var c = result.Items[charge.Path!];
-                var profile = new DamageVector(c.GetValueOrDefault(114), c.GetValueOrDefault(116),
-                    c.GetValueOrDefault(117), c.GetValueOrDefault(118));
-                modules[m] = module with
+                var prepared = FittedModuleParameters.Source(module, fit, source, result.Items, 10, 0);
+                var weapon = FittedModuleParameters.Weapon(prepared, fit, source, result.Items, liveSlots: false);
+                modules[m] = FittedModuleParameters.Magazine(weapon, fit, source, result.Items) with
                 {
-                    Damage = profile.Total * a[64], Profile = profile, CycleUs = (long)(a[51] * 1000),
-                    CapacitorCost = a.GetValueOrDefault(6), Range = a[54], Tracking = a[160], Falloff = a[158],
-                    SignatureResolution = a[620], AmmoPerActivation = 1, Ammo = 1,
-                    ReloadCapacity = MagazineCapacity.FromVolumes(a[38], volume),
-                    ReloadDurationUs = (long)(a[1795] * 1000), ReloadReserve = 0, ReloadChargeTypeId = 0,
+                    Ammo = 1, ReloadReserve = 0, ReloadChargeTypeId = 0,
                 };
             }
             CombatLayerInput Layer(int capacityId, int em, int explosive, int kinetic, int thermal) =>
@@ -95,10 +89,11 @@ public static partial class CombatAdmission
         return CombatAdmissionError.None;
     }
 
-    private static StationDefinition? Station(CombatShipInput ship, StationInput? parameters)
+    private static StationDefinition? Station(CombatShipInput ship, StationInput? parameters,
+        IReadOnlyDictionary<CompiledFit, FitResult> results)
     {
         if (ship.StationFit is not { } station) return null;
-        var result = station.Fit.Evaluate();
+        var result = results[station.Fit];
         var volume = 0d;
         foreach (var item in station.Fit.Items)
             if (item.Kind == ItemKind.Charge && item.TypeId == station.ChargeTypeId)
