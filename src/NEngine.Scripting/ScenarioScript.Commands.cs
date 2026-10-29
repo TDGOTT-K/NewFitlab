@@ -33,23 +33,35 @@ internal sealed partial class ScenarioScript
             if (result===OK) intents.get(ship.id+'/'+slot).slot=slot;
             return result;
           };
-          const moduleOrder = (ship,address,action,target=null,enabled=null) => {
+          const moduleOrder = (ship,address,action,target=null,enabled=null,chargeTypeId=null) => {
             if (!ship.my) return ERR_NOT_OWNER;
             if (typeof address!=='string' || !/^(?:[HML][1-8]|R[1-3]|G[1-9][0-9]*)$/.test(address))
               return ERR_INVALID_ARGS;
             if ((action==='setAutoRepeat' || action==='setOverload') && typeof enabled!=='boolean')
               return ERR_INVALID_ARGS;
+            if (action==='reload' && (!Number.isInteger(chargeTypeId) || chargeTypeId<=0
+              || chargeTypeId>2147483647)) return ERR_INVALID_ARGS;
             // Group calls are not expanded into member calls: no group mechanism is admitted yet.
             if (address[0]==='G') return ERR_UNSUPPORTED;
             if (!ship.modules || !Object.hasOwn(ship.modules,address)) return ERR_UNSUPPORTED;
             const module=ship.modules?.[address];
             if (!module || module.cycleUs===null) return ERR_UNSUPPORTED;
+            if (action==='reload' && (!module.canReload || chargeTypeId!==module.charge))
+              return ERR_UNSUPPORTED;
             if (action==='setOverload' && !module.canOverload) return ERR_UNSUPPORTED;
             if ((action==='setOverload' || action==='activate') && module.state==='offline')
               return ERR_MODULE_OFFLINE;
             const permission=controllable(ship);
             if (permission!==OK) return permission;
             const path=({H:'high',M:'med',L:'low',R:'rig'})[address[0]]+':'+(Number(address.slice(1))-1);
+            if (action==='reload') {
+              // A partial magazine still needs the existing same-charge reload operation. Only an
+              // observed in-progress request is already satisfied; never imitate inventory/payment.
+              const slot='ammo/'+address;
+              const result=order(ship,action,slot,{action,chargeTypeId:module.reload?.chargeTypeId ?? null},path);
+              if (result===OK) intents.get(ship.id+'/'+slot).chargeTypeId=chargeTypeId;
+              return result;
+            }
             if (action==='setOverload') {
               if (module.burnedOut) return ERR_MODULE_BURNED_OUT;
               return order(ship,action,'overload/'+address,{action,enabled:module.overload},

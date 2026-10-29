@@ -6,8 +6,10 @@ namespace NEngine.Rules.Eve.Combat.Fitted;
 public sealed record FittedDefinition(AttributeProgram Program, int SpeedSlot, int InertiaSlot, int MassSlot,
     int RangeSlot, int ScanSlot, int SignatureSlot, int WarpSlot)
 {
-    // Hull/character minimum compiled at admission; no runtime fit evaluation or Host state prediction.
-    internal double MaxLockTargets { get; init; } = 4;
+    // Admission capacity owns allocation/initial roster only; requests use the settled count slots.
+    internal double LockStorageCapacity { get; init; } = 4;
+    internal int HullLockCountSlot { get; init; } = -1;
+    internal int CharacterLockCountSlot { get; init; } = -1;
 
     // Hull 2116 is a capability of the compiled receiver program, not a cached fit result.
     // Only scalar fixtures or unrelated fitting families may leave this capability unbound.

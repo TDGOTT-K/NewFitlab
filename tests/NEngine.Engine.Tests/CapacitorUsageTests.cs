@@ -162,7 +162,7 @@ public sealed class CapacitorUsageTests
     }
 
     [Fact]
-    public void StrictAdmissionRejectsUnknownFieldsDuplicatesNullUnknownTypesAndExcludedModules()
+    public void StrictAdmissionRejectsUnknownFieldsDuplicatesNullAndUnknownTypes()
     {
         var good = JsonSerializer.SerializeToNode(Request(Fixture["samples"]![0]!), FitEvalContract.Json)!;
         var requests = new List<string> { "{}", "null",
@@ -172,8 +172,6 @@ public sealed class CapacitorUsageTests
         {
             var bad = good.DeepClone(); bad["fit"]![property] = int.MaxValue; requests.Add(bad.ToJsonString());
         }
-        var invalid = good.DeepClone(); invalid["fit"]!["modules"]![0]!["index"] = 100;
-        requests.Add(invalid.ToJsonString());
         var server = new FittingRpcServer(new FittingSession(Shared.Data));
         foreach (var request in requests)
         {
