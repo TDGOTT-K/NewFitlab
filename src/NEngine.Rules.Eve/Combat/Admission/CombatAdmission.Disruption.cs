@@ -59,23 +59,15 @@ public static partial class CombatAdmission
                 if (receiver[872] != 0 || receiver[2113] != 1
                     || (ship.Position - recipient.Position).Length() > a[54])
                     return CombatAdmissionError.Value;
-                module = module with
-                {
-                    Range = a[54], CapacitorCost = a[6],
-                    Disruption = new(a[767], a[351], a[349]), TurretSlots = null,
-                };
+                module = FittedModuleParameters.Source(module with { TurretSlots = null }, fit, item,
+                    result.Items, 6424, 0);
             }
             else if (module.Kind == ModuleKind.Turret && !module.Active)
             {
                 turrets++;
                 if (!item.Skills.Contains(3300) || item.OutputKind != WeaponOutputKind.Turret)
                     return CombatAdmissionError.Value;
-                module = module with
-                {
-                    Tracking = a[160], Range = a[54], Falloff = a[158], SignatureResolution = a[620],
-                    TurretSlots = new(fit.Slots[new(item.Index, 160)], fit.Slots[new(item.Index, 54)],
-                        fit.Slots[new(item.Index, 158)]),
-                };
+                module = FittedModuleParameters.Turret(module, fit, item, result.Items, liveSlots: true);
             }
             else return CombatAdmissionError.Value;
             var cycle = a[module.Kind == ModuleKind.Turret ? 51 : 73] * 1000;

@@ -42,9 +42,15 @@ public static partial class CombatAdmission
     {
         var bodiesInput = new CombatShipInput[input.Ships.Count];
         for (var i = 0; i < bodiesInput.Length; i++) bodiesInput[i] = input.Ships[i];
-        var prepared = bodiesInput.Length > 0 && bodiesInput[0].SessionFit is not null;
+        var prepared = false;
+        foreach (var body in bodiesInput) prepared |= body.SessionFit is not null;
         if (scriptControls && (!prepared || !replayProjection)) return Reject(CombatAdmissionError.Value, "scripts");
         if (prepared && !replayProjection) return Reject(CombatAdmissionError.Value, "sessionFit");
+        if (prepared)
+        {
+            var fittedError = PreparedFits(input, bodiesInput);
+            if (fittedError != CombatAdmissionError.None) return Reject(fittedError, "sessionFit");
+        }
         if (!prepared)
         {
         var stationError = StationFits(input, bodiesInput);

@@ -63,12 +63,8 @@ public static partial class CombatAdmission
                 if (!recognized || a[2138] != 2116 || falloff != 0 || !Positive(a[90])
                     || !double.IsFinite(cycle) || cycle < 1000 || cycle > 3_600_000_000
                     || cycle != Math.Truncate(cycle)) return CombatAdmissionError.Value;
-                int Slot(int attribute) => fit.Slots[new(item.Index, attribute)];
-                modules[m] = module with
-                {
-                    CycleUs = (long)cycle, Range = a[54], CapacitorCost = a[6],
-                    RemoteCapacitor = new(Slot(90), Slot(73), Slot(6), Slot(54)),
-                };
+                modules[m] = FittedModuleParameters.Source(module, fit, item, result.Items,
+                    6184, 0);
             }
             ships[s] = ship with
             {

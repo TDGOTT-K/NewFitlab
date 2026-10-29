@@ -75,8 +75,8 @@ public static partial class CombatAdmission
                     || cycle != Math.Truncate(cycle) || !double.IsFinite(strength)
                     || strength is < 1 or > 1_000_000_000 || strength != Math.Truncate(strength)
                     || (ship.Position - recipient.Position).Length() > a[54]) return CombatAdmissionError.Value;
-                ship = ship with { Modules = [module with
-                { CycleUs = (long)cycle, Range = a[54], CapacitorCost = a[6], Warp = new((int)strength) }] };
+                ship = ship with
+                    { Modules = [FittedModuleParameters.Source(module, fit, item, result.Items, 39, 0)] };
             }
             ships[s] = ship with
             {

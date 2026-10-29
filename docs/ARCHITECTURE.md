@@ -53,6 +53,8 @@ NEngine.Host      EngineSession、CLI、MCP；只做输入输出投影
 Host 直接引用 Data、Dogma、Kernel 和 Rules.Eve；Rules.Eve 通过 Dogma 的编译结果拿属性，
 不自己从静态数据算属性。`NEngine.Admission` 已移除：静态数据归 Data，配装管线归 Dogma，
 战斗场景准入归 Rules.Eve，通用模拟输入准入归 Kernel（见第 10 节）。
+拟合回放经 Rules.Eve 的 typed `CompileFitted` 准入：机制覆盖、初态、模块/舰体/无人机参数、补给与接收者检查
+均在规则层；Host 仅转换协议与投影结果。捕获场景保留各自实验边界，共用拟合参数投影及最终 Ship/Module/Kernel 检查。
 ## 4. 静态数据（NEngine.Data）
 
 - 来源：官方 SDE jsonl zip，当前锁定 build 3503375，URL 和 sha256 见 `data/source-lock.json`。
