@@ -161,6 +161,7 @@ internal sealed partial class ScenarioScript : IDisposable
               ship.deactivate=address => moduleOrder(ship,address,'deactivate');
               ship.setAutoRepeat=(address,enabled) => moduleOrder(ship,address,'setAutoRepeat',null,enabled);
               ship.setOverload=(address,enabled) => moduleOrder(ship,address,'setOverload',null,enabled);
+              ship.reload=(address,chargeType) => moduleOrder(ship,address,'reload',null,null,chargeType);
               ship.droneGroups=droneGroups(ship,data.droneGroups);
               ship.dock=station => targetOrder(ship,station,'dock','maneuver',ship.maneuver);
               ship.undock=() => order(ship,'undock','station',ship.maneuver);
@@ -218,10 +219,12 @@ internal sealed partial class ScenarioScript : IDisposable
                 i.initial.action!==i.action || (i.initial.target ?? null)!==i.target
                 || (i.initial.range ?? null)!==(i.range ?? null)
                 || (i.initial.quantity ?? null)!==(i.quantity ?? null)
+                || (i.initial.chargeTypeId ?? null)!==(i.chargeTypeId ?? null)
                 || (i.initial.enabled ?? null)!==(i.enabled ?? null))
                 .sort((a,b) => a.index-b.index || a.call-b.call)
-                .map(({ship,action,module,target,range,quantity,enabled}) =>
-                  ({ship,action,module,target,range,quantity,enabled}));
+                .map(({ship,action,module,target,range,quantity,enabled,chargeTypeId}) =>
+                  ({ship,action,module,target,range,quantity,enabled,
+                    ...(chargeTypeId===undefined ? {} : {chargeTypeId})}));
               return stringify({commands,memory:next,logs,fault});
             }
           })});

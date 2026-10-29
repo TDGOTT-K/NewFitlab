@@ -131,7 +131,7 @@ owner-loss 原生 `eft-4` 炮台与公开 `high:0` 随机身份不同，精确�
 | 设计入口 | 当前兼容入口/状态 |
 | --- | --- |
 | `setActiveTarget(target \| null)`、省略目标时读取活动目标 | 未注入；当前模块激活必须显式传入目标（需要目标时）。 |
-| `reload(address, chargeType)` | 舰船级命令尚未注入；模块描述不提供命令方法。 |
+| 任意弹种切换 | 未注入；`reload(address, chargeType)` 仅接通当前准入弹种，见 [Module](Module.md)。 |
 | 武器组 | 未注入；不把组调用拆成模块调用。 |
 | `ship.overview`、`Game.overview({from,...})`、扩展 `system.find` | 未注入；当前查询签名见 [System](System.md)。 |
 

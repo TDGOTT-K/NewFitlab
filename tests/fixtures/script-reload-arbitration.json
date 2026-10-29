@@ -1,0 +1,25 @@
+{
+  "snapshot": {"time":0,"owner":"red","ships":[
+    {"id":"a","name":"A","owner":"red","kind":"ship","index":0,"state":"alive",
+     "pos":{"x":0,"y":0,"z":0},"locks":["b"],"locking":[],"modules":{
+       "H1":{"cycleUs":3000000,"canReload":true,"charge":185,"charges":3,"reload":null,
+         "desiredActive":false,"target":null,"autoRepeat":true},
+       "M1":{"cycleUs":12000000,"canReload":false,"charge":11289,"charges":1}}},
+    {"id":"b","name":"B","owner":"blue","kind":"ship","index":1,"state":"alive",
+     "pos":{"x":1,"y":0,"z":0},"modules":null,"locks":null,"locking":null}]},
+  "samples": [
+    {"source":"Memory.r=[s.reload('H1',185),s.reload('H1',185),s.reload('H1',186)];",
+     "returns":[0,0,-100],"commands":[{"ship":"a","action":"reload","module":"high:0","target":null,
+       "range":null,"quantity":null,"enabled":null,"chargeTypeId":185}]},
+    {"source":"Memory.r=[s.reload('H1',185),s.setAutoRepeat('H1',false),s.activate('H1','b'),s.reload('M1',11289)];",
+     "returns":[0,0,0,-100],"commands":[
+       {"ship":"a","action":"reload","module":"high:0","target":null,"range":null,"quantity":null,"enabled":null,"chargeTypeId":185},
+       {"ship":"a","action":"setAutoRepeat","module":"high:0","target":null,"range":null,"quantity":null,"enabled":false},
+       {"ship":"a","action":"activate","module":"high:0","target":"b","range":null,"quantity":null,"enabled":null}]},
+    {"source":"Memory.r=[s.reload('H1',185),s.reload('H1',185)];","reloading":true,
+     "returns":[0,0],"commands":[]},
+    {"source":"Memory.r=[s.reload('G1',185),s.reload('H2',185),s.reload('high:0',185),s.reload('H1'),s.reload('H1',0),s.reload('H1',1.5),s.reload('H1',2147483648),s.reload('H1','185'),Game.getObjectById('b').reload('H1',185)];",
+     "returns":[-100,-100,-10,-10,-10,-10,-10,-10,-1],"commands":[]},
+    {"source":"Memory.r=[s.reload('H1',185)];","state":"docked","returns":[-4],"commands":[]}
+  ]
+}
