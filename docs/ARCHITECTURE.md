@@ -850,7 +850,10 @@ distance 为非负有限米数，经 `ReplayCommand.range` 记录。出发时取
 准备时可替换或 stop，已在途不能取消。拟合速度/质量/耗电、扰断、支付和到达时长由运行期读取。
 采用冻结53ac原生本地端点实验的75%/5度起跳策略及支付/时长，12.1(3) medium；不是服务器轨迹认证。
 在途状态为 `warping`，保留原生出发位置和零速度，到达事件提交端点；不插值虚构连续轨迹。
-旧 `ship.warp` 和模块 `reload` 仍返回 ERR_UNSUPPORTED。
+旧 `ship.warp` 仍返回 ERR_UNSUPPORTED。#940 的 `ship.reload(address,chargeType)` 只接通当前准入常规武器弹种；
+独立弹药槽保留最后成功声明，已观察到同弹种装填时不产生新意图或重启计时。任意换弹种、组与注电仍不支持。
+公开命令为 `action='reload',module=<物品路径>,chargeTypeId=<当前弹种>`；其他命令省略新增可空字段，旧载荷不变。
+部分弹仓、储备预留、周期/装填/满仓/无储备拒绝与完成恢复仍由既有 C9 Rules owner 负责，不新增公式或参考。
 `setOverload(address,bool)` 接通普通炮台、导弹、本地/远程盾甲维修、neut/nos/注电/远程电容与已准入 EWAR，
 使用独立持续过载槽；#719 已捕获的非注电源族覆盖实际支付、热损伤、烧毁与接收端清理，不仅是资格标记。
 #725/#761 的 default effect 48 注电来源资格与拟合过载周期采用[既有 Pyfa/SDE 判定](https://github.com/TDGOTT-K/NewFitlab/issues/725#issuecomment-6333093467)，
