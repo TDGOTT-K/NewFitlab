@@ -133,7 +133,7 @@ public sealed class RocketApplicationTests
         var excluded = requests[0] with { ModulePath = "high:99", Fit = requests[0].Fit with
             { Modules = [new(Rack.High, 99, 10629, ModuleState.Active, 266)] } };
         foreach (var version in new[] { MissileApplication.Version, MissileApplication.RocketVersion,
-            MissileApplication.HeavyVersion })
+            MissileApplication.HeavyVersion, MissileApplication.HeavyAssaultVersion })
         {
             var request = excluded with { SchemaVersion = version };
             var actual = (await host.Query("fit.missileApplication", request))["result"]!;
@@ -356,7 +356,7 @@ public sealed class RocketApplicationTests
                 + "\"method\":\"fit.missileApplication\",\"params\":" + input + "}")!)!;
             Assert.Equal(-32602, (int)reply["error"]!["code"]!); Assert.Null(reply["result"]);
         }
-        foreach (var charge in new[] { 210, 24471, 24511 })
+        foreach (var charge in new[] { 210, 24471, 24511, 2679 })
         {
             var bad = good.DeepClone(); bad["fit"]!["modules"]![0]!["chargeTypeId"] = charge;
             var reply = JsonNode.Parse(server.ProcessLine("{\"jsonrpc\":\"2.0\",\"id\":1,"
