@@ -56,6 +56,7 @@ public sealed class CombatReplaySetupTests
     [InlineData("[Griffin, ecm]\n\nLadar ECM II\n", "med:0")]
     [InlineData("[Rifter, turret]\n\n\n125mm Gatling AutoCannon II, EMP S\n", "high:0")]
     [InlineData("[Kestrel, missile]\n\n\nLight Missile Launcher I, Scourge Light Missile\n", "high:0")]
+    [InlineData("[Raven, torpedo]\n\n\nDread Guristas Torpedo Launcher, Scourge Torpedo\n", "high:0")]
     public void Active_targetless_modules_idle_until_explicit_command_supplies_locked_target(string eft, string path)
     {
         var input = Pair(eft, true) with { Setup = "setup.place('c',[500,0,0],[0,0,0]);setup.lock('a','c');"
@@ -64,6 +65,8 @@ public sealed class CombatReplaySetupTests
                 new(2, "red", new("a", "activate", path, "c"))] };
         var session = CombatReplaySession.Open(Shared.Data, input);
         var module = Assert.Single(session.InitialFrame.Entities.Single(e => e.Id == "a").Modules);
+        if (eft.Contains("Dread Guristas Torpedo Launcher", StringComparison.Ordinal))
+            Assert.Equal(46, module.Charges);
         Assert.Equal("active", module.State);
         Assert.Null(module.TargetId);
         Assert.Null(module.CycleStartUs);

@@ -120,20 +120,30 @@ public sealed class RocketApplicationTests
             Assert.True(JsonNode.DeepEquals(response["result"], JsonNode.Parse((string)tool["content"]![0]!["text"]!)));
         }
         foreach (var request in new[] { light with { Target = new(0, 0) }, light with { ModulePath = "high:7" },
-            light with { SchemaVersion = "unknown" }, light with { Fit = light.Fit with
-                { Modules = [new(Rack.High, 0, 10629, ModuleState.Active, 210)] } },
-            Request(Fixture(MissileApplication.HeavyVersion)["samples"]![0]!, version: MissileApplication.HeavyVersion)
-                with { Fit = light.Fit with { Modules = [new(Rack.High, 0, 501, ModuleState.Active, 210)] } },
-            cruise with { Target = new(0, 0) }, cruise with { Fit = cruise.Fit with
-                { Modules = [new(Rack.High, 0, 13320, ModuleState.Active, 210)] } },
-            ham with { Target = new(0, 0) }, ham with { Fit = ham.Fit with
-                { Modules = [new(Rack.High, 0, 20138, ModuleState.Active, 210)] } } })
+            light with { SchemaVersion = "unknown" }, cruise with { Target = new(0, 0) },
+            ham with { Target = new(0, 0) } })
         {
             var response = await host.Query("fit.missileApplication", request);
             Assert.Equal(-32602, (int)response["error"]!["code"]!);
             var tool = await mcp.Tool("fit.missileApplication", request);
             Assert.True((bool)tool["isError"]!);
             Assert.True(JsonNode.DeepEquals(response["error"], tool["structuredContent"]));
+        }
+        var excluded = requests[0] with { ModulePath = "high:99", Fit = requests[0].Fit with
+            { Modules = [new(Rack.High, 99, 10629, ModuleState.Active, 266)] } };
+        foreach (var version in new[] { MissileApplication.Version, MissileApplication.RocketVersion,
+            MissileApplication.HeavyVersion })
+        {
+            var request = excluded with { SchemaVersion = version };
+            var actual = (await host.Query("fit.missileApplication", request))["result"]!;
+            Assert.Equal(version, (string?)actual["schemaVersion"]);
+            Assert.Equal("unavailable", (string?)actual["status"]);
+            Assert.Equal("notAdmitted", (string?)actual["reason"]);
+            Assert.Null(actual["source"]); Assert.Null(actual["values"]);
+            Assert.Contains(actual["issues"]!.AsArray(), i => (string?)i!["path"] == "high:99");
+            var tool = await mcp.Tool("fit.missileApplication", request);
+            Assert.False((bool)tool["isError"]!);
+            Assert.True(JsonNode.DeepEquals(actual, tool["structuredContent"]));
         }
         var projector = new MissileApplication(new(Shared.Data));
         var v2 = projector.Project(light);
@@ -354,7 +364,7 @@ public sealed class RocketApplicationTests
     [InlineData(MissileApplication.HeavyVersion)]
     [InlineData(MissileApplication.HeavyAssaultVersion)]
     [InlineData(MissileApplication.CruiseVersion)]
-    public void StrictBoundaryRejectsIncompatibleChargesBadTargetsAndUnknownFields(string version)
+    public void StrictBoundaryPreservesChargeIssuesAndRejectsBadTargetsAndUnknownFields(string version)
     {
         var good = JsonSerializer.SerializeToNode(Request(Fixture(version)["samples"]![0]!, version: version),
             FitEvalContract.Json)!;
@@ -369,7 +379,7 @@ public sealed class RocketApplicationTests
             var bad = good.DeepClone(); bad["target"]![key] = value; invalid.Add(bad.ToJsonString());
         }
         var extra = good.DeepClone(); extra["target"]!["distanceMeters"] = 1; invalid.Add(extra.ToJsonString());
-        foreach (var charge in new[] { 210, 24471, 24511, 2679, int.MaxValue })
+        foreach (var charge in new[] { int.MaxValue })
         {
             var bad = good.DeepClone(); bad["fit"]!["modules"]![0]!["chargeTypeId"] = charge;
             invalid.Add(bad.ToJsonString());
@@ -380,6 +390,17 @@ public sealed class RocketApplicationTests
             var reply = JsonNode.Parse(server.ProcessLine("{\"jsonrpc\":\"2.0\",\"id\":1,"
                 + "\"method\":\"fit.missileApplication\",\"params\":" + input + "}")!)!;
             Assert.Equal(-32602, (int)reply["error"]!["code"]!); Assert.Null(reply["result"]);
+        }
+        foreach (var charge in new[] { 210, 24471, 24511 })
+        {
+            var bad = good.DeepClone(); bad["fit"]!["modules"]![0]!["chargeTypeId"] = charge;
+            var reply = JsonNode.Parse(server.ProcessLine("{\"jsonrpc\":\"2.0\",\"id\":1,"
+                + "\"method\":\"fit.missileApplication\",\"params\":" + bad.ToJsonString() + "}")!)!;
+            Assert.Null(reply["error"]);
+            var actual = reply["result"]!;
+            Assert.Equal("unavailable", (string?)actual["status"]);
+            Assert.Equal("unloadedSource", (string?)actual["reason"]); Assert.Null(actual["values"]);
+            Assert.Contains(actual["issues"]!.AsArray(), issue => (string?)issue!["code"] == "CHARGE_GROUP_MISMATCH");
         }
     }
 
