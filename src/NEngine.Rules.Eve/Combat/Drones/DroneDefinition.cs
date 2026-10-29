@@ -1,3 +1,5 @@
+using NEngine.Rules.Eve.Combat.Fitted;
+
 namespace NEngine.Rules.Eve.Combat.Drones;
 
 /// <summary>
@@ -31,7 +33,10 @@ internal static class DroneLifecyclePolicy
 }
 
 public sealed record DroneDefinition(string Id, int Owner, int Target, int Weapon,
-    DroneRuntimeParameters Parameters);
+    DroneRuntimeParameters Parameters)
+{
+    internal LiveSourceSlots? Carrier { get; init; }
+}
 
 public enum DroneStatus : byte { InBay, Deployed, Returning, Destroyed, Abandoned }
 
