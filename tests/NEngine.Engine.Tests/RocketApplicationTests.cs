@@ -153,7 +153,8 @@ public sealed partial class RocketApplicationTests
             { Modules = [new(Rack.High, 99, 10629, ModuleState.Active, 266)] } };
         foreach (var version in new[] { MissileApplication.Version, MissileApplication.RocketVersion,
             MissileApplication.HeavyVersion, MissileApplication.HeavyAssaultVersion, MissileApplication.CruiseVersion,
-            MissileApplication.TorpedoVersion, MissileApplication.RapidVersion, MissileApplication.AdvancedLightVersion })
+            MissileApplication.TorpedoVersion, MissileApplication.RapidVersion,
+            MissileApplication.AdvancedLightVersion })
         {
             var request = excluded with { SchemaVersion = version };
             var actual = (await host.Query("fit.missileApplication", request))["result"]!;
