@@ -307,7 +307,7 @@ public sealed class RocketApplicationTests
             var actual = reply["result"]!;
             Assert.Equal("unavailable", (string?)actual["status"]);
             Assert.Equal("unloadedSource", (string?)actual["reason"]); Assert.Null(actual["values"]);
-            Assert.Contains(actual["issues"]!.AsArray(), issue => (string?)issue!["code"] == "CHARGE_GROUP");
+            Assert.Contains(actual["issues"]!.AsArray(), issue => (string?)issue!["code"] == "CHARGE_GROUP_MISMATCH");
         }
     }
 
