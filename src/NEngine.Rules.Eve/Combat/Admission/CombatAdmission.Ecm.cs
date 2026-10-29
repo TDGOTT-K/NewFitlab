@@ -5,7 +5,8 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 
 public static partial class CombatAdmission
 {
-    private static CombatAdmissionError EcmModules(CombatScenario input, CombatShipInput[] ships, out bool present)
+    private static CombatAdmissionError EcmModules(CombatScenario input, CombatShipInput[] ships,
+        IReadOnlyDictionary<CompiledFit, FitResult> results, out bool present)
     {
         present = false;
         foreach (var ship in ships)
@@ -26,7 +27,7 @@ public static partial class CombatAdmission
             if (fit?.Program is null || ship.Motion is not null || ship.Velocity != Vec3.Zero
                 || ship.Drone is not null || ship.DroneFit is not null || ship.NeutralizerFit is not null
                 || ship.NosFit is not null || ship.InjectionFit is not null) return CombatAdmissionError.Value;
-            var result = fit.Evaluate();
+            var result = results[fit];
             foreach (var issue in result.Issues)
                 if (issue.Severity == IssueSeverity.Error) return CombatAdmissionError.Value;
             if (Receiver(result) is null) return CombatAdmissionError.Value;

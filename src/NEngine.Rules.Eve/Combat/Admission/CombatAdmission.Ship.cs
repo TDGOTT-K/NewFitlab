@@ -1,3 +1,4 @@
+using NEngine.Dogma.Fit;
 using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Rules.Eve.Combat.Station;
@@ -8,14 +9,14 @@ public static partial class CombatAdmission
 {
     private static CombatAdmissionError Ship(CombatShipInput s, int ordinal, int bodyIndex,
         Dictionary<string, int> bodyIndexById, Dictionary<string, int> shipIndex, ulong seed,
-        List<FittedModule> modules,
+        List<FittedModule> modules, IReadOnlyDictionary<CompiledFit, FitResult> results,
         out ShipDefinition? definition, out string location, int droneOrdinal = -1, StationInput? station = null)
     {
         definition = null;
         location = $"ships[{s.Id}]";
         if (string.IsNullOrEmpty(s.Team)) return CombatAdmissionError.Identity;
         if (s.Motion is null && s.Velocity != Vec3.Zero) return CombatAdmissionError.UnsupportedMotion;
-        var motionError = Motion(s.Motion, out var motion);
+        var motionError = Motion(s.Motion, results, out var motion);
         if (motionError != CombatAdmissionError.None) return motionError;
         if (!Finite(s.Position) || !Finite(s.Velocity) || !Positive(s.SignatureRadius) || !NonNegative(s.LockRange)
             || !Positive(s.DamageTakenMultiplier) || !NonNegative(s.CapacitorCapacity)
@@ -24,7 +25,7 @@ public static partial class CombatAdmission
             || !Positive(s.ShieldRechargeSeconds) || !Layer(s.Shield) || !Layer(s.Armor) || !Layer(s.Hull)
             || s.Hull.Hitpoints <= 0)
             return CombatAdmissionError.Value;
-        var fittedDefinition = Fitted(s, seed);
+        var fittedDefinition = Fitted(s, seed, results);
         var maxTargets = fittedDefinition?.LockStorageCapacity ?? bodyIndexById.Count - 1;
         if (s.LockedTargets.Count > maxTargets) return CombatAdmissionError.Target;
         var locks = new int[s.LockedTargets.Count];
@@ -55,7 +56,7 @@ public static partial class CombatAdmission
                                 if (thermal.Members[t].Item == item.Index) module = module with { ThermalMember = t };
                         if (module.Kind == ModuleKind.Turret && item.Other >= 0)
                         {
-                            var values = fit.Evaluate().Items[item.Path + "/charge"];
+                            var values = results[fit].Items[item.Path + "/charge"];
                             var damage = values[114] + values[116] + values[117] + values[118];
                             module = module with { LiveWeapon = new(fit.Slots[new(item.Index, 51)],
                                 fit.Slots[new(item.Index, 6)], fit.Slots[new(item.Index, 64)], damage) };
@@ -65,13 +66,14 @@ public static partial class CombatAdmission
             modules.Add(module);
         }
         location = "";
+        FitResult? Result(CompiledFit? fit) => fit is null ? null : results[fit];
         definition = new ShipDefinition(s.Id, s.Team, s.Position, s.Velocity, s.SignatureRadius, s.LockRange,
             s.DamageTakenMultiplier, new(s.CapacitorCapacity, s.CapacitorRechargeSeconds), s.Capacitor,
             new(s.Shield.Capacity, s.ShieldRechargeSeconds), LayerOf(s.Shield), LayerOf(s.Armor), LayerOf(s.Hull),
-            locks, motion, (s.SessionFit ?? s.NeutralizerFit ?? s.NosFit)?.Evaluate().Items["ship"][2045] ?? 1,
-            s.EcmFit is null ? null : Receiver(s.EcmFit.Evaluate()),
-            fittedDefinition, (s.SessionFit ?? s.DampFit)?.Evaluate().Items["ship"][2112] ?? 1,
-            (s.SessionFit ?? s.WebFit)?.Evaluate().Items["ship"][37] ?? 0, Station(s, station));
+            locks, motion, Result(s.SessionFit ?? s.NeutralizerFit ?? s.NosFit)?.Items["ship"][2045] ?? 1,
+            s.EcmFit is null ? null : Receiver(results[s.EcmFit]),
+            fittedDefinition, Result(s.SessionFit ?? s.DampFit)?.Items["ship"][2112] ?? 1,
+            Result(s.SessionFit ?? s.WebFit)?.Items["ship"][37] ?? 0, Station(s, station, results));
         return CombatAdmissionError.None;
     }
 

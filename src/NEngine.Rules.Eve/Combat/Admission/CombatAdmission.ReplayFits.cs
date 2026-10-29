@@ -23,6 +23,7 @@ public static partial class CombatAdmission
         var ships = initial.Value!;
         var requested = new FitInput[ships.Count];
         var fits = new Dictionary<string, CompiledFit>(StringComparer.Ordinal);
+        var results = new Dictionary<CompiledFit, FitResult>();
         var baselines = new Dictionary<string, IReadOnlyDictionary<int, double>>(StringComparer.Ordinal);
         var degraded = new List<CombatMechanismDiagnostic>();
         var roots = input.Station is null ? ReplayHullRoots : [.. ReplayHullRoots, 2354];
@@ -39,12 +40,14 @@ public static partial class CombatAdmission
             var raw = ship.Fit;
             requested[s] = raw;
             var fit = FitCompiler.Compile(data, raw, roots, runtimeStates: true);
-            var failures = CombatMechanisms.Check(fit, ship.Id, input.DisabledEffects);
+            var result = fit.Evaluate();
+            var failures = CombatMechanisms.Check(fit, result, ship.Id, input.DisabledEffects);
             if (failures.Count != 0 && input.AllowOfflineUnsupported)
             {
                 raw = Offline(raw, ship.Id, failures);
                 fit = FitCompiler.Compile(data, raw, roots, runtimeStates: true);
-                var remaining = CombatMechanisms.Check(fit, ship.Id, input.DisabledEffects);
+                result = fit.Evaluate();
+                var remaining = CombatMechanisms.Check(fit, result, ship.Id, input.DisabledEffects);
                 if (remaining.Count != 0)
                 {
                     for (var f = 0; f < remaining.Count; f++)
@@ -57,26 +60,26 @@ public static partial class CombatAdmission
             else if (failures.Count != 0)
                 return new(null, new(FittedAdmissionError.UnsupportedMechanism, failures[0].Path,
                     Diagnostics: failures));
-            var result = fit.Evaluate();
             if (!Usable(fit, result)) return new(null,
                 new(FittedAdmissionError.InvalidFit, ship.Id, Issues: result.Issues));
             if (state.Locks.Count > result.Stats["lock.max_targets"])
                 return Failure(ship.Id + "/locks", "Ship lock limit exceeded");
             fits.Add(ship.Id, fit);
+            results.Add(fit, result);
             baselines.Add(ship.Id, FittedBaseline.Evaluate(data, raw));
         }
         var bodies = new List<CombatShipInput>();
         var ecm = false;
         foreach (var ship in ships)
         {
-            var body = FittedBodies.Build(input, ship, fits[ship.Id]);
+            var body = FittedBodies.Build(input, ship, fits[ship.Id], results[fits[ship.Id]]);
             if (!body.Accepted) return new(null, body.Failure);
             bodies.Add(body.Value!);
             foreach (var module in body.Value!.Modules) ecm |= module.Kind == ModuleKind.Ecm;
         }
         if (ecm)
             for (var s = 0; s < bodies.Count; s++) bodies[s] = bodies[s] with { EcmFit = bodies[s].SessionFit };
-        var receivers = CombatReceivers.Validate(bodies, fits);
+        var receivers = CombatReceivers.Validate(bodies, fits, results);
         if (!receivers.Accepted) return new(null, receivers.Failure);
         var receiverFailures = receivers.Value!;
         if (receiverFailures.Count > 0)
@@ -105,10 +108,10 @@ public static partial class CombatAdmission
             degraded.AddRange(receiverFailures);
             return new(admitted.Value with { RequestedFits = requested, Degraded = degraded.AsReadOnly() }, null);
         }
-        if (FittedDrones.Add(ships, bodies, fits) is { } droneError) return new(null, droneError);
+        if (FittedDrones.Add(ships, bodies, fits, results) is { } droneError) return new(null, droneError);
         var combat = Compile(new(input.Seed, bodies,
             Station: input.Station is null ? null : new StationInput(input.Station.ServiceDurationUs)),
-            replayProjection: true, scriptControls: input.ScriptControls);
+            replayProjection: true, scriptControls: input.ScriptControls, evaluated: results);
         var normalized = new FittedInitialState[input.Ships.Count];
         for (var s = 0; s < normalized.Length; s++)
         {
@@ -122,7 +125,7 @@ public static partial class CombatAdmission
                     if (item.Path == module.Path) { module = module with { State = item.State }; break; }
                 modules[m] = module;
             }
-            var supplies = FittedBodies.Supplies(ship.State, fit);
+            var supplies = FittedBodies.Supplies(ship.State, fit, results[fit]);
             if (!supplies.Accepted) return new(null, supplies.Failure);
             normalized[s] = ship.State with { Modules = modules, Supplies = supplies.Value! };
         }

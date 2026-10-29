@@ -6,8 +6,13 @@ public static class CombatReceivers
 {
     public static bool Supported(CombatModuleInput module, CombatShipInput ship, CombatShipInput target,
         IReadOnlyDictionary<string, CompiledFit> fits, int disruptors, bool checkRuntime = true)
+        => Supported(module, ship, target, fits[target.Id].Evaluate(),
+            module.Kind == ModuleKind.Nos ? fits[ship.Id].Evaluate() : null, disruptors, checkRuntime);
+
+    internal static bool Supported(CombatModuleInput module, CombatShipInput ship, CombatShipInput target,
+        FitResult targetResult, FitResult? sourceResult, int disruptors, bool checkRuntime = true)
     {
-        var hull = fits[target.Id].Evaluate().Items["ship"];
+        var hull = targetResult.Items["ship"];
         var receiver = module.Kind switch
         {
             ModuleKind.StasisWeb => 2115, ModuleKind.TargetPainter => 2114,
@@ -26,7 +31,7 @@ public static class CombatReceivers
         }
         rejected |= checkRuntime && module.Kind == ModuleKind.TrackingDisruption && disruptors > 1;
         rejected |= module.Kind == ModuleKind.Nos
-            && fits[ship.Id].Evaluate().Items[module.FitPath ?? module.Id].GetValueOrDefault(1945) != 0;
+            && sourceResult!.Items[module.FitPath ?? module.Id].GetValueOrDefault(1945) != 0;
         rejected |= module.Kind is ModuleKind.RemoteRepair or ModuleKind.RemoteCapacitor
             && (target.Team != ship.Team || hull[854] != 0 || hull[872] != 0
                 || !double.IsFinite(hull[2116]) || hull[2116] < 0);
@@ -40,7 +45,7 @@ public static class CombatReceivers
     }
 
     internal static FittedPreparation<List<CombatMechanismDiagnostic>> Validate(List<CombatShipInput> ships,
-        IReadOnlyDictionary<string, CompiledFit> fits)
+        IReadOnlyDictionary<string, CompiledFit> fits, IReadOnlyDictionary<CompiledFit, FitResult> results)
     {
         var failures = new List<CombatMechanismDiagnostic>();
         var disruptors = new Dictionary<string, int>(StringComparer.Ordinal);
@@ -68,7 +73,7 @@ public static class CombatReceivers
                 if (target is null) return new(null, new(FittedAdmissionError.InvalidInput,
                     ship.Id + "/" + module.Id + "/target"));
                 var count = disruptors.GetValueOrDefault(module.Target);
-                if (!Supported(module, ship, target, fits, count))
+                if (!Supported(module, ship, target, results[fits[target.Id]], results[fit], count))
                 {
                     if (module.Active) failures.Add(new(ship.Id + "/" + item.Path, item.TypeId, effect,
                         count > 1 ? "multiple tracking disruptors outside C1-C8 coverage"

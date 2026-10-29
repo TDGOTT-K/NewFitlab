@@ -30,9 +30,13 @@ public static class CombatMechanisms
 
     public static List<CombatMechanismDiagnostic> Check(CompiledFit fit, string ship,
         IReadOnlySet<int>? disabledEffects = null)
+        => Check(fit, fit.Evaluate(), ship, disabledEffects);
+
+    internal static List<CombatMechanismDiagnostic> Check(CompiledFit fit, FitResult result, string ship,
+        IReadOnlySet<int>? disabledEffects = null)
     {
         var failures = new List<CombatMechanismDiagnostic>();
-        var values = fit.Evaluate().Items;
+        var values = result.Items;
         foreach (var item in fit.Items)
         {
             if (item.TypeId < 0) continue;
