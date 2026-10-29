@@ -23,6 +23,7 @@ public sealed class FittingRpcServer
     private readonly FittingCatalog catalog;
     private readonly CharacterSkills skills;
     private readonly SkillPointProjection skillPoints;
+    private readonly SkillAdjustment skillAdjustment;
     private readonly MarketTaxonomy market;
     private readonly TypeDescriptions descriptions;
     private readonly TypeEffects effects;
@@ -42,6 +43,7 @@ public sealed class FittingRpcServer
         sentryApplication = new(session);
         missileApplication = new(session);
         skillPoints = new(session.Data);
+        skillAdjustment = new(session.Data);
         market = new(session.Data);
         descriptions = new(session.Data);
         effects = new(session.Data);
@@ -171,6 +173,8 @@ public sealed class FittingRpcServer
         "skills.describe" => skills.Describe(CharacterSkillContract.Read<SkillDescribeRequest>(parameters)),
         "skills.admitSnapshot" => skills.AdmitSnapshot(CharacterSkillContract.Read<SkillSnapshotRequest>(parameters)),
         "skills.projectPoints" => skillPoints.Project(CharacterSkillContract.Read<SkillPointRequest>(parameters)),
+        "skills.adjustPrerequisites" => skillAdjustment.Adjust(
+            CharacterSkillContract.Read<SkillAdjustmentRequest>(parameters)),
         "engine.info" => Info(parameters),
         _ => throw new RpcFault(-32601, "Method not found."),
     };
