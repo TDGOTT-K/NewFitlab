@@ -15,17 +15,16 @@ public sealed class SkillAdjustmentTests
     {
         var profile = new SkillProfile(new Dictionary<int, int> { [3302] = 1, [3300] = 0, [3449] = 0 }, 0);
         var before = JsonSerializer.Serialize(profile);
-        var service = new SkillAdjustment(Shared.Data);
-        var request = Request(profile, [3302]);
-        var result = service.Adjust(request);
+        var service = new SkillPrerequisites(Shared.Data);
+        var result = service.Adjust([3302], profile);
         Assert.True(result.Complete); Assert.Empty(result.Unavailable);
-        Assert.Equal(new RaisedSkill(3300, 0, 1, true), Assert.Single(result.RaisedSkills));
+        Assert.Equal(new SkillPrerequisiteRaise(3300, 0, 1, true), Assert.Single(result.RaisedSkills));
         Assert.Equal(new[] { 3300, 3302 }, result.EvaluatedTypeIds);
         Assert.Equal(1, result.Profile.Level(3300)); Assert.Equal(0, result.Profile.Level(3449));
         Assert.NotSame(profile.Levels, result.Profile.Levels); Assert.Equal(before, JsonSerializer.Serialize(profile));
-        Assert.Equal(JsonSerializer.Serialize(result), JsonSerializer.Serialize(service.Adjust(request)));
-        Assert.Empty(service.Adjust(request with { Profile = result.Profile }).RaisedSkills);
-        var advanced = service.Adjust(Request(new(new Dictionary<int, int> { [11084] = 1 }, 0), [11084]));
+        Assert.Equal(JsonSerializer.Serialize(result), JsonSerializer.Serialize(service.Adjust([3302], profile)));
+        Assert.Empty(service.Adjust([3302], result.Profile).RaisedSkills);
+        var advanced = service.Adjust([11084], new(new Dictionary<int, int> { [11084] = 1 }, 0));
         Assert.True(advanced.Complete); Assert.Equal(5, advanced.Profile.Level(3302));
         Assert.Contains(advanced.RaisedSkills, r => r.TypeId == 3302 && r.ToLevel == 5 && !r.WasExplicit);
         foreach (var id in advanced.EvaluatedTypeIds)
@@ -36,22 +35,23 @@ public sealed class SkillAdjustmentTests
     [Fact]
     public void DefaultsZerosHigherLevelsEmptySelectionsAndUnselectedDependentsRemainExplicit()
     {
-        var service = new SkillAdjustment(Shared.Data);
+        var service = new SkillPrerequisites(Shared.Data);
         for (var level = 0; level <= 5; level++)
         {
             var profile = new SkillProfile(new Dictionary<int, int> { [3300] = 0, [3449] = 0 }, level);
-            var result = service.Adjust(Request(profile, [3302]));
+            var result = service.Adjust([3302], profile);
             Assert.Equal(level, result.Profile.DefaultLevel); Assert.Equal(0, result.Profile.Level(3449));
             Assert.Equal(level > 0 ? 1 : 0, result.Profile.Level(3300));
             Assert.Equal(level > 0 ? 1 : 0, result.RaisedSkills.Count);
-            var higher = service.Adjust(Request(new(new Dictionary<int, int> { [3300] = 5 }, level), [3302]));
+            var higher = service.Adjust([3302], new(new Dictionary<int, int> { [3300] = 5 }, level));
             Assert.Empty(higher.RaisedSkills); Assert.Single(higher.Profile.Levels);
         }
-        var zero = Request(new(new Dictionary<int, int> { [3302] = 0 }, 5), [3302]);
-        Assert.Empty(service.Adjust(zero).EvaluatedTypeIds); Assert.Empty(service.Adjust(zero).RaisedSkills);
-        var empty = service.Adjust(zero with { TypeIds = [] });
-        Assert.True(empty.Complete); Assert.Equal(zero.Profile.Levels, empty.Profile.Levels);
-        var unselected = service.Adjust(Request(new(new Dictionary<int, int> { [11084] = 1 }, 0), [3300]));
+        var zero = new SkillProfile(new Dictionary<int, int> { [3302] = 0 }, 5);
+        Assert.Empty(service.Adjust([3302], zero).EvaluatedTypeIds);
+        Assert.Empty(service.Adjust([3302], zero).RaisedSkills);
+        var empty = service.Adjust([], zero);
+        Assert.True(empty.Complete); Assert.Equal(zero.Levels, empty.Profile.Levels);
+        var unselected = service.Adjust([3300], new(new Dictionary<int, int> { [11084] = 1 }, 0));
         Assert.Empty(unselected.EvaluatedTypeIds); Assert.Equal(0, unselected.Profile.Level(3302));
     }
 
@@ -69,29 +69,44 @@ public sealed class SkillAdjustmentTests
     public void SyntheticMalformedRawPairsAreUnavailableNotDefaulted(int attribute, double? value, string reason)
     {
         var data = Alter(3302, new() { [attribute] = value });
-        var request = Request(new(new Dictionary<int, int> { [3302] = 1 }, 0), [3302]);
-        var result = new SkillAdjustment(data).Adjust(request);
-        Assert.False(result.Complete); Assert.Equal(reason, Assert.Single(result.Unavailable).Reason);
+        var profile = new SkillProfile(new Dictionary<int, int> { [3302] = 1 }, 0);
+        var result = new SkillPrerequisites(data).Adjust([3302], profile);
+        Assert.False(result.Complete);
+        Assert.Equal(Enum.Parse<SkillPrerequisiteUnavailableReason>(reason, true),
+            Assert.Single(result.Unavailable).Reason);
         Assert.Equal(1, result.Unavailable[0].Slot); Assert.Empty(result.RaisedSkills);
         Assert.Equal(0, result.Profile.Level(3300));
+        Assert.Equal(reason, Assert.Single(new SkillAdjustment(data)
+            .Adjust(Request(profile, [3302])).Unavailable).Reason);
     }
 
     [Fact]
     public void MissingDeclarationDefinitionsAndPartialValidEdgesNeverClaimCompletion()
     {
-        var request = Request(new(new Dictionary<int, int> { [3302] = 1 }, 0), [3302]);
-        var partial = new SkillAdjustment(Alter(3302, new() { [275] = null, [183] = 3449 })).Adjust(request);
+        var profile = new SkillProfile(new Dictionary<int, int> { [3302] = 1 }, 0);
+        var partialData = Alter(3302, new() { [275] = null, [183] = 3449 });
+        var partial = new SkillPrerequisites(partialData).Adjust([3302], profile);
         Assert.False(partial.Complete); Assert.Equal(1, partial.Profile.Level(3300));
-        Assert.Contains(partial.Unavailable, d => d.TypeId == 3302 && d.Reason == "missingSkillDeclaration");
-        Assert.Contains(partial.Unavailable, d => d.Slot == 2 && d.Reason == "incompletePair");
+        Assert.Contains(partial.Unavailable, d => d.TypeId == 3302
+            && d.Reason == SkillPrerequisiteUnavailableReason.MissingSkillDeclaration);
+        Assert.Contains(partial.Unavailable, d => d.Slot == 2
+            && d.Reason == SkillPrerequisiteUnavailableReason.IncompletePair);
+        var partialWire = new SkillAdjustment(partialData).Adjust(Request(profile, [3302]));
+        Assert.Equal(new[] { "missingSkillDeclaration", "incompletePair" },
+            partialWire.Unavailable.Select(d => d.Reason));
         var tables = Tables(); tables.Attributes = tables.Attributes.Where(a => a.AttributeId != 277).ToArray();
-        var absent = new SkillAdjustment(StaticData.FromTables(tables)).Adjust(request);
+        var absentData = StaticData.FromTables(tables);
+        var absent = new SkillPrerequisites(absentData).Adjust([3302], profile);
         Assert.False(absent.Complete); Assert.Equal(0, absent.Profile.Level(3300));
-        Assert.Equal("unavailableSlotDefinitions", Assert.Single(absent.Unavailable).Reason);
-        var unavailable = new SkillAdjustment(Shared.Data).Adjust(Request(
-            new(new Dictionary<int, int> { [20127] = 1 }, 0), [20127]));
+        Assert.Equal(SkillPrerequisiteUnavailableReason.UnavailableSlotDefinitions,
+            Assert.Single(absent.Unavailable).Reason);
+        Assert.Equal("unavailableSlotDefinitions", Assert.Single(new SkillAdjustment(absentData)
+            .Adjust(Request(profile, [3302])).Unavailable).Reason);
+        var unavailable = new SkillPrerequisites(Shared.Data).Adjust([20127],
+            new(new Dictionary<int, int> { [20127] = 1 }, 0));
         Assert.False(unavailable.Complete); Assert.Empty(unavailable.RaisedSkills);
-        Assert.Equal("missingSkillDeclaration", Assert.Single(unavailable.Unavailable).Reason);
+        Assert.Equal(SkillPrerequisiteUnavailableReason.MissingSkillDeclaration,
+            Assert.Single(unavailable.Unavailable).Reason);
     }
 
     [Fact]
@@ -99,15 +114,16 @@ public sealed class SkillAdjustmentTests
     {
         var data = Alter(3302, new() { [183] = 3300, [278] = 4 },
             (3300, new() { [182] = 3302, [277] = 5 }));
-        var request = Request(new(new Dictionary<int, int> { [3302] = 1 }, 0), [3302, 3300]);
-        var service = new SkillAdjustment(data); var result = service.Adjust(request);
+        var profile = new SkillProfile(new Dictionary<int, int> { [3302] = 1 }, 0);
+        var service = new SkillPrerequisites(data); var result = service.Adjust([3302, 3300], profile);
         Assert.True(result.Complete); Assert.Equal(4, result.Profile.Level(3300));
         Assert.Equal(5, result.Profile.Level(3302)); Assert.Equal(2, result.EvaluatedTypeIds.Count);
-        Assert.Equal(new[] { new RaisedSkill(3300, 0, 4, false), new RaisedSkill(3302, 1, 5, true) },
+        Assert.Equal(new[] { new SkillPrerequisiteRaise(3300, 0, 4, false),
+            new SkillPrerequisiteRaise(3302, 1, 5, true) },
             result.RaisedSkills);
         Assert.Equal(JsonSerializer.Serialize(result),
-            JsonSerializer.Serialize(service.Adjust(request with { TypeIds = [3300, 3302] })));
-        Assert.Empty(service.Adjust(request with { Profile = result.Profile }).RaisedSkills);
+            JsonSerializer.Serialize(service.Adjust([3300, 3302], profile)));
+        Assert.Empty(service.Adjust([3302, 3300], result.Profile).RaisedSkills);
     }
 
     [Theory]

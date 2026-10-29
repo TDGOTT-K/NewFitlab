@@ -659,6 +659,8 @@ complete 仅表示选中 minima 全部已知；minimumTotal 为其和，否则 n
 #### 8.1.2a 显式本地先修调整 `skill-prerequisites-v1`
 
 #944 adds `skills.adjustPrerequisites` with `Fitting/skill-prerequisites-v1.schema.json`, shared by CLI/MCP.
+Dogma `SkillPrerequisites` owns the JSON-free typed adjustment, raw declarations and availability reasons.
+Host admits the request/version/SDE identity and projects the typed result into the unchanged wire contract (#958).
 Request: `{schemaVersion,dataBuild,dataSourceSha256,typeIds,profile}`. The build/SHA must match loaded SDE;
 `profile` is the already-intended caller state with unchanged SkillProfile default/explicit-zero interpretation.
 `typeIds` explicitly selects up to2000 unique known skills: a preset sends its selected catalog IDs.
