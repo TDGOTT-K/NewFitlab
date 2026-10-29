@@ -497,6 +497,13 @@ speed.max 采用 Speed10（原始37引用 Acceleration11，但数值是速度）
 
 #### 8.1.0a Selected projectile application `turret-application-v1`
 
+#941 aligns all existing static fit projections with fit.evaluate physical admission: excluded items do not
+abort the request; admitted items are evaluated and fit issues are returned (average keeps usage.issues).
+Malformed schemas/versions/input roles/targets still fail admission. A selected missile input that is physically
+excluded returns unavailable/notAdmitted with null source/values; an absent input modulePath is still invalid.
+This additive error-to-result compatibility change requires consumers to handle nullable missile source.
+Admitted outputs, default fit stats, serializer exactness and domain arithmetic are unchanged.
+
 #906 adds opt-in `fit.turretApplication`, with strict request/response definitions in
 `Fitting/turret-application-v1.schema.json`. Request is `{schemaVersion,fit,modulePath,target}`;
 fit remains the unchanged fit-eval-v1 object. Target explicitly supplies positive finite
@@ -541,7 +548,9 @@ offline/online 行为 inactive、耗用 0；active/overload 从最终模块属�
 周期除 1000 后相除。按冻结 53ac `EveFitting.cs:937-987` 选择唯一 isDefault 效果并只支付一次；
 同绑定的非默认效果（如 projectile34/barrage263）不重复计费，不同耗电/周期绑定明确 unavailable。
 首批支持效果 4/9/10/27/34/6184/6197/6731；武器需选定弹药，非零再激活延迟、缺失属性/单位、
-特殊或未知主动机制明确 unavailable，不猜测、不以 0 填缺口。畸形输入及 Dogma Error 返回 -32602。
+特殊或未知主动机制明确 unavailable，不猜测、不以 0 填缺口。畸形 schema/版本/字段/输入角色仍返回 -32602。
+物理装配排除遵循[共享准入约定](#810a-selected-projectile-application-turret-application-v1)：
+不因被排除项的 Dogma Error 拒绝整请求，求值已准入余项并在 issues 返回装配问题。
 UNSUPPORTED/ATTRIBUTE_FAULT 或 unavailable 行使 complete=false，totalOwnUsageGjPerSecond=null；
 knownOwnUsageSubtotalGjPerSecond 仅累加已知行，不冒充完整负载；完整时总量等于逐模块之和。
 
@@ -557,7 +566,9 @@ knownOwnUsageSubtotalGjPerSecond 仅累加已知行，不冒充完整负载；�
 #893 独立方法 `fit.missileApplication` 接受 `{schemaVersion:"missile-application-v1",fit:<fit-eval-v1请求>,
 modulePath:"high:0",target:{signatureRadiusMeters:40,speedMetersPerSecond:100}}`；两目标值必填，
 签名有限正数（m）、速度有限非负数（m/s），是目标绝对速率，不是相对或横向速度。
-Host/MCP/schema 共用一次准入与求值；未知路径/坏目标/坏 fit 为 -32602，重复/未知字段拒绝。
+Host/MCP/schema 共用一次准入与求值；畸形 schema/版本/字段/输入角色、坏目标及不存在于输入模块的路径为 -32602。
+物理装配排除遵循[共享准入约定](#810a-selected-projectile-application-turret-application-v1)，求值已准入余项并返回 issues。
+选定输入模块若被排除，返回 status=`unavailable`、reason=`notAdmitted`、`source:null`、`values:null`，不报整请求错误。
 只选已发布 group509 发射器和 group384 弹药的 active/overload 单一源；T2 弹药、rapid/rocket/heavy/
 cruise/torpedo 和其他家族为 unsupported；inactive/unloaded、最终属性缺失/损坏为 unavailable。
 不可用时 `values:null` 并给出 reason，不以 0 或基础伤害代替；无整船/部分和字段。
@@ -778,6 +789,38 @@ complete 仅表示选中 minima 全部已知；minimumTotal 为其和，否则 n
 未知版本/字段、缺必填、必填 null、重复 JSON 成员/技能 ID、非整数/越界/超过2000行均返回 -32602，无 result。
 无状态、无 OAuth/网络/训练队列/时长，不改变 reportedOnly 快照来源，不要求 GUI 实现公式。
 
+#### 8.1.2a 显式本地先修调整 `skill-prerequisites-v1`
+
+#944 adds `skills.adjustPrerequisites` with `Fitting/skill-prerequisites-v1.schema.json`, shared by CLI/MCP.
+Dogma `SkillPrerequisites` owns the JSON-free typed adjustment, raw declarations and availability reasons.
+Host admits the request/version/SDE identity and projects the typed result into the unchanged wire contract (#958).
+Request: `{schemaVersion,dataBuild,dataSourceSha256,typeIds,profile}`. The build/SHA must match loaded SDE;
+`profile` is the already-intended caller state with unchanged SkillProfile default/explicit-zero interpretation.
+`typeIds` explicitly selects up to2000 unique known skills: a preset sends its selected catalog IDs.
+Only positive-effective roots and their reachable positive declarations are evaluated, not unselected dependents.
+To check a retained whole local profile, explicitly select all its positive roots; no implicit lowering/cascade.
+
+Return schema/engine/SDE identity, `semantics:"raiseSelectedPrerequisites"`, a separate `profile`, sorted
+`raisedSkills:[{typeId,fromLevel,toLevel,wasExplicit}]`, `evaluatedTypeIds`, `unavailable:[{typeId,slot,reason}]`
+and `complete`. Keep the original map and default untouched, preserve higher levels and unrelated zeros;
+raise an explicit zero only when a reachable declaration requires it, reporting every final increase.
+Repeated edges use maximum required level; each skill declaration is read once. Monotonic cycles terminate
+at the same fixed point, not a claim of feasible training order. Repeating adjusted input adds no further raises.
+
+Use raw explicit official SDE pairs182/277,183/278,184/279,1285/1286,1289/1287,1290/1288 with verified
+requiredSkillN/Level definitions, never normalized RequiredSkills (which substitutes0 for missing levels).
+Explicit275 is a conservative skill-Dogma availability marker, not an SP/rank formula or attribute default.
+Only in an available sparse declaration does an absent pair mean no declared edge. Missing275/definitions,
+one-sided/invalid pairs or unknown/non-skill targets produce diagnostics, not invented absence/completion.
+Valid edges may still raise a partial profile; `complete:false` whenever any selected/reachable metadata is
+unavailable. Complete is only scoped declaration coverage, never every skill, account or full511-skill credit.
+The retained GUI229 old-public helper and captured3302→3300I/11084→3302V support bounded raise-only behavior;
+official3503375 declarations are authoritative metadata. No new native oracle or dual-reference claim.
+
+Invalid/stale inputs, duplicate members/root IDs, noncanonical keys, unknown/non-skill input IDs and level
+violations return -32602 with no result. Existing character-skills-v1, projectPoints, raw edits, fitting,
+snapshots/provenance and all saved/shared/account state are unchanged. This explicit operation never saves.
+
 #### 8.1.3 官方市场分类 `market-taxonomy-v1`
 
 独立 additive 契约，schema 为 `src/NEngine.Host/Fitting/market-taxonomy-v1.schema.json`，
@@ -955,7 +998,10 @@ distance 为非负有限米数，经 `ReplayCommand.range` 记录。出发时取
 准备时可替换或 stop，已在途不能取消。拟合速度/质量/耗电、扰断、支付和到达时长由运行期读取。
 采用冻结53ac原生本地端点实验的75%/5度起跳策略及支付/时长，12.1(3) medium；不是服务器轨迹认证。
 在途状态为 `warping`，保留原生出发位置和零速度，到达事件提交端点；不插值虚构连续轨迹。
-旧 `ship.warp` 和模块 `reload` 仍返回 ERR_UNSUPPORTED。
+旧 `ship.warp` 仍返回 ERR_UNSUPPORTED。#940 的 `ship.reload(address,chargeType)` 只接通当前准入常规武器弹种；
+独立弹药槽保留最后成功声明，已观察到同弹种装填时不产生新意图或重启计时。任意换弹种、组与注电仍不支持。
+公开命令为 `action='reload',module=<物品路径>,chargeTypeId=<当前弹种>`；其他命令省略新增可空字段，旧载荷不变。
+部分弹仓、储备预留、周期/装填/满仓/无储备拒绝与完成恢复仍由既有 C9 Rules owner 负责，不新增公式或参考。
 `setOverload(address,bool)` 接通普通炮台、导弹、本地/远程盾甲维修、neut/nos/注电/远程电容与已准入 EWAR，
 使用独立持续过载槽；#719 已捕获的非注电源族覆盖实际支付、热损伤、烧毁与接收端清理，不仅是资格标记。
 #725/#761 的 default effect 48 注电来源资格与拟合过载周期采用[既有 Pyfa/SDE 判定](https://github.com/TDGOTT-K/NewFitlab/issues/725#issuecomment-6333093467)，
@@ -1442,6 +1488,18 @@ tools/capture/        生成参考的脚本（Pyfa 在独立 Python 环境里跑
 - `ne check` 输出一屏以内：静态/战斗/待判定的通过数，加上失败分组前 10 名。
   分组按"统计量 × 解释里贡献最大的效果"聚类，每组附一个最小复现案例 ID。
 - 新增覆盖等于加案例数据，不需要写新测试代码。手写单元测试只用于 Kernel、DetMath 和难以经案例覆盖的边界。
+
+#941 adds separate derived groups to ne check/JSON without changing legacy static/combat subtotals.
+Each derived row runs the existing Host projection against retained fixture values before receiving a verdict;
+only real numeric comparisons can earn a pass. Metadata-only/no-reference rows do not earn pass credit.
+Groups report executed comparisons and reference gaps; --case derived/<group>/<sample-id> selects a row.
+Capacitor usage compares native initial-cycle rates/cost/cycle, excluding negative native receipt rates.
+Average compares only genuinely captured fitted capacity/recharge, NOT uncaptured average roots/stability.
+Discrete retains the existing native schedule/outcome comparisons and the narrow #895 option-B 3824/3825
+time boundary as an explicit reference gap; existing exact engine-schedule regressions remain mandatory.
+Turret compares retained fitted attributes/probability/mean/damage, not synthetic scalar controls.
+Missile/fighter groups currently have zero rows: this main contains no fitted reference fixtures for them.
+No unmerged weapon-family fixtures are imported, and reference bytes/tolerances/bitwise records/12.1 are unchanged.
 ## 10. 现有代码怎么处理
 
 | 代码 | 处理 | 理由 |

@@ -23,7 +23,7 @@ public static partial class CombatAdmission
         // including previous-tick guidance and one-second acquisition deadlines.
         events += 6 * droneCommandEvents;
         for (var s = 0; s < combat.Ships.Length; s++)
-            events += Math.Min(combat.Ships.Length - 1, checked((int)combat.Ships[s].Fitted!.MaxLockTargets));
+            events += Math.Min(combat.Ships.Length - 1, checked((int)combat.Ships[s].Fitted!.LockStorageCapacity));
 
         // Partition enqueues the entire next-tick batch while earlier cycles and timers remain live.
         // Reserve the external seeds plus one forwarded activation/start per seed. Persistent cycle,

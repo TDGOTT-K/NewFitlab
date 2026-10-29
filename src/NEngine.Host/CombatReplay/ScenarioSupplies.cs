@@ -1,4 +1,5 @@
 using NEngine.Dogma.Fit;
+using NEngine.Rules.Eve.Combat;
 
 namespace NEngine.Host.CombatReplay;
 
@@ -16,7 +17,7 @@ internal static class ScenarioSupplies
             double Attribute(FitItem source, int attr) => values[source.Path!].GetValueOrDefault(attr,
                 fit.Data.TryGetTypeAttribute(fit.Data.Type(source.TypeId), attr, out var value)
                     ? value : fit.Data.Attribute(attr).DefaultValue);
-            var capacity = checked((int)(Attribute(item, 38) / Attribute(charge, 161)));
+            var capacity = MagazineCapacity.FromVolumes(Attribute(item, 38), Attribute(charge, 161));
             var supply = state.Supplies.GetValueOrDefault(path) ?? new(capacity, 0);
             if (supply.Loaded > capacity)
                 throw new ScenarioFault("INVALID_INPUT", state.Id + "/supplies/" + path, "Capacity exceeded");

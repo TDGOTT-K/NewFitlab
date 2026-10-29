@@ -54,7 +54,7 @@ public static partial class CombatAdmission
             || attributes[56] != 1 || !double.IsFinite(cycle) || cycle < 1000 || cycle > 3_600_000_000
             || cycle != Math.Truncate(cycle) || !double.IsFinite(reload) || reload < 1000
             || reload > 3_600_000_000 || reload != Math.Truncate(reload)) return CombatAdmissionError.Value;
-        var magazine = (int)decimal.Floor((decimal)capacity / (decimal)volume);
+        var magazine = MagazineCapacity.FromVolumes(capacity, volume);
         var hull = result.Items["ship"];
         ships[0] = source with
         {

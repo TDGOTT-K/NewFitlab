@@ -16,6 +16,7 @@
 | `cycling` | 布尔 | 当前存在尚未结束的已支付周期；资源不足的重试等待不算周期。 |
 | `deactivating` | 布尔 | `cycling && (!desiredActive || !autoRepeat)`，当前周期结束后停止。 |
 | `charge`, `charges` | 整数/`null` | 弹种 ID 与装填数量；不可用为 `null`。 |
+| `canReload` | 布尔 | 当前槽有准入的常规炮台/导弹 reload owner；不表示库存足够或当前可执行。 |
 | `cycleStartUs`, `cycleUs` | 微秒/`null` | 已支付周期的开始时刻与周期长度；非 `cycling` 时开始时刻为 `null`。 |
 | `heat`, `damaged` | `number \| null` | 模块温度仍为 `null`；支持热机制时损坏比例为 `1-hitpoints/capacity`。 |
 | `blocked` | 字符串/`null` | 最近机制阻塞原因，不是同步动作返回码的完整替代。 |
@@ -54,10 +55,32 @@ ship.deactivate('H1');
 只写独立自动重复配置槽。关闭后让当前已支付周期完成；激活不重置此开关。
 返回 `OK`、`ERR_NOT_OWNER`、`ERR_BUSY`、`ERR_INVALID_ARGS` 或 `ERR_UNSUPPORTED`。
 合法但无装备、无准入周期的槽位和 G 组地址返回 `ERR_UNSUPPORTED`，不伪造组命令。
-非法槽名或非布尔 enabled 返回 `ERR_INVALID_ARGS`。换弹命令仍属 #535 其余切片。
+非法槽名或非布尔 enabled 返回 `ERR_INVALID_ARGS`。
 
 同模块运行槽最后一次成功调用覆盖前一次；失败调用不覆盖成功意图。
 过载、弹药的批准接口不是运行槽别名，见 [设计](design.md)。
+
+## `ship.reload(address, chargeType): number`
+
+#940 仅接通已准入普通炮台/导弹的**当前弹种**，不切换弹种，不支持注电、无人机、武器组或新家族。
+`chargeType` 是正整数 SDE type ID（最大 2147483647），必须等于 `ship.modules[address].charge`。
+返回 `OK`、`ERR_NOT_OWNER`、`ERR_BUSY`、`ERR_INVALID_ARGS` 或 `ERR_UNSUPPORTED`。
+非法槽名/弹种参数返回 `ERR_INVALID_ARGS`；G 组、空槽、无 reload owner 或不同弹种返回 `ERR_UNSUPPORTED`。
+只写独立弹药槽，失败不覆盖此前成功意图；同 tick 重复声明合并，观察到同弹种正在装填时返回 `OK` 但不记录新命令，
+不重置计时器。空闲且部分装填时仍登记当前弹种的 reload；完成后再次显式调用是新请求。
+本地不预扣储备，不改运行、重复或过载意图；满弹仓、无储备、周期中与实际装填中的拒绝、支付、完成和恢复射击
+仍由既有 Rules owner 判定，结果从下一快照的 `reload`、`charges` 与己方事件读取。
+异步 `commandRejected` 的周期/装填中、满仓、无储备分别映射 `code=-4/-8/-6`；`OK` 不保证机制接受。
+
+公开 `ReplayCommand` 增加可省略的整数 `chargeTypeId`：
+`{ship:'a', action:'reload', module:'high:0', chargeTypeId:185}`。
+该动作要求当前弹种；缺失/非正整数为 `INVALID_ARGS`，不同弹种/无支持槽为 `UNSUPPORTED_MECHANISM`。
+其他动作的旧字段、计时与默认序列化不变；导出/验证重放记录的命令，不重新运行脚本。
+保留 C9 #343/#344 的离线参考；本次公开/脚本/回放控制是接线与确定性回归，不冒充新原生参考。
+
+```js
+if (ship.modules?.H1?.canReload) ship.reload('H1', ship.modules.H1.charge);
+```
 
 ## `ship.setOverload(address, enabled): number`
 

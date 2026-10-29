@@ -57,7 +57,7 @@ public static class CombatBenchmarkScenario
                     var charge = path + "/charge";
                     double C(int attribute) => Attribute(data, result, charge, attribute);
                     var profile = new DamageVector(C(114), C(116), C(117), C(118));
-                    var magazine = (int)(A(38) / C(161));
+                    var magazine = MagazineCapacity.FromVolumes(A(38), C(161));
                     modules.Add(new(path, ModuleKind.Turret, true, target, A(64) * profile.Total,
                         Microseconds(A(51)), A(54), A(6), profile, Tracking: A(160),
                         SignatureResolution: A(620), Falloff: A(158), Ammo: magazine, AmmoPerActivation: 1,

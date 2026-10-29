@@ -15,7 +15,7 @@ internal static class LiveSourceAdmission
     {
         int[] attributes = kind switch
         {
-            ModuleKind.Turret => [51, 6, 54, 64, 160, 158],
+            ModuleKind.Turret => [51, 6, 54, 64, 160, 158, 620],
             ModuleKind.Missile => [51, 6, 54, 64],
             ModuleKind.LocalRepair or ModuleKind.RemoteRepair => [73, 6, 54, 68, 84, 2044],
             ModuleKind.Neutralizer => [73, 6, 54, 97, 2044],
