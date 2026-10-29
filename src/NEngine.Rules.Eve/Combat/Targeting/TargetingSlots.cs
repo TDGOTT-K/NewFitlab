@@ -1,8 +1,9 @@
 using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat.Fitted;
 
 namespace NEngine.Rules.Eve.Combat.Targeting;
 
-internal readonly record struct LockSlot(int Target, bool Locked, AcquisitionTimer Pending)
+internal readonly record struct LockSlot(int Target, bool Locked, AcquisitionTimer Pending, long StartOrder = 0)
 {
     internal static LockSlot Empty => new(-1, false, new(default, EntityId.None));
 }
@@ -14,6 +15,7 @@ internal sealed class LockSlotCodec : IRowCodec<LockSlot>
         writer.Int32(row.Target); writer.Int32(row.Locked ? 1 : 0);
         writer.Int32(row.Pending.Completion.Slot); writer.Int64(row.Pending.Completion.Generation);
         writer.Entity(row.Pending.Target); writer.Int64(row.Pending.StartUs); writer.Int64(row.Pending.CompleteUs);
+        writer.Int64(row.StartOrder);
     }
 }
 
@@ -76,8 +78,8 @@ internal sealed partial class TargetingModule
         var due = checked(context.TimeUs + duration);
         var timer = context.ScheduleTimer(new(due, EvePhases.Id(EvePhase.PreDecisionReload), 0,
             context.Id, 2, source, item.Data.Token, slot));
-        slots![slot].Write(source, new(target.Index, false, new(timer, target, context.TimeUs, due)));
-        context.Emit((int)ProjectionFact.LockStarted, source, target, EntityId.None, duration);
+        var order = context.Emit((int)ProjectionFact.LockStarted, source, target, EntityId.None, duration);
+        slots![slot].Write(source, new(target.Index, false, new(timer, target, context.TimeUs, due), order));
     }
 
     private int Find(EntityId source, int target)
@@ -98,6 +100,11 @@ internal sealed partial class TargetingModule
 
     private void ApplySlots(in DeferredCommand command, ModuleContext context)
     {
+        if (command.Data.Code == LiveHullCommands.Refresh)
+        {
+            ReconcileLimit(command.Data.Target, context);
+            return;
+        }
         if (command.Data.Code == 2)
         {
             var index = Find(command.Data.Source, command.Data.Target.Index);
@@ -117,6 +124,42 @@ internal sealed partial class TargetingModule
                     Release(source, slot, source == lost ? EveReason.SourceUnavailable
                         : reason, context);
             }
+        }
+    }
+
+    /// <summary>
+    /// Owner #960: fitted settlement keeps completed locks and reconciles pending starts before later events.
+    /// </summary>
+    private void ReconcileLimit(EntityId source, ModuleContext context)
+    {
+        // Completed rows remain untouched even when they alone exceed the reduced limit.
+        var used = 0;
+        var pending = 0;
+        for (var i = 0; i < slots!.Length; i++)
+        {
+            var row = slots[i].Read(source);
+            if (row.Locked) used++;
+            else if (row.Target >= 0) pending++;
+        }
+        var limit = api.Maximum(source);
+        if (pending == 0 || used + pending <= limit) return;
+        var previous = -1L;
+        // Slot reuse and equal-time starts cannot determine priority. The emitted start sequence can.
+        for (var n = 0; n < slots.Length; n++)
+        {
+            var next = -1;
+            var order = long.MaxValue;
+            for (var i = 0; i < slots.Length; i++)
+            {
+                var row = slots[i].Read(source);
+                if (row.Target < 0 || row.Locked || row.StartOrder <= previous || row.StartOrder >= order) continue;
+                next = i;
+                order = row.StartOrder;
+            }
+            if (next < 0) break;
+            previous = order;
+            if (used < limit) used++;
+            else Release(source, next, EveReason.LockLimit, context);
         }
     }
 }
