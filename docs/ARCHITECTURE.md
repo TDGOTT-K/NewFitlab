@@ -1410,18 +1410,27 @@ Admission 的静态配装替换与通用、战斗准入迁移均已完成。
 同时由 Sol 并行（不依赖地基细节）：Pyfa 的 Python 环境和 eve.db、Pyfa 采集脚本、
 旧引擎采集脚本、仓库清理与归档、GitHub 仓库推送与自托管 runner。
 
-以上已完成。之后由 coordinator 主跑：有 `ready` issue 先做；没有时从下面未完成的项里拆 1–3 个有边界的
-issue（写明完成标志的哪一部分）。阶段 1 收尾和阶段 2 并行；阶段 2 内按顺序，前一项完成标志达成后再开下一项；例外：R1 不依赖 C9，可以和 C9 并行，但须在 C10 之前完成。
+以上地基及下表 S1–S5、C1–C12、R1 的原定工程里程碑均已交付；表中链接指向关闭的 issue 与已合入 PR，
+仅核对既定切片，不表示全部 EVE 机制、全部脚本接线或参考缺口均已完成。
+当前工作按用户 2026-10-25 优先级：先完成 [#848 非战斗产品与 GUI 接口](https://github.com/TDGOTT-K/NewFitlab/issues/848)，
+再继续 [#847 战斗机制与脚本 API](https://github.com/TDGOTT-K/NewFitlab/issues/847)。
+coordinator 从对应入口选取有边界的 `ready` issue，不因旧阶段表已完成而推断当前产品已齐全。
 
-阶段 1 收尾（静态配装）：
+阶段 1 静态配装工程里程碑（不等于阶段 1 产品交付）：
 
-| # | 工作 | 完成标志 |
-|---|---|---|
-| S1 | 工具生成 `effects-coverage.json`：所有已发布可装配类型（舰船、模块、弹药、无人机、植入体、增效剂、子系统、建筑物）引用的效果，分已实现、无属性作用、未实现 | CI 校验文件最新；未实现项按引用它的已发布类型数排序 |
-| S2 | 按 S1 缺口从大到小实现效果，每个效果配采集生成的案例 | 按引用数加权覆盖 ≥ 99%，剩余项在文件里写明原因 |
-| S3 | 争议值逐类判定（第 12.1 节），判定进 `cases/DEVIATIONS.md` 并编码进比对 | disputed = 0，或剩余项都是 `needs-user` |
-| S4 | 案例扩充：每个已发布舰船组和建筑物组至少一个代表配装，含战略巡洋（子系统组合）、旗舰、超旗舰 | 每组 ≥ 1 例，全部 pass |
-| S5 | 参考缺口审计：能补参考的补采集，不能补的按类写原因 | 每类 gap 都有原因 |
+阶段 1 **产品状态：未完成**。S1–S5 只核销原定工程里程碑，不核销第 5 节的产品目标。
+产品只有在 [#848](https://github.com/TDGOTT-K/NewFitlab/issues/848) 与
+[GUI #134](https://github.com/TDGOTT-K/NewFitLabGui/issues/134) 跟踪的派生输出经 GUI 端到端交付后才算完成。
+默认 `fit.evaluate` 仍将 `cap.stability`、`damage.applied`、`fighters` 列为 unsupported；
+独立派生端点合入不等于 GUI 已展示或完整产品已验收，持续 tank 等余项仍按 #848 跟踪。
+
+| # | 工作 | 完成标志 | 交付状态与依据 |
+|---|---|---|---|
+| S1 | 工具生成 `effects-coverage.json`：所有已发布可装配类型（舰船、模块、弹药、无人机、植入体、增效剂、子系统、建筑物）引用的效果，分已实现、无属性作用、未实现 | CI 校验文件最新；未实现项按引用它的已发布类型数排序 | milestone complete；[#136](https://github.com/TDGOTT-K/NewFitlab/issues/136) → [PR #137](https://github.com/TDGOTT-K/NewFitlab/pull/137) |
+| S2 | 按 S1 缺口从大到小实现效果，每个效果配采集生成的案例 | 按引用数加权覆盖 ≥ 99%，剩余项在文件里写明原因 | milestone complete（阈值与余项分类，不是全部机制实现）；[#253](https://github.com/TDGOTT-K/NewFitlab/issues/253) → [PR #255](https://github.com/TDGOTT-K/NewFitlab/pull/255)，后续有界补齐如 [#677](https://github.com/TDGOTT-K/NewFitlab/issues/677) → [PR #756](https://github.com/TDGOTT-K/NewFitlab/pull/756) |
+| S3 | 争议值逐类判定（第 12.1 节），判定进 `cases/DEVIATIONS.md` 并编码进比对 | disputed = 0，或剩余项都是 `needs-user` | milestone complete；末项 [#352](https://github.com/TDGOTT-K/NewFitlab/issues/352) → [PR #353](https://github.com/TDGOTT-K/NewFitlab/pull/353)；后续问题仍按第 12.1 节 |
+| S4 | 案例扩充：每个已发布舰船组和建筑物组至少一个代表配装，含战略巡洋（子系统组合）、旗舰、超旗舰 | 每组 ≥ 1 例，全部 pass | milestone complete（含下述 Starbase 例外）；[#483](https://github.com/TDGOTT-K/NewFitlab/issues/483) → [PR #484](https://github.com/TDGOTT-K/NewFitlab/pull/484)，[#486](https://github.com/TDGOTT-K/NewFitlab/issues/486) → [PR #491](https://github.com/TDGOTT-K/NewFitlab/pull/491) |
+| S5 | 参考缺口审计：能补参考的补采集，不能补的按类写原因 | 每类 gap 都有原因 | milestone complete（原因审计，不是零 gap）；[#465](https://github.com/TDGOTT-K/NewFitlab/issues/465) → [PR #466](https://github.com/TDGOTT-K/NewFitlab/pull/466)，[#467](https://github.com/TDGOTT-K/NewFitlab/issues/467) 与 [#489](https://github.com/TDGOTT-K/NewFitlab/issues/489) 以既有证据核销、无新增 PR |
 
 S4 的 category23 Starbases 按[用户裁决 #486](https://github.com/TDGOTT-K/NewFitlab/issues/486#issuecomment-6131103508)
 以一个已记录的原生参考缺口完成：锁定 SDE3503375 的全部 26 个已发布组、195 个已发布类型，
@@ -1444,42 +1453,55 @@ C1 的单船打靶、双船对射、维修对抗已有真实旧引擎参考，�
 `ne check` 经 `CombatProvenance.Validate` 校验来源与场景/参考一致，再以 `CombatCaseRunner` 执行场景，
 用现有 `Comparer.JudgeStats` / `JudgeValue` 比对观测值；格式及指纹重建约定见 `cases/README.md` 的 C1 节。
 
-| # | 工作 | 完成标志 |
-|---|---|---|
-| C1 | 战斗案例框架：场景格式、采集、`ne check` 战斗分组 | 单船打靶、双船对射、维修对抗三个场景通过 |
-| C2 | 炮塔命中与伤害：追踪、射程与失准、命中质量与 wrecking、伤害进入防御层 | 近/远/高横向速度三档通过 |
-| C3 | 导弹实体：发射、飞行、爆炸速度与半径 | 大小目标、快慢目标场景通过 |
-| C4 | 无人机实体：放出、移动、攻击、回收、带宽 | 场景通过 |
-| C5 | 毁灭与换目标：结构归零后锁定、循环、引用全部清理 | 多船混战无悬挂引用，哈希固定 |
-| C6 | 电容战：中和、吸取、注入 | 场景通过 |
-| C7 | 电子战：ECM、阻尼、干扰、扰断、网子、标记 | 每类至少一个场景通过 |
-| C8 | 远程维修与远程电容 | 后勤场景通过 |
-| C9 | 停靠出站、补给弹药与换弹 | 场景通过；停靠、出站、补给事件补进 8.2.6.2 |
-| R1 | 战斗会话与回放（8.2）：`scenario.*` 方法和 combat-replay-v1 输出，只用已实现的 C1–C8 机制，不含脚本，命令只来自 `input` 和 `manual`；`ne replay verify` | (1) 所有能用真实配装和显式初始状态表达的 C1–C8 案例，均经公开 combat session 的 `open → step → verify`；其余合成案例仍由既有引擎回归测试覆盖；非默认规则集也按 header 身份复现，不受 Host 默认值变更影响；(2) 暂停后手动换目标再继续，导出的回放通过校验（世界哈希与输出内容都一致）；(3) 无脚本场景分 1 次和分 300 次 step，导出文件逐字节相同；(4) 同一 `opId` 重试 step/apply 拿回原结果、不重复执行，旧修订号的 apply 被拒，丢失响应后用 `opId` 或 `scenario.frames` 补回的帧与原帧相同；(5) 跳到任意 tick 的 `activeEffects` 与顺序推进一致，多来源网子各占一条；(6) 分别篡改回放中的护盾值、命中位置、manifest 的 `typeId` 和 `base` 值，`ne replay verify` 都报出位置和路径；同引擎/SDE 版本下篡改规则集身份、机制参数或覆盖项，在建世界前报 `VERSION_MISMATCH` 与 header 路径；(7) 初始数据超预算的 open 不创建会话；录制预算调小后耗尽，step 在 tick 边界停下返回 `RECORD_BUDGET`，导出的回放通过校验且无记录丢失；(8) 离线后仍有未实现被动效果的模块开启降级后照样被拒，合法降级的模块运行中被激活时命令被拒并进命令记录；(9) 含未实现机制的场景被拒并给出路径；(10) 跑长 step 时 close 按 8.2.2.2 取消并等待完整 tick，在途 step 响应完整且先于 close 响应，线程结束后才释放名额；其他会话及 `fit.evaluate` 延迟不受影响；(11) 100 舰 300 s 基准负载满足 8.2.5 体积目标 |
-| C10 | 脚本运行环境与 Screeps 风格 API（第 7.1 节） | 示例脚本（锁定最近敌舰、接近、开火、`Memory` 记目标）经 CLI 和 MCP 跑通；经 `scenario.*` 跑通并导出回放，该回放通过 `ne replay verify`（不运行脚本，世界哈希与输出内容一致，不要求重新执行脚本得到相同文件）；初始脚本使 open 达到预算时原子拒绝且不占会话名额；不 step 而重复 apply 不同代码包或同包替换，新增包与替换记录在准入时计费，超预算拒绝不保留 source、不改变 tick/revision/Memory/已接受脚本或记录，拒绝后导出的既有回放仍完整且通过校验；死循环脚本在 `tickLimit` 处中止且 tick 正常完成；同一 CPU 基准脚本在两台机器上的 `getUsed()` 相差不超过 20%；满负载基准（10 个所有者用满 `limit`，以及一个打满单 tick 上限）在参考机上 tick 墙钟不超过 1 s |
-| C11 | 性能：100 舰混合达到第 1 节目标 | 现有 CI 基准的 `mixed`（100 舰）单项结果达标（第 1、8 节） |
-| C12 | 打开 `Capabilities.CombatAvailable` | C1–C11 完成 |
+| # | 工作 | 完成标志 | 交付状态与依据 |
+|---|---|---|---|
+| C1 | 战斗案例框架：场景格式、采集、`ne check` 战斗分组 | 单船打靶、双船对射、维修对抗三个场景通过 | 已完成；[#135](https://github.com/TDGOTT-K/NewFitlab/issues/135) → [PR #138](https://github.com/TDGOTT-K/NewFitlab/pull/138) |
+| C2 | 炮塔命中与伤害：追踪、射程与失准、命中质量与 wrecking、伤害进入防御层 | 近/远/高横向速度三档通过 | 已完成；[#143](https://github.com/TDGOTT-K/NewFitlab/issues/143) → [PR #145](https://github.com/TDGOTT-K/NewFitlab/pull/145) |
+| C3 | 导弹实体：发射、飞行、爆炸速度与半径 | 大小目标、快慢目标场景通过 | 已完成既定切片；[#147](https://github.com/TDGOTT-K/NewFitlab/issues/147) → [PR #219](https://github.com/TDGOTT-K/NewFitlab/pull/219)；合成案例不冒充原生配装参考 |
+| C4 | 无人机实体：放出、移动、攻击、回收、带宽 | 场景通过 | 已完成既定切片；[#235](https://github.com/TDGOTT-K/NewFitlab/issues/235) → [PR #239](https://github.com/TDGOTT-K/NewFitlab/pull/239)；运行期扩展另见 #607 各项 |
+| C5 | 毁灭与换目标：结构归零后锁定、循环、引用全部清理 | 多船混战无悬挂引用，哈希固定 | 已完成；[#252](https://github.com/TDGOTT-K/NewFitlab/issues/252) → [PR #257](https://github.com/TDGOTT-K/NewFitlab/pull/257) |
+| C6 | 电容战：中和、吸取、注入 | 场景通过 | 已完成；[#260](https://github.com/TDGOTT-K/NewFitlab/issues/260) → [PR #261](https://github.com/TDGOTT-K/NewFitlab/pull/261)、[#262](https://github.com/TDGOTT-K/NewFitlab/issues/262) → [PR #264](https://github.com/TDGOTT-K/NewFitlab/pull/264)、[#265](https://github.com/TDGOTT-K/NewFitlab/issues/265) → [PR #266](https://github.com/TDGOTT-K/NewFitlab/pull/266) |
+| C7 | 电子战：ECM、阻尼、干扰、扰断、网子、标记 | 每类至少一个场景通过 | 已完成；[#268](https://github.com/TDGOTT-K/NewFitlab/issues/268) → [PR #271](https://github.com/TDGOTT-K/NewFitlab/pull/271)、[#274](https://github.com/TDGOTT-K/NewFitlab/issues/274) → [PR #277](https://github.com/TDGOTT-K/NewFitlab/pull/277)、[#276](https://github.com/TDGOTT-K/NewFitlab/issues/276) → [PR #282](https://github.com/TDGOTT-K/NewFitlab/pull/282)、[#284](https://github.com/TDGOTT-K/NewFitlab/issues/284) → [PR #285](https://github.com/TDGOTT-K/NewFitlab/pull/285)、[#287](https://github.com/TDGOTT-K/NewFitlab/issues/287) → [PR #290](https://github.com/TDGOTT-K/NewFitlab/pull/290)、[#293](https://github.com/TDGOTT-K/NewFitlab/issues/293) → [PR #297](https://github.com/TDGOTT-K/NewFitlab/pull/297) |
+| C8 | 远程维修与远程电容 | 后勤场景通过 | 已完成；[#326](https://github.com/TDGOTT-K/NewFitlab/issues/326) → [PR #329](https://github.com/TDGOTT-K/NewFitlab/pull/329)、[#327](https://github.com/TDGOTT-K/NewFitlab/issues/327) → [PR #330](https://github.com/TDGOTT-K/NewFitlab/pull/330) |
+| C9 | 停靠出站、补给弹药与换弹 | 场景通过；停靠、出站、补给事件补进 8.2.6.2 | 已完成既定切片；[#340](https://github.com/TDGOTT-K/NewFitlab/issues/340) → [PR #365](https://github.com/TDGOTT-K/NewFitlab/pull/365)、[#343](https://github.com/TDGOTT-K/NewFitlab/issues/343) → [PR #344](https://github.com/TDGOTT-K/NewFitlab/pull/344)、[#391](https://github.com/TDGOTT-K/NewFitlab/issues/391) → [PR #399](https://github.com/TDGOTT-K/NewFitlab/pull/399)；非任意物品换弹全覆盖 |
+| R1 | 战斗会话与回放（8.2）：`scenario.*` 方法和 combat-replay-v1 输出，只用已实现的 C1–C8 机制，不含脚本，命令只来自 `input` 和 `manual`；`ne replay verify` | (1) 所有能用真实配装和显式初始状态表达的 C1–C8 案例，均经公开 combat session 的 `open → step → verify`；其余合成案例仍由既有引擎回归测试覆盖；非默认规则集也按 header 身份复现，不受 Host 默认值变更影响；(2) 暂停后手动换目标再继续，导出的回放通过校验（世界哈希与输出内容都一致）；(3) 无脚本场景分 1 次和分 300 次 step，导出文件逐字节相同；(4) 同一 `opId` 重试 step/apply 拿回原结果、不重复执行，旧修订号的 apply 被拒，丢失响应后用 `opId` 或 `scenario.frames` 补回的帧与原帧相同；(5) 跳到任意 tick 的 `activeEffects` 与顺序推进一致，多来源网子各占一条；(6) 分别篡改回放中的护盾值、命中位置、manifest 的 `typeId` 和 `base` 值，`ne replay verify` 都报出位置和路径；同引擎/SDE 版本下篡改规则集身份、机制参数或覆盖项，在建世界前报 `VERSION_MISMATCH` 与 header 路径；(7) 初始数据超预算的 open 不创建会话；录制预算调小后耗尽，step 在 tick 边界停下返回 `RECORD_BUDGET`，导出的回放通过校验且无记录丢失；(8) 离线后仍有未实现被动效果的模块开启降级后照样被拒，合法降级的模块运行中被激活时命令被拒并进命令记录；(9) 含未实现机制的场景被拒并给出路径；(10) 跑长 step 时 close 按 8.2.2.2 取消并等待完整 tick，在途 step 响应完整且先于 close 响应，线程结束后才释放名额；其他会话及 `fit.evaluate` 延迟不受影响；(11) 100 舰 300 s 基准负载满足 8.2.5 体积目标 | 已完成；[#355](https://github.com/TDGOTT-K/NewFitlab/issues/355) → [PR #382](https://github.com/TDGOTT-K/NewFitlab/pull/382)、[#356](https://github.com/TDGOTT-K/NewFitlab/issues/356) → [PR #493](https://github.com/TDGOTT-K/NewFitlab/pull/493)、[#357](https://github.com/TDGOTT-K/NewFitlab/issues/357) → [PR #495](https://github.com/TDGOTT-K/NewFitlab/pull/495)；下文保留逐案例参考/排除记账 |
+| C10 | 脚本运行环境与 Screeps 风格 API（第 7.1 节） | 示例脚本（锁定最近敌舰、接近、开火、`Memory` 记目标）经 CLI 和 MCP 跑通；经 `scenario.*` 跑通并导出回放，该回放通过 `ne replay verify`（不运行脚本，世界哈希与输出内容一致，不要求重新执行脚本得到相同文件）；初始脚本使 open 达到预算时原子拒绝且不占会话名额；不 step 而重复 apply 不同代码包或同包替换，新增包与替换记录在准入时计费，超预算拒绝不保留 source、不改变 tick/revision/Memory/已接受脚本或记录，拒绝后导出的既有回放仍完整且通过校验；死循环脚本在 `tickLimit` 处中止且 tick 正常完成；同一 CPU 基准脚本在两台机器上的 `getUsed()` 相差不超过 20%；满负载基准（10 个所有者用满 `limit`，以及一个打满单 tick 上限）在参考机上 tick 墙钟不超过 1 s | 已完成原定标志；[#498](https://github.com/TDGOTT-K/NewFitlab/issues/498) → [PR #502](https://github.com/TDGOTT-K/NewFitlab/pull/502)、[#505](https://github.com/TDGOTT-K/NewFitlab/issues/505) → [PR #513](https://github.com/TDGOTT-K/NewFitlab/pull/513)、[#507](https://github.com/TDGOTT-K/NewFitlab/issues/507) → [PR #508](https://github.com/TDGOTT-K/NewFitlab/pull/508)、[#509](https://github.com/TDGOTT-K/NewFitlab/issues/509) → [PR #514](https://github.com/TDGOTT-K/NewFitlab/pull/514)；[#522](https://github.com/TDGOTT-K/NewFitlab/issues/522) 核销全部标志（含既有两机校准，无新增 PR），不是全部未来 API |
+| C11 | 性能：100 舰混合达到第 1 节目标 | 现有 CI 基准的 `mixed`（100 舰）单项结果达标（第 1、8 节） | 已完成既有 mixed 场景验收；[#523](https://github.com/TDGOTT-K/NewFitlab/issues/523) 以既有绿色 CI 核销、无新增 PR；不是新增全部机制的性能声明 |
+| C12 | 打开 `Capabilities.CombatAvailable` | C1–C11 完成 | 已完成；[#524](https://github.com/TDGOTT-K/NewFitlab/issues/524) → [PR #526](https://github.com/TDGOTT-K/NewFitlab/pull/526)；当前 `Capabilities.CombatAvailable` 为 `true` |
 
-C10 的脚本机制缺口由 [#607](https://github.com/TDGOTT-K/NewFitlab/issues/607) 按原批准顺序跟踪。
-#621 只合入第 1 项导航实现，不代表整个机制清单完成；其案例证据仍由 #630 验收。
-以下各项是有边界的交付，不扩大原 C1–C9 的已验收切片，也不因 API 名称存在就算机制完成。
+C10 后续脚本机制清单 [#607](https://github.com/TDGOTT-K/NewFitlab/issues/607) 的六项子验收现已完成，
+实现、独立证据与接线按下表核销。#621 是最初导航实现，其后 #630 的证据验收不可省略。
+以下仍是有边界的交付，不扩大原 C1–C9 的已验收切片，也不因 API 名称存在就算机制完成。
 
 | #607 项 | 实现与验收跟踪 | 完成标志 |
 |---|---|---|
-| 1 导航 | #621 已合入；[#630](https://github.com/TDGOTT-K/NewFitlab/issues/630) 待验收 | orbit、keepAtRange、alignTo 的可观察运动有可重现参考证据；不可采集时明确记录参考缺口，规则疑问走第 12.1 节；自身回放不冒充独立参考 |
-| 2 周期与锁定 | [#632](https://github.com/TDGOTT-K/NewFitlab/issues/632)，未完成 | 周期末停用与独立 auto-repeat；拟合/技能锁定上限（含大于 4）及各有计时器的并发获取，均有战斗案例 |
-| 3 运行期无人机 | [#633](https://github.com/TDGOTT-K/NewFitlab/issues/633)，未完成 | 战斗中放出、回舱后再放出及改攻击目标，有生命周期、容量/带宽与目标失败案例；不是初始部署 |
-| 4 过载与热量 | [#634](https://github.com/TDGOTT-K/NewFitlab/issues/634)，未完成 | 运行期开关结算真实属性，机架热量、模块热损伤及烧毁均有案例；未实现热量保持不可用，不报 0 |
-| 5 跃迁运动 | [#635](https://github.com/TDGOTT-K/NewFitlab/issues/635)，未完成 | warpTo 的实际运动、指定距离到达及电容/扰断等拒绝路径有案例；现有扰断模块不算跃迁 |
-| 6 无人机返回环绕 | [#636](https://github.com/TDGOTT-K/NewFitlab/issues/636)，四个独立原生案例；C20/O15 脚本接线余项 [#733](https://github.com/TDGOTT-K/NewFitlab/issues/733) | 返回母舰后留在太空环绕，可再次攻击；有运动与状态案例，明确区别于 returnToBay |
+| 1 导航 | 已完成；[#630](https://github.com/TDGOTT-K/NewFitlab/issues/630) → [PR #652](https://github.com/TDGOTT-K/NewFitlab/pull/652)，原实现 [PR #621](https://github.com/TDGOTT-K/NewFitlab/pull/621) | orbit、keepAtRange 有原生运动参考；alignTo 采用 #630 用户裁决并保留无原生轨迹参考的缺口，自身回放不冒充独立参考 |
+| 2 周期与锁定 | 已完成；[#632](https://github.com/TDGOTT-K/NewFitlab/issues/632) → [PR #641](https://github.com/TDGOTT-K/NewFitlab/pull/641)，脚本 [PR #689](https://github.com/TDGOTT-K/NewFitlab/pull/689)、规则集对齐 [PR #700](https://github.com/TDGOTT-K/NewFitlab/pull/700) | 周期末停用与独立 auto-repeat；拟合/技能锁定上限（含大于 4）及各有计时器的并发获取，均有战斗案例；原生缺口不冒充全命令等价 |
+| 3 运行期无人机 | 已完成；[#633](https://github.com/TDGOTT-K/NewFitlab/issues/633) → [PR #714](https://github.com/TDGOTT-K/NewFitlab/pull/714)，脚本 [PR #732](https://github.com/TDGOTT-K/NewFitlab/pull/732) | 战斗中放出、回舱后再放出及改攻击目标，有生命周期、容量/带宽与目标失败案例；不是初始部署 |
+| 4 过载与热量 | 已完成；[#634](https://github.com/TDGOTT-K/NewFitlab/issues/634) → [PR #721](https://github.com/TDGOTT-K/NewFitlab/pull/721)，有界余项 [PR #729](https://github.com/TDGOTT-K/NewFitlab/pull/729)、[PR #761](https://github.com/TDGOTT-K/NewFitlab/pull/761)、[PR #766](https://github.com/TDGOTT-K/NewFitlab/pull/766) | 运行期开关、机架热量、模块热损伤与烧毁已有案例；注电和普通结构消费者的原生参考边界仍按下文记录，模块温度不可用不报 0 |
+| 5 跃迁运动 | 已完成；[#635](https://github.com/TDGOTT-K/NewFitlab/issues/635) → [PR #717](https://github.com/TDGOTT-K/NewFitlab/pull/717)，来源绑定 [PR #728](https://github.com/TDGOTT-K/NewFitlab/pull/728) | warpTo 的实际运动、指定距离到达及电容/扰断等路径有案例；成功、拒绝及不同停用语义的证据边界见下文，扰断模块不冒充跃迁 |
+| 6 无人机返回环绕 | 已完成；[#636](https://github.com/TDGOTT-K/NewFitlab/issues/636) → [PR #734](https://github.com/TDGOTT-K/NewFitlab/pull/734)，[#733](https://github.com/TDGOTT-K/NewFitlab/issues/733) → [PR #740](https://github.com/TDGOTT-K/NewFitlab/pull/740) 接通 C20/O15 | 四个独立原生案例；返回母舰后留在太空环绕，可再次攻击；有运动与状态案例，明确区别于 returnToBay |
 
 每项独立 PR，先按本节采集参考或记录精确参考缺口，规则疑问仍按第 12.1 节；
 保留确定性回放回归、既有参考和性能门槛，`ne check` 通过数不低于 main。
-只有六项机制及各自案例验收均完成才关闭 #607，不能用仅完成一项的 PR 关闭总项。
-若继续拆分，父项必须保留每个剩余完成标志的独立 issue 链接，不能丢失范围。
-[#535](https://github.com/TDGOTT-K/NewFitlab/issues/535) 只负责已实现机制的脚本接线；
-接线在机制 PR 或明确链接的后续 PR 完成，尚缺机制的操作继续返回 `ERR_UNSUPPORTED`。
-本清单不代表 API 已全部接通；导航/观察协议文字对齐另由 #631 跟踪。
+#607 由上述六项已关闭子 issue 与合入 PR 完成核销，不是仅凭 #621 关闭总项。
+[#535](https://github.com/TDGOTT-K/NewFitlab/issues/535) 的现状审计以实际主分支为准：
+`warpTo` 已接通，旧 `warp()` 仍是明确的 `ERR_UNSUPPORTED` 占位；模块组、无准入周期或不支持过载的
+对象继续返回不可用，不能把这些资格边界改成成功包装器。
+当前准入常规武器同弹种装填的公共/脚本接线已由 [#940](https://github.com/TDGOTT-K/NewFitlab/issues/940)
+与 [PR #956](https://github.com/TDGOTT-K/NewFitlab/pull/956) 交付；任意换弹种、武器组及注电装填仍未实现。
+#535 据此核销已实现机制的接线；尚缺机制的扩展归 #847，不把资格/类型边界误报为接线缺失或成功。
+导航/观察协议文字对齐 #631 已关闭。
+
+已验收 [#946 / PR #954](https://github.com/TDGOTT-K/NewFitlab/pull/954) 交付实时无人机接线和新锁定请求上限检查，
+不等于后续锁定生命周期规则已经验收。[#960](https://github.com/TDGOTT-K/NewFitlab/issues/960) 仍 OPEN，
+但已由[用户选择 B](https://github.com/TDGOTT-K/NewFitlab/issues/960#issuecomment-6489637864) 转为 ready，
+不是仍待研究：奖励撤销的同一事件边界保留全部已完成锁；按真实开始顺序保留额度内的 pending、正常取消其余项及完成计时器。
+已有完成锁即使超额也不驱逐，新请求仍遵守 #954 的实时总数限制。
+实现源码 `21f7d8d192f70ac7cceccc1e5d1f519257bcada4` 已完成聚焦验证与源码审查，但 **UNACCEPTED**，
+尚待正常最终 PR canonical / resulting-main 验收；本节不将它标为已交付。
+此为无适用 legacy/Pyfa 转换参考的用户规则选择；合成/回放回归不增加原生参考或 `ne check` 信用，
+原始 [#946 证据](https://github.com/TDGOTT-K/NewFitlab/issues/946#issuecomment-6474155628)、#847 与第 12.1 节边界不变。
 
 C11 读取现有基准输出 `scenario=mixed ships=100` 的单项结果验收，范围限定为该 100 舰场景。
 整套基准的 CI 守卫作为仓库准入继续独立执行，既有场景、阈值和失败条件保持不变。
