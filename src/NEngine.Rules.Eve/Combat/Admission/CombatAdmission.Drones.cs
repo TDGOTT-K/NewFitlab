@@ -1,12 +1,14 @@
 using NEngine.Dogma.Fit;
 using NEngine.Kernel.Attributes;
 using NEngine.Rules.Eve.Combat.Drones;
+using NEngine.Rules.Eve.Combat.Fitted;
 
 namespace NEngine.Rules.Eve.Combat.Admission;
 
 public static partial class CombatAdmission
 {
     private static CombatAdmissionError Drones(CombatShipInput[] inputs, CombatShipInput[] ships,
+        ShipDefinition[] owners,
         Dictionary<string, int> shipIndex, List<FittedModule> modules,
         out DroneDefinition[] drones, out string location)
     {
@@ -99,11 +101,23 @@ public static partial class CombatAdmission
                 damageProfile,
                 droneAttributes[160], droneAttributes[620], droneAttributes[158], 0, 0, 0, 0, false, 0,
                 RepairLayer.Armor, 0, false, modules[weapon].HitSample, null, modules[weapon].Drone);
+            if (ReferenceEquals(owners[owner].Fitted?.Program, fit.Program))
+            {
+                int[] liveAttributes = [51, 54, 160, 620, 158, 64, 114, 116, 117, 118,
+                    37, 508, 665, 416, 1272];
+                var liveSlots = new int[liveAttributes.Length];
+                for (var a = 0; a < liveAttributes.Length; a++)
+                    liveSlots[a] = fit.Slots.TryGetValue(new(item, liveAttributes[a]), out var slot) ? slot : -1;
+                modules[weapon] = modules[weapon] with { LiveSource = new(liveAttributes, liveSlots) };
+            }
             drones[i] = new(input.Id, owner, target, weapon, new(p.RecallAtUs, maxSpeed, cruiseSpeed,
                 mass, inertia, chaseDistance, flyRange, DroneLifecyclePolicy.DockRange,
                 DroneLifecyclePolicy.DockSpeed, p.FitPath, runtime, initialStatus,
                 attributes.Get(usage), attributes.Get(limit), checked((int)attributes.Get(countLimit)),
                 evaluated.Items["char"].GetValueOrDefault(458), droneAttributes.GetValueOrDefault(161)));
+            if (modules[weapon].LiveSource is not null)
+                drones[i] = drones[i] with { Carrier = new([458, 352, 1271],
+                    [fit.Slots[new(0, 458)], countLimit, limit]) };
         }
         location = "";
         return CombatAdmissionError.None;
