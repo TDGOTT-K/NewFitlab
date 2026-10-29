@@ -6,7 +6,8 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 
 public static partial class CombatAdmission
 {
-    private static CombatAdmissionError Motion(CombatMotionInput? input, out MotionDefinition? motion)
+    private static CombatAdmissionError Motion(CombatMotionInput? input,
+        IReadOnlyDictionary<CompiledFit, FitResult> results, out MotionDefinition? motion)
     {
         motion = null;
         if (input is null) return CombatAdmissionError.None;
@@ -19,7 +20,7 @@ public static partial class CombatAdmission
             || !fit.Slots.TryGetValue(new(hull, 70), out var inertia)
             || !fit.Slots.TryGetValue(new(hull, 4), out var mass))
             return CombatAdmissionError.UnsupportedMotion;
-        var result = fit.Evaluate();
+        var result = results[fit];
         for (var i = 0; i < result.Issues.Count; i++)
             if (result.Issues[i].Severity == IssueSeverity.Error) return CombatAdmissionError.UnsupportedMotion;
         var state = new AttributeState(fit.Program);

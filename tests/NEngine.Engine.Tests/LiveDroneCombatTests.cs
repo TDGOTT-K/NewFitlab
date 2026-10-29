@@ -1,4 +1,5 @@
 using NEngine.Dogma.Fit;
+using System.Text.Json.Nodes;
 using NEngine.Host;
 using NEngine.Host.CombatReplay;
 using NEngine.Kernel.Admission;
@@ -18,7 +19,7 @@ namespace NEngine.Engine.Tests;
 public sealed class LiveDroneCombatTests
 {
     private static CombatSession Session(bool painter, bool signalFirst = false,
-        string amplifier = "Drone Damage Amplifier II")
+        string amplifier = "Drone Damage Amplifier II", int completed = 1)
     {
         var fit = CombatReplaySessionTests.Fit((painter ? "[Vexor, live]\n" : "[Tristan, live]\n")
             + "Small Armor Repairer II\n" + (signalFirst ? "Signal Amplifier II\nDrone Damage Amplifier II\n"
@@ -28,7 +29,8 @@ public sealed class LiveDroneCombatTests
                 "red", "T" + i, CombatReplaySessionTests.Fit(painter && i == 0
                     ? "[Rifter, painted]\n" : "[Raven, tank]\n")))]);
         var initial = new ScenarioBuilder(input).State;
-        initial = new(initial.Ships.Select(s => s.Id == "a" ? s with { Locks = ["t0"],
+        initial = new(initial.Ships.Select(s => s.Id == "a" ? s with
+            { Locks = Enumerable.Range(0, completed).Select(i => "t" + i).ToArray(),
             Modules = s.Modules.Select(m => m.Path == "low:0" ? m with { State = ModuleState.Overload }
                 : m.Path == "med:0" ? m with { State = painter ? ModuleState.Active : ModuleState.Online,
                     TargetId = painter ? "t0" : null } : m).ToArray(), Drones = [new("drone:0", 1, "t0")] }
@@ -102,7 +104,7 @@ public sealed class LiveDroneCombatTests
             return;
         }
         Assert.True(locks.Maximum(ship) < limit);
-        // Only one existing lock: this does not decide the unresolved over-reduced-limit boundary.
+        // One-existing-lock control; the owner-chosen over-reduced-limit cases are separate below.
         var maximum = locks.Maximum(ship);
         var seeds = Enumerable.Range(2, maximum).Select(t => new EventSeed(120000001,
             EvePhases.Id(EvePhase.OrdinaryActivation), t, EveModules.Id(EveModule.Targeting), 1, ship, t, 0));
@@ -112,5 +114,46 @@ public sealed class LiveDroneCombatTests
         Assert.Single(outcomes, e => e.Code == (int)EveEvent.CommandRejected && e.Reason == (int)EveReason.LockLimit);
         sim.Restore(saved); sim.AdvanceTo(121000000); Assert.Equal(hash, sim.StateHash());
         Assert.Equal(outcomes, sim.DrainEvents());
+    }
+
+    [Theory, InlineData("completed-only"), InlineData("mixed-pending"), InlineData("new-request")]
+    public void Owner_limit_loss_keeps_completed_and_cancels_pending_in_start_order(string control)
+    {
+        var test = JsonNode.Parse(File.ReadAllText(Path.Combine(ScenarioStdioClient.Root,
+            "tests/fixtures/lock-limit-loss.json")))![control]!;
+        int[] Values(string key) => test[key]!.AsArray().Select(n => n!.GetValue<int>()).ToArray();
+        var session = Session(false, true, completed: test["completed"]!.GetValue<int>());
+        var d = session.Definition; var ship = d.Ship(0); var sim = new Simulation(session.Simulation);
+        sim.AdvanceTo(120000000);
+        var burn = sim.DrainEvents().First(e => e.Code == (int)EveEvent.ModuleBurnedOut
+            && d.Ships[0].Fitted!.Thermal!.Members[e.Reason].Path == "low:1").TimeUs;
+        sim = new Simulation(session.Simulation);
+        var locks = sim.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
+        var seeds = test["commands"]!.AsArray().Select((c, i) => new EventSeed(burn + c![0]!.GetValue<int>(),
+            EvePhases.Id(EvePhase.OrdinaryActivation), i, EveModules.Id(EveModule.Targeting),
+            c[1]!.GetValue<int>(), ship, c[2]!.GetValue<int>(), 0)).ToArray();
+        if (seeds.Length > 0)
+        {
+            var batch = FutureInputAdmission.Compile(session.Simulation, 0, seeds);
+            Assert.Equal(AdmissionError.None, batch.Error);
+            Assert.True(sim.Enqueue(batch.Value!));
+        }
+        sim.AdvanceTo(burn - 1); sim.DrainEvents(); var saved = sim.Capture();
+        sim.AdvanceTo(burn); Assert.Equal(test["limit"]!.GetValue<int>(), locks.Maximum(ship));
+        Assert.Equal(Values("pending"), Enumerable.Range(0, locks.AcquisitionSlots)
+            .Select(i => locks.Pending(ship, i).Target).Where(t => t != EntityId.None)
+            .Select(t => d.ShipOrdinal(t)).Order());
+        sim.AdvanceTo(burn + 30000000); var events = sim.DrainEvents(); var hash = sim.StateHash();
+        Assert.Equal(Values("cancelled"), events.Where(e => e.Code == (int)EveEvent.LockLost)
+            .Select(e => { Assert.Equal(burn, e.TimeUs); Assert.Equal((int)EveReason.LockLimit, e.Reason);
+                return d.ShipOrdinal(e.Target); }));
+        Assert.Equal(Values("rejectedOffsets").Select(t => burn + t), events
+            .Where(e => e.Code == (int)EveEvent.CommandRejected && e.Reason == (int)EveReason.LockLimit)
+            .Select(e => e.TimeUs));
+        Assert.Equal(Values("completions"), events.Where(e => e.Code == (int)ProjectionFact.LockCompleted)
+            .Select(e => d.ShipOrdinal(e.Target)));
+        Assert.Equal(Values("final"), Enumerable.Range(1, 10).Where(t => locks.Contains(ship, d.Ship(t))));
+        sim.Restore(saved); sim.AdvanceTo(burn + 30000000);
+        Assert.Equal(hash, sim.StateHash()); Assert.Equal(events, sim.DrainEvents());
     }
 }
