@@ -5,12 +5,12 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 internal static class FittedDrones
 {
     internal static FittedAdmissionFailure? Add(IReadOnlyList<FittedShip> ships, List<CombatShipInput> bodies,
-        IReadOnlyDictionary<string, CompiledFit> fits)
+        IReadOnlyDictionary<string, CompiledFit> fits, IReadOnlyDictionary<CompiledFit, FitResult> results)
     {
         foreach (var ship in ships)
         {
             var fit = fits[ship.Id];
-            var values = fit.Evaluate().Items;
+            var values = results[fit].Items;
             foreach (var group in ship.Fit.Drones)
             {
                 // Utility drones may remain in the bay, but have no admitted combat runtime body.

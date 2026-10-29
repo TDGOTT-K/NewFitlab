@@ -5,7 +5,8 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 
 public static partial class CombatAdmission
 {
-    private static CombatAdmissionError StationFits(CombatScenario input, CombatShipInput[] ships)
+    private static CombatAdmissionError StationFits(CombatScenario input, CombatShipInput[] ships,
+        IReadOnlyDictionary<CompiledFit, FitResult> results)
     {
         if (input.Station is null)
         {
@@ -28,7 +29,7 @@ public static partial class CombatAdmission
                 || ship.WarpFit is not null || ship.WebFit is not null || ship.PainterFit is not null
                 || ship.RepairFit is not null || ship.RemoteCapacitorFit is not null || ship.ReloadFit is not null)
                 return CombatAdmissionError.Value;
-            var result = fit.Evaluate();
+            var result = results[fit];
             foreach (var issue in result.Issues)
                 if (issue.Severity == IssueSeverity.Error || issue.Code is "UNSUPPORTED" or "ATTRIBUTE_FAULT")
                     return CombatAdmissionError.Value;
@@ -88,10 +89,11 @@ public static partial class CombatAdmission
         return CombatAdmissionError.None;
     }
 
-    private static StationDefinition? Station(CombatShipInput ship, StationInput? parameters)
+    private static StationDefinition? Station(CombatShipInput ship, StationInput? parameters,
+        IReadOnlyDictionary<CompiledFit, FitResult> results)
     {
         if (ship.StationFit is not { } station) return null;
-        var result = station.Fit.Evaluate();
+        var result = results[station.Fit];
         var volume = 0d;
         foreach (var item in station.Fit.Items)
             if (item.Kind == ItemKind.Charge && item.TypeId == station.ChargeTypeId)
