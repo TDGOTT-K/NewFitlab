@@ -77,7 +77,7 @@ public static partial class CombatAdmission
                     Damage = profile.Total * a[64], Profile = profile, CycleUs = (long)(a[51] * 1000),
                     CapacitorCost = a.GetValueOrDefault(6), Range = a[54], Tracking = a[160], Falloff = a[158],
                     SignatureResolution = a[620], AmmoPerActivation = 1, Ammo = 1,
-                    ReloadCapacity = (int)decimal.Floor((decimal)a[38] / (decimal)volume),
+                    ReloadCapacity = MagazineCapacity.FromVolumes(a[38], volume),
                     ReloadDurationUs = (long)(a[1795] * 1000), ReloadReserve = 0, ReloadChargeTypeId = 0,
                 };
             }
