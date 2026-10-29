@@ -3,12 +3,12 @@ using NEngine.Data.Export;
 using NEngine.Dogma.Fit;
 using NEngine.Rules.Eve.Combat;
 
-namespace NEngine.Host.CombatReplay;
+namespace NEngine.Rules.Eve.Combat.Admission;
 
-internal static class ReplayMechanisms
+public static class CombatMechanisms
 {
     // Runtime coverage is separate from S1's static/no-static verdicts.
-    internal static IReadOnlyDictionary<int, string> Effects { get; } =
+    public static IReadOnlyDictionary<int, string> Effects { get; } =
         new SortedDictionary<int, string>
         {
             [4] = "local-shield", [27] = "local-armor", [10] = "turret", [34] = "turret",
@@ -18,7 +18,7 @@ internal static class ReplayMechanisms
             [6188] = "remote-armor", [6186] = "remote-shield", [6184] = "transfer",
         };
 
-    internal static ModuleKind? Kind(int effect) => effect switch
+    public static ModuleKind? Kind(int effect) => effect switch
     {
         4 or 27 => ModuleKind.LocalRepair, 10 or 34 => ModuleKind.Turret,
         101 or 103 or 104 => ModuleKind.Missile, 48 => ModuleKind.Injection, 6187 => ModuleKind.Neutralizer,
@@ -28,10 +28,15 @@ internal static class ReplayMechanisms
         6184 => ModuleKind.RemoteCapacitor, _ => null,
     };
 
-    internal static List<MechanismDiagnostic> Check(CompiledFit fit, string ship, CombatRuleSet rules)
+    public static List<CombatMechanismDiagnostic> Check(CompiledFit fit, string ship,
+        IReadOnlySet<int>? disabledEffects = null)
+        => Check(fit, fit.Evaluate(), ship, disabledEffects);
+
+    internal static List<CombatMechanismDiagnostic> Check(CompiledFit fit, FitResult result, string ship,
+        IReadOnlySet<int>? disabledEffects = null)
     {
-        var failures = new List<MechanismDiagnostic>();
-        var values = fit.Evaluate().Items;
+        var failures = new List<CombatMechanismDiagnostic>();
+        var values = result.Items;
         foreach (var item in fit.Items)
         {
             if (item.TypeId < 0) continue;
@@ -70,7 +75,7 @@ internal static class ReplayMechanisms
                 { supported = false; reason = "variant outside C1-C8 runtime coverage"; }
                 if (item.Kind == ItemKind.Drone && item.State >= ModuleState.Active && item.GroupId != 100)
                 { supported = false; reason = "only conventional group 100 combat drones are implemented"; }
-                if (!rules.Supports(effect.EffectId))
+                if (disabledEffects?.Contains(effect.EffectId) == true)
                 { supported = false; reason = "disabled by this immutable rule-set coverage policy"; }
                 if (!supported)
                     failures.Add(new(ship + "/" + (item.Path ?? "skill:" + item.TypeId), item.TypeId,
