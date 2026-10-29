@@ -32,6 +32,7 @@ public sealed partial class FittedApi
                     module.Kind is ModuleKind.Turret or ModuleKind.Missile ? 51 : 73, module.CycleUs / 1000d) * 1000)),
                 CapacitorCost = Source(entity, 6, module.CapacitorCost),
                 Range = Source(entity, 54, module.Range),
+                SignatureResolution = Source(entity, 620, module.SignatureResolution),
                 RepairAmount = module.Kind is ModuleKind.LocalRepair or ModuleKind.RemoteRepair
                     ? Source(entity, module.RepairLayer == RepairLayer.Armor ? 84 : 68, module.RepairAmount)
                     : module.RepairAmount,
@@ -42,10 +43,18 @@ public sealed partial class FittedApi
                 PainterPercent = module.Kind == ModuleKind.TargetPainter
                     ? Source(entity, 554, module.PainterPercent!.Value) : module.PainterPercent,
             };
+        if (module.IsDroneWeapon && module.LiveSource is not null) module = ResolveDrone(entity, module);
         return module with { Target = target, HitSample = target >= 0 && module.TargetSamples is not null
             ? module.TargetSamples[target] : module.HitSample };
     }
     public double Attribute(EntityId ship, int slot) => attributes.Get(ship, slot);
+    public int MaximumLocks(EntityId ship)
+    {
+        var fit = definition.Body(ship.Index).Fitted;
+        return checked((int)(fit is { HullLockCountSlot: >= 0, CharacterLockCountSlot: >= 0 }
+            ? Math.Min(Attribute(ship, fit.HullLockCountSlot), Attribute(ship, fit.CharacterLockCountSlot))
+            : fit?.LockStorageCapacity ?? definition.BodyCount - 1));
+    }
     public double Hull(EntityId ship, int attribute, double scalar)
     {
         if (definition.Body(ship.Index).Fitted?.Hull is not { } live) return scalar;

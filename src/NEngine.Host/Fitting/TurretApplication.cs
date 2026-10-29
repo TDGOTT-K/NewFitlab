@@ -1,4 +1,3 @@
-using System.Globalization;
 using NEngine.Dogma.Fit;
 
 namespace NEngine.Host.Fitting;
@@ -36,14 +35,7 @@ public sealed class TurretApplication(FittingSession session)
             || !double.IsFinite(target.AngularSpeedRadPerSecond) || target.AngularSpeedRadPerSecond < 0)
             throw RpcFault.InvalidParams("Target requires finite positive signature and nonnegative range/angular.");
         var input = new FitEvaluator(session).Admit(request.Fit);
-        var selected = false;
-        foreach (var module in input.Modules)
-        {
-            var path = module.Rack.ToString().ToLowerInvariant() + ":"
-                + module.Index.ToString(CultureInfo.InvariantCulture);
-            if (module.Index >= 0 && path == request.ModulePath) selected = true;
-        }
-        if (!selected) throw RpcFault.InvalidParams("modulePath must select a module in fit.modules.");
+        FitEvaluator.RequireSelectedInputModule(input, request.ModulePath);
         var result = session.EvaluateFit(input, out var compiled);
         var projection = FitTurretApplication.Compute(compiled, result, request.ModulePath, target, families);
         var status = projection.Status.ToString();

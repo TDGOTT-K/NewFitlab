@@ -11,7 +11,7 @@ public sealed record MissileApplicationUnits(string Radius, string Speed, string
     string Cycle, string AppliedRate);
 public sealed record MissileApplicationResponse(string SchemaVersion, string EngineVersion, int DataBuild,
     string DataSourceSha256, string Scope, string Assumption, string CyclePolicy,
-    MissileApplicationSource Source, MissileApplicationTargetRequest Target, MissileApplicationUnits Units,
+    MissileApplicationSource? Source, MissileApplicationTargetRequest Target, MissileApplicationUnits Units,
     string Status, string? Reason, FitMissileApplicationValues? Values, IReadOnlyList<FitIssue> Issues);
 
 /// <summary>Opt-in successful-impact light-missile projection. No target, no application result.</summary>
@@ -27,14 +27,13 @@ public sealed class MissileApplication(FittingSession session)
             || !double.IsFinite(target.SpeedMetersPerSecond) || target.SpeedMetersPerSecond < 0)
             throw RpcFault.InvalidParams("Target requires positive signature radius and nonnegative absolute speed.");
         var input = new FitEvaluator(session).Admit(request.Fit);
+        FitEvaluator.RequireSelectedInputModule(input, request.ModulePath);
         var result = session.EvaluateFit(input, out var compiled);
-        foreach (var issue in result.Issues)
-            if (issue.Severity == IssueSeverity.Error)
-                throw RpcFault.InvalidParams($"Fit admission failed: {issue.Code} at {issue.Path}.");
         FitItem? selected = null;
         foreach (var item in compiled.Items)
             if (item.Kind == ItemKind.Module && item.Path == request.ModulePath) { selected = item; break; }
-        if (selected is not { } source) throw RpcFault.InvalidParams("modulePath must select an admitted module.");
+        if (selected is not { } source)
+            return Response(request, result, null, "unavailable", "notAdmitted", null);
         var charge = source.Other >= 0 ? compiled.Items[source.Other] : null;
         var application = FitMissileApplication.Compute(compiled, result, source,
             new(target.SignatureRadiusMeters, target.SpeedMetersPerSecond));
@@ -56,10 +55,16 @@ public sealed class MissileApplication(FittingSession session)
             MissileApplicationReason.InvalidFinalSourceValue => "invalidFinalSourceValue",
             _ => throw new InvalidOperationException("Unknown missile application availability.")
         };
-        return new(Version, FitEvalContract.EngineVersion, session.Data.Build, session.Data.SourceSha256,
-            "selectedLightMissileSource", "successfulImpactBeforeResistances", "initialCycleIgnoreReload",
-            new(source.Path!, source.TypeId, source.State, charge?.Path, charge?.TypeId), target,
-            new("m", "m/s", "HP/launch", "HP/impact", "s/launch", "HP/s"),
-            status, reason, application.Values, result.Issues);
+        return Response(request, result,
+            new(source.Path!, source.TypeId, source.State, charge?.Path, charge?.TypeId),
+            status, reason, application.Values);
     }
+
+    private MissileApplicationResponse Response(MissileApplicationRequest request, FitResult result,
+        MissileApplicationSource? source, string status, string? reason, FitMissileApplicationValues? values)
+        => new(Version, FitEvalContract.EngineVersion, session.Data.Build, session.Data.SourceSha256,
+            "selectedLightMissileSource", "successfulImpactBeforeResistances", "initialCycleIgnoreReload",
+            source, request.Target,
+            new("m", "m/s", "HP/launch", "HP/impact", "s/launch", "HP/s"),
+            status, reason, values, result.Issues);
 }
