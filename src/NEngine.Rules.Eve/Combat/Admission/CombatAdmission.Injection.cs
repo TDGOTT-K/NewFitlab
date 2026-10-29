@@ -4,7 +4,8 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 
 public static partial class CombatAdmission
 {
-    private static CombatAdmissionError Injection(CombatScenario input, CombatShipInput[] ships, out bool present)
+    private static CombatAdmissionError Injection(CombatScenario input, CombatShipInput[] ships,
+        IReadOnlyDictionary<CompiledFit, FitResult> results, out bool present)
     {
         present = false;
         foreach (var ship in ships)
@@ -22,7 +23,7 @@ public static partial class CombatAdmission
         if (fit?.Program is null || source.Modules.Count != 1 || source.Motion is not null
             || source.Drone is not null || source.DroneFit is not null || source.NeutralizerFit is not null
             || source.NosFit is not null || source.LockedTargets.Count != 0) return CombatAdmissionError.Value;
-        var result = fit.Evaluate();
+        var result = results[fit];
         foreach (var issue in result.Issues)
             if (issue.Severity == IssueSeverity.Error) return CombatAdmissionError.Value;
         var module = source.Modules[0];

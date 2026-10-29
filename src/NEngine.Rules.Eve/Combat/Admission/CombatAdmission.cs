@@ -1,3 +1,4 @@
+using NEngine.Dogma.Fit;
 using NEngine.Kernel.Admission;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat;
@@ -39,6 +40,10 @@ public static partial class CombatAdmission
     public const int DroneCommandLimit = 128;
     public static CombatAdmissionResult Compile(CombatScenario input, bool replayProjection = false,
         bool scriptControls = false)
+        => Compile(input, replayProjection, scriptControls, null);
+
+    private static CombatAdmissionResult Compile(CombatScenario input, bool replayProjection,
+        bool scriptControls, IReadOnlyDictionary<CompiledFit, FitResult>? evaluated)
     {
         var bodiesInput = new CombatShipInput[input.Ships.Count];
         for (var i = 0; i < bodiesInput.Length; i++) bodiesInput[i] = input.Ships[i];
@@ -46,38 +51,39 @@ public static partial class CombatAdmission
         foreach (var body in bodiesInput) prepared |= body.SessionFit is not null;
         if (scriptControls && (!prepared || !replayProjection)) return Reject(CombatAdmissionError.Value, "scripts");
         if (prepared && !replayProjection) return Reject(CombatAdmissionError.Value, "sessionFit");
+        var results = evaluated ?? EvaluateFits(input);
         if (prepared)
         {
-            var fittedError = PreparedFits(input, bodiesInput);
+            var fittedError = PreparedFits(input, bodiesInput, results);
             if (fittedError != CombatAdmissionError.None) return Reject(fittedError, "sessionFit");
         }
         if (!prepared)
         {
-        var stationError = StationFits(input, bodiesInput);
+        var stationError = StationFits(input, bodiesInput, results);
         if (stationError != CombatAdmissionError.None) return Reject(stationError, "station");
-        var reloadError = ReloadFits(input, bodiesInput);
+        var reloadError = ReloadFits(input, bodiesInput, results);
         if (reloadError != CombatAdmissionError.None) return Reject(reloadError, "reload");
-        var remoteError = RemoteCapacitors(input, bodiesInput, out _);
+        var remoteError = RemoteCapacitors(input, bodiesInput, results, out _);
         if (remoteError != CombatAdmissionError.None) return Reject(remoteError, "remoteCapacitor");
-        var repairError = RemoteRepairs(input, bodiesInput);
+        var repairError = RemoteRepairs(input, bodiesInput, results);
         if (repairError != CombatAdmissionError.None) return Reject(repairError, "remoteRepairs");
-        var painterError = PainterModules(input, bodiesInput, out _);
+        var painterError = PainterModules(input, bodiesInput, results, out _);
         if (painterError != CombatAdmissionError.None) return Reject(painterError, "targetPainter");
-        var neutralizerError = Neutralizers(input, bodiesInput, out _);
+        var neutralizerError = Neutralizers(input, bodiesInput, results, out _);
         if (neutralizerError != CombatAdmissionError.None) return Reject(neutralizerError, "neutralizers");
-        var nosError = NosModules(input, bodiesInput, out _);
+        var nosError = NosModules(input, bodiesInput, results, out _);
         if (nosError != CombatAdmissionError.None) return Reject(nosError, "nos");
-        var injectionError = Injection(input, bodiesInput, out _);
+        var injectionError = Injection(input, bodiesInput, results, out _);
         if (injectionError != CombatAdmissionError.None) return Reject(injectionError, "injection");
-        var ecmError = EcmModules(input, bodiesInput, out _);
+        var ecmError = EcmModules(input, bodiesInput, results, out _);
         if (ecmError != CombatAdmissionError.None) return Reject(ecmError, "ecm");
-        var dampError = DampModules(input, bodiesInput, out _);
+        var dampError = DampModules(input, bodiesInput, results, out _);
         if (dampError != CombatAdmissionError.None) return Reject(dampError, "damp");
-        var disruptionError = TrackingDisruption(input, bodiesInput, out _);
+        var disruptionError = TrackingDisruption(input, bodiesInput, results, out _);
         if (disruptionError != CombatAdmissionError.None) return Reject(disruptionError, "trackingDisruption");
-        var webError = WebModules(input, bodiesInput, out _);
+        var webError = WebModules(input, bodiesInput, results, out _);
         if (webError != CombatAdmissionError.None) return Reject(webError, "stasisWeb");
-        var warpError = WarpDisruption(input, bodiesInput, out _);
+        var warpError = WarpDisruption(input, bodiesInput, results, out _);
         if (warpError != CombatAdmissionError.None) return Reject(warpError, "warpDisruption");
         }
         var neutralizers = Has(bodiesInput, ModuleKind.Neutralizer);
@@ -119,7 +125,7 @@ public static partial class CombatAdmission
             var ordinal = inputShip.Drone is null ? hull
                 : shipIndex.TryGetValue(inputShip.Drone.Owner, out var owner) ? owner : -1;
             var droneOrdinal = inputShip.Drone is null ? -1 : drone;
-            var error = Ship(inputShip, ordinal, body, identities, shipIndex, input.Seed, modules,
+            var error = Ship(inputShip, ordinal, body, identities, shipIndex, input.Seed, modules, results,
                 out var definition,
                 out var location, droneOrdinal, input.Station);
             if (error != CombatAdmissionError.None) return Reject(error, location);
@@ -136,7 +142,7 @@ public static partial class CombatAdmission
             if (module.Missile is { } missile)
                 projectiles += 1 + ((long)Math.Ceiling(missile.FlightSeconds) * 1_000_000 - 1) / module.CycleUs + 1;
         if (projectiles > 100_000) return Reject(CombatAdmissionError.Capacity, "missiles");
-        var droneError = Drones(dronesInput, ships, shipDefinitions, shipIndex, modules,
+        var droneError = Drones(dronesInput, ships, shipDefinitions, shipIndex, modules, results,
             out var drones, out var droneLocation);
         if (droneError != CombatAdmissionError.None) return Reject(droneError, droneLocation);
         EventSeed[] seeds = [];
@@ -144,7 +150,7 @@ public static partial class CombatAdmission
             : Commands(input, shipDefinitions, shipIndex, modules, out seeds);
         if (commandError != CombatAdmissionError.None) return Reject(commandError, "commands");
         var droneOrdersError = DroneOrders(input, drones, droneEntities, shipDefinitions,
-            shipIndex, modules, ref seeds);
+            shipIndex, modules, results, ref seeds);
         if (droneOrdersError != CombatAdmissionError.None) return Reject(droneOrdersError, "droneCommands");
         var compiledModules = new FittedModule[modules.Count];
         modules.CopyTo(compiledModules);

@@ -5,7 +5,7 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 public static partial class CombatAdmission
 {
     private static CombatAdmissionError RemoteCapacitors(CombatScenario input, CombatShipInput[] ships,
-        out bool present)
+        IReadOnlyDictionary<CompiledFit, FitResult> results, out bool present)
     {
         present = false;
         foreach (var ship in ships)
@@ -27,7 +27,7 @@ public static partial class CombatAdmission
                 || ship.NosFit is not null || ship.InjectionFit is not null || ship.EcmFit is not null
                 || ship.DampFit is not null || ship.DisruptionFit is not null || ship.WarpFit is not null
                 || ship.WebFit is not null || ship.PainterFit is not null) return CombatAdmissionError.Value;
-            var result = fit.Evaluate();
+            var result = results[fit];
             foreach (var issue in result.Issues)
                 if (issue.Severity == IssueSeverity.Error || issue.Code is "UNSUPPORTED" or "ATTRIBUTE_FAULT")
                     return CombatAdmissionError.Value;
