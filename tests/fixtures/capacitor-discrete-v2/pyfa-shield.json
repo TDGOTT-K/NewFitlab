@@ -1,0 +1,841 @@
+{
+  "generator": "unchanged-pyfa-native-discrete-capacitor-curve",
+  "revision": "075d5c4585b48de6401cb52f74c679c6f994cf19",
+  "sourceArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
+  "sources": {
+    "eos/capSim.py": "e6ff5584c7fedb52944267a7fad3ff1fa916f8f047a1b6008c98cbf2277b7e04",
+    "eos/saveddata/fit.py": "666f954eb0a3028d61d1b5941c5813a63c53b9bf3018f9d453948b2369bb1d36",
+    "eos/saveddata/module.py": "79f89d8a4a2a9785e371a7129fb2896398c4fd822afcd0237db05bf2e1a39ad3"
+  },
+  "dataBuild": 3503375,
+  "dataSourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "horizonMilliseconds": 21600000,
+  "factorReload": false,
+  "samples": [
+    {
+      "id": "shield-0",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 399,
+            "state": "active",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 0,
+          "levels": {}
+        }
+      },
+      "supported": true,
+      "capacityGj": 250.0,
+      "rechargeMilliseconds": 125000.0,
+      "modules": [
+        {
+          "path": "med:0",
+          "finalCapacitorNeed": 20.0,
+          "rawCycleMilliseconds": 2000.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        }
+      ],
+      "native": {
+        "modelStable": false,
+        "modelStablePercent": null,
+        "depletionTimeSeconds": 38.0,
+        "termination": "unaffordablePulse",
+        "simulatedSeconds": 38.0,
+        "processedGroupPulses": 20,
+        "lowWatermarkGj": 0.0,
+        "highWatermarkGj": 0.0,
+        "scheduledGroups": [
+          [
+            2000,
+            20.0
+          ]
+        ]
+      },
+      "nativePostPaymentSamples": [
+        {
+          "timeSeconds": 0.0,
+          "amountGj": 230.0
+        },
+        {
+          "timeSeconds": 2.0,
+          "amountGj": 211.5080883271629
+        },
+        {
+          "timeSeconds": 4.0,
+          "amountGj": 194.35336303378742
+        },
+        {
+          "timeSeconds": 6.0,
+          "amountGj": 178.38341069911385
+        },
+        {
+          "timeSeconds": 8.0,
+          "amountGj": 163.46167584529357
+        },
+        {
+          "timeSeconds": 10.0,
+          "amountGj": 149.46511044600402
+        },
+        {
+          "timeSeconds": 12.0,
+          "amountGj": 136.2820397551913
+        },
+        {
+          "timeSeconds": 14.0,
+          "amountGj": 123.81017912089061
+        },
+        {
+          "timeSeconds": 16.0,
+          "amountGj": 111.95472922605725
+        },
+        {
+          "timeSeconds": 18.0,
+          "amountGj": 100.62646111735488
+        },
+        {
+          "timeSeconds": 20.0,
+          "amountGj": 89.73967129916512
+        },
+        {
+          "timeSeconds": 22.0,
+          "amountGj": 79.2098288394586
+        },
+        {
+          "timeSeconds": 24.0,
+          "amountGj": 68.95062515830912
+        },
+        {
+          "timeSeconds": 26.0,
+          "amountGj": 58.869915271912205
+        },
+        {
+          "timeSeconds": 28.0,
+          "amountGj": 48.86356582679694
+        },
+        {
+          "timeSeconds": 30.0,
+          "amountGj": 38.80511637209297
+        },
+        {
+          "timeSeconds": 32.0,
+          "amountGj": 28.52620716806844
+        },
+        {
+          "timeSeconds": 34.0,
+          "amountGj": 17.773258558429113
+        },
+        {
+          "timeSeconds": 36.0,
+          "amountGj": 6.0849507410192345
+        },
+        {
+          "timeSeconds": 38.0,
+          "amountGj": 0
+        }
+      ],
+      "curveReferenceGaps": [
+        "terminalNegativePaymentClamp"
+      ]
+    },
+    {
+      "id": "shield-5",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 399,
+            "state": "active",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "supported": true,
+      "capacityGj": 312.5,
+      "rechargeMilliseconds": 93750.0,
+      "modules": [
+        {
+          "path": "med:0",
+          "finalCapacitorNeed": 18.0,
+          "rawCycleMilliseconds": 2000.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        }
+      ],
+      "native": {
+        "modelStable": false,
+        "modelStablePercent": null,
+        "depletionTimeSeconds": 168.0,
+        "termination": "unaffordablePulse",
+        "simulatedSeconds": 168.0,
+        "processedGroupPulses": 85,
+        "lowWatermarkGj": 0.0,
+        "highWatermarkGj": 0.0,
+        "scheduledGroups": [
+          [
+            2000,
+            18.0
+          ]
+        ]
+      },
+      "nativePostPaymentSamples": [
+        {
+          "timeSeconds": 0.0,
+          "amountGj": 294.5
+        },
+        {
+          "timeSeconds": 2.0,
+          "amountGj": 278.2968702708282
+        },
+        {
+          "timeSeconds": 4.0,
+          "amountGj": 263.66725351552174
+        },
+        {
+          "timeSeconds": 6.0,
+          "amountGj": 250.4193684762419
+        },
+        {
+          "timeSeconds": 8.0,
+          "amountGj": 238.3881064832362
+        },
+        {
+          "timeSeconds": 10.0,
+          "amountGj": 227.43094400968388
+        },
+        {
+          "timeSeconds": 12.0,
+          "amountGj": 217.42452818916487
+        },
+        {
+          "timeSeconds": 14.0,
+          "amountGj": 208.2618183081603
+        },
+        {
+          "timeSeconds": 16.0,
+          "amountGj": 199.84968746501963
+        },
+        {
+          "timeSeconds": 18.0,
+          "amountGj": 192.1069058178659
+        },
+        {
+          "timeSeconds": 20.0,
+          "amountGj": 184.9624408772628
+        },
+        {
+          "timeSeconds": 22.0,
+          "amountGj": 178.3540217413717
+        },
+        {
+          "timeSeconds": 24.0,
+          "amountGj": 172.22692351165088
+        },
+        {
+          "timeSeconds": 26.0,
+          "amountGj": 166.53293576183694
+        },
+        {
+          "timeSeconds": 28.0,
+          "amountGj": 161.2294851821137
+        },
+        {
+          "timeSeconds": 30.0,
+          "amountGj": 156.278887642945
+        },
+        {
+          "timeSeconds": 32.0,
+          "amountGj": 151.6477091285654
+        },
+        {
+          "timeSeconds": 34.0,
+          "amountGj": 147.30621844828713
+        },
+        {
+          "timeSeconds": 36.0,
+          "amountGj": 143.22791748210483
+        },
+        {
+          "timeSeconds": 38.0,
+          "amountGj": 139.38913706712103
+        },
+        {
+          "timeSeconds": 40.0,
+          "amountGj": 135.7686885736326
+        },
+        {
+          "timeSeconds": 42.0,
+          "amountGj": 132.3475628279263
+        },
+        {
+          "timeSeconds": 44.0,
+          "amountGj": 129.10866937282384
+        },
+        {
+          "timeSeconds": 46.0,
+          "amountGj": 126.03661016558763
+        },
+        {
+          "timeSeconds": 48.0,
+          "amountGj": 123.1174827357581
+        },
+        {
+          "timeSeconds": 50.0,
+          "amountGj": 120.33870859534821
+        },
+        {
+          "timeSeconds": 52.0,
+          "amountGj": 117.68888333717996
+        },
+        {
+          "timeSeconds": 54.0,
+          "amountGj": 115.15764539579004
+        },
+        {
+          "timeSeconds": 56.0,
+          "amountGj": 112.73556089714208
+        },
+        {
+          "timeSeconds": 58.0,
+          "amountGj": 110.41402240304507
+        },
+        {
+          "timeSeconds": 60.0,
+          "amountGj": 108.18515967578634
+        },
+        {
+          "timeSeconds": 62.0,
+          "amountGj": 106.0417608580025
+        },
+        {
+          "timeSeconds": 64.0,
+          "amountGj": 103.97720269046033
+        },
+        {
+          "timeSeconds": 66.0,
+          "amountGj": 101.98538858300456
+        },
+        {
+          "timeSeconds": 68.0,
+          "amountGj": 100.06069351707332
+        },
+        {
+          "timeSeconds": 70.0,
+          "amountGj": 98.19791489655938
+        },
+        {
+          "timeSeconds": 72.0,
+          "amountGj": 96.39222858126851
+        },
+        {
+          "timeSeconds": 74.0,
+          "amountGj": 94.6391494370179
+        },
+        {
+          "timeSeconds": 76.0,
+          "amountGj": 92.9344958211896
+        },
+        {
+          "timeSeconds": 78.0,
+          "amountGj": 91.27435749452624
+        },
+        {
+          "timeSeconds": 80.0,
+          "amountGj": 89.6550665109631
+        },
+        {
+          "timeSeconds": 82.0,
+          "amountGj": 88.07317068884686
+        },
+        {
+          "timeSeconds": 84.0,
+          "amountGj": 86.52540931024497
+        },
+        {
+          "timeSeconds": 86.0,
+          "amountGj": 85.00869073120656
+        },
+        {
+          "timeSeconds": 88.0,
+          "amountGj": 83.52007161561224
+        },
+        {
+          "timeSeconds": 90.0,
+          "amountGj": 82.05673752926484
+        },
+        {
+          "timeSeconds": 92.0,
+          "amountGj": 80.61598464959573
+        },
+        {
+          "timeSeconds": 94.0,
+          "amountGj": 79.19520236008881
+        },
+        {
+          "timeSeconds": 96.0,
+          "amountGj": 77.79185650741123
+        },
+        {
+          "timeSeconds": 98.0,
+          "amountGj": 76.4034731032701
+        },
+        {
+          "timeSeconds": 100.0,
+          "amountGj": 75.02762225200235
+        },
+        {
+          "timeSeconds": 102.0,
+          "amountGj": 73.6619020784612
+        },
+        {
+          "timeSeconds": 104.0,
+          "amountGj": 72.30392241826635
+        },
+        {
+          "timeSeconds": 106.0,
+          "amountGj": 70.95128801301448
+        },
+        {
+          "timeSeconds": 108.0,
+          "amountGj": 69.60158092532215
+        },
+        {
+          "timeSeconds": 110.0,
+          "amountGj": 68.25234185082553
+        },
+        {
+          "timeSeconds": 112.0,
+          "amountGj": 66.90104995409729
+        },
+        {
+          "timeSeconds": 114.0,
+          "amountGj": 65.5451007896156
+        },
+        {
+          "timeSeconds": 116.0,
+          "amountGj": 64.1817817830327
+        },
+        {
+          "timeSeconds": 118.0,
+          "amountGj": 62.8082446360538
+        },
+        {
+          "timeSeconds": 120.0,
+          "amountGj": 61.4214738720344
+        },
+        {
+          "timeSeconds": 122.0,
+          "amountGj": 60.018250547583065
+        },
+        {
+          "timeSeconds": 124.0,
+          "amountGj": 58.59510990215976
+        },
+        {
+          "timeSeconds": 126.0,
+          "amountGj": 57.14829138049669
+        },
+        {
+          "timeSeconds": 128.0,
+          "amountGj": 55.67367900963583
+        },
+        {
+          "timeSeconds": 130.0,
+          "amountGj": 54.16672949707946
+        },
+        {
+          "timeSeconds": 132.0,
+          "amountGj": 52.622384570747144
+        },
+        {
+          "timeSeconds": 134.0,
+          "amountGj": 51.03496290305927
+        },
+        {
+          "timeSeconds": 136.0,
+          "amountGj": 49.39802529511135
+        },
+        {
+          "timeSeconds": 138.0,
+          "amountGj": 47.704204401168866
+        },
+        {
+          "timeSeconds": 140.0,
+          "amountGj": 45.9449867653144
+        },
+        {
+          "timeSeconds": 142.0,
+          "amountGj": 44.110429697409394
+        },
+        {
+          "timeSeconds": 144.0,
+          "amountGj": 42.1887874918423
+        },
+        {
+          "timeSeconds": 146.0,
+          "amountGj": 40.16600889173386
+        },
+        {
+          "timeSeconds": 148.0,
+          "amountGj": 38.02504731235969
+        },
+        {
+          "timeSeconds": 150.0,
+          "amountGj": 35.744891191638374
+        },
+        {
+          "timeSeconds": 152.0,
+          "amountGj": 33.299162308305334
+        },
+        {
+          "timeSeconds": 154.0,
+          "amountGj": 30.654021087292165
+        },
+        {
+          "timeSeconds": 156.0,
+          "amountGj": 27.764907275788353
+        },
+        {
+          "timeSeconds": 158.0,
+          "amountGj": 24.57120695576708
+        },
+        {
+          "timeSeconds": 160.0,
+          "amountGj": 20.986943891911267
+        },
+        {
+          "timeSeconds": 162.0,
+          "amountGj": 16.8830587302051
+        },
+        {
+          "timeSeconds": 164.0,
+          "amountGj": 12.049221968663904
+        },
+        {
+          "timeSeconds": 166.0,
+          "amountGj": 6.093718781167599
+        },
+        {
+          "timeSeconds": 168.0,
+          "amountGj": 0
+        }
+      ],
+      "curveReferenceGaps": [
+        "terminalNegativePaymentClamp"
+      ]
+    },
+    {
+      "id": "shield-overload",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 399,
+            "state": "overload",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "supported": true,
+      "capacityGj": 312.5,
+      "rechargeMilliseconds": 93750.0,
+      "modules": [
+        {
+          "path": "med:0",
+          "finalCapacitorNeed": 18.0,
+          "rawCycleMilliseconds": 1700.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        }
+      ],
+      "native": {
+        "modelStable": false,
+        "modelStablePercent": null,
+        "depletionTimeSeconds": 76.5,
+        "termination": "unaffordablePulse",
+        "simulatedSeconds": 76.5,
+        "processedGroupPulses": 46,
+        "lowWatermarkGj": 0.0,
+        "highWatermarkGj": 0.0,
+        "scheduledGroups": [
+          [
+            1700,
+            18.0
+          ]
+        ]
+      },
+      "nativePostPaymentSamples": [
+        {
+          "timeSeconds": 0.0,
+          "amountGj": 294.5
+        },
+        {
+          "timeSeconds": 1.7,
+          "amountGj": 278.0390695240317
+        },
+        {
+          "timeSeconds": 3.4,
+          "amountGj": 262.94640368114614
+        },
+        {
+          "timeSeconds": 5.1,
+          "amountGj": 249.07238393690488
+        },
+        {
+          "timeSeconds": 6.8,
+          "amountGj": 236.28568078085425
+        },
+        {
+          "timeSeconds": 8.5,
+          "amountGj": 224.47077784121322
+        },
+        {
+          "timeSeconds": 10.2,
+          "amountGj": 213.52585283098745
+        },
+        {
+          "timeSeconds": 11.9,
+          "amountGj": 203.36096094400807
+        },
+        {
+          "timeSeconds": 13.6,
+          "amountGj": 193.89647488775674
+        },
+        {
+          "timeSeconds": 15.3,
+          "amountGj": 185.06174291630262
+        },
+        {
+          "timeSeconds": 17.0,
+          "amountGj": 176.79393223971326
+        },
+        {
+          "timeSeconds": 18.7,
+          "amountGj": 169.03703022632016
+        },
+        {
+          "timeSeconds": 20.4,
+          "amountGj": 161.7409800398278
+        },
+        {
+          "timeSeconds": 22.1,
+          "amountGj": 154.86093089645456
+        },
+        {
+          "timeSeconds": 23.8,
+          "amountGj": 148.35658609783349
+        },
+        {
+          "timeSeconds": 25.5,
+          "amountGj": 142.1916344843215
+        },
+        {
+          "timeSeconds": 27.2,
+          "amountGj": 136.3332530359966
+        },
+        {
+          "timeSeconds": 28.9,
+          "amountGj": 130.75167008694433
+        },
+        {
+          "timeSeconds": 30.6,
+          "amountGj": 125.41978006301713
+        },
+        {
+          "timeSeconds": 32.3,
+          "amountGj": 120.31280184474781
+        },
+        {
+          "timeSeconds": 34.0,
+          "amountGj": 115.40797382728618
+        },
+        {
+          "timeSeconds": 35.7,
+          "amountGj": 110.68427952168716
+        },
+        {
+          "timeSeconds": 37.4,
+          "amountGj": 106.12219813213858
+        },
+        {
+          "timeSeconds": 39.1,
+          "amountGj": 101.70347495887754
+        },
+        {
+          "timeSeconds": 40.8,
+          "amountGj": 97.41090671412836
+        },
+        {
+          "timeSeconds": 42.5,
+          "amountGj": 93.22813688411942
+        },
+        {
+          "timeSeconds": 44.2,
+          "amountGj": 89.13945609420213
+        },
+        {
+          "timeSeconds": 45.9,
+          "amountGj": 85.12960198444438
+        },
+        {
+          "timeSeconds": 47.6,
+          "amountGj": 81.18355229560017
+        },
+        {
+          "timeSeconds": 49.3,
+          "amountGj": 77.28630356634262
+        },
+        {
+          "timeSeconds": 51.0,
+          "amountGj": 73.422625840103
+        },
+        {
+          "timeSeconds": 52.7,
+          "amountGj": 69.57678073430922
+        },
+        {
+          "timeSeconds": 54.4,
+          "amountGj": 65.73218558302032
+        },
+        {
+          "timeSeconds": 56.1,
+          "amountGj": 61.87099920291958
+        },
+        {
+          "timeSeconds": 57.8,
+          "amountGj": 57.973593568263766
+        },
+        {
+          "timeSeconds": 59.5,
+          "amountGj": 54.0178575016769
+        },
+        {
+          "timeSeconds": 61.2,
+          "amountGj": 49.978248208622304
+        },
+        {
+          "timeSeconds": 62.9,
+          "amountGj": 45.824454091805386
+        },
+        {
+          "timeSeconds": 64.6,
+          "amountGj": 41.51943738474272
+        },
+        {
+          "timeSeconds": 66.3,
+          "amountGj": 37.01644345859992
+        },
+        {
+          "timeSeconds": 68.0,
+          "amountGj": 32.254191216776086
+        },
+        {
+          "timeSeconds": 69.7,
+          "amountGj": 27.14862665191899
+        },
+        {
+          "timeSeconds": 71.4,
+          "amountGj": 21.577538472900997
+        },
+        {
+          "timeSeconds": 73.1,
+          "amountGj": 15.348236566052378
+        },
+        {
+          "timeSeconds": 74.8,
+          "amountGj": 8.115874524722315
+        },
+        {
+          "timeSeconds": 76.5,
+          "amountGj": 0
+        }
+      ],
+      "curveReferenceGaps": [
+        "terminalNegativePaymentClamp"
+      ]
+    },
+    {
+      "id": "shield-online",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 399,
+            "state": "online",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "supported": true,
+      "capacityGj": 312.5,
+      "rechargeMilliseconds": 93750.0,
+      "modules": [
+        {
+          "path": "med:0",
+          "finalCapacitorNeed": 18.0,
+          "rawCycleMilliseconds": 2000.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        }
+      ],
+      "native": {
+        "modelStable": true,
+        "modelStablePercent": 100.0,
+        "depletionTimeSeconds": null,
+        "termination": "emptyLoad",
+        "simulatedSeconds": 0,
+        "processedGroupPulses": 0,
+        "lowWatermarkGj": 312.5,
+        "highWatermarkGj": 312.5,
+        "scheduledGroups": []
+      },
+      "nativePostPaymentSamples": [],
+      "curveReferenceGaps": []
+    }
+  ],
+  "observationPolicy": "first512NativeSavedChangesNoInterpolation"
+}
