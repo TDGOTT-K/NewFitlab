@@ -90,10 +90,21 @@ public sealed record ApplyResult(string OpId, long Revision, bool Accepted, int 
     IReadOnlyList<MechanismDiagnostic> Diagnostics);
 
 /// <summary>Host failure, independent of the R1b transport error mapping.</summary>
-public sealed class ScenarioFault(string code, string path, object? details = null) : Exception(code + ": " + path)
+public sealed class ScenarioFault : Exception
 {
-    public string Code { get; } = code;
-    public string Path { get; } = path;
-    public object? Details { get; } = details;
+    public ScenarioFault(string code, string path, object? details = null) : this(code, path, details, null) { }
+
+    // Keep the public fault fields stable while retaining the cause in ordinary exception/test diagnostics.
+    internal ScenarioFault(string code, string path, object? details, Exception? cause)
+        : base(code + ": " + path, cause)
+    {
+        Code = code;
+        Path = path;
+        Details = details;
+    }
+
+    public string Code { get; }
+    public string Path { get; }
+    public object? Details { get; }
     public SetupLocation? SetupLocation { get; internal set; }
 }

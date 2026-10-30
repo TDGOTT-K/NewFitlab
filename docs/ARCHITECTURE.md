@@ -366,7 +366,9 @@ Host 的机器可读 JSON Schema 位于 `src/NEngine.Host/Fitting/fit-eval-v1.sc
 仅 stdio，无网络端口。UTF-8，每行一个 JSON-RPC 2.0 消息；stdout 只写响应，构建诊断走 stderr。
 进程只加载一次 StaticData（沿用 `NENGINE_STATIC`），每次调用重编译整个配装；`fit.*` 无会话、修订号或 fit hash（`scenario.*` 有会话，见 8.2）。
 EOF 正常退出；通知不响应；非空 batch 在一行内处理，全部为通知的 batch 不响应。
-请求 ID 为字符串、数字或 null，原样回显。不提供脚本或解释方法；战斗方法见 8.2。
+请求 ID 为字符串、数字或 null，原样回显。不提供脚本方法；战斗方法见 8.2。
+`fit.explainAttribute` 使用独立 `fit-explain-v1` 契约，返回单个最终物品属性的初始求值 replay 证据，
+不提供运行期历史、递归依赖解释或另一套计算；普通 `fit.evaluate` 不变。
 
 | 方法 | named params | result |
 |---|---|---|
@@ -596,6 +598,20 @@ cycleSeconds（s/launch）及 appliedDamagePerSecond（HP/s）；后者只是所
 不包含飞行、距离/射程、接触概率、抵达时序、抗性/防御层、EWAR、锁定、支付、热损伤、装填/耗尽或可持续性。
 不是目标舰体模拟或战斗接口。普通 fit.evaluate 的默认输出与 `damage.applied` unsupported 保持不变。
 严格 schema 位于 `Fitting/missile-application-v1.schema.json`，不改旧参考、容差或 ne check 通过数。
+
+#912 在同一方法上新增显式 opt-in `missile-application-v2`，请求形状不变；v1 仍只支持上述轻型导弹，
+其 schema、scope 和数值不变。MCP 发现同时列出两个版本，不推断或默认升级。
+v2 的 scope=`selectedConventionalMissileSource`，只增已发布 group507/category7 火箭发射器，
+default101/useMissiles（active、duration51、discharge6，无 range/falloff 绑定），以及其声明兼容的
+已发布 category8/group387 常规/势力或 group648 Rage/Javelin 火箭（default9、target，launcherGroup137=507）。
+仍要求编译的 Missile 输出分类；兼容性来自原始 chargeGroup1..5/chargeSize，不从名称或 launcherSize 推断。
+重用全部最终来源、单位、假定成功命中/抗性之前和初周期政策；高级轻型导弹、其他家族及原有排除不扩展。
+严格 v2 schema 为 `Fitting/missile-application-v2.schema.json`，普通 fit.evaluate/runtime 均不变。
+`tools/capture/rocket_application.py` 在只读 gamedata/内存 saveddata 中调用 unchanged pinned Pyfa 拟合 API，
+执行其 verified `application.py::_calcMissileFactor` 原函数，而不是另写参考公式或图表射程推断。
+六例覆盖普通/势力/Rage/Javelin、All0/All5 舰体技能、伤害/应用修饰与过载，每例五个显式目标条件。
+生成的 `tests/fixtures/missile-application-v2/pyfa.json` 绑定原生源/SDE/输入指纹，提供30项独立拟合应用控制；
+它们不增加 ne check 语料通过数，也不重采已有轻型导弹参考。ARCH12.1 与 #147 数学保持不变。
 
 #### 8.1.1 角色技能适配 `character-skills-v1`
 
@@ -1522,11 +1538,17 @@ C10 后续脚本机制清单 [#607](https://github.com/TDGOTT-K/NewFitlab/issues
 拟合战斗准入归回 Rules.Eve [PR #967](https://github.com/TDGOTT-K/NewFitlab/pull/967)、
 单次准入内每份 fit 只求值一次 [PR #968](https://github.com/TDGOTT-K/NewFitlab/pull/968)。
 这不扩大已准入机制、原生参考或性能门槛。
-[#943 / PR #969](https://github.com/TDGOTT-K/NewFitlab/pull/969) 的有界离散电容曲线虽已合入，
-其 [resulting-main](https://github.com/TDGOTT-K/NewFitlab/actions/runs/40960448260) 尚未验收，
-已验证不可变产物及 GUI 交付仍待完成；不能仅凭 PR 绿色声称曲线产品已交付。
-[#912 / PR #913](https://github.com/TDGOTT-K/NewFitlab/pull/913) 的 rocket-v2 当前仅完成本地主分支源码组合与审查，
-不视为新组合的运行期验证、canonical 或 resulting-main 验收，也不计入已交付里程碑。
+[#943 / PR #969](https://github.com/TDGOTT-K/NewFitlab/pull/969) 的有界离散电容曲线已合入；
+原始 [34fb resulting-main 失败](https://github.com/TDGOTT-K/NewFitlab/actions/runs/40960448260) 仍保留，
+其 setup 失败原因未证实。后续包含该功能的 a5d892c7 主分支已通过
+[实际 main 验收](https://github.com/TDGOTT-K/NewFitlab/actions/runs/41086634229)，未重试旧失败 run。
+同一 a5 的不可变 Host 产物已完成生产、独立验证及
+[引擎侧 GUI 交接](https://github.com/TDGOTT-K/NewFitlab/issues/943#issuecomment-6528638409)；
+GUI 消费者的独立验证、pin 交付和图表产品验收仍属 GUI 任务，不能据此声称图表或阶段 1 产品完成。
+[#912 / PR #913](https://github.com/TDGOTT-K/NewFitlab/pull/913) 的 rocket-v2 已通过最终
+[canonical 验收](https://github.com/TDGOTT-K/NewFitlab/actions/runs/41090497325)，并合入主分支 907cdf21；
+其独立 [resulting-main 验收](https://github.com/TDGOTT-K/NewFitlab/actions/runs/41113526090) 尚待完成，
+不以 canonical 绿色或合入事件代替 main 验收，也不等于 GUI 或阶段 1 产品完整交付。
 
 C11 读取现有基准输出 `scenario=mixed ships=100` 的单项结果验收，范围限定为该 100 舰场景。
 整套基准的 CI 守卫作为仓库准入继续独立执行，既有场景、阈值和失败条件保持不变。

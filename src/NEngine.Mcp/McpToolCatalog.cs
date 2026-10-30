@@ -1,4 +1,5 @@
 using System.Text.Json.Nodes;
+using NEngine.Host.Fitting;
 
 namespace NEngine.Mcp;
 
@@ -7,6 +8,8 @@ internal static class McpToolCatalog
     private static readonly JsonObject[] tools =
     [
         Tool("fit.evaluate", "Evaluate a fit with fit-eval-v1.", FitSchema()),
+        Tool("fit.explainAttribute", "Canonical initial replay for one fitted attribute; NOT runtime history.",
+            AttributeExplanationSchema()),
         Tool("fit.turretApplication", "Selected projectile initial-cycle mean before resistances; not runtime DPS.",
             TurretApplicationSchema()),
         Tool("fit.capacitorUsage", "Initial-cycle own activation consumption; NOT net balance or stability.",
@@ -18,9 +21,9 @@ internal static class McpToolCatalog
         Tool("fit.capacitorDiscrete", "Own-load six-hour v1/v2; v2 samples. NOT perpetual or combat stability.",
             Required(["schemaVersion", "fit"],
                 ("schemaVersion", Enum("capacitor-discrete-v1", "capacitor-discrete-v2")), ("fit", FitSchema()))),
-        Tool("fit.missileApplication", "One light-missile source, assumed impact before resists; NOT whole-fit DPS.",
+        Tool("fit.missileApplication", "V1 light missiles; opt-in V2 adds rockets. Assumed impact, NOT whole-fit DPS.",
             Required(["schemaVersion", "fit", "modulePath", "target"],
-                ("schemaVersion", new JsonObject { ["const"] = "missile-application-v1" }), ("fit", FitSchema()),
+                ("schemaVersion", Enum("missile-application-v1", "missile-application-v2")), ("fit", FitSchema()),
                 ("modulePath", new JsonObject { ["type"] = "string", ["pattern"] = "^(high|med|low|rig|sub):[0-9]+$" }),
                 ("target", Required(["signatureRadiusMeters", "speedMetersPerSecond"],
                     ("signatureRadiusMeters", new JsonObject { ["type"] = "number", ["exclusiveMinimum"] = 0 }),
@@ -31,6 +34,12 @@ internal static class McpToolCatalog
             ("limit", Integer(1, 500)))),
         Tool("catalog.type", "Read static type details by type ID.",
             Required(["typeId"], ("typeId", Integer()))),
+        Tool("catalog.variations", "Read official direct parent/children and meta groups, not fitting compatibility. "
+            + "publishedOnly defaults true and filters children only.",
+            Required(["schemaVersion", "typeId"],
+                ("schemaVersion", new JsonObject { ["const"] = "type-variations-v1" }),
+                ("typeId", Integer(0, int.MaxValue)),
+                ("publishedOnly", new JsonObject { ["type"] = "boolean", ["default"] = true }))),
         Tool("catalog.effects", "Read imported static Dogma declarations; not executed effects or game support.",
             Required(["schemaVersion", "typeId"],
                 ("schemaVersion", new JsonObject { ["const"] = "type-effects-v1" }),
@@ -102,6 +111,16 @@ internal static class McpToolCatalog
 
     internal static bool Contains(string name)
         => tools.Any(tool => tool["name"]!.GetValue<string>() == name);
+
+    private static JsonObject AttributeExplanationSchema()
+    {
+        var target = String();
+        target["pattern"] = AttributeExplanation.TargetPattern;
+        target["description"] = "Canonical nonnegative Int32 index/attribute IDs; unavailable is not numeric zero.";
+        return Required(["schemaVersion", "fit", "target"],
+            ("schemaVersion", new JsonObject { ["const"] = "fit-explain-v1" }),
+            ("fit", FitSchema()), ("target", target));
+    }
 
     private static JsonObject CharacterDescribeSchema()
     {
