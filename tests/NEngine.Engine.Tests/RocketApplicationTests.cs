@@ -5,19 +5,13 @@ using NEngine.Dogma.Fit;
 using NEngine.Host;
 using NEngine.Host.Fitting;
 using Xunit;
-
 namespace NEngine.Engine.Tests;
-
 public sealed partial class RocketApplicationTests
 {
-    [Theory]
-    [InlineData(MissileApplication.RocketVersion)]
-    [InlineData(MissileApplication.HeavyVersion)]
+    [Theory] [InlineData(MissileApplication.RocketVersion)] [InlineData(MissileApplication.HeavyVersion)]
     [InlineData(MissileApplication.HeavyAssaultVersion)]
-    [InlineData(MissileApplication.CruiseVersion)]
-    [InlineData(MissileApplication.TorpedoVersion)]
-    [InlineData(MissileApplication.RapidVersion)]
-    [InlineData(MissileApplication.AdvancedLightVersion)]
+    [InlineData(MissileApplication.CruiseVersion)] [InlineData(MissileApplication.TorpedoVersion)]
+    [InlineData(MissileApplication.RapidVersion)] [InlineData(MissileApplication.AdvancedLightVersion)]
     [InlineData(MissileApplication.AutoTargetingLightVersion)]
     [InlineData(MissileApplication.AutoTargetingHeavyVersion)]
     [InlineData(MissileApplication.AutoTargetingCruiseVersion)]
@@ -110,7 +104,7 @@ public sealed partial class RocketApplicationTests
         var torpedo = Request(Fixture(MissileApplication.TorpedoVersion)["samples"]![0]!,
             version: MissileApplication.TorpedoVersion);
         foreach (var module in new FitModuleRequest[] { new(Rack.High, 0, 503, ModuleState.Online, 267),
-            new(Rack.High, 0, 503, ModuleState.Active) })
+            new(Rack.High, 0, 503, ModuleState.Active), new(Rack.High, 0, 503, ModuleState.Active, 210) })
             requests.Add(torpedo with { Fit = torpedo.Fit with { Modules = [module] } });
         requests.AddRange(new[] { 210, 24471 }.Select(charge => requests[0] with { Fit = requests[0].Fit with
             { Modules = [new(Rack.High, 0, 10629, ModuleState.Active, charge)] } }));
@@ -122,7 +116,7 @@ public sealed partial class RocketApplicationTests
             Assert.False(tool["isError"]?.GetValue<bool>() ?? false);
             Assert.True(JsonNode.DeepEquals(response["result"], tool["structuredContent"]));
             Assert.True(JsonNode.DeepEquals(response["result"], JsonNode.Parse((string)tool["content"]![0]!["text"]!)));
-            if (request.Fit.Modules[0] is { TypeId: 10629, ChargeTypeId: 210 or 24471 })
+            if (request.Fit.Modules[0] is { TypeId: 10629 or 503, ChargeTypeId: 210 or 24471 })
             {
                 var actual = response["result"]!;
                 Assert.Equal(("unavailable", "unloadedSource"),
@@ -132,7 +126,8 @@ public sealed partial class RocketApplicationTests
         }
         foreach (var request in new[] { light with { Target = new(0, 0) }, light with { ModulePath = "high:7" },
             light with { SchemaVersion = "unknown" }, cruise with { Target = new(0, 0) },
-            torpedo with { Target = new(0, 0) }, ham with { Target = new(0, 0) }, light with { Fit = light.Fit with
+            torpedo with { Target = new(0, 0) },
+            ham with { Target = new(0, 0) }, light with { Fit = light.Fit with
                 { Modules = [new(Rack.High, 0, 10629, ModuleState.Active, int.MaxValue)] } } })
         {
             var response = await host.Query("fit.missileApplication", request);
@@ -166,12 +161,10 @@ public sealed partial class RocketApplicationTests
             AssertCompatibleDamage(old, latest);
         }
     }
-    [Theory]
-    [InlineData(MissileApplication.RocketVersion)]
-    [InlineData(MissileApplication.HeavyVersion)]
+
+    [Theory] [InlineData(MissileApplication.RocketVersion)] [InlineData(MissileApplication.HeavyVersion)]
     [InlineData(MissileApplication.HeavyAssaultVersion)]
-    [InlineData(MissileApplication.CruiseVersion)]
-    [InlineData(MissileApplication.TorpedoVersion)]
+    [InlineData(MissileApplication.CruiseVersion)] [InlineData(MissileApplication.TorpedoVersion)]
     [InlineData(MissileApplication.RapidVersion)]
     [InlineData(MissileApplication.AdvancedLightVersion)]
     [InlineData(MissileApplication.AutoTargetingLightVersion)]
@@ -286,8 +279,7 @@ public sealed partial class RocketApplicationTests
                 yield return [corruption, reason, version, index];
     }
 
-    [Theory]
-    [MemberData(nameof(FaultCases))]
+    [Theory] [MemberData(nameof(FaultCases))]
     public void MissingOrFaultedFinalDataCannotBecomeInventedZero(string corruption, MissileApplicationReason reason,
         string version, int sampleIndex)
     {
@@ -332,18 +324,7 @@ public sealed partial class RocketApplicationTests
         Assert.Equal(MissileApplicationStatus.Unavailable, actual.Status);
         Assert.Equal(reason, actual.Reason); Assert.Null(actual.Values);
     }
-    public static IEnumerable<object[]> MetadataCases()
-    {
-        foreach (var (version, index) in Sources())
-            foreach (var corruption in new[] { "default", "category", "duration", "compatibility", "launcherMapping",
-                "selfMapping" }.Where(c => c != "selfMapping" || version is MissileApplication.RapidVersion
-                    or MissileApplication.RapidAutoTargetingLightVersion
-                    or MissileApplication.RapidAutoTargetingHeavyVersion))
-                yield return [corruption, version, index];
-    }
-
-    [Theory]
-    [MemberData(nameof(MetadataCases))]
+    [Theory] [MemberData(nameof(MetadataCases))]
     public void FamilySupportRequiresActualDeclaredMetadata(string corruption, string version, int sampleIndex)
     {
         var path = Environment.GetEnvironmentVariable(StaticData.PathVariable)
@@ -373,4 +354,45 @@ public sealed partial class RocketApplicationTests
         Assert.Equal("unsupported", response.Status); Assert.Null(response.Values);
     }
 
+    [Theory] [MemberData(nameof(StrictCases))]
+    public void StrictBoundaryPreservesChargeIssuesAndRejectsBadTargetsAndUnknownFields(string version, int sampleIndex)
+    {
+        var good = JsonSerializer.SerializeToNode(Request(Fixture(version)["samples"]![sampleIndex]!, version: version),
+            FitEvalContract.Json)!;
+        var invalid = new List<string> { "{}", "null",
+            good.ToJsonString().Replace("\"target\":", "\"target\":null,\"target\":") };
+        foreach (var property in new[] { "schemaVersion", "fit", "target", "modulePath" })
+        {
+            var bad = good.DeepClone(); bad.AsObject().Remove(property); invalid.Add(bad.ToJsonString());
+        }
+        foreach (var (key, value) in new[] { ("signatureRadiusMeters", 0d), ("speedMetersPerSecond", -1d) })
+        {
+            var bad = good.DeepClone(); bad["target"]![key] = value; invalid.Add(bad.ToJsonString());
+        }
+        var extra = good.DeepClone(); extra["target"]!["distanceMeters"] = 1; invalid.Add(extra.ToJsonString());
+        var unknown = good.DeepClone(); unknown["fit"]!["modules"]![0]!["chargeTypeId"] = int.MaxValue;
+        invalid.Add(unknown.ToJsonString());
+        var server = new FittingRpcServer(new(Shared.Data));
+        foreach (var input in invalid)
+        {
+            var reply = JsonNode.Parse(server.ProcessLine("{\"jsonrpc\":\"2.0\",\"id\":1,"
+                + "\"method\":\"fit.missileApplication\",\"params\":" + input + "}")!)!;
+            Assert.Equal(-32602, (int)reply["error"]!["code"]!); Assert.Null(reply["result"]);
+        }
+        var badCharges = new[] { 210, 24471, 24511, 2679, 2811, 2801 };
+        if (version is MissileApplication.AdvancedLightVersion or MissileApplication.AutoTargetingLightVersion
+            or MissileApplication.RapidAutoTargetingLightVersion
+            || (version == MissileApplication.RapidVersion && sampleIndex == 0)) badCharges[0] = 209;
+        foreach (var charge in badCharges)
+        {
+            var bad = good.DeepClone(); bad["fit"]!["modules"]![0]!["chargeTypeId"] = charge;
+            var reply = JsonNode.Parse(server.ProcessLine("{\"jsonrpc\":\"2.0\",\"id\":1,"
+                + "\"method\":\"fit.missileApplication\",\"params\":" + bad.ToJsonString() + "}")!)!;
+            Assert.Null(reply["error"]);
+            var actual = reply["result"]!;
+            Assert.Equal("unavailable", (string?)actual["status"]);
+            Assert.Equal("unloadedSource", (string?)actual["reason"]); Assert.Null(actual["values"]);
+            Assert.Contains(actual["issues"]!.AsArray(), issue => (string?)issue!["code"] == "CHARGE_GROUP_MISMATCH");
+        }
+    }
 }

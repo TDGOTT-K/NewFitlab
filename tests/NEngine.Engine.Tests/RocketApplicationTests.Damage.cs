@@ -31,14 +31,4 @@ public sealed partial class RocketApplicationTests
             JsonSerializer.SerializeToNode(latest with { SchemaVersion = old.SchemaVersion, Scope = old.Scope },
                 FitEvalContract.Json)));
     }
-
-    private static void Channels(JsonNode expected, MissileDamageChannels actual)
-    {
-        Near((double)expected["em"]!, actual.Em); Near((double)expected["explosive"]!, actual.Explosive);
-        Near((double)expected["kinetic"]!, actual.Kinetic); Near((double)expected["thermal"]!, actual.Thermal);
-        Near((double)expected["total"]!, actual.Total);
-    }
-    private static void Near(double expected, double actual)
-        => Assert.True(Math.Abs(expected - actual) <= 1e-9 * Math.Max(1, Math.Abs(expected)),
-            $"Expected {expected:R}, actual {actual:R}");
 }

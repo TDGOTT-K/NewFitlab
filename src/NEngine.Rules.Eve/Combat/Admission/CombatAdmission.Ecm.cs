@@ -5,7 +5,8 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 
 public static partial class CombatAdmission
 {
-    private static CombatAdmissionError EcmModules(CombatScenario input, CombatShipInput[] ships, out bool present)
+    private static CombatAdmissionError EcmModules(CombatScenario input, CombatShipInput[] ships,
+        IReadOnlyDictionary<CompiledFit, FitResult> results, out bool present)
     {
         present = false;
         foreach (var ship in ships)
@@ -26,7 +27,7 @@ public static partial class CombatAdmission
             if (fit?.Program is null || ship.Motion is not null || ship.Velocity != Vec3.Zero
                 || ship.Drone is not null || ship.DroneFit is not null || ship.NeutralizerFit is not null
                 || ship.NosFit is not null || ship.InjectionFit is not null) return CombatAdmissionError.Value;
-            var result = fit.Evaluate();
+            var result = results[fit];
             foreach (var issue in result.Issues)
                 if (issue.Severity == IssueSeverity.Error) return CombatAdmissionError.Value;
             if (Receiver(result) is null) return CombatAdmissionError.Value;
@@ -51,11 +52,8 @@ public static partial class CombatAdmission
                 if (!double.IsFinite(cycle) || cycle < 1000 || cycle > 3_600_000_000
                     || cycle != Math.Truncate(cycle) || attributes[2138] != 2253)
                     return CombatAdmissionError.Value;
-                modules[m] = module with
-                {
-                    CycleUs = (long)cycle, Range = attributes[54], CapacitorCost = attributes[6],
-                    Ecm = new(attributes[241], attributes[239], attributes[240], attributes[238], attributes[2044]),
-                };
+                modules[m] = FittedModuleParameters.Source(module, fit, item, result.Items,
+                    6470, 0);
             }
             ships[s] = ship with
             {
