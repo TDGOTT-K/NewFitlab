@@ -5,7 +5,8 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 
 public static partial class CombatAdmission
 {
-    private static CombatAdmissionError ReloadFits(CombatScenario input, CombatShipInput[] ships)
+    private static CombatAdmissionError ReloadFits(CombatScenario input, CombatShipInput[] ships,
+        IReadOnlyDictionary<CompiledFit, FitResult> results)
     {
         if (input.ReloadCommands is null)
         {
@@ -31,7 +32,7 @@ public static partial class CombatAdmission
                 || ship.WebFit is not null || ship.PainterFit is not null || ship.RepairFit is not null
                 || ship.RemoteCapacitorFit is not null || ship.Modules.Count > 1)
                 return CombatAdmissionError.Value;
-            var result = fit.Evaluate();
+            var result = results[fit];
             foreach (var issue in result.Issues)
                 if (issue.Severity == IssueSeverity.Error || issue.Code is "UNSUPPORTED" or "ATTRIBUTE_FAULT")
                     return CombatAdmissionError.Value;
@@ -67,15 +68,11 @@ public static partial class CombatAdmission
                     || !Positive(cycle) || cycle > 3_600_000_000 || cycle != Math.Truncate(cycle)
                     || !Positive(reload) || reload > 3_600_000_000 || reload != Math.Truncate(reload)
                     || module.ReloadReserve > 100000) return CombatAdmissionError.Ammunition;
-                var profile = new DamageVector(c.GetValueOrDefault(114), c.GetValueOrDefault(116),
-                    c.GetValueOrDefault(117), c.GetValueOrDefault(118));
-                modules = [module with
+                var source = FittedModuleParameters.Source(module, fit, item, result.Items, 10, 0);
+                var weapon = FittedModuleParameters.Weapon(source, fit, item, result.Items, liveSlots: false);
+                modules = [FittedModuleParameters.Magazine(weapon, fit, item, result.Items) with
                 {
-                    Damage = profile.Total * a[64], Profile = profile, CycleUs = (long)cycle,
-                    CapacitorCost = a.GetValueOrDefault(6), Range = a[54], Tracking = a[160], Falloff = a[158],
-                    SignatureResolution = a[620], AmmoPerActivation = 1,
-                    ReloadCapacity = MagazineCapacity.FromVolumes(a[38], c[161]),
-                    ReloadDurationUs = (long)reload, ReloadChargeTypeId = charge.TypeId,
+                    ReloadChargeTypeId = charge.TypeId,
                 }];
             }
             var hull = result.Items["ship"];
