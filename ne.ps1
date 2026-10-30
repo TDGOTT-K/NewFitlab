@@ -68,7 +68,7 @@ function Assert-RunStorage {
   try {
     $mode=@()
     if ($ReportOnly) { $mode=@('--report-only') }
-    & python "$PSScriptRoot/tools/check_storage.py" --stage $Stage @storageArguments @mode
+    Invoke-CiStorageCheck -Stage $Stage -StorageArguments ($storageArguments + $mode)
     if ($LASTEXITCODE -ne 0 -and !$ReportOnly) { throw "Storage preflight failed at $Stage; see capacity above." }
   } finally { $global:LASTEXITCODE=$savedExitCode }
 }
