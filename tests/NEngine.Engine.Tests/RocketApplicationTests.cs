@@ -10,15 +10,6 @@ namespace NEngine.Engine.Tests;
 
 public sealed partial class RocketApplicationTests
 {
-    private static JsonNode Fixture(string version = MissileApplication.RocketVersion)
-        => JsonNode.Parse(File.ReadAllText(Path.Join(ScenarioStdioClient.Root,
-            $"tests/fixtures/{version}/pyfa.json")))!;
-    private static MissileApplicationRequest Request(JsonNode sample, JsonNode? target = null,
-        string version = MissileApplication.RocketVersion)
-        => new(version, sample["fit"]!.Deserialize<FitEvalRequest>(FitEvalContract.Json)!,
-            "high:0", (target ?? sample["targets"]![0]!["target"])!
-                .Deserialize<MissileApplicationTargetRequest>(FitEvalContract.Json)!);
-
     [Theory] [InlineData(MissileApplication.RocketVersion)] [InlineData(MissileApplication.HeavyVersion)]
     [InlineData(MissileApplication.HeavyAssaultVersion)]
     [InlineData(MissileApplication.CruiseVersion)]
@@ -365,13 +356,44 @@ public sealed partial class RocketApplicationTests
         Assert.Equal("unsupported", response.Status); Assert.Null(response.Values);
     }
 
-    private static void Channels(JsonNode expected, MissileDamageChannels actual)
+    [Theory]
+    [InlineData(MissileApplication.RocketVersion)] [InlineData(MissileApplication.HeavyVersion)]
+    [InlineData(MissileApplication.HeavyAssaultVersion)]
+    [InlineData(MissileApplication.CruiseVersion)]
+    public void StrictBoundaryPreservesChargeIssuesAndRejectsBadTargetsAndUnknownFields(string version)
     {
-        Near((double)expected["em"]!, actual.Em); Near((double)expected["explosive"]!, actual.Explosive);
-        Near((double)expected["kinetic"]!, actual.Kinetic); Near((double)expected["thermal"]!, actual.Thermal);
-        Near((double)expected["total"]!, actual.Total);
+        var good = JsonSerializer.SerializeToNode(Request(Fixture(version)["samples"]![0]!, version: version),
+            FitEvalContract.Json)!;
+        var invalid = new List<string> { "{}", "null",
+            good.ToJsonString().Replace("\"target\":", "\"target\":null,\"target\":") };
+        foreach (var property in new[] { "schemaVersion", "fit", "target", "modulePath" })
+        {
+            var bad = good.DeepClone(); bad.AsObject().Remove(property); invalid.Add(bad.ToJsonString());
+        }
+        foreach (var (key, value) in new[] { ("signatureRadiusMeters", 0d), ("speedMetersPerSecond", -1d) })
+        {
+            var bad = good.DeepClone(); bad["target"]![key] = value; invalid.Add(bad.ToJsonString());
+        }
+        var extra = good.DeepClone(); extra["target"]!["distanceMeters"] = 1; invalid.Add(extra.ToJsonString());
+        var unknown = good.DeepClone(); unknown["fit"]!["modules"]![0]!["chargeTypeId"] = int.MaxValue;
+        invalid.Add(unknown.ToJsonString());
+        var server = new FittingRpcServer(new(Shared.Data));
+        foreach (var input in invalid)
+        {
+            var reply = JsonNode.Parse(server.ProcessLine("{\"jsonrpc\":\"2.0\",\"id\":1,"
+                + "\"method\":\"fit.missileApplication\",\"params\":" + input + "}")!)!;
+            Assert.Equal(-32602, (int)reply["error"]!["code"]!); Assert.Null(reply["result"]);
+        }
+        foreach (var charge in new[] { 210, 24471, 24511, 2679 })
+        {
+            var bad = good.DeepClone(); bad["fit"]!["modules"]![0]!["chargeTypeId"] = charge;
+            var reply = JsonNode.Parse(server.ProcessLine("{\"jsonrpc\":\"2.0\",\"id\":1,"
+                + "\"method\":\"fit.missileApplication\",\"params\":" + bad.ToJsonString() + "}")!)!;
+            Assert.Null(reply["error"]);
+            var actual = reply["result"]!;
+            Assert.Equal("unavailable", (string?)actual["status"]);
+            Assert.Equal("unloadedSource", (string?)actual["reason"]); Assert.Null(actual["values"]);
+            Assert.Contains(actual["issues"]!.AsArray(), issue => (string?)issue!["code"] == "CHARGE_GROUP_MISMATCH");
+        }
     }
-    private static void Near(double expected, double actual)
-        => Assert.True(Math.Abs(expected - actual) <= 1e-9 * Math.Max(1, Math.Abs(expected)),
-            $"Expected {expected:R}, actual {actual:R}");
 }
