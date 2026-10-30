@@ -1,5 +1,6 @@
 using System.Text.Json;
 using NEngine.Data;
+using NEngine.Rules.Eve.Combat.Admission;
 
 namespace NEngine.Host.CombatReplay;
 
@@ -24,7 +25,7 @@ internal static class ReplayRuleSet
                 .Where(e => e.GetProperty("reason").GetString() ==
                     "disabled by this immutable rule-set coverage policy")
                 .Select(e => e.GetProperty("effectId").GetInt32()).ToHashSet();
-            foreach (var effect in ReplayMechanisms.Effects.Keys)
+            foreach (var effect in CombatMechanisms.Effects.Keys)
                 if (!package.GetProperty("combatCoverage").TryGetProperty(effect.ToString(), out _))
                     disabled.Add(effect);
             var rules = new CombatRuleSet(data, budget, disabled.Order().ToArray());
