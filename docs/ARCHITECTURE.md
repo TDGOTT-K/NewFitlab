@@ -599,6 +599,20 @@ cycleSeconds（s/launch）及 appliedDamagePerSecond（HP/s）；后者只是所
 不是目标舰体模拟或战斗接口。普通 fit.evaluate 的默认输出与 `damage.applied` unsupported 保持不变。
 严格 schema 位于 `Fitting/missile-application-v1.schema.json`，不改旧参考、容差或 ne check 通过数。
 
+#912 在同一方法上新增显式 opt-in `missile-application-v2`，请求形状不变；v1 仍只支持上述轻型导弹，
+其 schema、scope 和数值不变。MCP 发现同时列出两个版本，不推断或默认升级。
+v2 的 scope=`selectedConventionalMissileSource`，只增已发布 group507/category7 火箭发射器，
+default101/useMissiles（active、duration51、discharge6，无 range/falloff 绑定），以及其声明兼容的
+已发布 category8/group387 常规/势力或 group648 Rage/Javelin 火箭（default9、target，launcherGroup137=507）。
+仍要求编译的 Missile 输出分类；兼容性来自原始 chargeGroup1..5/chargeSize，不从名称或 launcherSize 推断。
+重用全部最终来源、单位、假定成功命中/抗性之前和初周期政策；高级轻型导弹、其他家族及原有排除不扩展。
+严格 v2 schema 为 `Fitting/missile-application-v2.schema.json`，普通 fit.evaluate/runtime 均不变。
+`tools/capture/rocket_application.py` 在只读 gamedata/内存 saveddata 中调用 unchanged pinned Pyfa 拟合 API，
+执行其 verified `application.py::_calcMissileFactor` 原函数，而不是另写参考公式或图表射程推断。
+六例覆盖普通/势力/Rage/Javelin、All0/All5 舰体技能、伤害/应用修饰与过载，每例五个显式目标条件。
+生成的 `tests/fixtures/missile-application-v2/pyfa.json` 绑定原生源/SDE/输入指纹，提供30项独立拟合应用控制；
+它们不增加 ne check 语料通过数，也不重采已有轻型导弹参考。ARCH12.1 与 #147 数学保持不变。
+
 #### 8.1.1 角色技能适配 `character-skills-v1`
 
 #851 增加独立方法及 `Fitting/character-skills-v1.schema.json`，不改既有 fit/catalog 响应。
