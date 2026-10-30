@@ -3,13 +3,10 @@ using NEngine.Dogma.Fit;
 using NEngine.Host;
 using NEngine.Host.Fitting;
 using Xunit;
-
 namespace NEngine.Engine.Tests;
-
 public sealed class RapidApplicationTests
 {
-    [Fact]
-    public async Task PhysicalBoundariesAndErrorsAgreeAcrossRealHostAndMcp()
+    [Fact] public async Task PhysicalBoundariesAndErrorsAgreeAcrossRealHostAndMcp()
     {
         var basis = RocketApplicationTests.Request(
             RocketApplicationTests.Fixture(MissileApplication.RapidVersion)["samples"]![0]!,
@@ -30,8 +27,7 @@ public sealed class RapidApplicationTests
             (37288, 267, ModuleState.Active, "unsupported", "unsupportedSourceFamily", 19726),
             (1877, 209, ModuleState.Active, "unavailable", "unloadedSource", 621),
             (33450, 210, ModuleState.Active, "unavailable", "unloadedSource", 638) ];
-        var session = new FittingSession(Shared.Data);
-        await using var host = new ScenarioStdioClient();
+        var session = new FittingSession(Shared.Data); await using var host = new ScenarioStdioClient();
         await using var mcp = new McpStdioClient();
         await mcp.Query("initialize", new { protocolVersion = "2025-06-18" });
         foreach (var (module, charge, state, status, reason, hull) in cases)

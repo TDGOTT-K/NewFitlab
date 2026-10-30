@@ -1,3 +1,4 @@
+using NEngine.Dogma.Fit;
 using NEngine.Rules.Eve.Combat.Fitted;
 
 namespace NEngine.Rules.Eve.Combat.Admission;
@@ -6,7 +7,8 @@ public static partial class CombatAdmission
 {
     // Existing fixture families select their already-admitted fit here, never in runtime consumers.
     // Motion-only fixtures still own scalar targeting/signature evidence (not fitted hull replacements).
-    private static FittedDefinition? Fitted(CombatShipInput ship, ulong seed)
+    private static FittedDefinition? Fitted(CombatShipInput ship, ulong seed,
+        IReadOnlyDictionary<CompiledFit, FitResult> results)
     {
         var ewar = ship.SessionFit ?? ship.DampFit ?? ship.DisruptionFit ?? ship.WarpFit ?? ship.WebFit
             ?? ship.PainterFit
@@ -29,7 +31,7 @@ public static partial class CombatAdmission
             ewar is null && ship.StationFit is null ? -1 : Slot(552),
             ship.SessionFit is null && ship.WarpFit is null ? -1 : Slot(104))
         {
-            LockStorageCapacity = fit.Evaluate().Stats["lock.max_targets"],
+            LockStorageCapacity = results[fit].Stats["lock.max_targets"],
             HullLockCountSlot = Slot(192),
             CharacterLockCountSlot = fit.Slots[new(0, 192)],
             AssistanceImpedanceSlot = Slot(2116),
@@ -38,7 +40,7 @@ public static partial class CombatAdmission
             Hull = fit.RuntimeStates ? LiveHullAdmission.Build(fit) : null,
             DefenseCapacityChanges = fit.RuntimeStates && LiveHullAdmission.ChangesDefenseCapacity(fit),
             Thermal = fit.RuntimeStates
-                ? ThermalAdmission.Build(fit, ship.Id, seed, ship.InitialModuleHitpoints,
+                ? ThermalAdmission.Build(fit, results[fit], ship.Id, seed, ship.InitialModuleHitpoints,
                     ship.ThermalIdentities) : null,
         };
     }
