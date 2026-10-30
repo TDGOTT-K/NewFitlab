@@ -8,8 +8,7 @@ namespace NEngine.Engine.Tests;
 public sealed partial class RocketApplicationTests
 {
     [Theory]
-    [InlineData(MissileApplication.RocketVersion)]
-    [InlineData(MissileApplication.HeavyVersion)]
+    [InlineData(MissileApplication.RocketVersion)] [InlineData(MissileApplication.HeavyVersion)]
     [InlineData(MissileApplication.HeavyAssaultVersion)]
     [InlineData(MissileApplication.CruiseVersion)]
     public void StrictBoundaryPreservesChargeIssuesAndRejectsBadTargetsAndUnknownFields(string version)

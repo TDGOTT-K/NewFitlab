@@ -19,9 +19,7 @@ public sealed partial class RocketApplicationTests
             "high:0", (target ?? sample["targets"]![0]!["target"])!
                 .Deserialize<MissileApplicationTargetRequest>(FitEvalContract.Json)!);
 
-    [Theory]
-    [InlineData(MissileApplication.RocketVersion)]
-    [InlineData(MissileApplication.HeavyVersion)]
+    [Theory] [InlineData(MissileApplication.RocketVersion)] [InlineData(MissileApplication.HeavyVersion)]
     [InlineData(MissileApplication.HeavyAssaultVersion)]
     [InlineData(MissileApplication.CruiseVersion)]
     public void ThirtyGenuineFittedNativeControlsMatchAndOlderVersionsNeverAdmitNewFamily(string version)
@@ -171,9 +169,7 @@ public sealed partial class RocketApplicationTests
         }
     }
 
-    [Theory]
-    [InlineData(MissileApplication.RocketVersion)]
-    [InlineData(MissileApplication.HeavyVersion)]
+    [Theory] [InlineData(MissileApplication.RocketVersion)] [InlineData(MissileApplication.HeavyVersion)]
     [InlineData(MissileApplication.HeavyAssaultVersion)]
     [InlineData(MissileApplication.CruiseVersion)]
     public void NewSchemaRetainsEveryStrictV1ConstraintExceptExplicitVersionScopeAndTitle(string version)

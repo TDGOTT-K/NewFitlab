@@ -4,7 +4,8 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 
 public static partial class CombatAdmission
 {
-    private static CombatAdmissionError RemoteRepairs(CombatScenario input, CombatShipInput[] ships)
+    private static CombatAdmissionError RemoteRepairs(CombatScenario input, CombatShipInput[] ships,
+        IReadOnlyDictionary<CompiledFit, FitResult> results)
     {
         var present = false;
         foreach (var ship in ships)
@@ -27,7 +28,7 @@ public static partial class CombatAdmission
                 || ship.DampFit is not null || ship.DisruptionFit is not null || ship.WarpFit is not null
                 || ship.WebFit is not null || ship.PainterFit is not null || ship.Modules.Count > 2)
                 return CombatAdmissionError.Value;
-            var result = fit.Evaluate();
+            var result = results[fit];
             foreach (var issue in result.Issues)
                 if (issue.Severity == IssueSeverity.Error || issue.Code is "UNSUPPORTED" or "ATTRIBUTE_FAULT")
                     return CombatAdmissionError.Value;
@@ -65,13 +66,8 @@ public static partial class CombatAdmission
                 // This experiment captures full-strength delivery and out-of-range retry, not falloff math.
                 if (distance > a[54] && distance <= a[54] + 3 * a[2044])
                     return CombatAdmissionError.Value;
-                modules[m] = module with
-                {
-                    CycleUs = (long)cycle, Range = a[54], Falloff = a[2044], CapacitorCost = a[6],
-                    RepairAmount = a[armor ? 84 : 68], RepairAtEnd = armor,
-                    RepairLayer = armor ? RepairLayer.Armor : RepairLayer.Shield,
-                    RepairAmountSlot = fit.Slots[new(item.Index, armor ? 84 : 68)],
-                };
+                modules[m] = FittedModuleParameters.Source(module, fit, item, result.Items,
+                    armor ? 6188 : 6186, 0);
             }
             CombatLayerInput Layer(CombatLayerInput initial, int capacity, int em, int explosive,
                 int kinetic, int thermal) => new(hull[capacity], initial.Hitpoints,
