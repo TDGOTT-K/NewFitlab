@@ -1,0 +1,1433 @@
+{
+  "generator": "unchanged-pyfa-native-discrete-capacitor-curve",
+  "revision": "075d5c4585b48de6401cb52f74c679c6f994cf19",
+  "sourceArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
+  "sources": {
+    "eos/capSim.py": "e6ff5584c7fedb52944267a7fad3ff1fa916f8f047a1b6008c98cbf2277b7e04",
+    "eos/saveddata/fit.py": "666f954eb0a3028d61d1b5941c5813a63c53b9bf3018f9d453948b2369bb1d36",
+    "eos/saveddata/module.py": "79f89d8a4a2a9785e371a7129fb2896398c4fd822afcd0237db05bf2e1a39ad3"
+  },
+  "dataBuild": 3503375,
+  "dataSourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "horizonMilliseconds": 21600000,
+  "factorReload": false,
+  "samples": [
+    {
+      "id": "repair-0",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "low",
+            "index": 0,
+            "typeId": 1183,
+            "state": "active",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 0,
+          "levels": {}
+        }
+      },
+      "supported": true,
+      "capacityGj": 250.0,
+      "rechargeMilliseconds": 125000.0,
+      "modules": [
+        {
+          "path": "low:0",
+          "finalCapacitorNeed": 40.0,
+          "rawCycleMilliseconds": 6000.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        }
+      ],
+      "native": {
+        "modelStable": false,
+        "modelStablePercent": null,
+        "depletionTimeSeconds": 84.0,
+        "termination": "unaffordablePulse",
+        "simulatedSeconds": 84.0,
+        "processedGroupPulses": 15,
+        "lowWatermarkGj": 0.0,
+        "highWatermarkGj": 0.0,
+        "scheduledGroups": [
+          [
+            6000,
+            40.0
+          ]
+        ]
+      },
+      "nativePostPaymentSamples": [
+        {
+          "timeSeconds": 0.0,
+          "amountGj": 210.0
+        },
+        {
+          "timeSeconds": 6.0,
+          "amountGj": 178.242428234101
+        },
+        {
+          "timeSeconds": 12.0,
+          "amountGj": 152.53723703154145
+        },
+        {
+          "timeSeconds": 18.0,
+          "amountGj": 131.32278876227375
+        },
+        {
+          "timeSeconds": 24.0,
+          "amountGj": 113.46657302906533
+        },
+        {
+          "timeSeconds": 30.0,
+          "amountGj": 98.1312215982854
+        },
+        {
+          "timeSeconds": 36.0,
+          "amountGj": 84.68268365356336
+        },
+        {
+          "timeSeconds": 42.0,
+          "amountGj": 72.62538174218288
+        },
+        {
+          "timeSeconds": 48.0,
+          "amountGj": 61.55386592987597
+        },
+        {
+          "timeSeconds": 54.0,
+          "amountGj": 51.11272675131224
+        },
+        {
+          "timeSeconds": 60.0,
+          "amountGj": 40.956109457444896
+        },
+        {
+          "timeSeconds": 66.0,
+          "amountGj": 30.69259662815064
+        },
+        {
+          "timeSeconds": 72.0,
+          "amountGj": 19.77916705917186
+        },
+        {
+          "timeSeconds": 78.0,
+          "amountGj": 7.226319582044397
+        },
+        {
+          "timeSeconds": 84.0,
+          "amountGj": 0
+        }
+      ],
+      "curveReferenceGaps": [
+        "terminalNegativePaymentClamp"
+      ]
+    },
+    {
+      "id": "repair-5",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "low",
+            "index": 0,
+            "typeId": 1183,
+            "state": "active",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "supported": true,
+      "capacityGj": 312.5,
+      "rechargeMilliseconds": 93750.0,
+      "modules": [
+        {
+          "path": "low:0",
+          "finalCapacitorNeed": 40.0,
+          "rawCycleMilliseconds": 4500.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        }
+      ],
+      "native": {
+        "modelStable": false,
+        "modelStablePercent": null,
+        "depletionTimeSeconds": 175.5,
+        "termination": "unaffordablePulse",
+        "simulatedSeconds": 175.5,
+        "processedGroupPulses": 40,
+        "lowWatermarkGj": 0.0,
+        "highWatermarkGj": 0.0,
+        "scheduledGroups": [
+          [
+            4500,
+            40.0
+          ]
+        ]
+      },
+      "nativePostPaymentSamples": [
+        {
+          "timeSeconds": 0.0,
+          "amountGj": 272.5
+        },
+        {
+          "timeSeconds": 4.5,
+          "amountGj": 240.80508574953052
+        },
+        {
+          "timeSeconds": 9.0,
+          "amountGj": 215.31985175467156
+        },
+        {
+          "timeSeconds": 13.5,
+          "amountGj": 194.54086917748356
+        },
+        {
+          "timeSeconds": 18.0,
+          "amountGj": 177.37500979780313
+        },
+        {
+          "timeSeconds": 22.5,
+          "amountGj": 163.01706879643467
+        },
+        {
+          "timeSeconds": 27.0,
+          "amountGj": 150.86638807151522
+        },
+        {
+          "timeSeconds": 31.5,
+          "amountGj": 140.4693904629616
+        },
+        {
+          "timeSeconds": 36.0,
+          "amountGj": 131.4795102039163
+        },
+        {
+          "timeSeconds": 40.5,
+          "amountGj": 123.62892903572217
+        },
+        {
+          "timeSeconds": 45.0,
+          "amountGj": 116.70841124892843
+        },
+        {
+          "timeSeconds": 49.5,
+          "amountGj": 110.55275499580605
+        },
+        {
+          "timeSeconds": 54.0,
+          "amountGj": 105.0301798567863
+        },
+        {
+          "timeSeconds": 58.5,
+          "amountGj": 100.0345019049374
+        },
+        {
+          "timeSeconds": 63.0,
+          "amountGj": 95.47930253267359
+        },
+        {
+          "timeSeconds": 67.5,
+          "amountGj": 91.29353683285726
+        },
+        {
+          "timeSeconds": 72.0,
+          "amountGj": 87.4181904596302
+        },
+        {
+          "timeSeconds": 76.5,
+          "amountGj": 83.80370599978264
+        },
+        {
+          "timeSeconds": 81.0,
+          "amountGj": 80.40797755545495
+        },
+        {
+          "timeSeconds": 85.5,
+          "amountGj": 77.19476640845194
+        },
+        {
+          "timeSeconds": 90.0,
+          "amountGj": 74.13242855576334
+        },
+        {
+          "timeSeconds": 94.5,
+          "amountGj": 71.19287139376462
+        },
+        {
+          "timeSeconds": 99.0,
+          "amountGj": 68.35067506744028
+        },
+        {
+          "timeSeconds": 103.5,
+          "amountGj": 65.5823260337852
+        },
+        {
+          "timeSeconds": 108.0,
+          "amountGj": 62.865517411064246
+        },
+        {
+          "timeSeconds": 112.5,
+          "amountGj": 60.178473181706735
+        },
+        {
+          "timeSeconds": 117.0,
+          "amountGj": 57.49925104472206
+        },
+        {
+          "timeSeconds": 121.5,
+          "amountGj": 54.80497050513601
+        },
+        {
+          "timeSeconds": 126.0,
+          "amountGj": 52.070896040615295
+        },
+        {
+          "timeSeconds": 130.5,
+          "amountGj": 49.26927477325982
+        },
+        {
+          "timeSeconds": 135.0,
+          "amountGj": 46.36777403605858
+        },
+        {
+          "timeSeconds": 139.5,
+          "amountGj": 43.32726669472444
+        },
+        {
+          "timeSeconds": 144.0,
+          "amountGj": 40.09852958846348
+        },
+        {
+          "timeSeconds": 148.5,
+          "amountGj": 36.61706090625748
+        },
+        {
+          "timeSeconds": 153.0,
+          "amountGj": 32.794464933295444
+        },
+        {
+          "timeSeconds": 157.5,
+          "amountGj": 28.50311403371559
+        },
+        {
+          "timeSeconds": 162.0,
+          "amountGj": 23.546329893533525
+        },
+        {
+          "timeSeconds": 166.5,
+          "amountGj": 17.592910325738806
+        },
+        {
+          "timeSeconds": 171.0,
+          "amountGj": 10.003940766853688
+        },
+        {
+          "timeSeconds": 175.5,
+          "amountGj": 0
+        }
+      ],
+      "curveReferenceGaps": [
+        "terminalNegativePaymentClamp"
+      ]
+    },
+    {
+      "id": "propulsion-0",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 438,
+            "state": "active",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 0,
+          "levels": {}
+        }
+      },
+      "supported": true,
+      "capacityGj": 250.0,
+      "rechargeMilliseconds": 125000.0,
+      "modules": [
+        {
+          "path": "med:0",
+          "finalCapacitorNeed": 22.0,
+          "rawCycleMilliseconds": 10000.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        }
+      ],
+      "native": {
+        "modelStable": true,
+        "modelStablePercent": 76.17050106610036,
+        "depletionTimeSeconds": null,
+        "termination": "periodicReferenceConvergence",
+        "simulatedSeconds": 180.0,
+        "processedGroupPulses": 19,
+        "lowWatermarkGj": 179.4400483694586,
+        "highWatermarkGj": 201.41245696104318,
+        "scheduledGroups": [
+          [
+            10000,
+            22.0
+          ]
+        ]
+      },
+      "nativePostPaymentSamples": [
+        {
+          "timeSeconds": 0.0,
+          "amountGj": 228.0
+        },
+        {
+          "timeSeconds": 10.0,
+          "amountGj": 213.14101715963133
+        },
+        {
+          "timeSeconds": 20.0,
+          "amountGj": 202.96804082450643
+        },
+        {
+          "timeSeconds": 30.0,
+          "amountGj": 195.9324834637347
+        },
+        {
+          "timeSeconds": 40.0,
+          "amountGj": 191.03042794806112
+        },
+        {
+          "timeSeconds": 50.0,
+          "amountGj": 187.5963559352313
+        },
+        {
+          "timeSeconds": 60.0,
+          "amountGj": 185.1812245785583
+        },
+        {
+          "timeSeconds": 70.0,
+          "amountGj": 183.4779088533948
+        },
+        {
+          "timeSeconds": 80.0,
+          "amountGj": 182.27418699662758
+        },
+        {
+          "timeSeconds": 90.0,
+          "amountGj": 181.42229649568435
+        },
+        {
+          "timeSeconds": 100.0,
+          "amountGj": 180.81878085801276
+        },
+        {
+          "timeSeconds": 110.0,
+          "amountGj": 180.39091080726328
+        },
+        {
+          "timeSeconds": 120.0,
+          "amountGj": 180.0874084503247
+        },
+        {
+          "timeSeconds": 130.0,
+          "amountGj": 179.87204420123584
+        },
+        {
+          "timeSeconds": 140.0,
+          "amountGj": 179.71918207472032
+        },
+        {
+          "timeSeconds": 150.0,
+          "amountGj": 179.61066258419197
+        },
+        {
+          "timeSeconds": 160.0,
+          "amountGj": 179.53361242151587
+        },
+        {
+          "timeSeconds": 170.0,
+          "amountGj": 179.47890067732698
+        },
+        {
+          "timeSeconds": 180.0,
+          "amountGj": 179.4400483694586
+        }
+      ],
+      "curveReferenceGaps": []
+    },
+    {
+      "id": "propulsion-5",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 438,
+            "state": "active",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "supported": true,
+      "capacityGj": 312.5,
+      "rechargeMilliseconds": 93750.0,
+      "modules": [
+        {
+          "path": "med:0",
+          "finalCapacitorNeed": 5.5,
+          "rawCycleMilliseconds": 7500.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        }
+      ],
+      "native": {
+        "modelStable": true,
+        "modelStablePercent": 95.51020484343343,
+        "depletionTimeSeconds": null,
+        "termination": "periodicReferenceConvergence",
+        "simulatedSeconds": 97.5,
+        "processedGroupPulses": 14,
+        "lowWatermarkGj": 295.73068475820713,
+        "highWatermarkGj": 301.2080955132518,
+        "scheduledGroups": [
+          [
+            7500,
+            5.5
+          ]
+        ]
+      },
+      "nativePostPaymentSamples": [
+        {
+          "timeSeconds": 0.0,
+          "amountGj": 307.0
+        },
+        {
+          "timeSeconds": 7.5,
+          "amountGj": 303.3078441762127
+        },
+        {
+          "timeSeconds": 15.0,
+          "amountGj": 300.82315161545336
+        },
+        {
+          "timeSeconds": 22.5,
+          "amountGj": 299.148207797785
+        },
+        {
+          "timeSeconds": 30.0,
+          "amountGj": 298.0178172826528
+        },
+        {
+          "timeSeconds": 37.5,
+          "amountGj": 297.2543382998269
+        },
+        {
+          "timeSeconds": 45.0,
+          "amountGj": 296.7384013397537
+        },
+        {
+          "timeSeconds": 52.5,
+          "amountGj": 296.3896203607074
+        },
+        {
+          "timeSeconds": 60.0,
+          "amountGj": 296.15378167698134
+        },
+        {
+          "timeSeconds": 67.5,
+          "amountGj": 295.99428591734016
+        },
+        {
+          "timeSeconds": 75.0,
+          "amountGj": 295.8864081670394
+        },
+        {
+          "timeSeconds": 82.5,
+          "amountGj": 295.8134376300483
+        },
+        {
+          "timeSeconds": 90.0,
+          "amountGj": 295.76407645579286
+        },
+        {
+          "timeSeconds": 97.5,
+          "amountGj": 295.73068475820713
+        }
+      ],
+      "curveReferenceGaps": []
+    },
+    {
+      "id": "repair-overload",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "low",
+            "index": 0,
+            "typeId": 1183,
+            "state": "overload",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "supported": true,
+      "capacityGj": 312.5,
+      "rechargeMilliseconds": 93750.0,
+      "modules": [
+        {
+          "path": "low:0",
+          "finalCapacitorNeed": 40.0,
+          "rawCycleMilliseconds": 3824.9999999999995,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        }
+      ],
+      "native": {
+        "modelStable": false,
+        "modelStablePercent": null,
+        "depletionTimeSeconds": 76.48,
+        "termination": "unaffordablePulse",
+        "simulatedSeconds": 76.48,
+        "processedGroupPulses": 21,
+        "lowWatermarkGj": 0.0,
+        "highWatermarkGj": 0.0,
+        "scheduledGroups": [
+          [
+            3824,
+            40.0
+          ]
+        ]
+      },
+      "nativePostPaymentSamples": [
+        {
+          "timeSeconds": 0.0,
+          "amountGj": 272.5
+        },
+        {
+          "timeSeconds": 3.824,
+          "amountGj": 239.67377253876697
+        },
+        {
+          "timeSeconds": 7.648,
+          "amountGj": 212.3840452637604
+        },
+        {
+          "timeSeconds": 11.472,
+          "amountGj": 189.40498559689024
+        },
+        {
+          "timeSeconds": 15.296,
+          "amountGj": 169.80895970508445
+        },
+        {
+          "timeSeconds": 19.12,
+          "amountGj": 152.88614969793164
+        },
+        {
+          "timeSeconds": 22.944,
+          "amountGj": 138.08697136837608
+        },
+        {
+          "timeSeconds": 26.768,
+          "amountGj": 124.98039538345077
+        },
+        {
+          "timeSeconds": 30.592,
+          "amountGj": 113.22340239675876
+        },
+        {
+          "timeSeconds": 34.416,
+          "amountGj": 102.53823316193271
+        },
+        {
+          "timeSeconds": 38.24,
+          "amountGj": 92.6950480891656
+        },
+        {
+          "timeSeconds": 42.064,
+          "amountGj": 83.49822553095143
+        },
+        {
+          "timeSeconds": 45.888,
+          "amountGj": 74.77488137707748
+        },
+        {
+          "timeSeconds": 49.712,
+          "amountGj": 66.36430206398006
+        },
+        {
+          "timeSeconds": 53.536,
+          "amountGj": 58.10678291814885
+        },
+        {
+          "timeSeconds": 57.36,
+          "amountGj": 49.82961383839738
+        },
+        {
+          "timeSeconds": 61.184,
+          "amountGj": 41.32594611225801
+        },
+        {
+          "timeSeconds": 65.008,
+          "amountGj": 32.316774306544175
+        },
+        {
+          "timeSeconds": 68.832,
+          "amountGj": 22.36894933701896
+        },
+        {
+          "timeSeconds": 72.656,
+          "amountGj": 10.672024631881762
+        },
+        {
+          "timeSeconds": 76.48,
+          "amountGj": 0
+        }
+      ],
+      "curveReferenceGaps": [
+        "owner895RawCycle3824Versus3825"
+      ]
+    },
+    {
+      "id": "propulsion-overload",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 438,
+            "state": "overload",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "supported": true,
+      "capacityGj": 312.5,
+      "rechargeMilliseconds": 93750.0,
+      "modules": [
+        {
+          "path": "med:0",
+          "finalCapacitorNeed": 5.5,
+          "rawCycleMilliseconds": 7500.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        }
+      ],
+      "native": {
+        "modelStable": true,
+        "modelStablePercent": 95.51020484343343,
+        "depletionTimeSeconds": null,
+        "termination": "periodicReferenceConvergence",
+        "simulatedSeconds": 97.5,
+        "processedGroupPulses": 14,
+        "lowWatermarkGj": 295.73068475820713,
+        "highWatermarkGj": 301.2080955132518,
+        "scheduledGroups": [
+          [
+            7500,
+            5.5
+          ]
+        ]
+      },
+      "nativePostPaymentSamples": [
+        {
+          "timeSeconds": 0.0,
+          "amountGj": 307.0
+        },
+        {
+          "timeSeconds": 7.5,
+          "amountGj": 303.3078441762127
+        },
+        {
+          "timeSeconds": 15.0,
+          "amountGj": 300.82315161545336
+        },
+        {
+          "timeSeconds": 22.5,
+          "amountGj": 299.148207797785
+        },
+        {
+          "timeSeconds": 30.0,
+          "amountGj": 298.0178172826528
+        },
+        {
+          "timeSeconds": 37.5,
+          "amountGj": 297.2543382998269
+        },
+        {
+          "timeSeconds": 45.0,
+          "amountGj": 296.7384013397537
+        },
+        {
+          "timeSeconds": 52.5,
+          "amountGj": 296.3896203607074
+        },
+        {
+          "timeSeconds": 60.0,
+          "amountGj": 296.15378167698134
+        },
+        {
+          "timeSeconds": 67.5,
+          "amountGj": 295.99428591734016
+        },
+        {
+          "timeSeconds": 75.0,
+          "amountGj": 295.8864081670394
+        },
+        {
+          "timeSeconds": 82.5,
+          "amountGj": 295.8134376300483
+        },
+        {
+          "timeSeconds": 90.0,
+          "amountGj": 295.76407645579286
+        },
+        {
+          "timeSeconds": 97.5,
+          "amountGj": 295.73068475820713
+        }
+      ],
+      "curveReferenceGaps": []
+    },
+    {
+      "id": "empty",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "supported": true,
+      "capacityGj": 312.5,
+      "rechargeMilliseconds": 93750.0,
+      "modules": [],
+      "native": {
+        "modelStable": true,
+        "modelStablePercent": 100.0,
+        "depletionTimeSeconds": null,
+        "termination": "emptyLoad",
+        "simulatedSeconds": 0,
+        "processedGroupPulses": 0,
+        "lowWatermarkGj": 312.5,
+        "highWatermarkGj": 312.5,
+        "scheduledGroups": []
+      },
+      "nativePostPaymentSamples": [],
+      "curveReferenceGaps": []
+    },
+    {
+      "id": "nos",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "high",
+            "index": 0,
+            "typeId": 13001,
+            "state": "active",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "supported": false,
+      "capacityGj": 312.5,
+      "rechargeMilliseconds": 93750.0,
+      "modules": [
+        {
+          "path": "high:0",
+          "finalCapacitorNeed": -10.0,
+          "rawCycleMilliseconds": 2500.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        }
+      ],
+      "native": null,
+      "nativePostPaymentSamples": [],
+      "curveReferenceGaps": []
+    },
+    {
+      "id": "injector",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 3568,
+            "state": "active",
+            "chargeTypeId": 3554
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "supported": false,
+      "capacityGj": 312.5,
+      "rechargeMilliseconds": 93750.0,
+      "modules": [
+        {
+          "path": "med:0",
+          "finalCapacitorNeed": -100.0,
+          "rawCycleMilliseconds": 12000.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 3
+        }
+      ],
+      "native": null,
+      "nativePostPaymentSamples": [],
+      "curveReferenceGaps": []
+    },
+    {
+      "id": "transmitter",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "high",
+            "index": 0,
+            "typeId": 1190,
+            "state": "active",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "supported": false,
+      "capacityGj": 312.5,
+      "rechargeMilliseconds": 93750.0,
+      "modules": [
+        {
+          "path": "high:0",
+          "finalCapacitorNeed": 30.75,
+          "rawCycleMilliseconds": 5000.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        }
+      ],
+      "native": null,
+      "nativePostPaymentSamples": [],
+      "curveReferenceGaps": []
+    },
+    {
+      "id": "laser-active",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "high",
+            "index": 0,
+            "typeId": 3017,
+            "state": "active",
+            "chargeTypeId": 246
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "supported": false,
+      "capacityGj": 312.5,
+      "rechargeMilliseconds": 93750.0,
+      "modules": [
+        {
+          "path": "high:0",
+          "finalCapacitorNeed": 1.365,
+          "rawCycleMilliseconds": 1512.0000000000002,
+          "reloadMilliseconds": 0.01,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        }
+      ],
+      "native": null,
+      "nativePostPaymentSamples": [],
+      "curveReferenceGaps": []
+    },
+    {
+      "id": "repair-online",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "low",
+            "index": 0,
+            "typeId": 1183,
+            "state": "online",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "supported": true,
+      "capacityGj": 312.5,
+      "rechargeMilliseconds": 93750.0,
+      "modules": [
+        {
+          "path": "low:0",
+          "finalCapacitorNeed": 40.0,
+          "rawCycleMilliseconds": 4500.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        }
+      ],
+      "native": {
+        "modelStable": true,
+        "modelStablePercent": 100.0,
+        "depletionTimeSeconds": null,
+        "termination": "emptyLoad",
+        "simulatedSeconds": 0,
+        "processedGroupPulses": 0,
+        "lowWatermarkGj": 312.5,
+        "highWatermarkGj": 312.5,
+        "scheduledGroups": []
+      },
+      "nativePostPaymentSamples": [],
+      "curveReferenceGaps": []
+    },
+    {
+      "id": "repair-pair",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "low",
+            "index": 0,
+            "typeId": 1183,
+            "state": "active",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "low",
+            "index": 1,
+            "typeId": 1183,
+            "state": "active",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "supported": true,
+      "capacityGj": 312.5,
+      "rechargeMilliseconds": 93750.0,
+      "modules": [
+        {
+          "path": "low:0",
+          "finalCapacitorNeed": 40.0,
+          "rawCycleMilliseconds": 4500.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        },
+        {
+          "path": "low:1",
+          "finalCapacitorNeed": 40.0,
+          "rawCycleMilliseconds": 4500.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        }
+      ],
+      "native": {
+        "modelStable": false,
+        "modelStablePercent": null,
+        "depletionTimeSeconds": 24.75,
+        "termination": "unaffordablePulse",
+        "simulatedSeconds": 24.75,
+        "processedGroupPulses": 12,
+        "lowWatermarkGj": 0.0,
+        "highWatermarkGj": 0.0,
+        "scheduledGroups": [
+          [
+            2250,
+            40.0
+          ]
+        ]
+      },
+      "nativePostPaymentSamples": [
+        {
+          "timeSeconds": 0.0,
+          "amountGj": 272.5
+        },
+        {
+          "timeSeconds": 2.25,
+          "amountGj": 236.88586960875767
+        },
+        {
+          "timeSeconds": 4.5,
+          "amountGj": 204.91191139236733
+        },
+        {
+          "timeSeconds": 6.75,
+          "amountGj": 175.94369020599024
+        },
+        {
+          "timeSeconds": 9.0,
+          "amountGj": 149.43200421234164
+        },
+        {
+          "timeSeconds": 11.25,
+          "amountGj": 124.88896966790276
+        },
+        {
+          "timeSeconds": 13.5,
+          "amountGj": 101.8635874369356
+        },
+        {
+          "timeSeconds": 15.75,
+          "amountGj": 79.91232724283488
+        },
+        {
+          "timeSeconds": 18.0,
+          "amountGj": 58.55511052192513
+        },
+        {
+          "timeSeconds": 20.25,
+          "amountGj": 37.19053846696849
+        },
+        {
+          "timeSeconds": 22.5,
+          "amountGj": 14.875246115099067
+        },
+        {
+          "timeSeconds": 24.75,
+          "amountGj": 0
+        }
+      ],
+      "curveReferenceGaps": [
+        "terminalNegativePaymentClamp"
+      ]
+    },
+    {
+      "id": "propulsion-online",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 438,
+            "state": "online",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "supported": true,
+      "capacityGj": 312.5,
+      "rechargeMilliseconds": 93750.0,
+      "modules": [
+        {
+          "path": "med:0",
+          "finalCapacitorNeed": 5.5,
+          "rawCycleMilliseconds": 7500.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        }
+      ],
+      "native": {
+        "modelStable": true,
+        "modelStablePercent": 100.0,
+        "depletionTimeSeconds": null,
+        "termination": "emptyLoad",
+        "simulatedSeconds": 0,
+        "processedGroupPulses": 0,
+        "lowWatermarkGj": 312.5,
+        "highWatermarkGj": 312.5,
+        "scheduledGroups": []
+      },
+      "nativePostPaymentSamples": [],
+      "curveReferenceGaps": []
+    },
+    {
+      "id": "propulsion-pair",
+      "request": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [
+          {
+            "rack": "med",
+            "index": 0,
+            "typeId": 438,
+            "state": "active",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "med",
+            "index": 1,
+            "typeId": 438,
+            "state": "active",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "supported": true,
+      "capacityGj": 312.5,
+      "rechargeMilliseconds": 93750.0,
+      "modules": [
+        {
+          "path": "med:0",
+          "finalCapacitorNeed": 5.5,
+          "rawCycleMilliseconds": 7500.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        },
+        {
+          "path": "med:1",
+          "finalCapacitorNeed": 5.5,
+          "rawCycleMilliseconds": 7500.0,
+          "reloadMilliseconds": 10000.0,
+          "reactivationMilliseconds": 0.0,
+          "clipSize": 0
+        }
+      ],
+      "native": {
+        "modelStable": true,
+        "modelStablePercent": 91.00123618764681,
+        "depletionTimeSeconds": null,
+        "termination": "periodicReferenceConvergence",
+        "simulatedSeconds": 101.25,
+        "processedGroupPulses": 28,
+        "lowWatermarkGj": 281.6415221191951,
+        "highWatermarkGj": 287.11620405359747,
+        "scheduledGroups": [
+          [
+            3750,
+            5.5
+          ]
+        ]
+      },
+      "nativePostPaymentSamples": [
+        {
+          "timeSeconds": 0.0,
+          "amountGj": 307.0
+        },
+        {
+          "timeSeconds": 3.75,
+          "amountGj": 302.493357361415
+        },
+        {
+          "timeSeconds": 7.5,
+          "amountGj": 298.79517106007876
+        },
+        {
+          "timeSeconds": 11.25,
+          "amountGj": 295.75663239064477
+        },
+        {
+          "timeSeconds": 15.0,
+          "amountGj": 293.25748292455177
+        },
+        {
+          "timeSeconds": 18.75,
+          "amountGj": 291.2001893957003
+        },
+        {
+          "timeSeconds": 22.5,
+          "amountGj": 289.5054071826053
+        },
+        {
+          "timeSeconds": 26.25,
+          "amountGj": 288.10842012748503
+        },
+        {
+          "timeSeconds": 30.0,
+          "amountGj": 286.95632695767625
+        },
+        {
+          "timeSeconds": 33.75,
+          "amountGj": 286.0058036966696
+        },
+        {
+          "timeSeconds": 37.5,
+          "amountGj": 285.2213141534332
+        },
+        {
+          "timeSeconds": 41.25,
+          "amountGj": 284.5736716863335
+        },
+        {
+          "timeSeconds": 45.0,
+          "amountGj": 284.03887830386884
+        },
+        {
+          "timeSeconds": 48.75,
+          "amountGj": 283.5971841281283
+        },
+        {
+          "timeSeconds": 52.5,
+          "amountGj": 283.23232295026895
+        },
+        {
+          "timeSeconds": 56.25,
+          "amountGj": 282.93088920957973
+        },
+        {
+          "timeSeconds": 60.0,
+          "amountGj": 282.6818290527286
+        },
+        {
+          "timeSeconds": 63.75,
+          "amountGj": 282.47602376725945
+        },
+        {
+          "timeSeconds": 67.5,
+          "amountGj": 282.30594825867286
+        },
+        {
+          "timeSeconds": 71.25,
+          "amountGj": 282.1653906628182
+        },
+        {
+          "timeSeconds": 75.0,
+          "amountGj": 282.04922188177255
+        },
+        {
+          "timeSeconds": 78.75,
+          "amountGj": 281.95320596983373
+        },
+        {
+          "timeSeconds": 82.5,
+          "amountGj": 281.87384400218036
+        },
+        {
+          "timeSeconds": 86.25,
+          "amountGj": 281.80824542674645
+        },
+        {
+          "timeSeconds": 90.0,
+          "amountGj": 281.7540220018849
+        },
+        {
+          "timeSeconds": 93.75,
+          "amountGj": 281.70920031370696
+        },
+        {
+          "timeSeconds": 97.5,
+          "amountGj": 281.672149590347
+        },
+        {
+          "timeSeconds": 101.25,
+          "amountGj": 281.6415221191951
+        }
+      ],
+      "curveReferenceGaps": []
+    }
+  ],
+  "observationPolicy": "first512NativeSavedChangesNoInterpolation"
+}
