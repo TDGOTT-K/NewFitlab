@@ -61,6 +61,8 @@ public sealed class StaticPreparationTests
     [InlineData("missing", true, 1)]
     [InlineData("mutation-prefix", false, 1)]
     [InlineData("mutation-extension", true, 1)]
+    [InlineData("variations-prefix", false, 1)]
+    [InlineData("variations-extension", true, 1)]
     public void ValidatorUsesEngineFormatAndReportsTheSelectedFile(string kind, bool overridden, int exitCode)
     {
         var root = new DirectoryInfo(AppContext.BaseDirectory);
@@ -74,10 +76,12 @@ public sealed class StaticPreparationTests
             using var buffer = new MemoryStream();
             StaticFormat.Write(new StaticTables { Build = 3503375, SourceSha256 = "pinned" }, buffer);
             var bytes = buffer.ToArray();
-            if (kind == "prefix") Array.Resize(ref bytes, bytes.Length - 40); // absent traits and later extension
-            if (kind == "extension") bytes[^36] = 99; // traits version, not a table count
-            if (kind == "mutation-prefix") Array.Resize(ref bytes, bytes.Length - 12);
-            if (kind == "mutation-extension") bytes[^8] = 99;
+            if (kind == "prefix") Array.Resize(ref bytes, bytes.Length - 52); // absent traits and later extensions
+            if (kind == "extension") bytes[^48] = 99; // traits version, not a table count
+            if (kind == "mutation-prefix") Array.Resize(ref bytes, bytes.Length - 24);
+            if (kind == "mutation-extension") bytes[^20] = 99;
+            if (kind == "variations-prefix") Array.Resize(ref bytes, bytes.Length - 12);
+            if (kind == "variations-extension") bytes[^8] = 99;
             if (kind == "format") bytes[4] = 99;
             if (kind == "build") bytes[8] = 99;
             if (kind != "missing") File.WriteAllBytes(file, bytes);

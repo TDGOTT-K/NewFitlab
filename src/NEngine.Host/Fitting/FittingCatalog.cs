@@ -137,7 +137,7 @@ public sealed class FittingCatalog
         return summaries.OrderBy(t => t.Name, StringComparer.OrdinalIgnoreCase).ThenBy(t => t.TypeId).ToArray();
     }
 
-    private CatalogTypeSummary Summary(in TypeRow type)
+    internal CatalogTypeSummary Summary(in TypeRow type)
         => new(type.TypeId, data.Name(type), type.GroupId, type.CategoryId, type.Published,
             names.Get(SdeNameKind.Type, type.TypeId), names.Get(SdeNameKind.Group, type.GroupId),
             names.Get(SdeNameKind.Category, type.CategoryId));

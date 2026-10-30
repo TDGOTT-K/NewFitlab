@@ -29,6 +29,7 @@ public sealed class FittingRpcServer
     private readonly TypeDescriptions descriptions;
     private readonly TypeEffects effects;
     private readonly TypeTraits traits;
+    private readonly TypeVariations variations;
     private readonly MutationCatalog mutations;
     private readonly MutationCatalogV2 mutationsV2;
     private readonly ScenarioRpc scenarios;
@@ -50,6 +51,7 @@ public sealed class FittingRpcServer
         descriptions = new(session.Data);
         effects = new(session.Data);
         traits = new(session.Data);
+        variations = new(session.Data, catalog);
         mutations = new(session.Data);
         mutationsV2 = new(session.Data);
         scenarios = new(session.Data, rules);
@@ -166,6 +168,7 @@ public sealed class FittingRpcServer
         "catalog.description" => descriptions.Describe(CharacterSkillContract.Read<TypeDescriptionRequest>(parameters)),
         "catalog.effects" => effects.Describe(CharacterSkillContract.Read<TypeEffectsRequest>(parameters)),
         "catalog.traits" => traits.Describe(CharacterSkillContract.Read<TypeTraitsRequest>(parameters)),
+        "catalog.variations" => variations.Describe(CharacterSkillContract.Read<TypeVariationsRequest>(parameters)),
         "catalog.mutations" => Mutations(parameters),
         "catalog.charges" => catalog.Charges(Read<CatalogChargesRequest>(parameters)),
         "catalog.marketGroups" => market.Groups(CharacterSkillContract.Read<MarketGroupsRequest>(parameters)),
