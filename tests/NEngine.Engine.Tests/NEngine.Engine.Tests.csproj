@@ -23,6 +23,8 @@
     <Compile Include="../../tools/NEngine.Check/DerivedComparison.cs" Link="Check/DerivedComparison.cs" />
     <Compile Include="../../tools/NEngine.Check/DerivedCases.cs" Link="Check/DerivedCases.cs" />
     <Compile Include="../../tools/NEngine.Check/DerivedCapacitorCases.cs" Link="Check/DerivedCapacitorCases.cs" />
+    <Compile Include="../../tools/NEngine.Check/DerivedCapacitorCurveCases.cs"
+             Link="Check/DerivedCapacitorCurveCases.cs" />
     <Compile Include="../../tools/NEngine.Check/CapitalTravelComparison.cs" Link="Check/CapitalTravelComparison.cs" />
     <Compile Include="../../tools/NEngine.Check/ConduitSelectorComparison.cs" Link="Check/ConduitSelectorComparison.cs" />
     <Compile Include="../../tools/NEngine.Check/AnalyzerComparison.cs" Link="Check/AnalyzerComparison.cs" />
