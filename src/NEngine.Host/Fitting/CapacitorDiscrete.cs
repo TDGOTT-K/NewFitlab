@@ -27,6 +27,11 @@ public sealed class CapacitorDiscrete(FittingSession session)
         var input = new FitEvaluator(session).Admit(request.Fit);
         var result = session.EvaluateFit(input, out var compiled);
         var discrete = FitCapacitorDiscrete.Compute(compiled, result);
+        return Project(discrete, result);
+    }
+
+    internal CapacitorDiscreteResponse Project(FitDiscreteCapacitorResult discrete, FitResult result)
+    {
         var model = discrete.Outcome;
         var outcome = new CapacitorDiscreteOutcome(Name(model.Termination), model.ModelStable,
             model.ModelStablePercent, model.DepletionTimeSeconds, model.FirstUnaffordablePulseSeconds,

@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'cleanup-paths.ps1')
 $state = 'D:/AI/Workspaces/OrchestratorPilot/newfitlab/state'
 $roots = @('C:/ci-diag', (Join-Path $state 'validation'))
-$ciRoots = @('E:/AO-Scratch-NewFitlab/engine/diagnostics', 'E:/AO-Scratch-NewFitlab/engine/temp')
+$ciRoots = @('D:/AO-Scratch-NewFitlab/engine/diagnostics', 'D:/AO-Scratch-NewFitlab/engine/temp')
 $endpoint = 'http://127.0.0.1:43172'
 # Confined integration fixtures exercise this exact entrypoint without production data or a second hook.
 if ($FixtureRoot) {
