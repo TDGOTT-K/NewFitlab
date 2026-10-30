@@ -108,6 +108,19 @@ public sealed class TargetingApi
 
     public int Maximum(EntityId ship) => fitted.MaximumLocks(ship);
 
+    internal bool HasExcessPending(EntityId ship)
+    {
+        var used = 0;
+        var pending = 0;
+        for (var i = 0; i < Slots!.Length; i++)
+        {
+            var row = Slots[i].Read(ship);
+            if (row.Locked) used++;
+            else if (row.Target >= 0) pending++;
+        }
+        return pending > 0 && used + pending > Maximum(ship);
+    }
+
     private static int LockCount(LockRow row) => (row.T0 >= 0 ? 1 : 0) + (row.T1 >= 0 ? 1 : 0)
         + (row.T2 >= 0 ? 1 : 0) + (row.T3 >= 0 ? 1 : 0);
 

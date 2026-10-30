@@ -5,7 +5,7 @@ namespace NEngine.Rules.Eve.Combat.Admission;
 public static partial class CombatAdmission
 {
     private static CombatAdmissionError TrackingDisruption(CombatScenario input, CombatShipInput[] ships,
-        out bool present)
+        IReadOnlyDictionary<CompiledFit, FitResult> results, out bool present)
     {
         present = false;
         foreach (var ship in ships)
@@ -29,7 +29,7 @@ public static partial class CombatAdmission
                 || ship.NosFit is not null || ship.InjectionFit is not null || ship.EcmFit is not null
                 || ship.DampFit is not null
                 || ship.Modules.Count != 1) return CombatAdmissionError.Value;
-            var result = fit.Evaluate();
+            var result = results[fit];
             foreach (var issue in result.Issues)
                 if (issue.Severity == IssueSeverity.Error || issue.Code is "UNSUPPORTED" or "ATTRIBUTE_FAULT")
                     return CombatAdmissionError.Value;
@@ -54,28 +54,20 @@ public static partial class CombatAdmission
                 if (module.Target != recipient.Id || recipient.DisruptionFit?.Program is null
                     || recipient.Modules.Count != 1 || recipient.Modules[0].Kind != ModuleKind.Turret)
                     return CombatAdmissionError.Target;
-                var receiver = recipient.DisruptionFit.Evaluate().Items["ship"];
+                var receiver = results[recipient.DisruptionFit].Items["ship"];
                 // Only the captured unscripted, in-optimal, unresisted stationary experiment is admitted.
                 if (receiver[872] != 0 || receiver[2113] != 1
                     || (ship.Position - recipient.Position).Length() > a[54])
                     return CombatAdmissionError.Value;
-                module = module with
-                {
-                    Range = a[54], CapacitorCost = a[6],
-                    Disruption = new(a[767], a[351], a[349]), TurretSlots = null,
-                };
+                module = FittedModuleParameters.Source(module with { TurretSlots = null }, fit, item,
+                    result.Items, 6424, 0);
             }
             else if (module.Kind == ModuleKind.Turret && !module.Active)
             {
                 turrets++;
                 if (!item.Skills.Contains(3300) || item.OutputKind != WeaponOutputKind.Turret)
                     return CombatAdmissionError.Value;
-                module = module with
-                {
-                    Tracking = a[160], Range = a[54], Falloff = a[158], SignatureResolution = a[620],
-                    TurretSlots = new(fit.Slots[new(item.Index, 160)], fit.Slots[new(item.Index, 54)],
-                        fit.Slots[new(item.Index, 158)]),
-                };
+                module = FittedModuleParameters.Turret(module, fit, item, result.Items, liveSlots: true);
             }
             else return CombatAdmissionError.Value;
             var cycle = a[module.Kind == ModuleKind.Turret ? 51 : 73] * 1000;

@@ -3,13 +3,10 @@ using NEngine.Dogma.Fit;
 using NEngine.Host;
 using NEngine.Host.Fitting;
 using Xunit;
-
 namespace NEngine.Engine.Tests;
-
 public sealed class RapidApplicationTests
 {
-    [Theory]
-    [InlineData(MissileApplication.RapidVersion)]
+    [Theory] [InlineData(MissileApplication.RapidVersion)]
     [InlineData(MissileApplication.AdvancedLightVersion)]
     [InlineData(MissileApplication.AutoTargetingLightVersion)]
     [InlineData(MissileApplication.AutoTargetingHeavyVersion)]
@@ -68,8 +65,7 @@ public sealed class RapidApplicationTests
             (1877, 209, ModuleState.Active, "unavailable", "unloadedSource", 621),
             (33450, 210, ModuleState.Active, "unavailable", "unloadedSource", 638),
             (499, 24495, ModuleState.Active, "unavailable", "unloadedSource", 32876) ];
-        var session = new FittingSession(Shared.Data);
-        await using var host = new ScenarioStdioClient();
+        var session = new FittingSession(Shared.Data); await using var host = new ScenarioStdioClient();
         await using var mcp = new McpStdioClient();
         await mcp.Query("initialize", new { protocolVersion = "2025-06-18" });
         foreach (var (module, charge, state, status, reason, hull) in cases)
