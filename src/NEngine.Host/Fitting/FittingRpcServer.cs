@@ -18,6 +18,7 @@ public sealed class FittingRpcServer
     private readonly FighterPrimary fighterPrimary;
     private readonly CapacitorAverage capacitorAverage;
     private readonly CapacitorDiscrete capacitorDiscrete;
+    private readonly CapacitorDiscreteCurve capacitorDiscreteCurve;
     private readonly TurretApplication turretApplication;
     private readonly MissileApplication missileApplication;
     private readonly FittingCatalog catalog;
@@ -40,6 +41,7 @@ public sealed class FittingRpcServer
         fighterPrimary = new(session);
         capacitorAverage = new(session);
         capacitorDiscrete = new(session);
+        capacitorDiscreteCurve = new(session);
         turretApplication = new(session);
         missileApplication = new(session);
         skillPoints = new(session.Data);
@@ -156,8 +158,7 @@ public sealed class FittingRpcServer
             CharacterSkillContract.Read<FighterPrimaryRequest>(parameters)),
         "fit.capacitorAverage" => capacitorAverage.Project(
             CharacterSkillContract.Read<CapacitorAverageRequest>(parameters)),
-        "fit.capacitorDiscrete" => capacitorDiscrete.Project(
-            CharacterSkillContract.Read<CapacitorDiscreteRequest>(parameters)),
+        "fit.capacitorDiscrete" => DiscreteCapacitor(parameters),
         "fit.missileApplication" => missileApplication.Project(
             CharacterSkillContract.Read<MissileApplicationRequest>(parameters)),
         "catalog.search" => catalog.Search(Read<CatalogSearchRequest>(parameters, optional: true)),
@@ -178,6 +179,13 @@ public sealed class FittingRpcServer
         "engine.info" => Info(parameters),
         _ => throw new RpcFault(-32601, "Method not found."),
     };
+
+    private object DiscreteCapacitor(JsonElement parameters)
+    {
+        var request = CharacterSkillContract.Read<CapacitorDiscreteRequest>(parameters);
+        return request.SchemaVersion == CapacitorDiscreteCurve.Version
+            ? capacitorDiscreteCurve.Project(request) : capacitorDiscrete.Project(request);
+    }
 
     private object Mutations(JsonElement parameters)
     {

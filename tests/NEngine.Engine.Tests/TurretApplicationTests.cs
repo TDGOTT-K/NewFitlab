@@ -12,6 +12,8 @@ public sealed class TurretApplicationTests
 {
     private static JsonNode Fixture => Read("tests/fixtures/turret-application-v1/pyfa.json");
     private static JsonNode Artillery => Read("tests/fixtures/turret-application-v1/artillery-pyfa.json");
+    private static JsonNode Controls(string version) => version == "v1" ? Fixture
+        : Read("tests/fixtures/turret-application-v2/hybrid-pyfa.json");
     private static JsonNode Read(string path)
         => JsonNode.Parse(File.ReadAllText(Path.Join(ScenarioStdioClient.Root, path)))!;
     private static TurretApplicationRequest Request(JsonNode? sample = null)
@@ -19,15 +21,19 @@ public sealed class TurretApplicationTests
     private static TurretApplicationResponse Project(TurretApplicationRequest request, StaticData? data = null)
         => new TurretApplication(new(data ?? Shared.Data)).Project(request);
 
-    [Fact]
-    public async Task RealHostMatchesPinnedNativeControlsAndExactFinalAttributeProvenance()
+    [Theory]
+    [InlineData("v1"), InlineData("v2")]
+    public async Task RealHostMatchesPinnedNativeControlsAndExactFinalAttributeProvenance(string version)
     {
         await using var client = new ScenarioStdioClient();
-        Assert.Equal(TurretApplication.ReferenceRevision, (string?)Fixture["revision"]);
-        Assert.Equal(Shared.Data.SourceSha256, (string?)Fixture["dataSourceSha256"]);
+        var fixture = Controls(version);
+        Assert.Equal(TurretApplication.ReferenceRevision, (string?)fixture["revision"]);
+        Assert.Equal(Shared.Data.SourceSha256, (string?)fixture["dataSourceSha256"]);
         Assert.Equal(TurretApplication.ReferenceRevision, (string?)Artillery["revision"]);
         Assert.Equal(Shared.Data.SourceSha256, (string?)Artillery["dataSourceSha256"]);
-        foreach (var sample in Fixture["samples"]!.AsArray().Concat(Artillery["samples"]!.AsArray()))
+        var samples = fixture["samples"]!.AsArray().AsEnumerable();
+        if (version == "v1") samples = samples.Concat(Artillery["samples"]!.AsArray());
+        foreach (var sample in samples)
         {
             var request = Request(sample!);
             var response = await client.Query("fit.turretApplication", request);
@@ -39,8 +45,11 @@ public sealed class TurretApplicationTests
             Assert.Equal(new("m", "rad/s", "s", "HP", "HP/s"), actual.Units);
             Assert.Equal(request.Target, actual.Target);
             Assert.Equal(request.Fit.Modules[0].TypeId, actual.Source!.ModuleTypeId);
-            Assert.Equal(request.Fit.Modules[0].ChargeTypeId, actual.Source.ChargeTypeId);
             Assert.Equal(34, actual.Source.EffectId);
+            Assert.Equal(request.Fit.Modules[0].ChargeTypeId, actual.Source.ChargeTypeId);
+            Assert.Equal(request.SchemaVersion, actual.SchemaVersion);
+            Assert.Equal(version == "v1" ? "selectedProjectileTurretBeforeResistances"
+                : "selectedConventionalTurretBeforeResistances", actual.Scope);
             var final = new FitEvaluator(new(Shared.Data)).Evaluate(request.Fit);
             foreach (var source in actual.Attributes!.Provenance)
             {
@@ -66,7 +75,8 @@ public sealed class TurretApplicationTests
             var input = new FitEvaluator(new(Shared.Data)).Admit(request.Fit);
             var compiled = FitCompiler.Compile(Shared.Data, input);
             var direct = FitTurretApplication.Compute(compiled, compiled.Evaluate(),
-                request.ModulePath, request.Target);
+                request.ModulePath, request.Target, version == "v1" ? TurretApplicationFamilies.Projectile
+                    : TurretApplicationFamilies.ProjectileAndHybrid);
             Assert.Equal(direct.HitProbability, actual.HitProbability);
             Assert.Equal(direct.MeanDamageMultiplier, actual.MeanDamageMultiplier);
             Assert.Equal(direct.ExpectedShot, actual.ExpectedShot);
@@ -106,10 +116,12 @@ public sealed class TurretApplicationTests
         }
     }
 
-    [Fact]
-    public void ExcludedSourcesPreserveFitIssuesAndNeverReturnZeroAsAnUnavailableAggregate()
+    [Theory]
+    [InlineData("v1"), InlineData("v2")]
+    public void ExcludedSourcesPreserveFitIssuesAndNeverReturnZeroAsAnUnavailableAggregate(string version)
     {
-        var baseline = Request();
+        var baseline = Request() with { SchemaVersion = "turret-application-" + version };
+        var hybrid = version == "v2";
         foreach (var (module, status) in new (FitModuleRequest, string)[] {
             (new(Rack.High, 0, 2889, ModuleState.Offline, 185), "inactive"),
             (new(Rack.High, 0, 2889, ModuleState.Online, 185), "inactive"),
@@ -117,8 +129,14 @@ public sealed class TurretApplicationTests
             (new(Rack.High, 0, 2889, ModuleState.Active, 230), "unloaded"),
             (new(Rack.High, 0, 2889, ModuleState.Active, 193), "unloaded"),
             (new(Rack.High, 10, 2889, ModuleState.Active, 185), "notAdmitted"),
-            (new(Rack.High, 0, 561, ModuleState.Active, 230), "unsupportedFamily"),
-            (new(Rack.High, 0, 10678, ModuleState.Active), "unsupportedFamily"),
+            (new(Rack.High, 0, 561, ModuleState.Active, 230), hybrid ? "unloaded" : "unsupportedFamily"),
+            (new(Rack.High, 0, 10678, ModuleState.Active), hybrid ? "unloaded" : "unsupportedFamily"),
+            (new(Rack.High, 0, 3178, ModuleState.Offline, 222), hybrid ? "inactive" : "unsupportedFamily"),
+            (new(Rack.High, 0, 10680, ModuleState.Online, 222), hybrid ? "inactive" : "unsupportedFamily"),
+            (new(Rack.High, 0, 3178, ModuleState.Active), hybrid ? "unloaded" : "unsupportedFamily"),
+            (new(Rack.High, 0, 10680, ModuleState.Active, 185), hybrid ? "unloaded" : "unsupportedFamily"),
+            (new(Rack.High, 0, 3178, ModuleState.Active, 12618), hybrid ? "unloaded" : "unsupportedFamily"),
+            (new(Rack.High, 0, 10680, ModuleState.Active, 12612), hybrid ? "unloaded" : "unsupportedFamily"),
             (new(Rack.High, 0, 3017, ModuleState.Active, 246), "unsupportedFamily"),
             (new(Rack.High, 0, 499, ModuleState.Active, 210), "unsupportedFamily"),
             (new(Rack.High, 0, 47272, ModuleState.Active), "notAdmitted"),
@@ -132,9 +150,14 @@ public sealed class TurretApplicationTests
             Assert.Null(actual.ExpectedShot); Assert.Null(actual.ExpectedHpPerSecond);
             var evaluated = new FitEvaluator(new(Shared.Data)).Evaluate(request.Fit);
             Assert.Equal(evaluated.Issues, actual.Issues);
-            if (status == "notAdmitted" || module.ChargeTypeId is 230 or 193)
+            if (status == "notAdmitted" || module.ChargeTypeId is 230 or 193 or 12618 or 12612
+                || (module.TypeId == 10680 && module.ChargeTypeId == 185))
                 Assert.Contains(actual.Issues, issue => issue.Severity == IssueSeverity.Error);
         }
+        var rejected = Project(baseline with { Fit = baseline.Fit with { HullTypeId = 603,
+            Modules = [new(Rack.High, 0, 499, ModuleState.Active, 210)] } });
+        Assert.Equal("notAdmitted", rejected.Status); Assert.Null(rejected.ExpectedShot);
+        Assert.Contains(rejected.Issues, issue => issue.Code == "LAUNCHER_OVERFLOW");
         // The disintegrator is admitted only on its SDE-declared hulls, but remains outside this family.
         var disintegrator = Project(baseline with { Fit = baseline.Fit with { HullTypeId = 47269,
             Modules = [new(Rack.High, 0, 47272, ModuleState.Active)] } });
@@ -143,10 +166,12 @@ public sealed class TurretApplicationTests
         Assert.Null(disintegrator.ExpectedShot); Assert.Null(disintegrator.ExpectedHpPerSecond);
     }
 
-    [Fact]
-    public void ProbabilityPowerOfTwoRoundTripsExactlyThroughTheResponseBoundary()
+    [Theory]
+    [InlineData("v1"), InlineData("v2")]
+    public void ProbabilityPowerOfTwoRoundTripsExactlyThroughTheResponseBoundary(string version)
     {
-        var response = Project(Request(Artillery["samples"]![2]));
+        var response = Project(Request(Artillery["samples"]![2]) with
+            { SchemaVersion = "turret-application-" + version });
         Assert.Equal(BitConverter.Int64BitsToDouble(0x3e60000000000000), response.HitProbability);
         var roundTrip = TurretApplicationJson.Serialize(response)
             .Deserialize<TurretApplicationResponse>(FitEvalContract.Json)!;
@@ -157,16 +182,21 @@ public sealed class TurretApplicationTests
     }
 
     [Theory]
-    [InlineData("zeroCycle", "invalidFinalAttribute")]
-    [InlineData("unpublishedModule", "unsupportedModuleFamily")]
-    [InlineData("unpublishedCharge", "unsupportedChargeFamily")]
-    [InlineData("railgunGroup", "unsupportedChargeFamily")]
-    public void SyntheticCorruptionOfRequiredFinalAttributesAndPublicationIsUnavailable(string mutation, string reason)
+    [InlineData("v1", "zeroCycle", "invalidFinalAttribute")]
+    [InlineData("v1", "unpublishedModule", "unsupportedModuleFamily")]
+    [InlineData("v1", "unpublishedCharge", "unsupportedChargeFamily")]
+    [InlineData("v1", "railgunGroup", "unsupportedChargeFamily")]
+    [InlineData("v2", "zeroCycle", "invalidFinalAttribute")]
+    [InlineData("v2", "unpublishedModule", "unsupportedModuleFamily")]
+    [InlineData("v2", "unpublishedCharge", "unsupportedChargeFamily")]
+    public void SyntheticCorruptionOfRequiredFinalAttributesAndPublicationIsUnavailable(
+        string version, string mutation, string reason)
     {
+        var request = Request(Controls(version)["samples"]![0]);
         var path = Environment.GetEnvironmentVariable(StaticData.PathVariable)
             ?? Path.Join(ScenarioStdioClient.Root, ".cache/static/current.bin");
         var tables = StaticFormat.Read(File.ReadAllBytes(path));
-        var type = Shared.Data.Type(2889);
+        var type = Shared.Data.Type(request.Fit.Modules[0].TypeId);
         for (var i = type.AttributeStart; i < type.AttributeStart + type.AttributeCount; i++)
         {
             var attribute = tables.TypeAttributes[i];
@@ -177,10 +207,9 @@ public sealed class TurretApplicationTests
                 tables.TypeAttributes[i] = attribute with { Value = 373 };
         }
         for (var i = 0; i < tables.Types.Length; i++)
-            if ((mutation == "unpublishedModule" && tables.Types[i].TypeId == 2889)
-                || (mutation == "unpublishedCharge" && tables.Types[i].TypeId == 185))
+            if ((mutation == "unpublishedModule" && tables.Types[i].TypeId == request.Fit.Modules[0].TypeId)
+                || (mutation == "unpublishedCharge" && tables.Types[i].TypeId == request.Fit.Modules[0].ChargeTypeId))
                 tables.Types[i] = tables.Types[i] with { Published = false };
-        var request = Request();
         if (mutation == "railgunGroup") request = request with { Fit = request.Fit with
             { Modules = [request.Fit.Modules[0] with { ChargeTypeId = 12618 }] } };
         var actual = Project(request, StaticData.FromTables(tables));
@@ -190,42 +219,65 @@ public sealed class TurretApplicationTests
     }
 
     [Theory]
-    [InlineData("high:0", 620, "missingFinalModuleAttribute")]
-    [InlineData("high:0/charge", 114, "missingFinalChargeAttribute")]
-    public void SyntheticMissingFinalSlotsNeverFallBackToBaseValues(string path, int id, string reason)
+    [InlineData("v1", "high:0", 620, "missingFinalModuleAttribute")]
+    [InlineData("v1", "high:0/charge", 114, "missingFinalChargeAttribute")]
+    [InlineData("v2", "high:0", 620, "missingFinalModuleAttribute")]
+    [InlineData("v2", "high:0/charge", 118, "missingFinalChargeAttribute")]
+    public void SyntheticMissingFinalSlotsNeverFallBackToBaseValues(string version, string path, int id, string reason)
     {
-        var request = Request();
+        var request = Request(Controls(version)["samples"]![0]);
         var compiled = FitCompiler.Compile(Shared.Data, new FitEvaluator(new(Shared.Data)).Admit(request.Fit));
         var result = compiled.Evaluate();
         result.Items[path].Remove(id); // In-memory corruption only; no file fixtures or teardown.
-        var actual = FitTurretApplication.Compute(compiled, result, request.ModulePath, request.Target);
+        var actual = FitTurretApplication.Compute(compiled, result, request.ModulePath, request.Target,
+            version == "v1" ? TurretApplicationFamilies.Projectile : TurretApplicationFamilies.ProjectileAndHybrid);
         Assert.Equal(TurretApplicationStatus.Unavailable, actual.Status);
         Assert.Equal(reason, actual.UnavailableReason); Assert.Null(actual.ExpectedShot);
     }
 
     [Fact]
-    public async Task RealMcpDiscoverySchemaAndBothContentFormsMatchHostIncludingUnavailableResults()
+    public void V2ProjectileResultsRemainBitwiseEqualToV1ExceptExplicitVersionAndScope()
+    {
+        foreach (var sample in Fixture["samples"]!.AsArray().Concat(Artillery["samples"]!.AsArray()))
+        {
+            var request = Request(sample);
+            var original = Project(request);
+            var additive = Project(request with { SchemaVersion = TurretApplication.HybridVersion });
+            Assert.Equal(TurretApplicationJson.Serialize(original).GetRawText(), TurretApplicationJson.Serialize(
+                additive with { SchemaVersion = original.SchemaVersion, Scope = original.Scope }).GetRawText());
+        }
+    }
+
+    [Theory]
+    [InlineData("v1"), InlineData("v2")]
+    public async Task RealMcpDiscoverySchemaAndBothContentFormsMatchHostIncludingUnavailableResults(string version)
     {
         await using var host = new ScenarioStdioClient();
         await using var mcp = new McpStdioClient();
         await mcp.Query("initialize", new { protocolVersion = "2025-06-18" });
         var tools = (await mcp.Query("tools/list", new { }))["result"]!["tools"]!.AsArray();
         var schema = tools.Single(t => (string?)t!["name"] == "fit.turretApplication")!["inputSchema"]!;
-        var published = Read("src/NEngine.Host/Fitting/turret-application-v1.schema.json")["$defs"]!;
+        var published = Read($"src/NEngine.Host/Fitting/turret-application-{version}.schema.json")["$defs"]!;
+        var common = Read("src/NEngine.Host/Fitting/turret-application-v1.schema.json")["$defs"]!;
         Assert.False(schema["additionalProperties"]!.GetValue<bool>());
         Assert.True(JsonNode.DeepEquals(published["request"]!["required"], schema["required"]));
-        Assert.True(JsonNode.DeepEquals(published["request"]!["properties"]!["schemaVersion"],
-            schema["properties"]!["schemaVersion"]));
-        Assert.True(JsonNode.DeepEquals(published["modulePath"], schema["properties"]!["modulePath"]));
+        Assert.Equal(new[] { TurretApplication.Version, TurretApplication.HybridVersion },
+            schema["properties"]!["schemaVersion"]!["enum"]!.AsArray().Select(n => (string)n!));
+        Assert.Equal("turret-application-" + version,
+            (string?)published["request"]!["properties"]!["schemaVersion"]!["const"]);
+        Assert.True(JsonNode.DeepEquals(common["modulePath"], schema["properties"]!["modulePath"]));
         foreach (var key in new[] { "required", "additionalProperties" })
-            Assert.True(JsonNode.DeepEquals(published["target"]![key], schema["properties"]!["target"]![key]));
-        foreach (var target in published["target"]!["properties"]!.AsObject())
+            Assert.True(JsonNode.DeepEquals(common["target"]![key], schema["properties"]!["target"]![key]));
+        foreach (var target in common["target"]!["properties"]!.AsObject())
             foreach (var constraint in target.Value!.AsObject().Where(p => p.Key != "description"))
                 Assert.True(JsonNode.DeepEquals(constraint.Value,
                     schema["properties"]!["target"]!["properties"]![target.Key]![constraint.Key]));
-        var baseline = Request();
-        foreach (var request in new[] { baseline, Request(Artillery["samples"]![0]), Request(Artillery["samples"]![2]),
-            Request(Artillery["samples"]![12]), baseline with { Fit = baseline.Fit with
+        var baseline = Request(Controls(version)["samples"]![0]);
+        foreach (var request in new[] { baseline,
+            Request(Artillery["samples"]![0]) with { SchemaVersion = baseline.SchemaVersion },
+            Request(Artillery["samples"]![2]) with { SchemaVersion = baseline.SchemaVersion },
+            Request(Artillery["samples"]![12]) with { SchemaVersion = baseline.SchemaVersion },
+            baseline with { Fit = baseline.Fit with
             { Modules = [baseline.Fit.Modules[0] with { ChargeTypeId = null }] } } })
         {
             var reply = (await host.Query("fit.turretApplication", request))["result"]!;
@@ -238,10 +290,13 @@ public sealed class TurretApplicationTests
         }
     }
 
-    [Fact]
-    public async Task StrictInvalidRequestsFailOnHostAndMcpWithoutChangingOrdinaryFitBehavior()
+    [Theory]
+    [InlineData("v1")]
+    [InlineData("v2")]
+    public async Task StrictInvalidRequestsFailOnHostAndMcpWithoutChangingOrdinaryFitBehavior(string version)
     {
-        var good = JsonSerializer.SerializeToNode(Request(), FitEvalContract.Json)!;
+        var baseline = Request(Controls(version)["samples"]![0]);
+        var good = JsonSerializer.SerializeToNode(baseline, FitEvalContract.Json)!;
         var invalid = new List<JsonNode>();
         foreach (var key in new[] { "schemaVersion", "fit", "modulePath", "target" })
         {
@@ -283,7 +338,6 @@ public sealed class TurretApplicationTests
         Assert.Equal(-32602, (int)response["error"]!["code"]!);
         var duplicateTool = await mcp.Tool("fit.turretApplication", JsonSerializer.Deserialize<JsonElement>(duplicate));
         Assert.True(duplicateTool["isError"]!.GetValue<bool>());
-        var baseline = Request();
         var before = await host.Query("fit.evaluate", baseline.Fit);
         await host.Query("fit.turretApplication", baseline);
         var after = await host.Query("fit.evaluate", baseline.Fit);
