@@ -133,10 +133,21 @@ def capture(args):
                       "highWatermarkGj": sim.cap_stable_high if sim is not None else
                           fit.ship.getModifiedItemAttr("capacitorCapacity"),
                       "scheduledGroups": sorted({(row[1], row[2]) for row in sim.state}) if sim else []}
-        result["samples"].append({"id": name, "request": request, "supported": supported,
-                                  "capacityGj": fit.ship.getModifiedItemAttr("capacitorCapacity"),
-                                  "rechargeMilliseconds": fit.ship.getModifiedItemAttr("rechargeRate"),
-                                  "modules": modules, "native": native})
+        sample = {"id": name, "request": request, "supported": supported,
+                  "capacityGj": fit.ship.getModifiedItemAttr("capacitorCapacity"),
+                  "rechargeMilliseconds": fit.ship.getModifiedItemAttr("rechargeRate"),
+                  "modules": modules, "native": native}
+        if args.curve:
+            # New observations only: never rewrite the summary corpus or derive native time/amounts.
+            # Keep the genuine terminal-clamped native point as evidence; comparison excludes it.
+            sample["nativePostPaymentSamples"] = ([{"timeSeconds": t, "amountGj": amount}
+                for t, amount in sim.saved_changes[:512]] if supported and sim is not None else [])
+            sample["curveReferenceGaps"] = (["owner895RawCycle3824Versus3825"] if name == "repair-overload"
+                                            else ["terminalNegativePaymentClamp"] if supported and not stable else [])
+        result["samples"].append(sample)
+    if args.curve:
+        result["generator"] = "unchanged-pyfa-native-discrete-capacitor-curve"
+        result["observationPolicy"] = "first512NativeSavedChangesNoInterpolation"
     return result
 
 
@@ -147,9 +158,12 @@ def main():
     parser.add_argument("--sde", type=Path, required=True)
     parser.add_argument("--validate", action="store_true")
     parser.add_argument("--shield", action="store_true", help="Capture the separate local-shield control batch")
+    parser.add_argument("--curve", action="store_true", help="Capture NEW saved_changes observations separately")
     args = parser.parse_args()
     result = capture(args)
     fixture = FIXTURE.with_name("pyfa-shield.json") if args.shield else FIXTURE
+    if args.curve:
+        fixture = fixture.parent.with_name("capacitor-discrete-v2") / fixture.name
     if args.validate:
         if json.loads(fixture.read_text(encoding="utf-8")) != result:
             raise ValueError("Retained native discrete capture differs from recapture")
