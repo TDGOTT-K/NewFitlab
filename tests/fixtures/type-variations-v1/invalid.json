@@ -1,0 +1,19 @@
+[
+  "null", "[]", "{}", "{\"schemaVersion\":\"type-variations-v1\"}", "{\"typeId\":438}",
+  "{\"schemaVersion\":null,\"typeId\":438}", "{\"schemaVersion\":\"unknown\",\"typeId\":438}",
+  "{\"schemaVersion\":\"type-variations-v1\",\"typeId\":null}",
+  "{\"schemaVersion\":\"type-variations-v1\",\"typeId\":-1}",
+  "{\"schemaVersion\":\"type-variations-v1\",\"typeId\":1.5}",
+  "{\"schemaVersion\":\"type-variations-v1\",\"typeId\":2147483648}",
+  "{\"schemaVersion\":\"type-variations-v1\",\"typeId\":\"438\"}",
+  "{\"schemaVersion\":\"type-variations-v1\",\"typeId\":true}",
+  "{\"schemaVersion\":\"type-variations-v1\",\"typeId\":2147483647}",
+  "{\"schemaVersion\":\"type-variations-v1\",\"typeId\":438,\"extra\":0}",
+  "{\"schemaVersion\":\"type-variations-v1\",\"TypeId\":438}",
+  "{\"schemaVersion\":\"type-variations-v1\",\"typeId\":438,\"typeId\":438}",
+  "{\"schemaVersion\":\"type-variations-v1\",\"schemaVersion\":\"type-variations-v1\",\"typeId\":438}",
+  "{\"schemaVersion\":\"type-variations-v1\",\"typeId\":438,\"publishedOnly\":null}",
+  "{\"schemaVersion\":\"type-variations-v1\",\"typeId\":438,\"publishedOnly\":0}",
+  "{\"schemaVersion\":\"type-variations-v1\",\"typeId\":438,\"publishedOnly\":\"false\"}",
+  "{\"schemaVersion\":\"type-variations-v1\",\"typeId\":438,\"publishedOnly\":true,\"publishedOnly\":false}"
+]

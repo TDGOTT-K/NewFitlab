@@ -121,6 +121,19 @@ public sealed class CombatReplaySetupTests
     }
 
     [Fact]
+    public void Setup_script_failure_retains_diagnostics_without_changing_fault_fields()
+    {
+        const string marker = "setup-diagnostic-972";
+        var fault = Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data,
+            Pair() with { Setup = "throw new Error('" + marker + "');" }));
+        var cause = Assert.IsType<NEngine.Scripting.SetupSourceException>(fault.InnerException);
+        Assert.Equal(("INVALID_SETUP", "setup", "INVALID_SETUP: setup"), (fault.Code, fault.Path, fault.Message));
+        Assert.Equal(cause.Message, fault.Details);
+        Assert.Contains(marker, cause.Message);
+        Assert.Contains(cause.ToString(), fault.ToString());
+    }
+
+    [Fact]
     public void State_capabilities_and_target_references_apply_even_to_inert_modules()
     {
         var input = Pair("[Rifter, passive]\nOverdrive Injector System II\n");

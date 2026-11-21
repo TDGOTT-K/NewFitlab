@@ -24,6 +24,7 @@ internal sealed class StaticTables
     public DescriptionTranslationRow[] DescriptionTranslations = [];
     public byte[] DescriptionBytes = [];
     public TypeTraitsRow[] TypeTraits = [];
+    public TypeVariationRow[] TypeVariations = [];
     public TraitSkillRow[] TraitSkills = [];
     public TraitBonusRow[] TraitBonuses = [];
     public TraitTranslationRow[] TraitTranslations = [];
