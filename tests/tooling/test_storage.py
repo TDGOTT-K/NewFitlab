@@ -163,7 +163,7 @@ class StorageTests(unittest.TestCase):
         $env:NENGINE_BENCHMARK_DIAGNOSTICS='1'
         function python { $global:LASTEXITCODE=1 }
         try { Invoke-RuntimeDiagnostics 'denied' { throw 'Action ran.' }; throw 'Unexpected admission.' } catch {
-          if ($_.ToString() -ne 'CI scratch admission failed; no D fallback.') { throw }
+          if ($_.ToString() -ne 'CI scratch admission failed; no fallback.') { throw }
         }
         if (Test-Path -LiteralPath $env:NENGINE_DIAGNOSTICS_DIR) { throw 'Failed gate wrote diagnostics.' }
         """
