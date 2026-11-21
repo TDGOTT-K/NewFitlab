@@ -21,6 +21,8 @@ internal static class StaticFormat
     private const int TraitsVersion = 1;
     private const uint MutationPreferenceMagic = 0x504D464E; // "NFMP"
     private const int MutationPreferenceVersion = 1;
+    private const uint VariationsMagic = 0x5256464E; // "NFVR"
+    private const int VariationsVersion = 1;
 
     public static void Write(StaticTables t, Stream stream)
     {
@@ -63,6 +65,9 @@ internal static class StaticFormat
         w.Write(MutationPreferenceMagic);
         w.Write(MutationPreferenceVersion);
         Table(w, t.MutaPreferences);
+        w.Write(VariationsMagic);
+        w.Write(VariationsVersion);
+        Table(w, t.TypeVariations);
     }
 
     public static StaticTables Read(ReadOnlySpan<byte> bytes)
@@ -103,6 +108,9 @@ internal static class StaticFormat
         if (r.Remaining < 8 || r.UInt32() != MutationPreferenceMagic || r.Int32() != MutationPreferenceVersion)
             throw new InvalidDataException("Static data needs mutation preference extension v1. Re-run import.");
         tables.MutaPreferences = r.Table<MutaPreferenceRow>();
+        if (r.Remaining < 8 || r.UInt32() != VariationsMagic || r.Int32() != VariationsVersion)
+            throw new InvalidDataException("Static data needs type variations extension v1. Re-run import.");
+        tables.TypeVariations = r.RequiredTable<TypeVariationRow>("type variations extension v1");
         return tables;
     }
 
@@ -139,6 +147,15 @@ internal static class StaticFormat
             var rows = MemoryMarshal.Cast<byte, T>(bytes.Slice(at, size)).ToArray();
             at += size;
             return rows;
+        }
+
+        public T[] RequiredTable<T>(string extension) where T : unmanaged
+        {
+            if (Remaining < 4) throw new InvalidDataException($"Static data needs {extension}. Re-run import.");
+            var count = BitConverter.ToInt32(bytes[at..]);
+            if (count < 0 || (long)count * Unsafe.SizeOf<T>() > Remaining - 4)
+                throw new InvalidDataException($"Static data needs {extension}. Re-run import.");
+            return Table<T>();
         }
     }
 }

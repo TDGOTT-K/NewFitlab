@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:newfitlab:type-variations-v1",
+  "title": "Official direct type variations, not compatibility or replacement recommendations",
+  "$defs": {
+    "id": { "type": "integer", "minimum": 0, "maximum": 2147483647 },
+    "version": { "const": "type-variations-v1" },
+    "names": {
+      "description": "Existing six-language source map. Missing languages omitted, without fallback.",
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "en": { "type": "string" }, "zh": { "type": "string" }, "ja": { "type": "string" },
+        "de": { "type": "string" }, "ru": { "type": "string" }, "fr": { "type": "string" }
+      }
+    },
+    "request": {
+      "type": "object", "additionalProperties": false, "required": ["schemaVersion", "typeId"],
+      "properties": {
+        "schemaVersion": { "$ref": "#/$defs/version" }, "typeId": { "$ref": "#/$defs/id" },
+        "publishedOnly": { "type": "boolean", "default": true,
+          "description": "Filters children only. Selected and explicit parent remain queryable when unpublished." }
+      }
+    },
+    "type": {
+      "description": "Unchanged CatalogTypeSummary, not catalog.type detail or an inferred fitting relationship.",
+      "type": "object", "additionalProperties": false,
+      "required": ["typeId", "name", "groupId", "categoryId", "published", "names", "groupNames", "categoryNames"],
+      "properties": {
+        "typeId": { "$ref": "#/$defs/id" }, "name": { "type": "string" },
+        "groupId": { "$ref": "#/$defs/id" }, "categoryId": { "$ref": "#/$defs/id" },
+        "published": { "type": "boolean" }, "names": { "$ref": "#/$defs/names" },
+        "groupNames": { "$ref": "#/$defs/names" }, "categoryNames": { "$ref": "#/$defs/names" }
+      }
+    },
+    "entry": {
+      "description": "Only explicit source IDs. Missing membership is null, never inferred Tech I; zero is retained.",
+      "type": "object", "additionalProperties": false, "required": ["type", "variationParentTypeId", "metaGroup"],
+      "properties": {
+        "type": { "$ref": "#/$defs/type" },
+        "variationParentTypeId": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
+        "metaGroup": { "oneOf": [
+          { "type": "null" },
+          { "type": "object", "additionalProperties": false, "required": ["metaGroupId", "names"],
+            "properties": { "metaGroupId": { "$ref": "#/$defs/id" }, "names": { "$ref": "#/$defs/names" } } }
+        ] }
+      }
+    },
+    "response": {
+      "description": "Immediate parent only; children sorted by typeId and explicitly pointing to selected. No recursive family selection, mutation mapping or interchangeability claim.",
+      "type": "object", "additionalProperties": false,
+      "required": ["schemaVersion", "engineVersion", "dataBuild", "dataSourceSha256", "source", "semantics",
+                   "selected", "parent", "children"],
+      "properties": {
+        "schemaVersion": { "$ref": "#/$defs/version" }, "engineVersion": { "type": "string", "minLength": 1 },
+        "dataBuild": { "type": "integer", "minimum": 1 },
+        "dataSourceSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "source": { "const": "official-sde:types.variationParentTypeID+types.metaGroupID+metaGroups" },
+        "semantics": { "const": "declared-direct-variations" }, "selected": { "$ref": "#/$defs/entry" },
+        "parent": { "oneOf": [{ "$ref": "#/$defs/entry" }, { "type": "null" }] },
+        "children": { "type": "array", "items": { "$ref": "#/$defs/entry" } }
+      }
+    }
+  }
+}
