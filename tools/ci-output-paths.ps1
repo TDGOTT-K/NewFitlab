@@ -30,7 +30,7 @@ function Invoke-CiStorageCheck {
 function Assert-CiScratchStorage {
   if (!$env:NENGINE_CI_SCRATCH_ROOT) { return }
   Invoke-CiStorageCheck -Stage ci-output-paths -StorageArguments @('--scratch-root', $env:NENGINE_CI_SCRATCH_ROOT)
-  if ($LASTEXITCODE -ne 0) { throw 'CI scratch admission failed; no D fallback.' }
+  if ($LASTEXITCODE -ne 0) { throw 'CI scratch admission failed; no fallback.' }
 }
 
 function Set-CiPerformancePaths {
@@ -85,7 +85,7 @@ if ($Initialize) {
       throw "Missing/invalid job identity: $key"
     }
   }
-  $env:NENGINE_CI_SCRATCH_ROOT='E:/AO-Scratch-NewFitlab'
+  $env:NENGINE_CI_SCRATCH_ROOT='D:/AO-Scratch-NewFitlab'
   Assert-CiScratchStorage
   Invoke-CiStorageCheck -Stage ci-launch -StorageArguments @('--ci-workspace', '--workspace', $env:GITHUB_WORKSPACE,
     '--temporary', $env:TEMP)
