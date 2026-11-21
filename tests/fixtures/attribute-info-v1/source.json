@@ -1,0 +1,337 @@
+{
+  "source": "official-sde:dogmaAttributes+dogmaUnits",
+  "dataBuild": 3503375,
+  "dataSourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "sourceUrl": "https://developers.eveonline.com/static-data/tranquility/eve-online-static-data-3503375-jsonl.zip",
+  "samples": [
+    {
+      "attributeId": 2,
+      "info": {
+        "name": "isOnline",
+        "displayName": {},
+        "unitId": null,
+        "unit": null
+      },
+      "definition": {
+        "defaultValue": 0.0,
+        "stackable": true,
+        "highIsGood": true,
+        "minAttributeId": null,
+        "maxAttributeId": null
+      }
+    },
+    {
+      "attributeId": 4,
+      "info": {
+        "name": "mass",
+        "displayName": {
+          "de": "Masse",
+          "en": "Mass",
+          "fr": "Masse",
+          "ja": "質量",
+          "ru": "Масса",
+          "zh": "质量"
+        },
+        "unitId": 2,
+        "unit": {
+          "displayName": {
+            "de": "kg",
+            "en": "kg",
+            "fr": "kg",
+            "ja": "kg",
+            "ru": "кг",
+            "zh": "kg"
+          }
+        }
+      },
+      "definition": {
+        "defaultValue": 0.0,
+        "stackable": false,
+        "highIsGood": true,
+        "minAttributeId": null,
+        "maxAttributeId": null
+      }
+    },
+    {
+      "attributeId": 18,
+      "info": {
+        "name": "charge",
+        "displayName": {},
+        "unitId": 114,
+        "unit": {
+          "displayName": {
+            "de": "GJ",
+            "en": "GJ",
+            "fr": "GJ",
+            "ja": "GJ",
+            "ru": "ГДж",
+            "zh": "GJ"
+          }
+        }
+      },
+      "definition": {
+        "defaultValue": 0.0,
+        "stackable": true,
+        "highIsGood": true,
+        "minAttributeId": null,
+        "maxAttributeId": 482
+      }
+    },
+    {
+      "attributeId": 20,
+      "info": {
+        "name": "speedFactor",
+        "displayName": {
+          "de": "Höchstgeschwindigkeitsbonus",
+          "en": "Maximum Velocity Bonus",
+          "fr": "Bonus de vitesse maximale",
+          "ja": "最高速度ボーナス",
+          "ru": "Влияние на максимальную скорость",
+          "zh": "最大速度加成"
+        },
+        "unitId": 124,
+        "unit": {
+          "displayName": {
+            "de": "%",
+            "en": "%",
+            "fr": "%",
+            "ja": "%",
+            "ru": "%",
+            "zh": "%"
+          }
+        }
+      },
+      "definition": {
+        "defaultValue": 1.0,
+        "stackable": false,
+        "highIsGood": true,
+        "minAttributeId": 2266,
+        "maxAttributeId": null
+      }
+    },
+    {
+      "attributeId": 37,
+      "info": {
+        "name": "maxVelocity",
+        "displayName": {
+          "de": "Maximalgeschwindigkeit",
+          "en": "Maximum Velocity",
+          "fr": "Vitesse maximale",
+          "ja": "最高速度",
+          "ru": "Максимальная скорость",
+          "zh": "最大速度"
+        },
+        "unitId": 11,
+        "unit": {
+          "displayName": {
+            "de": "m/s",
+            "en": "m/sec",
+            "fr": "m/sec",
+            "ja": "m/sec",
+            "ru": "м/с",
+            "zh": "m/s"
+          }
+        }
+      },
+      "definition": {
+        "defaultValue": 0.0,
+        "stackable": false,
+        "highIsGood": true,
+        "minAttributeId": null,
+        "maxAttributeId": 2033
+      }
+    },
+    {
+      "attributeId": 48,
+      "info": {
+        "name": "cpuOutput",
+        "displayName": {
+          "de": "CPU-Leistung",
+          "en": "CPU Output",
+          "fr": "Puissance CPU",
+          "ja": "CPU 出力",
+          "ru": "Мощность ЦПУ",
+          "zh": "CPU输出"
+        },
+        "unitId": 106,
+        "unit": {
+          "displayName": {
+            "de": "tf",
+            "en": "tf",
+            "fr": "tf",
+            "ja": "tf",
+            "ru": "Tф",
+            "zh": "tf"
+          }
+        }
+      },
+      "definition": {
+        "defaultValue": 0.0,
+        "stackable": true,
+        "highIsGood": true,
+        "minAttributeId": null,
+        "maxAttributeId": null
+      }
+    },
+    {
+      "attributeId": 50,
+      "info": {
+        "name": "cpu",
+        "displayName": {
+          "de": "CPU-Auslastung",
+          "en": "CPU usage",
+          "fr": "Utilisation CPU",
+          "ja": "CPUの使用量",
+          "ru": "Загрузка ЦПУ",
+          "zh": "CPU使用量"
+        },
+        "unitId": 106,
+        "unit": {
+          "displayName": {
+            "de": "tf",
+            "en": "tf",
+            "fr": "tf",
+            "ja": "tf",
+            "ru": "Tф",
+            "zh": "tf"
+          }
+        }
+      },
+      "definition": {
+        "defaultValue": 0.0,
+        "stackable": true,
+        "highIsGood": false,
+        "minAttributeId": null,
+        "maxAttributeId": null
+      }
+    },
+    {
+      "attributeId": 51,
+      "info": {
+        "name": "speed",
+        "displayName": {
+          "de": "Feuerrate",
+          "en": "Rate of fire",
+          "fr": "Cadence de tir",
+          "ja": "発射間隔",
+          "ru": "Цикл выстрела",
+          "zh": "射击速度"
+        },
+        "unitId": 101,
+        "unit": {
+          "displayName": {
+            "de": "s",
+            "en": "s",
+            "fr": "s",
+            "ja": "s",
+            "ru": "c",
+            "zh": "s"
+          }
+        }
+      },
+      "definition": {
+        "defaultValue": 0.0,
+        "stackable": false,
+        "highIsGood": false,
+        "minAttributeId": null,
+        "maxAttributeId": null
+      }
+    },
+    {
+      "attributeId": 64,
+      "info": {
+        "name": "damageMultiplier",
+        "displayName": {
+          "de": "Schadensmodifikator",
+          "en": "Damage Modifier",
+          "fr": "Modificateur de dommages",
+          "ja": "ダメージ修正乗数",
+          "ru": "Модификатор урона",
+          "zh": "伤害量调整"
+        },
+        "unitId": 104,
+        "unit": {
+          "displayName": {
+            "de": "x",
+            "en": "x",
+            "fr": "x",
+            "ja": "x",
+            "ru": "х",
+            "zh": "x"
+          }
+        }
+      },
+      "definition": {
+        "defaultValue": 1.0,
+        "stackable": false,
+        "highIsGood": true,
+        "minAttributeId": null,
+        "maxAttributeId": null
+      }
+    },
+    {
+      "attributeId": 458,
+      "info": {
+        "name": "droneControlDistance",
+        "displayName": {
+          "de": "Maximale Kontrollreichweite für Drohnen",
+          "en": "Maximum Drone Control Distance",
+          "fr": "Distance maximale de contrôle des drones",
+          "ja": "ドローン制御最大距離",
+          "ru": "Максимальная дистанция управления дронами",
+          "zh": "无人机最大控制距离"
+        },
+        "unitId": 1,
+        "unit": {
+          "displayName": {
+            "de": "m",
+            "en": "m",
+            "fr": "m",
+            "ja": "m",
+            "ru": "м",
+            "zh": "m"
+          }
+        }
+      },
+      "definition": {
+        "defaultValue": 20000.0,
+        "stackable": true,
+        "highIsGood": true,
+        "minAttributeId": null,
+        "maxAttributeId": null
+      }
+    },
+    {
+      "attributeId": 552,
+      "info": {
+        "name": "signatureRadius",
+        "displayName": {
+          "de": "Signaturradius",
+          "en": "Signature Radius",
+          "fr": "Rayon de signature",
+          "ja": "シグネチャ半径",
+          "ru": "Радиус сигнатуры",
+          "zh": "信号半径"
+        },
+        "unitId": 1,
+        "unit": {
+          "displayName": {
+            "de": "m",
+            "en": "m",
+            "fr": "m",
+            "ja": "m",
+            "ru": "м",
+            "zh": "m"
+          }
+        }
+      },
+      "definition": {
+        "defaultValue": 100.0,
+        "stackable": false,
+        "highIsGood": false,
+        "minAttributeId": null,
+        "maxAttributeId": null
+      }
+    }
+  ]
+}

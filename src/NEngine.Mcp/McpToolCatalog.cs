@@ -34,6 +34,10 @@ internal static class McpToolCatalog
             ("limit", Integer(1, 500)))),
         Tool("catalog.type", "Read static type details by type ID.",
             Required(["typeId"], ("typeId", Integer()))),
+        Tool("catalog.attribute", "Read raw official attribute metadata; not fitted values or mutation preferences.",
+            Required(["schemaVersion", "attributeId"],
+                ("schemaVersion", new JsonObject { ["const"] = "attribute-info-v1" }),
+                ("attributeId", Integer(0, int.MaxValue)))),
         Tool("catalog.variations", "Read official direct parent/children and meta groups, not fitting compatibility. "
             + "publishedOnly defaults true and filters children only.",
             Required(["schemaVersion", "typeId"],
