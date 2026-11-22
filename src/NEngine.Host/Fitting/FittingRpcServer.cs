@@ -15,6 +15,7 @@ public sealed class FittingRpcServer
 {
     private readonly FitEvaluator evaluator;
     private readonly AttributeExplanation explanation;
+    private readonly PilotPlanAnalysis pilotPlan;
     private readonly CapacitorUsage capacitorUsage;
     private readonly CapacitorAverage capacitorAverage;
     private readonly CapacitorDiscrete capacitorDiscrete;
@@ -40,6 +41,7 @@ public sealed class FittingRpcServer
     {
         evaluator = new(session); catalog = new(session.Data); skills = new(session.Data);
         explanation = new(session);
+        pilotPlan = new(session.Data);
         capacitorUsage = new(session);
         capacitorAverage = new(session);
         capacitorDiscrete = new(session);
@@ -156,6 +158,7 @@ public sealed class FittingRpcServer
         "fit.evaluate" => evaluator.Evaluate(Read<FitEvalRequest>(parameters)),
         "fit.explainAttribute" => explanation.Explain(
             CharacterSkillContract.Read<AttributeExplanationRequest>(parameters)),
+        "plan.analyze" => pilotPlan.Analyze(CharacterSkillContract.Read<PilotPlanRequest>(parameters)),
         "fit.turretApplication" => TurretApplicationJson.Serialize(turretApplication.Project(
             CharacterSkillContract.Read<TurretApplicationRequest>(parameters))),
         "fit.capacitorUsage" => capacitorUsage.Project(

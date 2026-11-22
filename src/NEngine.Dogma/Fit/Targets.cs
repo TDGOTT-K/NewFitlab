@@ -26,10 +26,10 @@ internal static class Targets
         _ => false,
     };
 
-    public static void Resolve(in Modifier m, FitItem source, TargetItems items, List<int> result)
+    public static void Resolve(in Modifier m, FitItem source, TargetItems items, List<int> result, bool shipFit = true)
     {
         result.Clear();
-        var domain = DomainItem(m.Domain, source);
+        var domain = DomainItem(m.Domain, source, shipFit);
         if (domain < 0) return;
         switch (m.Func)
         {
@@ -52,9 +52,9 @@ internal static class Targets
         }
     }
 
-    private static int DomainItem(ModifierDomain domain, FitItem source) => domain switch
+    private static int DomainItem(ModifierDomain domain, FitItem source, bool shipFit) => domain switch
     {
-        ModifierDomain.Ship or ModifierDomain.Structure => FitItems.Hull,
+        ModifierDomain.Ship or ModifierDomain.Structure => shipFit ? FitItems.Hull : -1,
         ModifierDomain.Char => FitItems.Character,
         ModifierDomain.Item => source.Index,
         ModifierDomain.Other => source.Other,
