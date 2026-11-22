@@ -25,11 +25,12 @@ public sealed class CombatDefinition
     private readonly int[] droneOrdinals;
     private readonly FittedModule[] modules;
     private readonly DroneDefinition[] drones;
+    private readonly DisplacementRequest[] displacements;
 
     internal CombatDefinition(ulong seed, ShipDefinition[] ships, ShipDefinition[] bodies, int[] shipEntities,
         int[] droneEntities, FittedModule[] modules, int missileCapacity, DroneDefinition[] drones,
         bool destructionLifecycle = false, bool reloadLifecycle = false, bool stationLifecycle = false,
-        bool replayProjection = false, bool scriptControls = false)
+        bool replayProjection = false, bool scriptControls = false, DisplacementRequest[]? displacements = null)
     {
         Seed = seed;
         this.ships = ships;
@@ -45,6 +46,7 @@ public sealed class CombatDefinition
         this.modules = modules;
         MissileCapacity = missileCapacity;
         this.drones = drones;
+        this.displacements = displacements ?? [];
         DestructionLifecycle = destructionLifecycle;
         ReloadLifecycle = reloadLifecycle;
         StationLifecycle = stationLifecycle;
@@ -59,6 +61,7 @@ public sealed class CombatDefinition
     public int EntityCount => bodies.Length + Modules.Length;
     public int MissileCapacity { get; }
     public ReadOnlySpan<DroneDefinition> Drones => drones;
+    public ReadOnlySpan<DisplacementRequest> Displacements => displacements;
     public bool HasDrones => Drones.Length != 0;
     public bool DestructionLifecycle { get; }
     public bool ReloadLifecycle { get; }

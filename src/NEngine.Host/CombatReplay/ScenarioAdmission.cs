@@ -39,7 +39,11 @@ internal static class ScenarioAdmission
         var result = CombatAdmission.CompileFitted(data, new(input.Seed, input.DurationSeconds, ships,
             input.AllowOfflineUnsupported, rules.DisabledEffects,
             station is null ? null : new(station.ServiceDurationUs, station.ChargeTypeId, station.InitialQuantity),
-            input.Scripts is { Count: > 0 }));
+            input.Scripts is { Count: > 0 })
+        {
+            Displacements = input.Commands?.Where(c => c.Command.Action == ScenarioDisplacements.Action)
+                .Select(c => c.Command.Displacement!.Value).ToArray(),
+        });
         var admitted = result.Value ?? throw ScenarioFitProjection.Fault(result.Failure!);
         return new(admitted.Combat, ScenarioFitProjection.Requested(input, admitted.RequestedFits),
             admitted.Fits, admitted.Baselines, admitted.Degraded.Select(ScenarioFitProjection.Diagnostic).ToArray(),

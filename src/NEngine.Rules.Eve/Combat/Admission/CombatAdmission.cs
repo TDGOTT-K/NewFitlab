@@ -43,7 +43,8 @@ public static partial class CombatAdmission
         => Compile(input, replayProjection, scriptControls, null);
 
     private static CombatAdmissionResult Compile(CombatScenario input, bool replayProjection,
-        bool scriptControls, IReadOnlyDictionary<CompiledFit, FitResult>? evaluated)
+        bool scriptControls, IReadOnlyDictionary<CompiledFit, FitResult>? evaluated,
+        DisplacementRequest[]? displacements = null)
     {
         var bodiesInput = new CombatShipInput[input.Ships.Count];
         for (var i = 0; i < bodiesInput.Length; i++) bodiesInput[i] = input.Ships[i];
@@ -158,7 +159,7 @@ public static partial class CombatAdmission
             compiledModules, (int)projectiles, drones,
             prepared || input.Commands is not null || input.DroneCommands is not null,
             input.ReloadCommands is not null,
-            input.Station is not null, replayProjection, scriptControls);
+            input.Station is not null, replayProjection, scriptControls, displacements);
         var factories = new List<IModuleFactory>
         {
             new CapacitorFactory(combat), new DefenseFactory(combat), new SpaceFactory(combat),
@@ -223,6 +224,9 @@ public static partial class CombatAdmission
         foreach (var admittedDrone in drones)
             if (admittedDrone.Parameters.RuntimeOrders) events += 2;
         var commandWork = replayProjection ? ReplayCapacity(combat, ref events) : 0;
+        // One completion per authored request, including cases where all delays cross the same boundary.
+        events += combat.Displacements.Length;
+        commandWork += combat.Displacements.Length;
         var kernel = SimulationAdmission.Compile(new(capacity, combat.EntityCount, EvePhases.Count, events,
             BoundaryBudget: 64 * (capacity + 4 + commandWork), factories, seeds, EvePhases.Policies(),
             MaxBufferedEvents: 1 << 20));
