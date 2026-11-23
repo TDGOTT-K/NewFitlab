@@ -3,7 +3,7 @@ param([Parameter(Mandatory)][string]$JobStatus, [string]$FixtureRoot = '')
 $ErrorActionPreference = 'Stop'
 if ($JobStatus -ne 'success') { Write-Output 'Retained unsuccessful/cancelled run evidence.'; return }
 . (Join-Path $PSScriptRoot 'cleanup-paths.ps1')
-$root = 'D:/AO-Scratch-NewFitlab'
+$root = 'D:/AO-Scratch-NewFitlab-CI'
 if ($FixtureRoot) {
   $root = Assert-CleanupPath ([IO.Path]::GetTempPath()) $FixtureRoot
   if ([IO.Path]::GetDirectoryName($root) -ne [IO.Path]::GetTempPath().TrimEnd('\', '/') -or
