@@ -18,7 +18,21 @@ public static class SpecialEffects
         132, // skillEffect: derives skillLevel from skill points; the skill profile sets skillLevel directly
     };
 
-    public static readonly IReadOnlyDictionary<int, EffectHandler> Handlers = new Dictionary<int, EffectHandler>
+    // These skill handlers select their own recipients by item kind and can run without a hull.
+    private static readonly Dictionary<int, EffectHandler> ItemFilteredSkills = new()
+    {
+        // The skill's bonus attribute is already multiplied by skillLevel through its own modifierInfo.
+        [1730] = DroneDamageBonus,
+        [1851] = SelfSkill(ItemKind.Module, 51, 293),     // selfRof: speed += rofBonus%
+        [660] = SelfSkill(ItemKind.Charge, 114, 292),     // missileEMDmgBonus
+        [661] = SelfSkill(ItemKind.Charge, 116, 292),     // missileExplosiveDmgBonus
+        [662] = SelfSkill(ItemKind.Charge, 118, 292),     // missileThermalDmgBonus
+        [668] = SelfSkill(ItemKind.Charge, 117, 292),     // missileKineticDmgBonus2
+        [848] = RequiringSkill(11579, ItemKind.Module, 560, 619), // cloaking targeting delay, Cloaking skill
+    };
+
+    public static readonly IReadOnlyDictionary<int, EffectHandler> Handlers =
+        new Dictionary<int, EffectHandler>(ItemFilteredSkills)
     {
         [6731] = Afterburner,
         [6730] = Microwarpdrive,
@@ -38,16 +52,15 @@ public static class SpecialEffects
         [EntosisLink.EffectId] = EntosisLink.Apply,
         [InterdictionField.EffectId] = InterdictionField.Apply,
         [17] = MiningDroneYield,
-        // Skills that boost what requires them. The skill's bonus attribute is already multiplied by skillLevel
-        // through its own modifierInfo, so it is used as is.
-        [1730] = DroneDamageBonus,
-        [1851] = SelfSkill(ItemKind.Module, 51, 293),     // selfRof: speed += rofBonus%
-        [660] = SelfSkill(ItemKind.Charge, 114, 292),     // missileEMDmgBonus
-        [661] = SelfSkill(ItemKind.Charge, 116, 292),     // missileExplosiveDmgBonus
-        [662] = SelfSkill(ItemKind.Charge, 118, 292),     // missileThermalDmgBonus
-        [668] = SelfSkill(ItemKind.Charge, 117, 292),     // missileKineticDmgBonus2
-        [848] = RequiringSkill(11579, ItemKind.Module, 560, 619), // cloaking targeting delay, Cloaking skill
     };
+
+    internal static bool TryApplyPilotSkill(StaticData data, EdgeSink sink, int effectId)
+    {
+        if (sink.Source.Kind != ItemKind.Skill || !ItemFilteredSkills.TryGetValue(effectId, out var handler))
+            return false;
+        handler(data, sink);
+        return true;
+    }
 
     /// <summary>PostPercent on every item of <paramref name="kind"/> that requires the source skill.</summary>
     private static EffectHandler SelfSkill(ItemKind kind, int target, int bonus) => (data, sink) =>

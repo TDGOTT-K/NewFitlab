@@ -29,7 +29,7 @@ internal sealed class PilotPlanProgram(Dictionary<ItemAttribute, int> slots, Att
             foreach (var reference in data.TypeEffects(data.Type(item.TypeId)))
             {
                 var id = reference.EffectId;
-                if (SpecialEffects.Ignored.Contains(id) || IsWithoutPlanTargets(item, id)) continue;
+                if (SpecialEffects.Ignored.Contains(id)) continue;
                 var reason = AddEffect(data, items, location, targets, edges, item, id);
                 if (reason is null) continue;
                 complete = false;
@@ -53,10 +53,11 @@ internal sealed class PilotPlanProgram(Dictionary<ItemAttribute, int> slots, Att
         List<Edge> edges, FitItem source, int effectId)
     {
         if (!data.TryGetEffect(effectId, out var effect)) return "Missing effect definition";
-        if (SpecialEffects.Handlers.ContainsKey(effectId)) return "No independent pilot handler";
+        var sink = new EdgeSink(edges, items, source.Index, effectId);
+        if (SpecialEffects.Handlers.ContainsKey(effectId))
+            return SpecialEffects.TryApplyPilotSkill(data, sink, effectId) ? null : "No independent pilot handler";
         var modifiers = data.Modifiers(effect);
         if (modifiers.IsEmpty) return "No declarative pilot projection";
-        var sink = new EdgeSink(edges, items, source.Index, effectId);
         foreach (var modifier in modifiers)
         {
             // These domains cannot affect an item in the pilot graph. This also excludes the pinned
@@ -85,8 +86,4 @@ internal sealed class PilotPlanProgram(Dictionary<ItemAttribute, int> slots, Att
         }
         return null;
     }
-
-    // The accepted handlers for these skills address only modules, charges and drones.
-    private static bool IsWithoutPlanTargets(FitItem item, int effectId)
-        => item.Kind == ItemKind.Skill && effectId is 660 or 661 or 662 or 668 or 848 or 1730 or 1851;
 }
