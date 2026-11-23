@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 
 namespace NEngine.Data;
 
-public enum SdeNameKind : byte { Type, Group, Category, Attribute, Unit, MarketGroup }
+public enum SdeNameKind : byte { Type, Group, Category, Attribute, Unit, MarketGroup, MetaGroup }
 public enum SdeLanguage : byte { En, Zh, Ja, De, Ru, Fr }
 
 /// <summary>Official localized text, sorted by kind, id and language; absent languages have no row.</summary>

@@ -1,0 +1,19 @@
+[
+  "null", "[]", "1", "true", "\"attribute-info-v1\"", "{}",
+  "{\"attributeId\":50}",
+  "{\"schemaVersion\":\"attribute-info-v1\"}",
+  "{\"schemaVersion\":null,\"attributeId\":50}",
+  "{\"schemaVersion\":\"attribute-info-v2\",\"attributeId\":50}",
+  "{\"schemaVersion\":1,\"attributeId\":50}",
+  "{\"schemaVersion\":\"attribute-info-v1\",\"attributeId\":null}",
+  "{\"schemaVersion\":\"attribute-info-v1\",\"attributeId\":\"50\"}",
+  "{\"schemaVersion\":\"attribute-info-v1\",\"attributeId\":true}",
+  "{\"schemaVersion\":\"attribute-info-v1\",\"attributeId\":-1}",
+  "{\"schemaVersion\":\"attribute-info-v1\",\"attributeId\":1.5}",
+  "{\"schemaVersion\":\"attribute-info-v1\",\"attributeId\":2147483648}",
+  "{\"schemaVersion\":\"attribute-info-v1\",\"attributeId\":2147483647}",
+  "{\"schemaVersion\":\"attribute-info-v1\",\"AttributeId\":50}",
+  "{\"schemaVersion\":\"attribute-info-v1\",\"attributeId\":50,\"extra\":true}",
+  "{\"schemaVersion\":\"attribute-info-v1\",\"attributeId\":50,\"attributeId\":48}",
+  "{\"schemaVersion\":\"attribute-info-v1\",\"schemaVersion\":\"attribute-info-v1\",\"attributeId\":50}"
+]

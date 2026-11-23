@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_PYFA = ROOT / ".tools/Pyfa-2.68.0"
 DB = ROOT / ".tools/pyfa-venv/eve.db"
 
-def bootstrap(source, build, sde):
+def bootstrap(source, build, sde, readonly=False):
     version = (source / "version.yml").read_text(encoding="utf-8").strip().split()[-1]
     if version != "v2.68.0":
         raise ValueError(f"Expected Pyfa v2.68.0, got {version}")
@@ -39,8 +39,12 @@ def bootstrap(source, build, sde):
     sys.modules["config"] = types.ModuleType("config")
     builtins._t = lambda text: text
     import eos.config
-    eos.config.gamedata_connectionstring = "sqlite:///" + DB.as_posix()
+    uri = DB.resolve().as_uri() + "?mode=ro"
+    eos.config.gamedata_connectionstring = (lambda: sqlite3.connect(uri, uri=True)) if readonly \
+        else "sqlite:///" + DB.as_posix()
     eos.config.saveddata_connectionstring = "sqlite:///:memory:"
+    if build and readonly:
+        raise ValueError("A readonly capture cannot rebuild gamedata")
     if build:
         import db_update
         DB.parent.mkdir(parents=True, exist_ok=True)
@@ -52,13 +56,12 @@ def bootstrap(source, build, sde):
     if not DB.is_file():
         raise FileNotFoundError("Run tools/capture/pyfa/setup.ps1 first")
     verify_sde(sde)
-    with closing(sqlite3.connect(DB)) as connection:
+    with closing(sqlite3.connect(uri, uri=True) if readonly else sqlite3.connect(DB)) as connection:
         metadata = dict(connection.execute("SELECT field_name, field_value FROM metadata"))
     if int(metadata["client_build"]) != LOCK["buildNumber"] or metadata.get("sde_sha256") != LOCK["sha256"]:
         raise ValueError("eve.db is not built from the pinned SDE; rerun tools/capture/pyfa/setup.ps1")
     import eos.db
     return version
-
 
 def load_sde(path):
     attrs, known = {}, set()
@@ -77,7 +80,6 @@ def load_sde(path):
                     dest.setdefault(aid, row[name])
     return attrs, known
 
-
 def _parse_fit(case, sde=DEFAULT_SDE):
     import eos.db
     from eos.const import FittingModuleState, FittingSlot
@@ -91,14 +93,12 @@ def _parse_fit(case, sde=DEFAULT_SDE):
     from eos.saveddata.implant import Implant
     from eos.saveddata.module import Module
     from eos.saveddata.ship import Ship
-
     if not case.get("eft"):
         raise ValueError("missing EFT (eft is null or empty)")
     lines = case["eft"].strip().splitlines()
     header = re.fullmatch(r"\[([^,]+),\s*(.*)\]", lines[0].strip())
     if header is None:
         raise ValueError("Invalid EFT header")
-
     input_types = {}
     def item(name):
         # Bypass the name cache: its abyssal object may have been expunged and merged by a preceding fit.

@@ -24,7 +24,7 @@ internal sealed class ScenarioBuilder
         catch (SetupSourceException error)
         {
             var match = Regex.Match(error.Message, @"setup\.js:(\d+):(\d+)");
-            throw new ScenarioFault("INVALID_SETUP", "setup", error.Message)
+            throw new ScenarioFault("INVALID_SETUP", "setup", error.Message, error)
             {
                 SetupLocation = match.Success ? new("setup.js", int.Parse(match.Groups[1].Value),
                     int.Parse(match.Groups[2].Value)) : null,

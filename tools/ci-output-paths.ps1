@@ -1,11 +1,36 @@
 param([switch]$Initialize)
 
 # Future-job output routing only. Existing workspace/runtime/tool-cache locations are not relocated.
+function Invoke-CiStorageCheck {
+  param([string]$Stage, [string[]]$StorageArguments = @())
+  # Completion records describe process return, not admission; callers still enforce the native exit code.
+  $timingId=[guid]::NewGuid().ToString('N')
+  $timer=[Diagnostics.Stopwatch]::StartNew()
+  $nativeExit=$null
+  $completed=$false
+  $record=[ordered]@{kind='storage_timing';phase='caller';event='begin';stage=$Stage
+    invocation=$timingId;pid=$PID;captured_utc=[DateTime]::UtcNow.ToString('O')}
+  $record | ConvertTo-Json -Compress
+  try {
+    & python "$PSScriptRoot/check_storage.py" --stage $Stage --timing-id $timingId @StorageArguments
+    $nativeExit=$LASTEXITCODE
+    $completed=$true
+  } finally {
+    $timer.Stop()
+    $record.event='end'
+    $record.captured_utc=[DateTime]::UtcNow.ToString('O')
+    $record['wall_ms']=$timer.Elapsed.TotalMilliseconds
+    $record['completed']=$completed
+    $record['exit_code']=$nativeExit
+    $record | ConvertTo-Json -Compress
+    if ($completed) { $global:LASTEXITCODE=$nativeExit }
+  }
+}
+
 function Assert-CiScratchStorage {
   if (!$env:NENGINE_CI_SCRATCH_ROOT) { return }
-  & python "$PSScriptRoot/check_storage.py" --stage ci-output-paths `
-    --scratch-root $env:NENGINE_CI_SCRATCH_ROOT
-  if ($LASTEXITCODE -ne 0) { throw 'CI scratch admission failed; no D fallback.' }
+  Invoke-CiStorageCheck -Stage ci-output-paths -StorageArguments @('--scratch-root', $env:NENGINE_CI_SCRATCH_ROOT)
+  if ($LASTEXITCODE -ne 0) { throw 'CI scratch admission failed; no fallback.' }
 }
 
 function Set-CiPerformancePaths {
@@ -62,8 +87,8 @@ if ($Initialize) {
   }
   $env:NENGINE_CI_SCRATCH_ROOT='D:/AO-Scratch-NewFitlab'
   Assert-CiScratchStorage
-  & python "$PSScriptRoot/check_storage.py" --stage ci-launch --ci-workspace `
-    --workspace $env:GITHUB_WORKSPACE --temporary $env:TEMP
+  Invoke-CiStorageCheck -Stage ci-launch -StorageArguments @('--ci-workspace', '--workspace', $env:GITHUB_WORKSPACE,
+    '--temporary', $env:TEMP)
   if ($LASTEXITCODE -ne 0) { throw 'Original workspace/temporary admission failed.' }
   $job="ci-$env:GITHUB_JOB"
   $run="$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"

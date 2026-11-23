@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using NEngine.Data;
 
 namespace NEngine.Dogma.Fit;
 
@@ -28,23 +29,34 @@ public sealed record FitMissileApplicationValues(double ExplosionRadiusMeters, d
 public sealed record FitMissileApplicationResult(MissileApplicationStatus Status, MissileApplicationReason? Reason,
     FitMissileApplicationValues? Values);
 
-/// <summary>One selected light-missile source, not whole-fit DPS, flight, target defense or sustained output.</summary>
+/// <summary>One selected missile source, not whole-fit DPS, flight, target defense or sustained output.</summary>
 public static class FitMissileApplication
 {
     /// <summary>Reads one admitted module and one evaluation. Target has already passed boundary admission.</summary>
     public static FitMissileApplicationResult Compute(CompiledFit compiled, FitResult result, FitItem source,
         MissileApplicationTarget target)
+        => Compute(compiled, result, source, target, rockets: false);
+
+    /// <summary>V2 adds conventional rockets; V1 and the shared application arithmetic are unchanged.</summary>
+    public static FitMissileApplicationResult ComputeWithRockets(CompiledFit compiled, FitResult result, FitItem source,
+        MissileApplicationTarget target)
+        => Compute(compiled, result, source, target, rockets: true);
+
+    private static FitMissileApplicationResult Compute(CompiledFit compiled, FitResult result, FitItem source,
+        MissileApplicationTarget target, bool rockets)
     {
         FitMissileApplicationResult Unavailable(MissileApplicationReason reason)
             => new(MissileApplicationStatus.Unavailable, reason, null);
         FitMissileApplicationResult Unsupported()
             => new(MissileApplicationStatus.Unsupported, MissileApplicationReason.UnsupportedSourceFamily, null);
-        // SDE 3503375: light launchers 509, ordinary/faction light charges 384. No rapid/T2-ammo expansion.
-        if (source.GroupId != 509 || !compiled.Data.Type(source.TypeId).Published) return Unsupported();
+        // V1: light launchers 509, ordinary/faction light charges 384. V2 adds only declared rockets.
+        if ((source.GroupId != 509 && !(rockets && RocketLauncher(compiled.Data, source)))
+            || !compiled.Data.Type(source.TypeId).Published) return Unsupported();
         if (source.State < ModuleState.Active) return Unavailable(MissileApplicationReason.InactiveSource);
         if (source.Other < 0) return Unavailable(MissileApplicationReason.UnloadedSource);
         var charge = compiled.Items[source.Other];
-        if (charge.GroupId != 384 || !compiled.Data.Type(charge.TypeId).Published
+        if ((source.GroupId == 509 ? charge.GroupId != 384 : !RocketCharge(compiled.Data, source, charge))
+            || !compiled.Data.Type(charge.TypeId).Published
             || source.OutputKind != WeaponOutputKind.Missile) return Unsupported();
         foreach (var issue in result.Issues)
             if (issue.Code is "UNSUPPORTED" or "ATTRIBUTE_FAULT")
@@ -77,4 +89,35 @@ public static class FitMissileApplication
     }
 
     private static bool Positive(double value) => double.IsFinite(value) && value > 0;
+
+    private static bool RocketLauncher(StaticData data, FitItem source)
+    {
+        ref readonly var type = ref data.Type(source.TypeId);
+        return type.CategoryId == 7 && type.GroupId == 507 && DefaultEffect(data, type, 101)
+            && data.Effect(101) is { Category: EffectCategory.Active, DurationAttributeId: 51,
+                DischargeAttributeId: 6, RangeAttributeId: -1, FalloffAttributeId: -1 };
+    }
+
+    private static bool RocketCharge(StaticData data, FitItem source, FitItem charge)
+    {
+        ref readonly var launcher = ref data.Type(source.TypeId);
+        ref readonly var type = ref data.Type(charge.TypeId);
+        return type.CategoryId == 8 && type.GroupId is 387 or 648 && DefaultEffect(data, type, 9)
+            && data.Effect(9) is { Category: EffectCategory.Target, DurationAttributeId: -1,
+                DischargeAttributeId: -1, RangeAttributeId: -1, FalloffAttributeId: -1 }
+            && data.TryGetTypeAttribute(type, 137, out var launcherGroup) && launcherGroup == launcher.GroupId
+            && FitCharges.DeclaredCompatible(data, launcher, type);
+    }
+
+    private static bool DefaultEffect(StaticData data, in TypeRow type, int id)
+    {
+        var found = false;
+        foreach (var effect in data.TypeEffects(type))
+            if (effect.IsDefault)
+            {
+                if (effect.EffectId != id) return false;
+                found = true;
+            }
+        return found;
+    }
 }

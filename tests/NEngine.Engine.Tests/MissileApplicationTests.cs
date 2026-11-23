@@ -145,7 +145,8 @@ public sealed class MissileApplicationTests
         await mcp.Query("initialize", new { protocolVersion = "2025-06-18" });
         var tools = (await mcp.Query("tools/list", new { }))["result"]!["tools"]!.AsArray();
         var schema = tools.Single(t => (string?)t!["name"] == "fit.missileApplication")!["inputSchema"]!;
-        Assert.Equal(MissileApplication.Version, (string?)schema["properties"]!["schemaVersion"]!["const"]);
+        Assert.Contains(MissileApplication.Version,
+            schema["properties"]!["schemaVersion"]!["enum"]!.AsArray().Select(n => (string?)n));
         Assert.Contains("target", schema["required"]!.AsArray().Select(n => (string?)n));
         foreach (var request in new[] { Request(), Request(state: ModuleState.Online),
             Request(weapon: "Rocket Launcher I,Scourge Rocket") })
