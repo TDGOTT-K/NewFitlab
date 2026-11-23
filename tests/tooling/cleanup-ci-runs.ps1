@@ -44,6 +44,19 @@ $script:complete = $true
 $failed = @(Invoke-CleanupRetention -Roots @() -CiRunRoots $ciRoots -GetSnapshot { throw 'AO/provider down' } `
   -Apply -WarningAction SilentlyContinue)
 Assert (@($failed | Where-Object State -eq 'skipped-error').Count -eq 6) 'Missing liveness did not fail closed'
+$changed = @(Invoke-CleanupRetention -Roots @() -CiRunRoots $ciRoots -GetSnapshot {
+  param($Candidate, [bool]$Refresh)
+  if ($Refresh -and $Candidate.Contains('101-1')) { throw 'Provider refresh failed' }
+  State $Candidate
+} -Apply -WarningAction SilentlyContinue)
+Assert (@($changed | Where-Object State -eq 'skipped-error').Count -eq 2) 'Refresh failure did not fail closed'
+$changed = @(Invoke-CleanupRetention -Roots @() -CiRunRoots $ciRoots -GetSnapshot {
+  param($Candidate, [bool]$Refresh)
+  $state = State $Candidate
+  if ($Refresh) { $state.ProtectedPaths += $Candidate }
+  $state
+} -Apply)
+Assert (@($changed | Where-Object State -eq 'removed').Count -eq 0) 'New evidence hold ignored at recheck'
 $applied = @(Invoke-CleanupRetention -Roots @() -CiRunRoots $ciRoots -GetSnapshot ${function:State} -Apply)
 Assert (@($applied | Where-Object State -eq 'removed').Count -eq 2) 'Both per-run roots were not retained/pruned'
 foreach ($category in $ciRoots) {
