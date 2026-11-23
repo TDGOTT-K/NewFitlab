@@ -33,11 +33,12 @@ class CleanupTests(unittest.TestCase):
                 (root / "ci-ci/123-1/dump.txt").write_text("held CI evidence", encoding="utf-8")
             # Windows creation time also participates in age admission; backdate both timestamps.
             stamp = "$d=[datetime]::UtcNow.AddDays(-4); "
+            backdate = ("@(Get-Item -LiteralPath $p; Get-ChildItem -LiteralPath $p) | "
+                        "ForEach-Object { $_.CreationTimeUtc=$d; $_.LastWriteTimeUtc=$d }; ")
             aged = [root / f"newfitlab-{number}" for root in roots for number in (901, 903)]
             for path in aged + [root / "ci-ci/123-1" for root in ci_roots]:
                 stamp += f"$p='{path.as_posix()}'; "
-                stamp += "@(Get-Item -LiteralPath $p; Get-ChildItem -LiteralPath $p) | "
-                stamp += "ForEach-Object { $_.CreationTimeUtc=$d; $_.LastWriteTimeUtc=$d }; "
+                stamp += backdate
             subprocess.run(["pwsh", "-NoProfile", "-Command", stamp], check=True, timeout=30)
             rows = [(f"newfitlab-{n}", int(n != 903), str(fixture / f"workspace-{n}"), "", "", "", "")
                     for n in (901, 902, 903)]
@@ -62,10 +63,14 @@ class CleanupTests(unittest.TestCase):
             with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
                 worker = threading.Thread(target=server.serve_forever, daemon=True)
                 worker.start()
-                def invoke(apply=False, worktrees=(), processes=(), evidence="retain run 123", incomplete=False):
+                def invoke(apply=False, worktrees=(), processes=(), evidence="retain run 123", incomplete=False,
+                           unreadable_old_run=False):
                     provider = {"repos/TDGOTT-K/NewFitlab/actions/runs/123": {"id": 123, "status": "completed"},
                                 "repos/TDGOTT-K/NewFitlab/issues?state=open&per_page=100": [
                                     {"number": 891, "comments": int(incomplete), "body": evidence}]}
+                    if unreadable_old_run:
+                        del provider["repos/TDGOTT-K/NewFitlab/actions/runs/123"]
+                        provider["repos/TDGOTT-K/NewFitlab/actions/runs/202"] = {"id": 202, "status": "completed"}
                     inventory = {"Worktrees": list(worktrees), "Processes": list(processes), "Provider": provider}
                     (fixture / "inventory.json").write_text(json.dumps(inventory), encoding="utf-8")
                     command = ["pwsh", "-NoProfile", "-File", str(ROOT / "tests/tooling/cleanup-entrypoint.ps1"),
@@ -136,6 +141,16 @@ class CleanupTests(unittest.TestCase):
                         self.assertTrue((root / "newfitlab-902/dump.txt").exists())
                         self.assertTrue((root / "newfitlab-903/dump.txt").exists())
                     self.assertTrue(all((root / "ci-ci/123-1/dump.txt").exists() for root in ci_roots))
+                    current = ci_roots[-1] / "ci-ci/202-1"
+                    current.mkdir()
+                    (current / "dump.txt").write_text("unreferenced CI output", encoding="utf-8")
+                    age_current = f"$d=[datetime]::UtcNow.AddDays(-4); $p='{current.as_posix()}'; " + backdate
+                    subprocess.run(["pwsh", "-NoProfile", "-Command", age_current], check=True, timeout=30)
+                    mixed = invoke(apply=True, evidence="", unreadable_old_run=True)
+                    self.assertEqual(ci_states(mixed), ["protected"] * 4, self.protection_evidence)
+                    self.assertEqual(next(row["State"] for row in mixed if Path(row["Path"]) == current), "removed")
+                    self.assertTrue(all((root / "ci-ci/123-1/dump.txt").exists() for root in ci_roots))
+                    self.assertFalse(current.exists())
                 finally:
                     server.shutdown()
                     worker.join(timeout=5)
