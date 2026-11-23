@@ -81,15 +81,20 @@ internal static class FitItems
             if (!boosterSlots.Admit(data, fit.Boosters[i], i, issues)) continue;
             Add(items, data, ItemKind.Booster, fit.Boosters[i], $"booster:{i}", ModuleState.Online, -1, 0);
         }
+        AddSkills(items, data, fit.Skills);
+        AddDefaultMode(items, data, fit.HullTypeId);
+        return items;
+    }
+
+    internal static void AddSkills(List<FitItem> items, StaticData data, SkillProfile profile)
+    {
         foreach (var type in data.Types)
         {
             if (type.CategoryId != CategorySkill || !type.Published) continue;
-            var level = fit.Skills.Level(type.TypeId);
+            var level = profile.Level(type.TypeId);
             // Zero is an operand, not an absent effect: per-level hull carriers must be multiplied by zero.
             Add(items, data, ItemKind.Skill, type.TypeId, null, ModuleState.Online, -1, level);
         }
-        AddDefaultMode(items, data, fit.HullTypeId);
-        return items;
     }
 
     /// <summary>EFT omits tactical modes. Use Defense Mode, matching the reference's default;
@@ -104,7 +109,7 @@ internal static class FitItems
         Add(items, data, ItemKind.Mode, mode, "mode", ModuleState.Online, -1, 0);
     }
 
-    private static void Add(List<FitItem> items, StaticData data, ItemKind kind, int typeId, string? path,
+    internal static void Add(List<FitItem> items, StaticData data, ItemKind kind, int typeId, string? path,
         ModuleState state, int other, int level, int? charge = null, int activeDrones = 0, int droneCount = 0,
         FitMutation? mutation = null)
     {

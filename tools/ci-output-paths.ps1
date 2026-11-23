@@ -1,6 +1,10 @@
 param([switch]$Initialize)
 
 # Future-job output routing only. Existing workspace/runtime/tool-cache locations are not relocated.
+function Get-CiScratchRoot {
+  return 'D:/AO-Scratch-NewFitlab-CI'
+}
+
 function Invoke-CiStorageCheck {
   param([string]$Stage, [string[]]$StorageArguments = @())
   # Completion records describe process return, not admission; callers still enforce the native exit code.
@@ -85,7 +89,7 @@ if ($Initialize) {
       throw "Missing/invalid job identity: $key"
     }
   }
-  $env:NENGINE_CI_SCRATCH_ROOT='D:/AO-Scratch-NewFitlab'
+  $env:NENGINE_CI_SCRATCH_ROOT=Get-CiScratchRoot
   Assert-CiScratchStorage
   Invoke-CiStorageCheck -Stage ci-launch -StorageArguments @('--ci-workspace', '--workspace', $env:GITHUB_WORKSPACE,
     '--temporary', $env:TEMP)

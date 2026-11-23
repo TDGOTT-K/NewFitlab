@@ -10,6 +10,8 @@ function Start-FixtureCompiler([string]$Temporary) {
   # Only compiler/analyzer lifetime is under test: no project evaluation or package restore is needed.
   $start = [Diagnostics.ProcessStartInfo]::new($compiler.Dotnet)
   $start.UseShellExecute = $false; $start.CreateNoWindow = $true
+  # Roslyn derives its server's runtime root from this host, not the invoking dotnet executable.
+  $start.Environment['DOTNET_HOST_PATH'] = $compiler.Dotnet
   $start.Environment['TEMP'] = $compiler.Temporary; $start.Environment['TMP'] = $compiler.Temporary
   foreach ($arg in @('exec', (Join-Path (Split-Path $compiler.Compiler) 'csc.dll'),
     '/noconfig', '/nologo', '/target:library', '/warnaserror+', "/shared:$($compiler.Pipe)",

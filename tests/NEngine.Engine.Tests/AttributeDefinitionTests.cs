@@ -72,6 +72,32 @@ public sealed class AttributeDefinitionTests
     }
 
     [Fact]
+    public async Task OfficialWebifierRangeAgreesAcrossTheFourHostRoutes()
+    {
+        const int webifier = 527, range = 54;
+        await using var host = new ScenarioStdioClient();
+        var official = (await host.Query("catalog.attribute", new AttributeInfoRequest(
+            AttributeDefinitions.Version, range)))["result"]!;
+        var type = (await host.Query("catalog.type", new CatalogTypeRequest(webifier)))["result"]!;
+        Assert.True(JsonNode.DeepEquals(official["info"], type["attributeInfo"]!["54"]));
+        var effects = (await host.Query("catalog.effects", new TypeEffectsRequest(
+            TypeEffects.Version, webifier)))["result"]!["effects"]!.AsArray();
+        var reference = Assert.Single(effects, e => (int?)e?["rangeAttribute"]?["attributeId"] == range)!
+            ["rangeAttribute"]!;
+        Assert.True(JsonNode.DeepEquals(official["info"], reference["info"]));
+        var options = (await host.Query("catalog.mutations", new MutationCatalogRequest(
+            MutationCatalog.Version, webifier)))["result"]!["options"]!.AsArray();
+        var rolls = options.SelectMany(o => o!["attributes"]!.AsArray())
+            .Where(a => (int?)a!["attributeId"] == range).ToArray();
+        Assert.NotEmpty(rolls);
+        Assert.All(rolls, a =>
+        {
+            Assert.True(JsonNode.DeepEquals(official["info"], a!["info"]));
+            Assert.True(JsonNode.DeepEquals(official["definition"], a["definition"]));
+        });
+    }
+
+    [Fact]
     public async Task MalformedUnknownAndDuplicateRequestsRejectOnBothActualTransports()
     {
         await using var host = new ScenarioStdioClient(); await using var mcp = new McpStdioClient();
