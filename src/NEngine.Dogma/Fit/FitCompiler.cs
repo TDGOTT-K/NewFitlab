@@ -107,12 +107,12 @@ public static class FitCompiler
 
     /// <summary>Slots for every declared attribute of output items, every edge endpoint, and attribute bounds.
     /// Sorted by (item, attribute) so slot numbers are reproducible.</summary>
-    private static Dictionary<ItemAttribute, int> AllocateSlots(StaticData data, List<FitItem> items, List<Edge> edges,
-        IReadOnlyList<int>? hullAttributes)
+    internal static Dictionary<ItemAttribute, int> AllocateSlots(StaticData data, List<FitItem> items,
+        List<Edge> edges, IReadOnlyList<int>? hullAttributes, bool shipFit = true)
     {
         var needed = new HashSet<ItemAttribute>();
         // Required even without a trained Drones skill: use the SDE default, then final skill/ship modifiers.
-        needed.Add(new(FitItems.Character, 352));
+        if (shipFit) needed.Add(new(FitItems.Character, 352));
         // Runtime capability roots include undeclared SDE defaults and still settle through the fitted program.
         if (hullAttributes is not null)
             foreach (var attribute in hullAttributes) needed.Add(new(FitItems.Hull, attribute));
@@ -150,7 +150,7 @@ public static class FitCompiler
         return slots;
     }
 
-    private static AttributeProgram? Build(StaticData data, List<FitItem> items, List<Edge> edges,
+    internal static AttributeProgram? Build(StaticData data, List<FitItem> items, List<Edge> edges,
         Dictionary<ItemAttribute, int> slots, List<FitIssue> issues, bool runtimeStates)
     {
         const int SkillLevel = 280;

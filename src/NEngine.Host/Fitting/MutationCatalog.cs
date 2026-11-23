@@ -48,17 +48,14 @@ public sealed class MutationCatalog(StaticData data)
         CatalogMutationDefinition? definition = null;
         if (data.TryGetAttribute(range.AttributeId, out var attribute))
         {
-            var unitId = Reference(attribute.UnitId);
-            var unit = unitId is { } id ? new CatalogUnitInfo(names.Get(SdeNameKind.Unit, id)) : null;
-            info = new(data.Name(attribute), names.Get(SdeNameKind.Attribute, range.AttributeId), unitId, unit);
-            definition = new(attribute.DefaultValue, attribute.Stackable, attribute.HighIsGood,
-                Reference(attribute.MinAttributeId), Reference(attribute.MaxAttributeId));
+            info = CatalogAttributeProjection.Info(data, names, attribute);
+            var official = CatalogAttributeProjection.Definition(attribute);
+            definition = new(official.DefaultValue, official.Stackable, official.HighIsGood,
+                official.MinAttributeId, official.MaxAttributeId);
         }
         return new(range.AttributeId, info, definition, range.MultiplierMin, range.MultiplierMax,
             range.BaseValue, range.Minimum, range.Maximum);
     }
-
-    private static int? Reference(int id) => id < 0 ? null : id;
 
     private CatalogTypeSummary Summary(in TypeRow type)
         => new(type.TypeId, data.Name(type), type.GroupId, type.CategoryId, type.Published,

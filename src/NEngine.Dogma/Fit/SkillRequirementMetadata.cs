@@ -25,11 +25,16 @@ internal sealed class SkillRequirementMetadata
 
     internal IReadOnlyList<SkillRequirement> Read(TypeRow type, List<SkillPrerequisiteUnavailable> diagnostics)
     {
-        var requirements = new List<SkillRequirement>();
         // 275 is never injected from a type field or AttributeDef default by the importer. Its explicit
         // presence establishes a skill Dogma declaration, not a rank formula or account/training proof.
         if (!hasSkillDeclaration || !data.TryGetTypeAttribute(type, 275, out _))
             diagnostics.Add(new(type.TypeId, null, SkillPrerequisiteUnavailableReason.MissingSkillDeclaration));
+        return ReadDirect(type, diagnostics);
+    }
+
+    internal IReadOnlyList<SkillRequirement> ReadDirect(TypeRow type, List<SkillPrerequisiteUnavailable> diagnostics)
+    {
+        var requirements = new List<SkillRequirement>();
         for (var i = 0; i < Pairs.Length; i++)
         {
             if (!available[i])

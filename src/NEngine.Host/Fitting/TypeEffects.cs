@@ -54,9 +54,7 @@ public sealed class TypeEffects(StaticData data)
         if (id < 0) return null;
         // Preserve an unresolved positive reference, rather than inventing a name or silently dropping its ID.
         if (!data.TryGetAttribute(id, out var definition)) return new(id, null);
-        var unitId = definition.UnitId >= 0 ? (int?)definition.UnitId : null;
-        var unit = unitId is { } value ? new CatalogUnitInfo(names.Get(SdeNameKind.Unit, value)) : null;
-        return new(id, new(data.Name(definition), names.Get(SdeNameKind.Attribute, id), unitId, unit));
+        return new(id, CatalogAttributeProjection.Info(data, names, definition));
     }
 
     private CatalogModifierDeclaration Modifier(Modifier modifier, int index)

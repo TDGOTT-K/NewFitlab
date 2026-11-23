@@ -73,11 +73,7 @@ public sealed class FittingCatalog
         {
             attributes.Add(attribute.AttributeId, attribute.Value);
             var definition = data.Attribute(attribute.AttributeId);
-            var unit = definition.UnitId >= 0 ? new CatalogUnitInfo(names.Get(SdeNameKind.Unit, definition.UnitId))
-                : null;
-            attributeInfo.Add(attribute.AttributeId, new(data.Name(definition),
-                names.Get(SdeNameKind.Attribute, attribute.AttributeId),
-                definition.UnitId >= 0 ? definition.UnitId : null, unit));
+            attributeInfo.Add(attribute.AttributeId, CatalogAttributeProjection.Info(data, names, definition));
         }
         var hull = type.CategoryId is 6 or 65;
         var module = type.CategoryId is 7 or 32 or 66;
