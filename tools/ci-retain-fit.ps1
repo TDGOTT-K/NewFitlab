@@ -11,7 +11,7 @@ function Get-CiFitSourceDirectory([string]$Path) {
 }
 
 function Save-CiFitDiagnostics {
-  param([string]$OutputDirectory, [string]$ScratchRoot = 'D:/AO-Scratch-NewFitlab')
+  param([string]$OutputDirectory, [string]$ScratchRoot = (Get-CiScratchRoot))
 
   if ($env:GITHUB_JOB -notmatch '^[a-zA-Z0-9_-]+$' -or $env:GITHUB_RUN_ID -notmatch '^[1-9][0-9]*$' -or
     $env:GITHUB_RUN_ATTEMPT -notmatch '^[1-9][0-9]*$') { throw 'Invalid CI run identity for performance retention.' }

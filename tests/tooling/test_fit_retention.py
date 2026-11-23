@@ -26,7 +26,9 @@ class FitRetentionTests(unittest.TestCase):
           }
           $global:LASTEXITCODE = [int]$env:FIXTURE_STORAGE_EXIT
         }
-        Save-CiFitDiagnostics -OutputDirectory $env:NENGINE_DIAGNOSTICS_DIR -ScratchRoot $args[0]
+        $parameters = @{ OutputDirectory = $env:NENGINE_DIAGNOSTICS_DIR }
+        if ($env:FIXTURE_DEFAULT_ROOT -ne '1') { $parameters.ScratchRoot = $args[0] }
+        Save-CiFitDiagnostics @parameters
         """
         with tempfile.TemporaryDirectory() as temp:
             scratch = Path(temp) / "scratch"
@@ -49,6 +51,7 @@ class FitRetentionTests(unittest.TestCase):
                     self.assertIn(error, result.stderr)
             collect(FIXTURE_SAMPLE="1")
             self.assertTrue(list(durable.glob("host-*.json")))
+            collect(error="current run diagnostics directory", FIXTURE_DEFAULT_ROOT="1")
             self.assertFalse(retained.exists())
             collect()
             empty = json.loads((retained / "inventory.json").read_text(encoding="utf-8"))
