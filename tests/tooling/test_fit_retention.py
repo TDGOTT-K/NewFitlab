@@ -20,8 +20,7 @@ class FitRetentionTests(unittest.TestCase):
           return
         }
         . ./tools/ci-retain-fit.ps1
-        function Invoke-CiStorageCheck {
-          param($Stage, $StorageArguments)
+        function Invoke-CiStorageCheck($Stage, $StorageArguments) {
           if ($Stage -ne 'retain-fit-performance' -or $StorageArguments -notcontains '--scratch-expected-bytes') {
             throw 'Missing copy storage admission.'
           }
@@ -30,11 +29,10 @@ class FitRetentionTests(unittest.TestCase):
         Save-CiFitDiagnostics -OutputDirectory $env:NENGINE_DIAGNOSTICS_DIR -ScratchRoot $args[0]
         """
         with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
-            scratch = root / "scratch"
+            scratch = Path(temp) / "scratch"
             durable = scratch / "engine/diagnostics/ci-ci/105-1"
             durable.mkdir(parents=True)
-            runner = root / "runner"
+            runner = Path(temp) / "runner"
             runner.mkdir()
             source = runner / "newfitlab-performance/105-1"
             retained = durable / ".retained-fit-performance"
@@ -43,16 +41,16 @@ class FitRetentionTests(unittest.TestCase):
                        NENGINE_CI_PERFORMANCE_DIR=str(source), NENGINE_DIAGNOSTICS_DIR=str(durable),
                        FIXTURE_STORAGE_EXIT="0", GITHUB_ACTIONS="true", NENGINE_CI_PATH_MODE="nonperformance")
 
-            def collect(**settings):
-                return subprocess.run(["pwsh", "-NoProfile", "-Command", "& { " + script + " }", str(scratch)],
-                                      cwd=ROOT, env=dict(env, **settings), capture_output=True, encoding="utf-8")
-
-            result = collect(FIXTURE_SAMPLE="1")
-            self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+            def collect(error=None, **settings):
+                result = subprocess.run(["pwsh", "-NoProfile", "-Command", "& { " + script + " }", str(scratch)],
+                                        cwd=ROOT, env=dict(env, **settings), capture_output=True, encoding="utf-8")
+                self.assertEqual(error is None, result.returncode == 0, result.stdout + result.stderr)
+                if error:
+                    self.assertIn(error, result.stderr)
+            collect(FIXTURE_SAMPLE="1")
             self.assertTrue(list(durable.glob("host-*.json")))
             self.assertFalse(retained.exists())
-            result = collect()
-            self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+            collect()
             empty = json.loads((retained / "inventory.json").read_text(encoding="utf-8"))
             self.assertEqual([], empty["files"])
             self.assertIn("performance directory", empty["missing"])
@@ -74,21 +72,16 @@ class FitRetentionTests(unittest.TestCase):
                 ({"NENGINE_DIAGNOSTICS_DIR": str(durable.parent)}, "current run diagnostics directory"),
                 ({"FIXTURE_STORAGE_EXIT": "17"}, "Storage admission refused"),
             ):
-                result = collect(**settings)
-                self.assertNotEqual(0, result.returncode)
-                self.assertIn(message, result.stderr)
+                collect(error=message, **settings)
                 self.assertFalse(retained.exists())
             linked = source / (prefix + "-814.nettrace")
             os.link(foreign / (prefix + "-814.nettrace"), linked)
-            result = collect()
-            self.assertNotEqual(0, result.returncode)
-            self.assertIn("refuses a linked", result.stderr)
+            collect(error="refuses a linked")
             self.assertFalse(retained.exists())
             linked.unlink()
-            result = collect()
-            self.assertEqual(0, result.returncode, result.stdout + result.stderr)
-            self.assertNotEqual(0, collect().returncode)
-            source.rename(root / "expired-performance")
+            collect()
+            collect(error=retained.name)
+            source.rename(runner / "expired-performance")
             inventory = json.loads((retained / "inventory.json").read_text(encoding="utf-8"))
             self.assertEqual({name: len(data) for name, data in files.items()},
                              {item["name"]: item["bytes"] for item in inventory["files"]})
