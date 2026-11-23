@@ -14,7 +14,13 @@ import sqlite3
 import urllib.request
 
 
-def snapshot(state, endpoint, cleanup_session="", ci_path="", fixture_root=None):
+def snapshot(state, endpoint, cleanup_session="", ci_path="", fixture_root=None, ci_roots=(), ci_context_only=False):
+    provider = None
+    if ci_path:
+        evidence = runpy.run_path(str(Path(__file__).with_name("cleanup-ci-evidence.py")))
+        if not ci_context_only:
+            # The final provider read can take longer than the local checks. Read AO after it.
+            provider = evidence["protect_ci_run"](ci_path, fixture_root)
     with urllib.request.urlopen(endpoint.rstrip("/") + "/api/v1/sessions", timeout=15) as response:
         sessions = json.load(response)["sessions"]
     api_live = {s["id"] for s in sessions if not s["isTerminated"]}
@@ -60,13 +66,11 @@ def snapshot(state, endpoint, cleanup_session="", ci_path="", fixture_root=None)
         "D:/AI/ar-gui/_work/NewFitLabGui/NewFitLabGui",
     ])
     if ci_path:
-        evidence = runpy.run_path(str(Path(__file__).with_name("cleanup-ci-evidence.py")))
-        references = evidence["context_references"](ci_path, references, context)
+        references = evidence["context_references"](ci_path, references, context, ci_roots)
     workspaces = [{"id": r["id"], "Path": r["workspace_path"]} for r in rows if r["workspace_path"]]
     result = {"Available": True, "ProtectedPaths": sorted(paths | references), "Sessions": sessions,
               "Workspaces": workspaces, "ReferencePrefixes": sorted(references)}
-    if ci_path:
-        provider = evidence["protect_ci_run"](ci_path, fixture_root)
+    if provider is not None:
         result["CiRunCompleted"] = provider["CiRunCompleted"]
         result["ProtectedPaths"].extend(provider["ProtectedPaths"])
     return result
@@ -79,5 +83,9 @@ if __name__ == "__main__":
     parser.add_argument("--cleanup-session", default="")
     parser.add_argument("--ci-path", default="")
     parser.add_argument("--fixture-root")
+    parser.add_argument("--ci-root", action="append", default=[])
+    parser.add_argument("--ci-context-only", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(snapshot(args.state, args.endpoint, args.cleanup_session, args.ci_path, args.fixture_root)))
+    result = snapshot(args.state, args.endpoint, args.cleanup_session, args.ci_path, args.fixture_root,
+                      args.ci_root, args.ci_context_only)
+    print(json.dumps(result))

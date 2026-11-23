@@ -26,17 +26,19 @@ class CleanupTests(unittest.TestCase):
                     candidate = root / f"newfitlab-{number}"
                     candidate.mkdir(parents=True)
                     (candidate / "dump.txt").write_text("fixture", encoding="utf-8")
-            ci_roots = [fixture / "engine/diagnostics", fixture / "engine/temp"]
+            ci_roots = [fixture / generation / "engine" / category
+                        for generation in ("", "next") for category in ("diagnostics", "temp")]
             for root in ci_roots:
                 (root / "ci-ci/123-1").mkdir(parents=True)
                 (root / "ci-ci/123-1/dump.txt").write_text("held CI evidence", encoding="utf-8")
             # Windows creation time also participates in age admission; backdate both timestamps.
             stamp = "$d=[datetime]::UtcNow.AddDays(-4); "
+            backdate = ("@(Get-Item -LiteralPath $p; Get-ChildItem -LiteralPath $p) | "
+                        "ForEach-Object { $_.CreationTimeUtc=$d; $_.LastWriteTimeUtc=$d }; ")
             aged = [root / f"newfitlab-{number}" for root in roots for number in (901, 903)]
             for path in aged + [root / "ci-ci/123-1" for root in ci_roots]:
                 stamp += f"$p='{path.as_posix()}'; "
-                stamp += "@(Get-Item -LiteralPath $p; Get-ChildItem -LiteralPath $p) | "
-                stamp += "ForEach-Object { $_.CreationTimeUtc=$d; $_.LastWriteTimeUtc=$d }; "
+                stamp += backdate
             subprocess.run(["pwsh", "-NoProfile", "-Command", stamp], check=True, timeout=30)
             rows = [(f"newfitlab-{n}", int(n != 903), str(fixture / f"workspace-{n}"), "", "", "", "")
                     for n in (901, 902, 903)]
@@ -61,10 +63,14 @@ class CleanupTests(unittest.TestCase):
             with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
                 worker = threading.Thread(target=server.serve_forever, daemon=True)
                 worker.start()
-                def invoke(apply=False, worktrees=(), processes=(), evidence="retain run 123"):
+                def invoke(apply=False, worktrees=(), processes=(), evidence="retain run 123", incomplete=False,
+                           unreadable_old_run=False):
                     provider = {"repos/TDGOTT-K/NewFitlab/actions/runs/123": {"id": 123, "status": "completed"},
                                 "repos/TDGOTT-K/NewFitlab/issues?state=open&per_page=100": [
-                                    {"number": 891, "comments": 0, "body": evidence}]}
+                                    {"number": 891, "comments": int(incomplete), "body": evidence}]}
+                    if unreadable_old_run:
+                        del provider["repos/TDGOTT-K/NewFitlab/actions/runs/123"]
+                        provider["repos/TDGOTT-K/NewFitlab/actions/runs/202"] = {"id": 202, "status": "completed"}
                     inventory = {"Worktrees": list(worktrees), "Processes": list(processes), "Provider": provider}
                     (fixture / "inventory.json").write_text(json.dumps(inventory), encoding="utf-8")
                     command = ["pwsh", "-NoProfile", "-File", str(ROOT / "tests/tooling/cleanup-entrypoint.ps1"),
@@ -78,28 +84,30 @@ class CleanupTests(unittest.TestCase):
                 try:
                     protected = invoke(apply=True)
                     summaries = [r for r in protected if r["State"] == "summary"]
-                    self.assertEqual([r["Counts"] for r in summaries], [{"protected": 3}] * 2 + [{"protected": 1}] * 2)
+                    self.assertEqual([r["Counts"] for r in summaries], [{"protected": 3}] * 2 + [{"protected": 1}] * 4)
                     def ci_states(records):
                         return [r["State"] for r in records if Path(r["Path"]).name == "123-1"]
                     # Real entrypoint: generic live AO configuration must not pin every completed run.
-                    self.assertEqual(ci_states(invoke(evidence="")), ["eligible"] * 2)
+                    self.assertEqual(ci_states(invoke(evidence="")), ["eligible"] * 4)
+                    self.assertEqual(ci_states(invoke(apply=True, evidence="", incomplete=True)), ["skipped-error"] * 4)
+                    self.assertTrue(all((root / "ci-ci/123-1/dump.txt").exists() for root in ci_roots))
                     with contextlib.closing(sqlite3.connect(database)) as db:
                         db.execute("UPDATE sessions SET workspace_path=? WHERE id='newfitlab-903'", (str(fixture),))
                         db.commit()
-                    self.assertEqual(ci_states(invoke(evidence="")), ["protected"] * 2)
+                    self.assertEqual(ci_states(invoke(evidence="")), ["protected"] * 4)
                     with contextlib.closing(sqlite3.connect(database)) as db:
                         db.execute("UPDATE sessions SET workspace_path=? WHERE id='newfitlab-903'",
                                    (str(fixture / "workspace-903"),))
                         db.execute("UPDATE sessions SET prompt=? WHERE id='newfitlab-903'",
                                    (context + " " + (ci_roots[0] / "ci-ci/123-1/dump.txt").as_posix(),))
                         db.commit()
-                    self.assertEqual(ci_states(invoke(evidence="")), ["protected"] * 2)
+                    self.assertEqual(ci_states(invoke(evidence="")), ["protected"] * 4)
                     with contextlib.closing(sqlite3.connect(database)) as db:
                         db.execute("UPDATE sessions SET prompt=''")
                         db.commit()
                     for inventory in ({"worktrees": [str(fixture)]},
                                       {"processes": [{"ProcessId": -1, "CommandLine": fixture.as_posix()}]}):
-                        self.assertEqual(ci_states(invoke(evidence="", **inventory)), ["protected"] * 2)
+                        self.assertEqual(ci_states(invoke(evidence="", **inventory)), ["protected"] * 4)
                     self.assertTrue(all((root / "ci-ci/123-1/dump.txt").exists() for root in ci_roots))
                     # Both ambient collectors used to leak into this fixture. Inject each independently;
                     # protection must still win over -Apply, including a whitespace-truncated path prefix.
@@ -123,7 +131,7 @@ class CleanupTests(unittest.TestCase):
                                                      "newfitlab-903": "protected"}, self.protection_evidence)
                     sessions[-1]["isTerminated"] = True
                     failed = invoke(apply=True)
-                    self.assertEqual(sum(r["State"] == "skipped-error" for r in failed), 8)
+                    self.assertEqual(sum(r["State"] == "skipped-error" for r in failed), 10)
                     self.assertTrue(all((root / "newfitlab-901").exists() for root in roots))
                     sessions[-1]["isTerminated"] = False
                     applied = invoke(apply=True)
@@ -133,6 +141,16 @@ class CleanupTests(unittest.TestCase):
                         self.assertTrue((root / "newfitlab-902/dump.txt").exists())
                         self.assertTrue((root / "newfitlab-903/dump.txt").exists())
                     self.assertTrue(all((root / "ci-ci/123-1/dump.txt").exists() for root in ci_roots))
+                    current = ci_roots[-1] / "ci-ci/202-1"
+                    current.mkdir()
+                    (current / "dump.txt").write_text("unreferenced CI output", encoding="utf-8")
+                    age_current = f"$d=[datetime]::UtcNow.AddDays(-4); $p='{current.as_posix()}'; " + backdate
+                    subprocess.run(["pwsh", "-NoProfile", "-Command", age_current], check=True, timeout=30)
+                    mixed = invoke(apply=True, evidence="", unreadable_old_run=True)
+                    self.assertEqual(ci_states(mixed), ["protected"] * 4, self.protection_evidence)
+                    self.assertEqual(next(row["State"] for row in mixed if Path(row["Path"]) == current), "removed")
+                    self.assertTrue(all((root / "ci-ci/123-1/dump.txt").exists() for root in ci_roots))
+                    self.assertFalse(current.exists())
                 finally:
                     server.shutdown()
                     worker.join(timeout=5)
@@ -183,6 +201,36 @@ class CleanupTests(unittest.TestCase):
         ambiguous = ["E:/AO-Scratch", root + "/engine/diagnostics/ci-ci/402147", "D:/evidence"]
         self.assertEqual(select(candidate, ambiguous, []), set(ambiguous))
         self.assertEqual(select(candidate, generic, ["run 140214752418"]), set())
+        current = root + "-CI/engine/temp/ci-ci/40214752418-1"
+        self.assertEqual(select(current, generic, generic, ci_roots=[generic[3], root + "/engine/temp"]), set())
+
+    def test_batched_provider_inventory_reads_each_run_and_corpus_once(self):
+        batch = runpy.run_path(str(ROOT / "tools/cleanup-ci-evidence.py"))["protect_ci_runs"]
+        prefix = "repos/TDGOTT-K/NewFitlab"
+        paths = [f"D:/scratch{suffix}/engine/{category}/ci-ci/{run}-{attempt}"
+                 for suffix in ("", "-CI") for category in ("diagnostics", "temp")
+                 for run, attempt in ((123, 1), (123, 2), (456, 1), (789, 1))]
+        issues = prefix + "/issues?state=open&per_page=100"
+        comments = prefix + "/issues/1/comments?per_page=100"
+        routes = {prefix + f"/actions/runs/{run}": {"id": run, "status": status}
+                  for run, status in ((123, "completed"), (456, "completed"), (789, "in_progress"))}
+        routes[issues] = [{"number": 1, "body": "No run hold here", "comments": 1}]
+        routes[comments] = [{"body": "Retain /actions/runs/123. Run 1456 is distinct."}]
+        calls = []
+
+        def fetch(route, paginate=False):
+            calls.append(route)
+            return routes[route]
+
+        inventory = batch(paths, fetch=fetch)
+        self.assertCountEqual(calls, routes.keys())
+        for path in paths:
+            held = "/456-" not in path
+            self.assertEqual(inventory[path]["ProtectedPaths"], [path] if held else [])
+            self.assertEqual(inventory[path]["CiRunCompleted"], "/789-" not in path)
+        del routes[comments]
+        with self.assertRaises(KeyError):
+            batch(paths, fetch=fetch)
 
     def test_readonly_authoritative_state_and_fail_closed(self):
         with tempfile.TemporaryDirectory(prefix="cleanup720-state-") as directory:
