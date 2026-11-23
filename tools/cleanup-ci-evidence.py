@@ -64,19 +64,27 @@ def context_references(candidate, references, texts, ci_roots=()):
     return retained
 
 
-def protect_ci_runs(candidates, fixture_root=None, fetch=None):
+def protect_ci_runs(candidates, fixture_root=None, fetch=None, *, isolate_status_errors=True):
     by_path = {candidate: ci_run_identity(candidate)["run"] for candidate in candidates}
     if fetch is None:
         def fetch(route, paginate=False):
             return github(route, fixture_root, paginate)
     completed = {}
     for run_id in dict.fromkeys(by_path.values()):
-        run = fetch("repos/" + REPOSITORY + "/actions/runs/" + run_id)
-        if str(run["id"]) != run_id:
-            raise ValueError("GitHub run identity mismatch")
-        completed[run_id] = run["status"] == "completed"
+        try:
+            run = fetch("repos/" + REPOSITORY + "/actions/runs/" + run_id)
+            if str(run["id"]) != run_id:
+                raise ValueError("GitHub run identity mismatch")
+            completed[run_id] = run["status"] == "completed"
+        except (KeyError, TypeError, ValueError, OSError, subprocess.SubprocessError) as error:
+            if not isolate_status_errors:
+                raise
+            # Missing evidence for this run cannot establish completion or grant deletion.
+            completed[run_id] = False
+            print(f"CI run {run_id} status unavailable ({type(error).__name__}); holding its paths.",
+                  file=sys.stderr)
 
-    # A negative result requires reading every document. An incomplete read returns no inventory.
+    # A negative result requires every shared document. A failed corpus read returns no inventory.
     unreferenced = {run_id for run_id, done in completed.items() if done}
     if unreferenced:
         for document in open_documents(fetch):
@@ -89,7 +97,8 @@ def protect_ci_runs(candidates, fixture_root=None, fetch=None):
 
 
 def protect_ci_run(candidate, fixture_root=None, fetch=None):
-    return protect_ci_runs([str(candidate)], fixture_root, fetch)[str(candidate)]
+    # Deletion refresh still requires a successful single-run provider read.
+    return protect_ci_runs([str(candidate)], fixture_root, fetch, isolate_status_errors=False)[str(candidate)]
 
 
 if __name__ == "__main__":

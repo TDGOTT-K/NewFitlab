@@ -45,7 +45,7 @@ $snapshot = {
   if ($ciRun) {
     $ciArguments = @('--ci-path', $Candidate) + $contextArgs + $providerArgs
     if (!$Refresh) {
-      # Share discovery across all CI roots. A failure never supplies a partial negative result.
+      # Share discovery across roots. Unreadable run statuses are held and shared evidence failures stop the pass.
       if (!$provider.ContainsKey('Inventory') -and !$provider.ContainsKey('Failure')) {
         try { $provider.Inventory = Get-CiProviderInventory }
         catch { $provider.Failure = $_.Exception.Message }
