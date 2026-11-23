@@ -1,8 +1,10 @@
 """Read-only GitHub evidence/liveness for engine CI retention, not a cleanup entrypoint."""
+import argparse
 import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 
 REPOSITORY = "TDGOTT-K/NewFitlab"
@@ -45,14 +47,15 @@ def ci_run_identity(candidate):
     return match
 
 
-def context_references(candidate, references, texts):
+def context_references(candidate, references, texts, ci_roots=()):
     identity = ci_run_identity(candidate)
-    root = identity["root"]
     # Only exact configured parents are generic context, never workspaces, process paths or ambiguous prefixes.
-    generic = {root, root + "/engine"}
-    for category in ("diagnostics", "temp"):
-        parent = root + "/engine/" + category
-        generic.update((parent, parent + "/" + identity["job"]))
+    root = identity["root"]
+    generic = set()
+    for parent in (*ci_roots, root + "/engine/diagnostics", root + "/engine/temp"):
+        parent = str(parent).replace("\\", "/").rstrip("/")
+        engine = parent.rsplit("/", 1)[0]
+        generic.update((parent, parent + "/" + identity["job"], engine, engine.rsplit("/", 1)[0]))
     generic = {path.casefold() for path in generic}
     retained = {p for p in references if p.replace("\\", "/").rstrip("/").casefold() not in generic}
     # A run ID/URL or a specific run path in live AO context protects both output categories.
@@ -61,16 +64,36 @@ def context_references(candidate, references, texts):
     return retained
 
 
-def protect_ci_run(candidate, fixture_root=None, fetch=None):
-    run_id = ci_run_identity(candidate)["run"]
+def protect_ci_runs(candidates, fixture_root=None, fetch=None):
+    by_path = {candidate: ci_run_identity(candidate)["run"] for candidate in candidates}
     if fetch is None:
         def fetch(route, paginate=False):
             return github(route, fixture_root, paginate)
-    run = fetch("repos/" + REPOSITORY + "/actions/runs/" + run_id)
-    if str(run["id"]) != run_id:
-        raise ValueError("GitHub run identity mismatch")
-    completed = run["status"] == "completed"
-    # A generic scratch-root mention is configuration, not an evidence hold on every run.
-    # Exact run IDs, run URLs, per-run paths and review/comment references all retain that run.
-    referenced = any(re.search(r"(?<![0-9])" + run_id + r"(?![0-9])", text) for text in open_documents(fetch))
-    return {"CiRunCompleted": completed, "ProtectedPaths": [str(candidate)] if referenced or not completed else []}
+    completed = {}
+    for run_id in dict.fromkeys(by_path.values()):
+        run = fetch("repos/" + REPOSITORY + "/actions/runs/" + run_id)
+        if str(run["id"]) != run_id:
+            raise ValueError("GitHub run identity mismatch")
+        completed[run_id] = run["status"] == "completed"
+
+    # A negative result requires reading every document. An incomplete read returns no inventory.
+    unreferenced = {run_id for run_id, done in completed.items() if done}
+    if unreferenced:
+        for document in open_documents(fetch):
+            unreferenced.difference_update(re.findall(r"[0-9]+", document))
+            if not unreferenced:
+                break
+    return {path: {"CiRunCompleted": completed[run_id],
+                   "ProtectedPaths": [] if run_id in unreferenced else [path]}
+            for path, run_id in by_path.items()}
+
+
+def protect_ci_run(candidate, fixture_root=None, fetch=None):
+    return protect_ci_runs([str(candidate)], fixture_root, fetch)[str(candidate)]
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fixture-root")
+    args = parser.parse_args()
+    print(json.dumps(protect_ci_runs(json.load(sys.stdin), args.fixture_root)))

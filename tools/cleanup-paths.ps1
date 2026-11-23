@@ -102,7 +102,7 @@ function Remove-CleanupTree {
   if ($tree.NewestUtc -ge $OlderThanUtc) { return @{ Path=$fullPath; State='fresh' } }
   if (!$Apply) { return @{ Path=$fullPath; State='eligible'; Bytes=$tree.Bytes } }
   # Refresh authoritative liveness immediately before the first destructive operation, not once per pass.
-  if (Test-CleanupProtected $fullPath (& $GetSnapshot $fullPath)) {
+  if (Test-CleanupProtected $fullPath (& $GetSnapshot $fullPath $true)) {
     return @{ Path=$fullPath; State='protected' }
   }
   $links = @($tree.Items | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint })
