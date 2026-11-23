@@ -57,6 +57,7 @@ declare global {
     readonly events: readonly ScriptEvent[];
     readonly cpu: Cpu;
     getObjectById(id: string): Ship | Station | null;
+    directionalContacts(observerId: string, direction: Vector3, rangeMetres: number, coneDegrees: number): string[] | typeof ERR_INVALID_ARGS | typeof ERR_INVALID_TARGET;
   }
 
   interface ScriptEvent {
