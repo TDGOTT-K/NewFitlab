@@ -38,7 +38,7 @@ internal sealed class FitImplantSlots
         return false;
     }
 
-    private static int DeclaredSlot(StaticData data, int typeId)
+    internal static int DeclaredSlot(StaticData data, int typeId)
     {
         if (typeId < 0) return 0;
         ref readonly var type = ref data.Type(typeId);
