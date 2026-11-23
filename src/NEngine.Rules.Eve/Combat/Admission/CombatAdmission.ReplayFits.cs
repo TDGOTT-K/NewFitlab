@@ -1,5 +1,6 @@
 using NEngine.Data;
 using NEngine.Dogma.Fit;
+using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Station;
 
 namespace NEngine.Rules.Eve.Combat.Admission;
@@ -16,6 +17,15 @@ public static partial class CombatAdmission
     {
         if (input.Ships.Count is < 1 or > 100 || input.DurationSeconds is < 1 or > 3600)
             return Failure("ships/durationSeconds");
+        var requests = input.Displacements ?? [];
+        if (requests.Count > ScenarioDisplacementLimit) return Failure("commands/displacement");
+        DisplacementRequest[] displacements = requests.Count == 0 ? [] : new DisplacementRequest[requests.Count];
+        for (var i = 0; i < displacements.Length; i++)
+        {
+            var request = requests[i];
+            if (!request.IsValid()) return Failure("commands/displacement");
+            displacements[i] = request;
+        }
         if (input.Station is { } config && (config.ServiceDurationUs is < 1 or > 3_600_000_000
             || config.ChargeTypeId < 0 || config.InitialQuantity < 0)) return Failure("stations");
         var initial = PrepareFittedInitial(data, input.Ships);
@@ -111,7 +121,8 @@ public static partial class CombatAdmission
         if (FittedDrones.Add(ships, bodies, fits, results) is { } droneError) return new(null, droneError);
         var combat = Compile(new(input.Seed, bodies,
             Station: input.Station is null ? null : new StationInput(input.Station.ServiceDurationUs)),
-            replayProjection: true, scriptControls: input.ScriptControls, evaluated: results);
+            replayProjection: true, scriptControls: input.ScriptControls, evaluated: results,
+            displacements: displacements);
         var normalized = new FittedInitialState[input.Ships.Count];
         for (var s = 0; s < normalized.Length; s++)
         {

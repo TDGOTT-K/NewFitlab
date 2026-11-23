@@ -104,6 +104,9 @@ internal sealed partial class ReplayWorld : IPartitionRules, IPartitionSimulatio
         var time = input.TimeUs ?? context.TimeUs + 1;
         if (time <= context.TimeUs || time > context.TimeUs + CombatRuleSet.TickUs)
             return Reject(record, "INVALID_TIME");
+        if (input.Action == ScenarioDisplacements.Action)
+            return DisplacementCommand(context, command.Subject, record, time);
+        if (input.Displacement is not null) return Reject(record, "INVALID_ARGS");
         if (input.Action is "dock" or "undock" or "resupply")
         {
             _ = context.TryLocal(command.Subject, out var subject);

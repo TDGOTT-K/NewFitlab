@@ -33,6 +33,9 @@ public static class ReplayVerifier
             AdmissionJson(header.GetProperty("input"), jsonPath);
             if (header.GetProperty("input").TryGetProperty("setup", out _)) Fail("header.input.setup");
             var input = header.GetProperty("input").Deserialize<ScenarioInput>(FitEvalContract.Json)!;
+            var authoredDisplacements = (input.Commands ?? [])
+                .Where(c => c.Command.Action == ScenarioDisplacements.Action)
+                .OrderBy(c => c.Owner, StringComparer.Ordinal).ToLookup(c => c.Tick, c => (c.Owner, c.Command));
             if (input.RuleSetId is not null && input.RuleSetId != rules.Id)
                 throw new ScenarioFault("VERSION_MISMATCH", "header.input.ruleSetId");
             var initialBundles = ScenarioScripts.Bundles(input);
@@ -85,6 +88,11 @@ public static class ReplayVerifier
                     if (record.Tick != tick) Fail("record.tick");
                     commands = record.Commands;
                     CheckCommands(commands, input, ref sequence);
+                    var recordedDisplacements = commands
+                        .Where(c => c.Source == "input" && c.Command.Action == ScenarioDisplacements.Action)
+                        .Select(c => (c.Owner, c.Command));
+                    if (!recordedDisplacements.SequenceEqual(authoredDisplacements[tick]))
+                        Fail("record.commands");
                     frame = session.ReplayRecordedTick(tick, commands);
                 }
                 var recordedFrame = line.GetProperty("frame");

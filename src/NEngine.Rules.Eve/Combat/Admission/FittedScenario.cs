@@ -1,11 +1,15 @@
 using NEngine.Dogma.Fit;
+using NEngine.Rules.Eve.Combat.Space;
 
 namespace NEngine.Rules.Eve.Combat.Admission;
 
 /// <summary>Typed fitting/state input; combat parameters are derived inside Rules, never trusted from Host.</summary>
 public sealed record FittedScenario(ulong Seed, int DurationSeconds, IReadOnlyList<FittedShip> Ships,
     bool AllowOfflineUnsupported, IReadOnlySet<int> DisabledEffects, FittedStation? Station = null,
-    bool ScriptControls = false);
+    bool ScriptControls = false)
+{
+    public IReadOnlyList<DisplacementRequest>? Displacements { get; init; }
+}
 
 public sealed record FittedShip(string Id, string Team, FitInput Fit, FittedInitialState State);
 public sealed record FittedFractions(double Shield = 1, double Armor = 1, double Hull = 1, double Capacitor = 1);

@@ -1,5 +1,6 @@
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Admission;
+using NEngine.Rules.Eve.Combat.Space;
 using NEngine.World;
 
 namespace NEngine.Host.CombatReplay;
@@ -30,5 +31,16 @@ internal sealed partial class ReplayWorld
             return Reject(record, "COMMAND_LIMIT");
         commandSeeds += seeds.Count;
         return seeds;
+    }
+
+    private IReadOnlyList<EventSeed>? DisplacementCommand(IPartitionContext context, GlobalId subject,
+        RecordedCommand record, long time)
+    {
+        if (record.Source != "input") return Reject(record, "UNSUPPORTED_MECHANISM");
+        var request = record.Command.Displacement!.Value;
+        if (request.DelayUs > long.MaxValue - time) return Reject(record, "INVALID_ARGS");
+        _ = context.TryLocal(subject, out var ship);
+        var requestIndex = Definition.Displacements.IndexOf(request);
+        return [DelayedDisplacement.Start(time, record.CommandSeq, ship, requestIndex)];
     }
 }

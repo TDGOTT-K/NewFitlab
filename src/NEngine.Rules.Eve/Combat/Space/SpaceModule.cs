@@ -93,6 +93,10 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
         if (definition.LiveControls && item.Data.Code == 8) { RequestWarp(item, context); return; }
         if (definition.LiveControls && item.Data.Code == 9) { PrepareWarp(item, context); return; }
         if (definition.LiveControls && item.Data.Code == 10) { ArriveWarp(item, context); return; }
+        if (definition.LiveControls && item.Data.Code == DelayedDisplacement.StartCode)
+        { StartDisplacement(item, context); return; }
+        if (definition.LiveControls && item.Data.Code == DelayedDisplacement.CompleteCode)
+        { CompleteDisplacement(item, context); return; }
         if (definition.LiveControls && item.Data.Code is >= 2 and <= 6)
         { Navigate(item, context); return; }
         AdvanceShips(context);

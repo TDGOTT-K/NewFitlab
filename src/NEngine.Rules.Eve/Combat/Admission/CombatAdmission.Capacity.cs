@@ -9,6 +9,9 @@ public static partial class CombatAdmission
     /// </summary>
     public const int ReplayCommandSeedLimit = 128;
 
+    /// <summary>Bound delayed completions retained across any number of command ticks.</summary>
+    public const int ScenarioDisplacementLimit = 128;
+
     private static int ReplayCapacity(CombatDefinition combat, ref int events)
     {
         var droneCommandEvents = 0;
