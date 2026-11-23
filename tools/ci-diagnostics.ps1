@@ -5,18 +5,6 @@ param(
 
 # Best effort only: collection failures must never replace the original gate/test failure.
 $ErrorActionPreference = 'Continue'
-if ($env:GITHUB_ACTIONS -eq 'true' -and $env:NENGINE_CI_PATH_MODE -eq 'nonperformance') {
-  $priorExitCode = $LASTEXITCODE
-  try {
-    # The workflow collector runs after ne ci has returned and its trace writers have exited.
-    . (Join-Path $PSScriptRoot 'ci-retain-fit.ps1')
-    Save-CiFitDiagnostics -OutputDirectory $OutputDirectory
-  } catch {
-    Write-Warning "Fit-performance retention refused: $_"
-  } finally {
-    $global:LASTEXITCODE = $priorExitCode
-  }
-}
 New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
 $captured = [DateTime]::UtcNow.ToString('O')
 $timestamp = [System.Diagnostics.Stopwatch]::GetTimestamp()

@@ -311,6 +311,13 @@ try {
       Stop-RunMonitor
     } catch { Write-Warning "Failure diagnostic monitor cleanup failed: $_" }
   }
+  if ($storageAdmitted -and $Command -eq 'ci' -and ($commandFailed -or $commandExitCode -ne 0) -and
+      $env:GITHUB_ACTIONS -eq 'true' -and $env:NENGINE_CI_PATH_MODE -eq 'performance') {
+    try {
+      . (Join-Path $PSScriptRoot 'tools/ci-retain-fit.ps1')
+      Save-CiFitDiagnostics -OutputDirectory $priorDiagnostics
+    } catch { Write-Warning "Fit-performance retention refused: $_" }
+  }
   $LASTEXITCODE=$commandExitCode
   $env:NENGINE_DIAGNOSTICS_DIR=$priorDiagnostics
   $env:NENGINE_BENCHMARK_DIAGNOSTICS=$priorBenchmarkDiagnostics
