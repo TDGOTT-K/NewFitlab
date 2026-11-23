@@ -22,16 +22,8 @@ public sealed class AttributeDefinitions(StaticData data)
             throw RpcFault.InvalidParams($"Expected schemaVersion '{Version}'.");
         if (request.AttributeId < 0 || !data.TryGetAttribute(request.AttributeId, out var attribute))
             throw RpcFault.InvalidParams($"Unknown attributeId {request.AttributeId}.");
-        var unitId = Reference(attribute.UnitId);
-        var unit = unitId is { } id ? new CatalogUnitInfo(names.Get(SdeNameKind.Unit, id)) : null;
-        var info = new CatalogAttributeInfo(data.Name(attribute),
-            names.Get(SdeNameKind.Attribute, attribute.AttributeId), unitId, unit);
-        var definition = new CatalogAttributeDefinition(attribute.DefaultValue, attribute.Stackable,
-            attribute.HighIsGood, Reference(attribute.MinAttributeId), Reference(attribute.MaxAttributeId));
         return new(Version, FitEvalContract.EngineVersion, data.Build, data.SourceSha256, attribute.AttributeId,
-            Source, "static-attribute-definition", info, definition);
+            Source, "static-attribute-definition", CatalogAttributeProjection.Info(data, names, attribute),
+            CatalogAttributeProjection.Definition(attribute));
     }
-
-    // Imported negative sentinels mean no declaration. Zero/nonnegative IDs remain raw references.
-    private static int? Reference(int id) => id < 0 ? null : id;
 }
