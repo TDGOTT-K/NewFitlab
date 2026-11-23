@@ -85,7 +85,7 @@ if ($Initialize) {
       throw "Missing/invalid job identity: $key"
     }
   }
-  $env:NENGINE_CI_SCRATCH_ROOT='D:/AO-Scratch-NewFitlab'
+  $env:NENGINE_CI_SCRATCH_ROOT='D:/AO-Scratch-NewFitlab-CI'
   Assert-CiScratchStorage
   Invoke-CiStorageCheck -Stage ci-launch -StorageArguments @('--ci-workspace', '--workspace', $env:GITHUB_WORKSPACE,
     '--temporary', $env:TEMP)
