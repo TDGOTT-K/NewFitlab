@@ -47,6 +47,15 @@ public sealed class PilotPlanTests
         AssertSelection(implant, Implant);
         Assert.Equal(0, Reading(implant, 175));
 
+        // Train a charge skill, two module skills and a combat drone skill in the hull-free graph.
+        var fittedSkills = trained with { Profile = Profile((3411, 2), (3405, 1),
+            (3320, 5), (11579, 5), (20209, 5), (12484, 5)) };
+        var fittedSkillBooster = Result(await host.Query(Method, fittedSkills));
+        AssertCoverage(fittedSkillBooster, "complete", 2, 2, 2);
+        Assert.Equal(2_160_000, Reading(fittedSkillBooster, 330));
+        var fittedSkillImplant = Result(await host.Query(Method, fittedSkills with { Selected = Implant }));
+        Assert.Equal(3, Reading(fittedSkillImplant, 178));
+
         var overrideLevel = trained with { Profile = new SkillProfile(new Dictionary<int, int>
             { [3405] = 0, [3411] = 2 }, 1) };
         var explicitZero = Result(await host.Query(Method, overrideLevel));
