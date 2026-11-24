@@ -33,9 +33,19 @@ internal static partial class McpToolCatalog
             ("reportResolution", report)));
         delayed["description"] = "Required payload for action=radialPulseAfter, a delayed scenario-authored pulse.";
 
+        var offset = WorldPointSchema();
+        offset["description"] = "Finite, nonzero relative XYZ offset in metres.";
+        var completion = Boolean();
+        completion["default"] = false;
+        completion["description"] = "Emit displacementCompleted when the displacement succeeds.";
+        var displacement = Nullable(Required(["offset", "delayUs"],
+            ("offset", offset), ("delayUs", delay.DeepClone()), ("reportCompletion", completion)));
+        displacement["description"] = "Required payload for action=displaceAfter, a scenario-authored move.";
+
         var command = ReplayCommandSchema();
         command["properties"]!["radialPulse"] = pulse;
         command["properties"]!["radialPulseAfter"] = delayed;
+        command["properties"]!["displacement"] = displacement;
         return command;
     }
 }
