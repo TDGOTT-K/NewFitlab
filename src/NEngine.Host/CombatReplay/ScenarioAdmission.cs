@@ -41,8 +41,11 @@ internal static class ScenarioAdmission
             station is null ? null : new(station.ServiceDurationUs, station.ChargeTypeId, station.InitialQuantity),
             input.Scripts is { Count: > 0 })
         {
-            Displacements = input.Commands?.Where(c => c.Command.Action == ScenarioDisplacements.Action)
+            Displacements = input.Commands?.Where(c => c.Command.Action == ScenarioAuthoredCommands.Displace)
                 .Select(c => c.Command.Displacement!.Value).ToArray(),
+            PulseCommandsPerTick = (input.Commands ?? []).Where(c => c.Command.Action == ScenarioAuthoredCommands.Pulse)
+                .GroupBy(c => c.Tick).Select(g => Math.Min(g.Count(), CombatAdmission.ReplayCommandSeedLimit))
+                .DefaultIfEmpty().Max(),
         });
         var admitted = result.Value ?? throw ScenarioFitProjection.Fault(result.Failure!);
         return new(admitted.Combat, ScenarioFitProjection.Requested(input, admitted.RequestedFits),

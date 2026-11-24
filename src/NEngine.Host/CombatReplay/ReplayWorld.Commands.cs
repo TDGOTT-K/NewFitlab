@@ -33,13 +33,15 @@ internal sealed partial class ReplayWorld
         return seeds;
     }
 
-    private IReadOnlyList<EventSeed>? DisplacementCommand(IPartitionContext context, GlobalId subject,
+    private IReadOnlyList<EventSeed>? AuthoredCommand(IPartitionContext context, GlobalId subject,
         RecordedCommand record, long time)
     {
         if (record.Source != "input") return Reject(record, "UNSUPPORTED_MECHANISM");
+        _ = context.TryLocal(subject, out var ship);
+        if (record.Command.Action == ScenarioAuthoredCommands.Pulse)
+            return [RadialPulse.Emit(time, record.CommandSeq, ship, record.Command.RadialPulse!.Value)];
         var request = record.Command.Displacement!.Value;
         if (request.DelayUs > long.MaxValue - time) return Reject(record, "INVALID_ARGS");
-        _ = context.TryLocal(subject, out var ship);
         var requestIndex = Definition.Displacements.IndexOf(request);
         return [DelayedDisplacement.Start(time, record.CommandSeq, ship, requestIndex)];
     }
