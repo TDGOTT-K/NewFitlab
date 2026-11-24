@@ -165,7 +165,7 @@ internal sealed partial class ScriptObservation(ReplayProjection projection, Rep
         var v = Point(entity.Vel) - Point(observer.Vel);
         // Keep the ordered sum of squares for ordinary observations and match the cone's
         // range calculation when the squared distance overflows or loses precision to underflow.
-        var squaredDistance = p.X * p.X + p.Y * p.Y + p.Z * p.Z;
+        var squaredDistance = SquaredLength(p);
         var useHypot = !double.IsNormal(squaredDistance) && p != Vec3.Zero;
         var distance = useHypot ? Hypot(p) : Math.Sqrt(squaredDistance);
         if (!(distance > 0))
@@ -176,9 +176,35 @@ internal sealed partial class ScriptObservation(ReplayProjection projection, Rep
         // Normalize the exceptional offset first so it doesn't overflow or underflow the cross product.
         var transversal = useHypot
             ? Hypot(Vec3.Cross(new(p.X / distance, p.Y / distance, p.Z / distance), v))
-            : Vec3.Cross(p, v).Length() / distance;
+            : Transversal(p, v, distance);
         return new ScriptRelative(distance, transversal, transversal / distance, null);
     }
+
+    private static double Transversal(Vec3 p, Vec3 v, double distance)
+    {
+        var cross = Vec3.Cross(p, v);
+        var squared = SquaredLength(cross);
+        if (double.IsNormal(squared)) return Math.Sqrt(squared) / distance;
+
+        // Keep stationary pairs on the fast path. At distances >= 1 the division
+        // cannot amplify an underflowed cross product.
+        if (cross == Vec3.Zero && (v == Vec3.Zero || distance >= 1)) return 0;
+
+        // Hypot keeps the original cross product when only its square went out of range.
+        var magnitude = Hypot(cross);
+        if (double.IsNormal(magnitude) || (distance >= 1 && double.IsFinite(magnitude)))
+            return magnitude / distance;
+
+        // Scale the offset by an exact power of two when the cross magnitude itself
+        // overflows or a short distance would amplify underflow in the cross components.
+        // Keep the scaled short offset at least one to avoid rounding half of double.Epsilon
+        // to zero. For distances at least one, keep the scaled offset below one to avoid overflow.
+        var scale = Math.ScaleB(1, -Math.ILogB(distance) - (distance < 1 ? 0 : 1));
+        var scaledCross = Vec3.Cross(p * scale, v);
+        return Hypot(scaledCross) / (distance * scale);
+    }
+
+    private static double SquaredLength(Vec3 p) => p.X * p.X + p.Y * p.Y + p.Z * p.Z;
 
     private static double Hypot(Vec3 p) => double.Hypot(double.Hypot(p.X, p.Y), p.Z);
 }

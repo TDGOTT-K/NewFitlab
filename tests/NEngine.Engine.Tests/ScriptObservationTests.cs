@@ -76,6 +76,34 @@ public sealed partial class ScenarioScriptTests
         finally { await session.CloseAsync(); }
     }
 
+    [Theory]
+    [InlineData(5000, 0.25)]
+    [InlineData(1e149, 1e6)]
+    [InlineData(1e149, 1e160)]
+    [InlineData(1e-150, 1e-10)]
+    [InlineData(1e-150, 1e-20)]
+    [InlineData(1e-150, 1e-175)]
+    [InlineData(7.888609052210118e-31, double.Epsilon)] // 2^-100
+    public async Task Contact_motion_serializes_and_reaches_the_next_script_tick(double offset, double speed)
+    {
+        const string source = "module.exports.loop=()=>{Memory.relative=Game.getObjectById('b').relative.a;};";
+        var setup = FormattableString.Invariant($"setup.place('b',[{offset:R},0,0],[1,{speed:R},0]);");
+        var session = CombatReplaySession.Open(Shared.Data, Input(source) with { Setup = setup },
+            new(Shared.Data) { ScriptSpeed = 0.01 });
+        try
+        {
+            var relative = Ship(Snapshot(session), "b")["relative"]!["a"]!;
+            Assert.Equal(1, relative["distance"]!.GetValue<double>() / offset, 14);
+            Assert.Equal(1, relative["transversal"]!.GetValue<double>() / speed, 14);
+            Assert.Equal(1, relative["angular"]!.GetValue<double>() / (speed / offset), 14);
+            Assert.Null(relative["availability"]);
+            Assert.Equal(1, Assert.Single(session.Step("observe", 0).Frames).Tick);
+            var memory = JsonNode.Parse(Node(session.Observe("red"))["memory"]!.GetValue<string>())!;
+            Assert.True(JsonNode.DeepEquals(relative, memory["relative"]));
+        }
+        finally { await session.CloseAsync(); }
+    }
+
     private static JsonNode Ship(JsonNode snapshot, string id) => snapshot["ships"]!.AsArray()
         .Single(s => s!["id"]!.GetValue<string>() == id)!;
     private static JsonNode RunSnapshot(JsonNode snapshot, string body)
