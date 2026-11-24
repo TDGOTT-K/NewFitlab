@@ -105,10 +105,10 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
         { CompleteDisplacement(item, context); return; }
         if (definition.LiveControls && item.Data.Code == RadialPulse.Code)
         { EmitPulse(item, context); return; }
-        if (item.Data.Code is ReplayControls.Start or ReplayControls.Stop or PayMicroJump or CompleteMicroJump)
-        { HandleMicroJump(item, context); return; }
         if (definition.LiveControls && item.Data.Code is >= 2 and <= 6)
         { Navigate(item, context); return; }
+        if (item.Data.Code is ReplayControls.Start or ReplayControls.Stop or PayMicroJump or CompleteMicroJump)
+        { HandleMicroJump(item, context); return; }
         AdvanceShips(context);
         if (definition.LiveControls) UpdateNavigation(context);
         ScheduleTick(context, checked(context.TimeUs + TickUs));

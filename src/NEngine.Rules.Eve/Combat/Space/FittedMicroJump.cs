@@ -28,8 +28,8 @@ public sealed class MicroJumpApi(ITableView<MicroJumpRow> rows)
 
 internal sealed partial class SpaceModule
 {
-    private const int PayMicroJump = 14;
-    private const int CompleteMicroJump = 15;
+    private const int PayMicroJump = 16;
+    private const int CompleteMicroJump = 17;
     private const double MicroJumpDistance = 100_000;
     private TableWriter<MicroJumpRow> microJumps = null!;
     private int[] scramblers = [];
