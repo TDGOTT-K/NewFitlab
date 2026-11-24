@@ -216,22 +216,13 @@ internal static class McpToolCatalog
     {
         var id = String();
         id["minLength"] = 1;
-        var grid = Required(["id", "min", "max"], ("id", id),
-            ("min", FiniteVectorSchema()), ("max", FiniteVectorSchema()));
+        var point = Required(["x", "y", "z"], ("x", Number()), ("y", Number()), ("z", Number()));
+        var grid = Required(["id", "min", "max"], ("id", id), ("min", point), ("max", point.DeepClone()));
         var grids = Nullable(Array(grid));
         grids["description"] = "Non-overlapping grids with unique IDs and half-open bounds in metres. "
-            + "On each axis, min is inclusive and less than max, which is exclusive. "
+            + "On each axis, coordinates are finite and min is inclusive and less than the exclusive max. "
             + "Omit or use null for one shared grid. An empty array defines no grids.";
         return grids;
-    }
-
-    private static JsonObject FiniteVectorSchema()
-    {
-        var component = Number();
-        component["minimum"] = -double.MaxValue;
-        component["maximum"] = double.MaxValue;
-        return Required(["x", "y", "z"],
-            ("x", component), ("y", component.DeepClone()), ("z", component.DeepClone()));
     }
 
     private static JsonObject ScenarioApplySchema()
@@ -250,7 +241,11 @@ internal static class McpToolCatalog
         tick["description"] = "Current published observation tick.";
         var observer = String();
         observer["description"] = "Owned ship ID in the observation.";
-        var direction = FiniteVectorSchema();
+        var component = Number();
+        component["minimum"] = -double.MaxValue;
+        component["maximum"] = double.MaxValue;
+        var direction = Required(["x", "y", "z"],
+            ("x", component), ("y", component.DeepClone()), ("z", component.DeepClone()));
         direction["description"] = "Finite nonzero world-coordinate vector. Magnitude is ignored.";
         var range = Number();
         range["minimum"] = 0;

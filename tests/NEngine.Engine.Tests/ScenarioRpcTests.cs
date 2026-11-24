@@ -61,18 +61,16 @@ public sealed class ScenarioRpcTests
         var openSchema = Assert.Single(tools, t => t!["name"]!.GetValue<string>() == open)!["inputSchema"]!;
         Assert.DoesNotContain(openSchema["required"]!.AsArray(), field => field!.GetValue<string>() == "grids");
         var grids = Assert.IsType<JsonObject>(openSchema["properties"]!["grids"])["oneOf"]!.AsArray();
-        Assert.Equal("array", grids[0]!["type"]!.GetValue<string>());
-        Assert.Equal("null", grids[1]!["type"]!.GetValue<string>());
+        Assert.Equal(new[] { "array", "null" }, grids.Select(option => option!["type"]!.GetValue<string>()));
         var grid = grids[0]!["items"]!;
         Assert.True(JsonNode.DeepEquals(JsonNode.Parse("""["id","min","max"]"""), grid["required"]));
         Assert.Equal("string", grid["properties"]!["id"]!["type"]!.GetValue<string>());
-        foreach (var bound in new[] { "min", "max" })
-        {
-            var vector = grid["properties"]![bound]!;
-            Assert.True(JsonNode.DeepEquals(JsonNode.Parse("""["x","y","z"]"""), vector["required"]));
-            foreach (var axis in new[] { "x", "y", "z" })
-                Assert.Equal("number", vector["properties"]![axis]!["type"]!.GetValue<string>());
-        }
+        var point = JsonNode.Parse("""
+            {"type":"object","properties":{"x":{"type":"number"},"y":{"type":"number"},"z":{"type":"number"}},
+             "required":["x","y","z"],"additionalProperties":false}
+            """);
+        Assert.True(JsonNode.DeepEquals(point, grid["properties"]!["min"]));
+        Assert.True(JsonNode.DeepEquals(point, grid["properties"]!["max"]));
         var opened = await client.Tool(open, fixture["input"]!);
         var sessionId = opened["structuredContent"]!["sessionId"]!.GetValue<string>();
         var step = await client.Tool("scenario.step", new { sessionId, opId = Op(), expectedRevision = 0 });
