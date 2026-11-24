@@ -161,12 +161,22 @@ internal sealed partial class ScriptObservation(ReplayProjection projection, Rep
     {
         var p = Point(entity.Pos) - Point(observer.Pos);
         var v = Point(entity.Vel) - Point(observer.Vel);
-        var distance = p.Length();
+        // Keep the ordered sum of squares for ordinary observations and match the cone's
+        // range calculation when the squared distance overflows or loses precision to underflow.
+        var squaredDistance = p.X * p.X + p.Y * p.Y + p.Z * p.Z;
+        var useHypot = !double.IsNormal(squaredDistance) && p != Vec3.Zero;
+        var distance = useHypot ? Hypot(p) : Math.Sqrt(squaredDistance);
+        if (!(distance > 0))
+            return new ScriptRelative(distance, null, null,
+                new { transversal = "notObserved", angular = "notObserved" });
+
         // Cross-product magnitude avoids cancellation in |v|² - radial² near parallel motion.
-        var cross = new Vec3(p.Y * v.Z - p.Z * v.Y, p.Z * v.X - p.X * v.Z, p.X * v.Y - p.Y * v.X);
-        double? transversal = distance > 0 ? cross.Length() / distance : null;
-        double? angular = distance > 0 ? transversal / distance : null;
-        return new ScriptRelative(distance, transversal, angular,
-            distance > 0 ? null : new { transversal = "notObserved", angular = "notObserved" });
+        // Normalize the exceptional offset first so it doesn't overflow or underflow the cross product.
+        var transversal = useHypot
+            ? Hypot(Vec3.Cross(new(p.X / distance, p.Y / distance, p.Z / distance), v))
+            : Vec3.Cross(p, v).Length() / distance;
+        return new ScriptRelative(distance, transversal, transversal / distance, null);
     }
+
+    private static double Hypot(Vec3 p) => double.Hypot(double.Hypot(p.X, p.Y), p.Z);
 }

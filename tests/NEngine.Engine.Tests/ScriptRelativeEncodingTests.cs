@@ -11,16 +11,10 @@ public sealed partial class ScenarioScriptTests
         double? angular)
     {
         var availability = distance > 0 ? null : new { transversal = "notObserved", angular = "notObserved" };
-        var assembly = typeof(CombatReplaySession).Assembly;
-        var snapshotType = assembly.GetType("NEngine.Host.CombatReplay.ScriptSnapshot")!;
-        object Snapshot(object pair) => Activator.CreateInstance(snapshotType,
-            [1, "雪", Array.Empty<IReadOnlyDictionary<string, object?>>(), pair, null])!;
+        ScriptSnapshot Snapshot(object pair) => new(1, "雪", [], pair);
         var original = Snapshot(new { distance, transversal, angular, availability });
-        var changed = Snapshot(Activator.CreateInstance(assembly.GetType("NEngine.Host.CombatReplay.ScriptRelative")!,
-            [distance, transversal, angular, availability])!);
-        var write = assembly.GetType("NEngine.Host.CombatReplay.ScriptObservationJson")!.GetMethod("Text",
-            System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)!;
-        Assert.Equal(CanonicalObservationText(original), CanonicalObservationText(changed));
-        Assert.Equal(CanonicalObservationText(changed), (string)write.Invoke(null, [changed])!);
+        var changed = Snapshot(new ScriptRelative(distance, transversal, angular, availability));
+        Assert.Equal(ReplayJson.Text(original), ReplayJson.Text(changed));
+        Assert.Equal(ReplayJson.Text(changed), ScriptObservationJson.Text(changed));
     }
 }
