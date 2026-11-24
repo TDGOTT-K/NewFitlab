@@ -208,7 +208,21 @@ internal static class McpToolCatalog
             ("seed", Integer(0)), ("durationSeconds", Integer(1, 3600)),
             ("ruleSetId", Nullable(String())), ("allowOfflineUnsupported", Boolean()),
             ("teams", Array(team)), ("ships", Array(ship)), ("commands", Nullable(Array(command))),
-            ("scripts", Nullable(scripts)), ("setup", Nullable(String())), ("stations", Nullable(stations)));
+            ("scripts", Nullable(scripts)), ("setup", Nullable(String())), ("stations", Nullable(stations)),
+            ("grids", ScenarioGridsSchema()));
+    }
+
+    private static JsonObject ScenarioGridsSchema()
+    {
+        var id = String();
+        id["minLength"] = 1;
+        var point = Required(["x", "y", "z"], ("x", Number()), ("y", Number()), ("z", Number()));
+        var grid = Required(["id", "min", "max"], ("id", id), ("min", point), ("max", point.DeepClone()));
+        var grids = Nullable(Array(grid));
+        grids["description"] = "Non-overlapping grids with unique IDs and half-open bounds in metres. "
+            + "On each axis, coordinates are finite and min is inclusive and less than the exclusive max. "
+            + "Omit or use null for one shared grid. An empty array defines no grids.";
+        return grids;
     }
 
     private static JsonObject ScenarioApplySchema()
