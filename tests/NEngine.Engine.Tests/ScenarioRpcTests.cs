@@ -19,6 +19,29 @@ public sealed class ScenarioRpcTests
     private static void Error(JsonNode reply, int code)
     { Assert.Null(reply["result"]); Assert.Equal(code, reply["error"]!["code"]!.GetValue<int>()); }
 
+    [Fact]
+    public async Task Directional_contacts_filter_the_current_owner_observation_over_stdio()
+    {
+        var fixture = JsonNode.Parse(File.ReadAllText(Path.Combine(ScenarioStdioClient.Root,
+            "tests/fixtures/combat-replay-v1/directional-contacts.json")))!;
+        await using var client = new ScenarioStdioClient();
+        var sessionId = Session(await client.Query("scenario.open", fixture["input"]!));
+        Result(await client.Query("scenario.step", new { sessionId, opId = Op(), expectedRevision = 0 }));
+        var range = new { sessionId, fromTick = 0, toTick = 1 };
+        var before = Result(await client.Query("scenario.frames", range));
+        foreach (var sample in fixture["queries"]!.AsArray())
+        {
+            var parameters = sample!["params"]!;
+            parameters["sessionId"] = sessionId;
+            var reply = await client.Query("scenario.directionalContacts", parameters);
+            var payload = sample["result"] is null ? "error" : "result";
+            Assert.True(JsonNode.DeepEquals(sample[payload], reply[payload]), reply.ToJsonString());
+        }
+        Assert.True(JsonNode.DeepEquals(before, Result(await client.Query("scenario.frames", range))));
+        Assert.Equal(1, Result(await client.Query("scenario.observe", new { sessionId, owner = "red" }))
+            ["revision"]!.GetValue<int>());
+    }
+
     [Theory]
     [InlineData(true, true)]
     [InlineData(true, false)]

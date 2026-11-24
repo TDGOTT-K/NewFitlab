@@ -827,6 +827,7 @@ GUI 用同一套渲染代码。
 | `scenario.step` | `{sessionId, opId, expectedRevision, ticks=1, budgetMs=2000}` | `{opId, revision, tick, completed, frames:[Frame], records:[TickRecord]}` |
 | `scenario.apply` | `{sessionId, opId, expectedRevision, owner, source}` 或 `{…, owner, commands:[Command]}` | `{opId, revision, accepted, effectiveTick, diagnostics}` |
 | `scenario.observe` | `{sessionId, owner}` | 该所有者当前的脚本观察和 Memory，供调试面板使用。观察不进回放 |
+| `scenario.directionalContacts` | `{sessionId, owner, tick, observerId, direction:{x,y,z}, rangeMetres, coneDegrees}` | 按所有者观察顺序返回匹配的接触对象 ID 数组 |
 | `scenario.frames` | `{sessionId, fromTick, toTick}` | 已完成区间的 `{frames, records}`，与回放文件同一份数据（见 8.2.2.1 末条） |
 | `scenario.cancel` | `{sessionId}` | 请求正在跑的 step 在下一个 tick 边界停下 |
 | `scenario.export` | `{sessionId, path}` | `{bytes, ticks, finalHash}` |
@@ -858,6 +859,10 @@ R1b stdio 错误沿用 8.1 的 JSON-RPC 外壳，场景错误增加
 `observe` 返回 `{owner,tick,revision,entities,observation,memory,unsupported:[]}`，entities 为该所有者
 在 observation.ships 中的自有对象投影，不是全知 Frame 的实体；observation 为 `{time,owner,ships,events}`，
 配置空间站时另含 `stations`。memory 为已提交的 RawMemory 字符串（初始为 `{}`）。
+`directionalContacts` 以当前已发布的 tick 与自有观察舰船为基准。方向为世界坐标中的有限非零向量，
+范围为有限非负米数，锥角为 0–360 度的全角。范围与锥角均含边界。只查询该所有者可见的对象，
+排除观察舰船本身。查询不改变帧或 revision。参数格式错误返回 -32602；所有者、tick、观察舰船
+或几何参数无效时同样返回 -32602，且 `data.code` 为 `INVALID_INPUT`，`data.path` 为对应参数名。
 脚本与调试 observe 共用同一所有者投影；全知 Frame 和 manifest 不穿过这个观察边界：
 
 - 可见性策略为 `scenario-grid-membership-v1`：自有舰船保留可见；其他舰船及在太空中的无人机，
@@ -968,8 +973,8 @@ export 在同一工作线程上执行，忙时返回 SESSION_BUSY；
   - 每个战斗会话一个专用工作线程，会话之间互不阻塞；
   - `fit.*`、`catalog.*`、`engine.info` 在主读取线程上直接处理，不排在战斗请求后面。
 - 响应可以乱序返回，GUI 按 JSON-RPC 的 `id` 对应请求。现在 GUI 的 transport 已经按 id 关联。
-- 同一会话的请求严格串行：上一个 `step` 还没返回时，再发 `step` 或 `apply`，返回 `SESSION_BUSY`（同一 `opId` 的重试也返回 `SESSION_BUSY`，等完成后再重试即可拿到结果）。`cancel`、`observe`、`frames`、`close` 除外。
-  - 跑着的 step 期间 `observe` 返回的是上一个已完成 tick 的状态。
+- 同一会话的请求严格串行：上一个 `step` 还没返回时，再发 `step` 或 `apply`，返回 `SESSION_BUSY`（同一 `opId` 的重试也返回 `SESSION_BUSY`，等完成后再重试即可拿到结果）。`cancel`、`observe`、`directionalContacts`、`frames`、`close` 除外。
+  - 跑着的 step 期间，`observe` 与 `directionalContacts` 读取最近已发布的 tick。
   - `close` 与 step 完成在会话内串行裁定：close 先被接受时，会话进入 closing，并请求按 8.2.2.1
     在下一个完整 tick 边界取消。不得中断半个 tick，也不得在工作线程仍写记录时释放状态。
   - 在途 step 仍返回正常 JSON-RPC 结果与全部已完成帧、记录；被 close 提前停止时 `completed:false`。

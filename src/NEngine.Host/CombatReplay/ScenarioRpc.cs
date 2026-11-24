@@ -27,19 +27,18 @@ internal sealed class ScenarioRpc(StaticData data, CombatRuleSet? rules = null)
                     tick = 0, frame = session.InitialFrame });
             }
         }
-        if (method is not ("scenario.step" or "scenario.apply" or "scenario.observe" or "scenario.frames"
-            or "scenario.cancel" or "scenario.export" or "scenario.close"))
-            throw new RpcFault(-32601, "Method not found.");
         // Read the complete shape before resolving identity, including unknown-field and null checks.
         return method switch
         {
             "scenario.step" => Step(Read<StepRequest>(parameters), delivered),
             "scenario.apply" => Apply(Read<ApplyRequest>(parameters), delivered),
             "scenario.observe" => Observe(Read<ObserveRequest>(parameters)),
+            "scenario.directionalContacts" => DirectionalContacts(Read<DirectionalContactsRequest>(parameters)),
             "scenario.frames" => Frames(Read<FramesRequest>(parameters)),
             "scenario.export" => Export(Read<ExportRequest>(parameters), delivered),
             "scenario.cancel" => Cancel(Read<SessionRequest>(parameters)),
-            _ => Close(Read<SessionRequest>(parameters), delivered),
+            "scenario.close" => Close(Read<SessionRequest>(parameters), delivered),
+            _ => throw new RpcFault(-32601, "Method not found."),
         };
     }
 
@@ -85,6 +84,16 @@ internal sealed class ScenarioRpc(StaticData data, CombatRuleSet? rules = null)
 
     private Task<object> Observe(ObserveRequest request)
         => Task.FromResult<object>(Find(request.SessionId).Read(session => session.Observe(request.Owner)));
+
+    private Task<object> DirectionalContacts(DirectionalContactsRequest request)
+    {
+        var worker = Find(request.SessionId);
+        // Resolve the tick and owner visibility together under the session's publication lock.
+        return Task.FromResult(worker.Read(session => session.DirectionalContacts(
+            request.Owner, request.Tick, request.ObserverId,
+            new(request.Direction.X, request.Direction.Y, request.Direction.Z),
+            request.RangeMetres, request.ConeDegrees)));
+    }
 
     private Task<object> Frames(FramesRequest request)
         => Task.FromResult(Find(request.SessionId).Read(session =>
@@ -177,6 +186,18 @@ internal sealed class ScenarioRpc(StaticData data, CombatRuleSet? rules = null)
     private sealed record ApplyRequest(string SessionId, string OpId, long ExpectedRevision, string Owner,
         IReadOnlyList<ReplayCommand>? Commands = null, IReadOnlyDictionary<string, string>? Source = null);
     private sealed record ObserveRequest(string SessionId, string Owner);
+
+    private sealed record DirectionalContactsRequest(
+        string SessionId,
+        string Owner,
+        int Tick,
+        string ObserverId,
+        DirectionRequest Direction,
+        double RangeMetres,
+        double ConeDegrees);
+
+    // Required constructor parameters distinguish omitted coordinates from explicit zeroes.
+    private sealed record DirectionRequest(double X, double Y, double Z);
     private sealed record FramesRequest(string SessionId, int FromTick, int ToTick);
     private sealed record ExportRequest(string SessionId, string Path);
 }

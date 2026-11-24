@@ -1,0 +1,115 @@
+{
+  "input": {
+    "seed": 17,
+    "durationSeconds": 5,
+    "teams": [
+      {"id": "red", "name": "Red", "color": "#c44"},
+      {"id": "blue", "name": "Blue", "color": "#44c"}
+    ],
+    "ships": [
+      {
+        "id": "observer", "team": "red", "name": "Observer",
+        "fit": {
+          "schemaVersion": "fit-eval-v1", "hullTypeId": 587,
+          "modules": [], "drones": [], "implants": [], "boosters": [],
+          "skills": {"defaultLevel": 5, "levels": {}}
+        }
+      },
+      {
+        "id": "range-edge", "team": "blue", "name": "Range edge",
+        "fit": {
+          "schemaVersion": "fit-eval-v1", "hullTypeId": 587,
+          "modules": [], "drones": [], "implants": [], "boosters": [],
+          "skills": {"defaultLevel": 5, "levels": {}}
+        }
+      },
+      {
+        "id": "cone-edge", "team": "blue", "name": "Cone edge",
+        "fit": {
+          "schemaVersion": "fit-eval-v1", "hullTypeId": 587,
+          "modules": [], "drones": [], "implants": [], "boosters": [],
+          "skills": {"defaultLevel": 5, "levels": {}}
+        }
+      },
+      {
+        "id": "hidden", "team": "blue", "name": "Hidden",
+        "fit": {
+          "schemaVersion": "fit-eval-v1", "hullTypeId": 587,
+          "modules": [], "drones": [], "implants": [], "boosters": [],
+          "skills": {"defaultLevel": 5, "levels": {}}
+        }
+      }
+    ],
+    "setup": "setup.place('observer',[10,0,0],[0,0,0]);setup.place('range-edge',[15,0,0],[0,0,0]);setup.place('cone-edge',[13,3,0],[0,0,0]);setup.place('hidden',[12,-2,0],[0,0,0]);",
+    "grids": [
+      {"id": "near", "min": {"x": 8, "y": -1, "z": -6}, "max": {"x": 18, "y": 6, "z": 6}},
+      {"id": "far", "min": {"x": 8, "y": -6, "z": -6}, "max": {"x": 18, "y": -1, "z": 6}}
+    ]
+  },
+  "queries": [
+    {
+      "params": {
+        "owner": "red", "tick": 1, "observerId": "observer",
+        "direction": {"x": 3, "y": 0, "z": 0}, "rangeMetres": 5, "coneDegrees": 90
+      },
+      "result": ["cone-edge", "range-edge"]
+    },
+    {
+      "params": {
+        "owner": "blue", "tick": 1, "observerId": "range-edge",
+        "direction": {"x": -1, "y": 0, "z": 0}, "rangeMetres": 5, "coneDegrees": 90
+      },
+      "result": ["hidden", "observer"]
+    },
+    {
+      "params": {
+        "owner": "red", "tick": 1, "observerId": "observer",
+        "direction": {"x": 3, "y": 0, "z": 0}, "rangeMetres": 0, "coneDegrees": 90
+      },
+      "result": []
+    },
+    {
+      "params": {
+        "owner": "red", "tick": 1, "observerId": "range-edge",
+        "direction": {"x": 1, "y": 0, "z": 0}, "rangeMetres": 5, "coneDegrees": 90
+      },
+      "error": {
+        "code": -32602,
+        "message": "INVALID_INPUT",
+        "data": {
+          "code": "INVALID_INPUT", "path": "observerId",
+          "message": "INVALID_INPUT: observerId", "details": null
+        }
+      }
+    },
+    {
+      "params": {
+        "owner": "red", "tick": 1, "observerId": "observer",
+        "direction": {"x": 1, "y": 0}, "rangeMetres": 5, "coneDegrees": 90
+      },
+      "error": {"code": -32602, "message": "Invalid params."}
+    },
+    {
+      "params": {
+        "owner": "red", "tick": 1, "observerId": "observer",
+        "direction": {"x": 0, "y": 0, "z": 0}, "rangeMetres": 5, "coneDegrees": 90
+      },
+      "error": {
+        "code": -32602,
+        "message": "INVALID_INPUT",
+        "data": {"code": "INVALID_INPUT", "path": "direction", "message": "INVALID_INPUT: direction", "details": null}
+      }
+    },
+    {
+      "params": {
+        "owner": "red", "tick": 0, "observerId": "observer",
+        "direction": {"x": 1, "y": 0, "z": 0}, "rangeMetres": 5, "coneDegrees": 90
+      },
+      "error": {
+        "code": -32602,
+        "message": "INVALID_INPUT",
+        "data": {"code": "INVALID_INPUT", "path": "tick", "message": "INVALID_INPUT: tick", "details": null}
+      }
+    }
+  ]
+}
