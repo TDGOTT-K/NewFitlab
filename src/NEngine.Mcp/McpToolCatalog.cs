@@ -202,7 +202,7 @@ internal static partial class McpToolCatalog
         var bundle = BundleSchema();
         var scripts = new JsonObject { ["type"] = "object", ["additionalProperties"] = bundle };
         var stations = Array(Required(["id", "serviceDurationUs"], ("id", String()),
-            ("serviceDurationUs", Integer(1, 3_600_000_000)), ("chargeTypeId", Integer(0)),
+            ("serviceDurationUs", Integer(1, 3_600_000_000)), ("chargeTypeId", Integer(0, int.MaxValue)),
             ("initialQuantity", Integer(0))));
         stations["maxItems"] = 1;
         var seed = Integer(0);
