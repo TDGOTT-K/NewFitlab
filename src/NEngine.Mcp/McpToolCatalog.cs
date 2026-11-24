@@ -3,7 +3,7 @@ using NEngine.Host.Fitting;
 
 namespace NEngine.Mcp;
 
-internal static class McpToolCatalog
+internal static partial class McpToolCatalog
 {
     private static readonly JsonObject[] tools =
     [
@@ -196,58 +196,32 @@ internal static class McpToolCatalog
             ("color", String()));
         var ship = Required(["id", "team", "name", "fit"], ("id", String()), ("team", String()),
             ("name", String()), ("fit", FitSchema()));
-        var offset = Required(["x", "y", "z"], ("x", Number()), ("y", Number()), ("z", Number()));
-        offset["description"] = "Finite, nonzero relative XYZ offset in metres.";
-        var delay = Integer(1, long.MaxValue);
-        delay["description"] = "Delay from the authored command time in microseconds.";
-        var report = Boolean();
-        report["default"] = false;
-        report["description"] = "Emit displacementCompleted when the displacement succeeds.";
-        var displacement = Nullable(Required(["offset", "delayUs"],
-            ("offset", offset), ("delayUs", delay), ("reportCompletion", report)));
-        displacement["description"] = "Required payload for action=displaceAfter, a scenario-authored move.";
-        var authored = AuthoredCommandSchema();
-        authored["properties"]!["displacement"] = displacement;
         var command = Required(["tick", "owner", "command"], ("tick", Integer()),
-            ("owner", String()), ("command", authored));
+            ("owner", String()), ("command", AuthoredCommandSchema()));
         var bundle = BundleSchema();
         var scripts = new JsonObject { ["type"] = "object", ["additionalProperties"] = bundle };
         var stations = Array(Required(["id", "serviceDurationUs"], ("id", String()),
             ("serviceDurationUs", Integer(1, 3_600_000_000)), ("chargeTypeId", Integer(0)),
             ("initialQuantity", Integer(0))));
         stations["maxItems"] = 1;
+        var seed = Integer(0);
+        seed["maximum"] = (decimal)ulong.MaxValue;
         return Required(["seed", "durationSeconds", "teams", "ships"],
-            ("seed", Integer(0)), ("durationSeconds", Integer(1, 3600)),
+            ("seed", seed), ("durationSeconds", Integer(1, 3600)),
             ("ruleSetId", Nullable(String())), ("allowOfflineUnsupported", Boolean()),
             ("teams", Array(team)), ("ships", Array(ship)), ("commands", Nullable(Array(command))),
             ("scripts", Nullable(scripts)), ("setup", Nullable(String())), ("stations", Nullable(stations)),
             ("grids", ScenarioGridsSchema()));
     }
 
-    private static JsonObject AuthoredCommandSchema()
-    {
-        var radius = Number();
-        radius["exclusiveMinimum"] = 0;
-        radius["description"] = "Finite inclusive radius in metres, centred on the source at command time.";
-        var damage = Number();
-        damage["exclusiveMinimum"] = 0;
-        damage["description"] = "Raw hitpoints in the selected damage channel, subject to the Host admission limit.";
-        var channel = Enum("thermal", "em", "explosive", "kinetic");
-        channel["default"] = "thermal";
-        var pulse = Nullable(Required(["radiusMetres", "thermalDamage"],
-            ("radiusMetres", radius), ("thermalDamage", damage), ("damageChannel", channel)));
-        pulse["description"] = "Required payload for action=radialPulse, an immediate scenario-authored pulse.";
-        var command = ReplayCommandSchema();
-        command["properties"]!["radialPulse"] = pulse;
-        return command;
-    }
+    private static JsonObject WorldPointSchema()
+        => Required(["x", "y", "z"], ("x", Number()), ("y", Number()), ("z", Number()));
 
     private static JsonObject ScenarioGridsSchema()
     {
         var id = String();
         id["minLength"] = 1;
-        var point = Required(["x", "y", "z"], ("x", Number()), ("y", Number()), ("z", Number()));
-        var grid = Required(["id", "min", "max"], ("id", id), ("min", point), ("max", point.DeepClone()));
+        var grid = Required(["id", "min", "max"], ("id", id), ("min", WorldPointSchema()), ("max", WorldPointSchema()));
         var grids = Nullable(Array(grid));
         grids["description"] = "Non-overlapping grids with unique IDs and half-open bounds in metres. "
             + "On each axis, coordinates are finite and min is inclusive and less than the exclusive max. "

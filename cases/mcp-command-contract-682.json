@@ -99,6 +99,34 @@
     ]
   },
   {
+    "id": "uint64-seed-boundary",
+    "discovery": [
+      {"tool":"scenario.open","checks":{
+        "properties/seed":{"type":"integer","minimum":0,"maximum":18446744073709551615}
+      }}
+    ],
+    "input": {
+      "seed":18446744073709551615,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+        "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+        "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+      }}]
+    },
+    "invalidOpen": [
+      {
+        "seed":18446744073709551616,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+        "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+          "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+          "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+        }}]
+      }
+    ],
+    "steps": [
+      {"tool":"scenario.step","arguments":{"expectedRevision":0,"ticks":1,"budgetMs":30000},
+       "checks":{"tick":1,"rejections":[]}}
+    ]
+  },
+  {
     "id": "independent-auto-repeat-open-apply",
     "discovery": [
       {
@@ -145,6 +173,27 @@
                   }
                 },{"type":"null"}],
                 "description":"Required payload for action=radialPulse, an immediate scenario-authored pulse."
+              },
+              "radialPulseAfter":{
+                "oneOf":[{
+                  "type":"object","required":["center","delayUs","radiusMetres","thermalDamage"],
+                  "additionalProperties":false,
+                  "properties":{
+                    "center":{"type":"object","required":["x","y","z"],"additionalProperties":false,
+                      "properties":{"x":{"type":"number"},"y":{"type":"number"},"z":{"type":"number"}},
+                      "description":"Fixed world-space point with finite coordinates in metres."},
+                    "delayUs":{"type":"integer","minimum":1,"maximum":9223372036854775807,
+                      "description":"Delay from the authored command time in microseconds."},
+                    "radiusMetres":{"type":"number","exclusiveMinimum":0,
+                      "description":"Finite inclusive radius in metres around the fixed center."},
+                    "thermalDamage":{"type":"number","exclusiveMinimum":0,
+                      "description":"Raw hitpoints in the selected damage channel, subject to the Host admission limit."},
+                    "damageChannel":{"type":"string","enum":["thermal","em","explosive","kinetic"],"default":"thermal"},
+                    "reportResolution":{"type":"boolean","default":false,
+                      "description":"Emit radialPulseResolved at the deadline, even when the pulse hits nothing."}
+                  }
+                },{"type":"null"}],
+                "description":"Required payload for action=radialPulseAfter, a delayed scenario-authored pulse."
               }
             }
           }
@@ -288,6 +337,48 @@
          "events/kind=radialPulseHit/targetId":"target",
          "events/kind=radialPulseHit/damage":{"em":0,"th":0,"ki":50,"ex":0},
          "events/kind=radialPulseHit/applied":{"shield":30,"armor":0,"hull":0}
+       }}
+    ]
+  },
+  {
+    "id": "authored-delayed-pulse-resolution",
+    "discovery": [],
+    "input": {
+      "seed":1002,"durationSeconds":3,
+      "teams":[{"id":"red","name":"Red","color":"#f00"},{"id":"blue","name":"Blue","color":"#00f"}],
+      "ships":[
+        {"id":"source","team":"red","name":"Source","fit":{
+          "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+          "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+        }},
+        {"id":"target","team":"blue","name":"Target","fit":{
+          "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+          "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+        }}
+      ],
+      "setup":"setup.place('source',[0,0,0],[0,0,0]);setup.place('target',[1100,200,-300],[0,0,0]);",
+      "commands":[{"tick":1,"owner":"red","command":{
+        "ship":"source","action":"radialPulseAfter","timeUs":500000,
+        "radialPulseAfter":{"center":{"x":1000,"y":200,"z":-300},"delayUs":2000000,"radiusMetres":100,
+          "thermalDamage":50,"damageChannel":"kinetic","reportResolution":true}
+      }}]
+    },
+    "invalidOpen": [],
+    "steps": [
+      {"tool":"scenario.step","arguments":{"expectedRevision":0,"ticks":2,"budgetMs":30000},
+       "checks":{
+         "tick":2,"rejections":[],"frames/1/events":[],
+         "events/kind=commandApplied/timeUs":500000
+       }},
+      {"tool":"scenario.step","arguments":{"expectedRevision":1,"ticks":1,"budgetMs":30000},
+       "checks":{
+         "tick":3,"rejections":[],
+         "events/kind=radialPulseHit/timeUs":2500000,
+         "events/kind=radialPulseHit/targetId":"target",
+         "events/kind=radialPulseHit/damage":{"em":0,"th":0,"ki":50,"ex":0},
+         "events/kind=radialPulseResolved/timeUs":2500000,
+         "events/kind=radialPulseResolved/sourceId":"source",
+         "events/kind=radialPulseResolved/commandSeq":0
        }}
     ]
   }
