@@ -28,6 +28,18 @@ if (target?.kind === 'ship' && target.state === 'alive') Game.ships.Alpha.approa
 查询不返回动作码，不访问隐藏对象。可见性目前按 owner 的己方舰船所在 grid 的并集过滤；
 没有场景 grids 时是共同默认 grid，不代表已实现传感器、隐形和完整 EVE 探测。
 
+## `directionalContacts(observerId, direction, rangeMetres, coneDegrees)`
+
+从当前 tick 的己方观察快照查询。以己方舰船 ID `observerId` 的已发布位置为原点，
+按世界坐标方向 `{x, y, z}`、米制距离与圆锥全角（度）筛选有位置的可见对象。
+向量长度不影响结果。距离与角度都包含边界，原点处的其他对象也计入，观察舰自身排除。
+成功时返回按观察顺序排列的新 ID 数组，无匹配时返回空数组。查询占用本 tick 的脚本 CPU 配额。
+
+`ERR_INVALID_ARGS` (`-10`) 表示 ID 不是非空字符串、方向不含三个有限数值或为零向量、
+距离不是有限非负数，或全角不是 `[0, 360]` 内的有限数值。参数检查先于观察舰检查。
+`ERR_INVALID_TARGET` (`-7`) 表示该 ID 不对应快照中有位置的己方舰船。敌方、隐藏、
+不存在和非舰船 ID 均使用同一错误码。
+
 ## `events`
 
 元素为 `{timeUs, kind, sourceId, targetId}`；`timeUs` 是模拟微秒，端点可为 `null`。

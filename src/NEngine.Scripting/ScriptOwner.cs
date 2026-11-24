@@ -52,6 +52,12 @@ internal sealed class ScriptOwner : IDisposable
     // Capture the trusted bootstrap function once; tick inputs remain primitive values, not host objects.
     internal void PrepareEntry(string source) => _entry = (ScriptObject)_engine.Evaluate(source);
 
+    internal void PrepareEntry(string source, string functionName, Delegate function)
+    {
+        _engine.AddHostObject(functionName, function);
+        PrepareEntry(source);
+    }
+
     internal ScriptTick Tick() => Tick(_parameters.TickLimitMs);
 
     // Explicit quota for benchmark warm-up; normal ticks retain their rules-set quota and accounting.

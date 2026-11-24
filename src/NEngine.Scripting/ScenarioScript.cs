@@ -9,9 +9,8 @@ internal sealed partial class ScenarioScript : IDisposable
     internal ScenarioScript(string bundleJson, uint seed, double speed)
     {
         runtime = new("", new(Speed: speed), "__scenario.run()", "__scenario.finish()");
-        runtime.Prepare(Bootstrap);
+        runtime.PrepareEntry(Bootstrap, "__contactCone", ContactCone.Includes);
         runtime.Prepare($"__scenario.install({bundleJson}, {seed});");
-        runtime.PrepareEntry("__scenario.begin");
     }
 
     internal ScriptTick Tick(string observationJson, bool captureDiagnostics = false)
@@ -118,7 +117,7 @@ internal sealed partial class ScenarioScript : IDisposable
               : objects[id].kind==='station')) return ERR_INVALID_TARGET;
             return order(ship,action,slot,initial,module,id,range);
           };
-        """ + Commands + Drones + """
+        """ + Commands + Drones + DirectionalContacts + """
           const makeGame = () => {
             objects=Object.create(null); own=Object.create(null); const structures=Object.create(null);
             const find=(type=FIND_SHIPS) => Object.values(objects).filter(s => s.state==='alive' &&
@@ -185,20 +184,21 @@ internal sealed partial class ScenarioScript : IDisposable
             Object.freeze(system); Object.freeze(objects); Object.freeze(own);
             globalThis.Game=Object.freeze({time:observation.time,ships:own,structures:Object.freeze(structures),
               systems:Object.freeze({'0':system}),getObjectById:id => objects[id] || null,
+              directionalContacts,
               events:freeze(observation.events || []),
               cpu:Object.freeze({limit:20,tickLimit:quota,bucket,getUsed:clock})});
           };
+          const begin = (snapshotJson,memoryString,tickLimit,cpuBucket) => {
+            // JSON object literals treat __proto__ as a prototype setter, unlike JSON.parse.
+            // Keep that pre-existing behavior for this rare input; both paths remain inside the watchdog.
+            observation=includes(snapshotJson,'"__proto__":') ? evaluate('('+snapshotJson+')') : parse(snapshotJson);
+            raw=memoryString; quota=tickLimit; bucket=cpuBucket;
+            for (const name of Object.keys(cache)) if (cache[name].loading) delete cache[name];
+            touched=false; explicit=false; parsed=undefined; intents=new Map(); logs=[]; fault=null; calls=0;
+            makeGame();
+          };
           Object.defineProperty(globalThis,'__scenario',{value:Object.freeze({
             install:(sources,seed) => {bundle=freeze(sources); random=seed || 1;},
-            begin:(snapshotJson,memoryString,tickLimit,cpuBucket) => {
-              // JSON object literals treat __proto__ as a prototype setter, unlike JSON.parse.
-              // Keep that pre-existing behavior for this rare input; both paths remain inside the watchdog.
-              observation=includes(snapshotJson,'"__proto__":') ? evaluate('('+snapshotJson+')') : parse(snapshotJson);
-              raw=memoryString; quota=tickLimit; bucket=cpuBucket;
-              for (const name of Object.keys(cache)) if (cache[name].loading) delete cache[name];
-              touched=false; explicit=false; parsed=undefined; intents=new Map(); logs=[]; fault=null; calls=0;
-              makeGame();
-            },
             run:() => {try {
               const main=resolve('main');
               if (typeof main.loop!=='function') throw new Error('main must export loop');
@@ -235,6 +235,7 @@ internal sealed partial class ScenarioScript : IDisposable
           };
           globalThis.performance=undefined; globalThis.Atomics=undefined; globalThis.WebAssembly=undefined;
           delete globalThis.getUsed;
+          return begin;
         })();
         """;
 }

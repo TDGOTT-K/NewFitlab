@@ -1,4 +1,5 @@
 using NEngine.Rules.Eve.Combat;
+using NEngine.Scripting;
 
 namespace NEngine.Host.CombatReplay;
 
@@ -31,31 +32,6 @@ public sealed partial class CombatReplaySession
                 && (string)contact["owner"]! == owner && (string)contact["kind"]! == "ship"))
                 throw new ScenarioFault("INVALID_INPUT", "observerId");
 
-            var cone = new ContactCone(direction, rangeMetres, coneDegrees);
-            // The frame and the owner observations are committed together under the publication lock.
-            var entities = frames[^1].Entities.ToDictionary(entity => entity.Id, StringComparer.Ordinal);
-            var origin = Position(entities[observerId]);
-            var result = new List<string>();
-            foreach (var contact in contacts)
-            {
-                var id = (string)contact["id"]!;
-                if (id != observerId && cone.Contains(Position(entities[id]) - origin))
-                    result.Add(id);
-            }
-            return result.AsReadOnly();
-        }
-    }
-
-    private static Vec3 Position(ReplayEntity entity) => new(entity.Pos[0], entity.Pos[1], entity.Pos[2]);
-
-    private readonly struct ContactCone
-    {
-        private readonly Vec3 axis;
-        private readonly double range;
-        private readonly double halfAngle;
-
-        internal ContactCone(Vec3 direction, double rangeMetres, double coneDegrees)
-        {
             if (!double.IsFinite(direction.X) || !double.IsFinite(direction.Y) || !double.IsFinite(direction.Z)
                 || direction == Vec3.Zero)
                 throw new ScenarioFault("INVALID_INPUT", "direction");
@@ -63,31 +39,22 @@ public sealed partial class CombatReplaySession
                 throw new ScenarioFault("INVALID_INPUT", "rangeMetres");
             if (!double.IsFinite(coneDegrees) || coneDegrees is < 0 or > 360)
                 throw new ScenarioFault("INVALID_INPUT", "coneDegrees");
-
-            axis = Scale(direction);
-            range = rangeMetres;
-            halfAngle = coneDegrees * (Math.PI / 360);
-        }
-
-        internal bool Contains(Vec3 offset)
-        {
-            if (double.Hypot(double.Hypot(offset.X, offset.Y), offset.Z) > range)
-                return false;
-            // The apex lies in every cone, and a full sphere needs no angle calculation.
-            if (offset == Vec3.Zero || halfAngle == Math.PI)
-                return true;
-
-            // Rescaling preserves direction without overflowing the cross and dot products.
-            var point = Scale(offset);
-            var cross = Vec3.Cross(axis, point);
-            var dot = axis.X * point.X + axis.Y * point.Y + axis.Z * point.Z;
-            return Math.Atan2(double.Hypot(double.Hypot(cross.X, cross.Y), cross.Z), dot) <= halfAngle;
-        }
-
-        private static Vec3 Scale(Vec3 vector)
-        {
-            var largest = Math.Max(Math.Abs(vector.X), Math.Max(Math.Abs(vector.Y), Math.Abs(vector.Z)));
-            return new(vector.X / largest, vector.Y / largest, vector.Z / largest);
+            var cone = new ContactCone(direction.X, direction.Y, direction.Z, rangeMetres, coneDegrees);
+            // The frame and the owner observations are committed together under the publication lock.
+            var entities = frames[^1].Entities.ToDictionary(entity => entity.Id, StringComparer.Ordinal);
+            var origin = Position(entities[observerId]);
+            var result = new List<string>();
+            foreach (var contact in contacts)
+            {
+                var id = (string)contact["id"]!;
+                if (id == observerId) continue;
+                var offset = Position(entities[id]) - origin;
+                if (cone.Contains(offset.X, offset.Y, offset.Z))
+                    result.Add(id);
+            }
+            return result.AsReadOnly();
         }
     }
+
+    private static Vec3 Position(ReplayEntity entity) => new(entity.Pos[0], entity.Pos[1], entity.Pos[2]);
 }
