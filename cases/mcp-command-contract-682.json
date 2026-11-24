@@ -82,6 +82,19 @@
               "chargeTypeId":{
                 "oneOf":[{"type":"integer","minimum":1,"maximum":2147483647},{"type":"null"}],
                 "description":"Required for action=reload: CURRENT admitted charge type only. No charge switching, injector/drone/group reload or new family admission. Rules retains cycle/reload/full-magazine/reserve eligibility and inventory ownership."
+              },
+              "radialPulse":{
+                "oneOf":[{
+                  "type":"object","required":["radiusMetres","thermalDamage"],"additionalProperties":false,
+                  "properties":{
+                    "radiusMetres":{"type":"number","exclusiveMinimum":0,
+                      "description":"Finite inclusive radius in metres, centred on the source at command time."},
+                    "thermalDamage":{"type":"number","exclusiveMinimum":0,
+                      "description":"Raw hitpoints in the selected damage channel, subject to the Host admission limit."},
+                    "damageChannel":{"type":"string","enum":["thermal","em","explosive","kinetic"],"default":"thermal"}
+                  }
+                },{"type":"null"}],
+                "description":"Required payload for action=radialPulse, an immediate scenario-authored pulse."
               }
             }
           }
@@ -190,6 +203,41 @@
          "rejections/0/reason":"INVALID_ARGS","rejections/1/reason":"INVALID_ARGS",
          "frames/0/entities/id=r1/modules/path=high:0/autoRepeat":true,
          "frames/0/entities/id=r1/modules/path=high:1/autoRepeat":false
+       }}
+    ]
+  },
+  {
+    "id": "authored-immediate-kinetic-pulse",
+    "discovery": [],
+    "input": {
+      "seed":1002,"durationSeconds":1,
+      "teams":[{"id":"red","name":"Red","color":"#f00"},{"id":"blue","name":"Blue","color":"#00f"}],
+      "ships":[
+        {"id":"source","team":"red","name":"Source","fit":{
+          "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+          "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+        }},
+        {"id":"target","team":"blue","name":"Target","fit":{
+          "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+          "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+        }}
+      ],
+      "setup":"setup.place('source',[0,0,0],[0,0,0]);setup.place('target',[1000,0,0],[0,0,0]);",
+      "commands":[{"tick":1,"owner":"red","command":{
+        "ship":"source","action":"radialPulse","timeUs":500000,
+        "radialPulse":{"radiusMetres":1000,"thermalDamage":50,"damageChannel":"kinetic"}
+      }}]
+    },
+    "invalidOpen": [],
+    "steps": [
+      {"tool":"scenario.step","arguments":{"expectedRevision":0,"ticks":1,"budgetMs":30000},
+       "checks":{
+         "tick":1,"rejections":[],
+         "events/kind=radialPulseHit/timeUs":500000,
+         "events/kind=radialPulseHit/sourceId":"source",
+         "events/kind=radialPulseHit/targetId":"target",
+         "events/kind=radialPulseHit/damage":{"em":0,"th":0,"ki":50,"ex":0},
+         "events/kind=radialPulseHit/applied":{"shield":30,"armor":0,"hull":0}
        }}
     ]
   }
