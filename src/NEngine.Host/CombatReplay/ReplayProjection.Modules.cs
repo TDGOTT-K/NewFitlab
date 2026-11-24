@@ -104,7 +104,17 @@ internal sealed partial class ReplayProjection
             var moduleThermal = slot.ThermalIndex < 0 ? (ThermalRow?)null
                 : thermal.Read(shipEntity, slot.ThermalIndex);
             var canOverload = slot.CanOverload;
-            if (slot.HasEntity)
+            if (slot.HasEntity && runtime.Definition.ModuleOf(slot.Entity).Kind == ModuleKind.MicroJumpDrive)
+            {
+                var drive = fitted.Resolve(slot.Entity);
+                var jump = Api<NEngine.Rules.Eve.Combat.Space.MicroJumpApi>(EveModule.Space).Read(slot.Entity);
+                repeat = false;
+                desired = cycling = jump.Spooling;
+                state = cycling ? "active" : drive.Online ? "online" : "offline";
+                cycle = drive.CycleUs;
+                start = cycling ? jump.StartedAtUs : null;
+            }
+            else if (slot.HasEntity)
             {
                 var module = fitted.Resolve(slot.Entity);
                 var row = ModuleState(module, slot.Entity);

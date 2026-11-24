@@ -1611,6 +1611,7 @@ R1(1) 按[用户批准的边界](https://github.com/TDGOTT-K/NewFitlab/issues/35
 | `combat-warp-native-local-endpoint` | 独立：`WarpCases` 对 [#724 保留并绑定的原生来源](../tools/capture/combat/warp_travel_scenarios.json) `warp-audit-local-endpoint` 全部九帧位置/速度/电容、离开/到达时刻与支付作原容差比对，计一次通过；[Public_travel_matches_native_snapshots_and_events_with_explicit_one_second_origin](../tests/NEngine.Engine.Tests/WarpTravelTests.cs) 保留原 All 5 裸 Rifter、500000 m 端点、零 offset，显式将原生 0 s 命令和全部观测平移至公开 1 s 后比对并 export/verify。此项为忠实独立公开覆盖，不增加原 R1 数字。 |
 | `combat-cycle-end` | 独立：自含来源的旧命令配置，无单独来源 ID/schema；[CycleControlTests](../tests/NEngine.Engine.Tests/CycleControlTests.cs) 对实际原生 paid armor delivery 比对，保留原生立即清除 active 与缺少独立 auto-repeat 控制的精确参考缺口，不宣称全状态原生等价，不增加 `ne check` 或原 R1 通过数。 |
 | `combat-parallel-locks` | 独立：自含来源的旧命令配置，无单独来源 ID/schema；[Parallel_acquisition_limits_cancellation_and_completion_match_unchanged_reference](../tests/NEngine.Engine.Tests/ParallelLockTests.cs) 对原生并行获取/限制/取消/完成进行公开比较及 export/verify，不增加 `ne check` 或原 R1 通过数。 |
+| `combat-fitted-micro-jump` | 独立：[#1004](https://github.com/TDGOTT-K/NewFitlab/issues/1004) 的 4383 自跳。 [FittedMicroJumpTests](../tests/NEngine.Engine.Tests/FittedMicroJumpTests.cs) 比对冻结引擎的扰断器与预先扰频对照，验证已批准的两项生命周期偏差、脚本激活及公开回放。不增加 `ne check` 或原 R1 通过数。 |
 
 以下 #719 schema21 三十项均仅为离线原生数值及 Simulation snapshot/事件恢复覆盖，
 由 [SourceThermalTests](../tests/NEngine.Engine.Tests/SourceThermalTests.cs) 逐项原容差比对，

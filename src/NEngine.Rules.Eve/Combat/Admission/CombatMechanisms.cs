@@ -16,6 +16,7 @@ public static class CombatMechanisms
             [48] = "injection", [263] = "combat-drone", [6187] = "neut", [6197] = "nos", [6470] = "ecm",
             [6422] = "damp", [6424] = "disrupt", [39] = "scram", [6426] = "web", [6425] = "paint",
             [6188] = "remote-armor", [6186] = "remote-shield", [6184] = "transfer",
+            [4921] = "large-micro-jump-drive", [5934] = "warp-scrambler-i",
         };
 
     public static ModuleKind? Kind(int effect) => effect switch
@@ -23,9 +24,9 @@ public static class CombatMechanisms
         4 or 27 => ModuleKind.LocalRepair, 10 or 34 => ModuleKind.Turret,
         101 or 103 or 104 => ModuleKind.Missile, 48 => ModuleKind.Injection, 6187 => ModuleKind.Neutralizer,
         6197 => ModuleKind.Nos, 6470 => ModuleKind.Ecm, 6422 => ModuleKind.SensorDamp,
-        6424 => ModuleKind.TrackingDisruption, 39 => ModuleKind.WarpDisruption, 6426 => ModuleKind.StasisWeb,
+        6424 => ModuleKind.TrackingDisruption, 39 or 5934 => ModuleKind.WarpDisruption, 6426 => ModuleKind.StasisWeb,
         6425 => ModuleKind.TargetPainter, 6188 or 6186 => ModuleKind.RemoteRepair,
-        6184 => ModuleKind.RemoteCapacitor, _ => null,
+        6184 => ModuleKind.RemoteCapacitor, 4921 => ModuleKind.MicroJumpDrive, _ => null,
     };
 
     public static List<CombatMechanismDiagnostic> Check(CompiledFit fit, string ship,
@@ -70,8 +71,11 @@ public static class CombatMechanisms
                 if (category == EffectCoverageCategory.Runtime)
                     supported = Effects.ContainsKey(effect.EffectId)
                         || (effect.EffectId == 263 && !reference.IsDefault);
+                if (effect.EffectId == 5934 && item.State >= ModuleState.Active)
+                    supported = true;
                 if (supported && item.State >= ModuleState.Active && reference.IsDefault
-                    && Kind(effect.EffectId) is { } kind && Variant(fit, item, kind, values[item.Path!]))
+                    && Kind(effect.EffectId) is { } kind
+                    && Variant(fit, item, kind, effect.EffectId, values[item.Path!]))
                 { supported = false; reason = "variant outside C1-C8 runtime coverage"; }
                 if (item.Kind == ItemKind.Drone && item.State >= ModuleState.Active && item.GroupId != 100)
                 { supported = false; reason = "only conventional group 100 combat drones are implemented"; }
@@ -85,14 +89,16 @@ public static class CombatMechanisms
         return failures;
     }
 
-    internal static bool Variant(CompiledFit fit, FitItem item, ModuleKind kind,
+    internal static bool Variant(CompiledFit fit, FitItem item, ModuleKind kind, int effectId,
         Dictionary<int, double> values)
     {
         double A(int attr) => values.GetValueOrDefault(attr, fit.Data.Attribute(attr).DefaultValue);
         return kind is ModuleKind.SensorDamp or ModuleKind.TrackingDisruption && item.Other >= 0
             || kind is ModuleKind.LocalRepair or ModuleKind.RemoteRepair && (A(2796) != 0 || A(2797) != 0)
             || kind == ModuleKind.Nos && A(1945) != 0
-            || kind == ModuleKind.Turret && item.GroupId == 53;
+            || kind == ModuleKind.Turret && item.GroupId == 53
+            || kind == ModuleKind.MicroJumpDrive && item is not { TypeId: 4383, Other: -1, Mutation: null }
+            || effectId == 5934 && item is not { TypeId: 447, Other: -1, Mutation: null };
     }
 
     private static bool Live(in EffectDef effect, FitItem item) => effect.EffectId == 16

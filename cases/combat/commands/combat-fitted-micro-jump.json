@@ -1,0 +1,13 @@
+{
+  "id": "combat-fitted-micro-jump",
+  "seed": 1004,
+  "pilotEft": "[Raven, Jump]\n\nLarge Micro Jump Drive\n",
+  "tackleEft": {
+    "disruptor": "[Rifter, Tackle]\n\nWarp Disruptor I\n",
+    "scrambler": "[Rifter, Tackle]\n\nWarp Scrambler I\n"
+  },
+  "tackleX": 3000,
+  "tackleAtUs": 1000000,
+  "activateAtUs": 2000000,
+  "observeAtUs": [1000000, 2000000, 10000000, 11000000, 12000000]
+}

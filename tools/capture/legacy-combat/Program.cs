@@ -18,6 +18,11 @@ catch (EngineException error)
 using var seed = JsonDocument.Parse(File.ReadAllText(args[2]));
 var setup = seed.RootElement;
 if (setup.TryGetProperty("cycleLockProbe", out _)) { CycleLockCapture.Run(world, setup); return; }
+if (setup.TryGetProperty("microJumpProbe", out _))
+{
+    Console.WriteLine(MicroJumpCapture.Run(world, setup));
+    return;
+}
 var version = setup.TryGetProperty("schemaVersion", out var schema) ? schema.GetInt32() : 1;
 var orbit = setup.TryGetProperty("captureFamily", out var family) && family.GetString() == "drone-return-orbit-v1";
 var carrierLoss = version == 21 && !orbit && setup.TryGetProperty("droneGroups", out _)

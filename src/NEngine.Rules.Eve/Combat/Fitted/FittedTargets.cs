@@ -20,6 +20,14 @@ internal sealed partial class FittedModuleState
 
     private void Register(EntityId entity, in FittedModule module)
     {
+        if (module.Kind == ModuleKind.MicroJumpDrive)
+        {
+            var ship = definition.Ship(module.Ship);
+            var slot = definition.Ships[module.Ship].Fitted!.SignatureSlot;
+            handles.Write(entity, new(attributes.AddDynamic(ship, slot, "micro-jump/552",
+                Kernel.Attributes.ModifierOperation.PostPercent, false, 0, 0), default, default));
+            return;
+        }
         if (!module.HasTarget || module.Kind is not (ModuleKind.SensorDamp or ModuleKind.WarpDisruption
             or ModuleKind.StasisWeb or ModuleKind.TargetPainter)) return;
         var target = definition.Ship(module.Target);

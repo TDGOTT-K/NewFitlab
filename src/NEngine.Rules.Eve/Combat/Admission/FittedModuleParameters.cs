@@ -18,7 +18,8 @@ internal static class FittedModuleParameters
         {
             ModuleKind.StasisWeb => source with { WebPercent = A(20) },
             ModuleKind.TargetPainter => source with { PainterPercent = A(554) },
-            ModuleKind.WarpDisruption => source with { Warp = new(checked((int)A(105))) },
+            ModuleKind.WarpDisruption => source with
+                { Warp = new(checked((int)A(105))) { ScramblesMicroJump = effectId == 5934 } },
             ModuleKind.SensorDamp => source with { Damp = new(A(309), A(566), endUs) },
             ModuleKind.TrackingDisruption => source with { Disruption = new(A(767), A(351), A(349)) },
             ModuleKind.Ecm => source with { Ecm = new(A(241), A(239), A(240), A(238), A(2044)) },
