@@ -208,7 +208,30 @@ internal static class McpToolCatalog
             ("seed", Integer(0)), ("durationSeconds", Integer(1, 3600)),
             ("ruleSetId", Nullable(String())), ("allowOfflineUnsupported", Boolean()),
             ("teams", Array(team)), ("ships", Array(ship)), ("commands", Nullable(Array(command))),
-            ("scripts", Nullable(scripts)), ("setup", Nullable(String())), ("stations", Nullable(stations)));
+            ("scripts", Nullable(scripts)), ("setup", Nullable(String())), ("stations", Nullable(stations)),
+            ("grids", ScenarioGridsSchema()));
+    }
+
+    private static JsonObject ScenarioGridsSchema()
+    {
+        var id = String();
+        id["minLength"] = 1;
+        var grid = Required(["id", "min", "max"], ("id", id),
+            ("min", FiniteVectorSchema()), ("max", FiniteVectorSchema()));
+        var grids = Nullable(Array(grid));
+        grids["description"] = "Non-overlapping grids with unique IDs and half-open bounds in metres. "
+            + "On each axis, min is inclusive and less than max, which is exclusive. "
+            + "Omit or use null for one shared grid. An empty array defines no grids.";
+        return grids;
+    }
+
+    private static JsonObject FiniteVectorSchema()
+    {
+        var component = Number();
+        component["minimum"] = -double.MaxValue;
+        component["maximum"] = double.MaxValue;
+        return Required(["x", "y", "z"],
+            ("x", component), ("y", component.DeepClone()), ("z", component.DeepClone()));
     }
 
     private static JsonObject ScenarioApplySchema()
@@ -227,11 +250,7 @@ internal static class McpToolCatalog
         tick["description"] = "Current published observation tick.";
         var observer = String();
         observer["description"] = "Owned ship ID in the observation.";
-        var component = Number();
-        component["minimum"] = -double.MaxValue;
-        component["maximum"] = double.MaxValue;
-        var direction = Required(["x", "y", "z"],
-            ("x", component), ("y", component.DeepClone()), ("z", component.DeepClone()));
+        var direction = FiniteVectorSchema();
         direction["description"] = "Finite nonzero world-coordinate vector. Magnitude is ignored.";
         var range = Number();
         range["minimum"] = 0;
