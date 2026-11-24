@@ -79,7 +79,7 @@ internal static partial class McpToolCatalog
         Tool("scenario.open", "Admit and open a combat scenario.", ScenarioOpenSchema()),
         Tool("scenario.step", "Advance a scenario by up to the requested ticks.", Required(
             ["sessionId", "opId", "expectedRevision"], ("sessionId", String()), ("opId", Uuid()),
-            ("expectedRevision", Integer()), ("ticks", Integer(1, 3600)), ("budgetMs", Integer(1)))),
+            ("expectedRevision", Integer()), ("ticks", Integer(1, 3600)), ("budgetMs", Integer(1, int.MaxValue)))),
         Tool("scenario.apply", "Queue a manual command or submit a script bundle.", ScenarioApplySchema()),
         Tool("scenario.observe", "Read an owner observation and committed Memory.", Required(
             ["sessionId", "owner"], ("sessionId", String()), ("owner", String()))),
