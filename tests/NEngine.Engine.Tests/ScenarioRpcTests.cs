@@ -204,6 +204,18 @@ public sealed class ScenarioRpcTests
     }
 
     [Fact]
+    public async Task Idle_sessions_can_be_repeatedly_opened_and_closed_over_stdio()
+    {
+        await using var client = new ScenarioStdioClient();
+        var input = Input;
+        for (var i = 0; i < 128; i++)
+        {
+            var sessionId = Session(await client.Query("scenario.open", input));
+            Assert.Empty(Result(await client.Query("scenario.close", new { sessionId })).AsObject());
+        }
+    }
+
+    [Fact]
     public async Task Long_step_does_not_queue_fitting_and_close_delivers_step_before_releasing_session()
     {
         await using var client = new ScenarioStdioClient();
