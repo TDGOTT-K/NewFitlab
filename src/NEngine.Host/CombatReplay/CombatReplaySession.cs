@@ -83,7 +83,7 @@ public sealed partial class CombatReplaySession
         rules ??= new(data);
         rules.RequireData(data);
         // Own the input once at the cold boundary; later caller mutations cannot change the fixed package/header.
-        var owned = ScenarioDisplacements.OwnInput(input);
+        var owned = ScenarioAuthoredCommands.OwnInput(input);
         var builder = new ScenarioBuilder(owned);
         var hash = owned.Setup is null ? null
             : Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(owned.Setup)));
@@ -98,7 +98,7 @@ public sealed partial class CombatReplaySession
         rules ??= new(data);
         rules.RequireData(data);
         if (input.Setup is not null) throw new ScenarioFault("INVALID_INPUT", "input/setup");
-        var owned = ScenarioDisplacements.OwnInput(input);
+        var owned = ScenarioAuthoredCommands.OwnInput(input);
         var state = JsonSerializer.Deserialize<ReplayInitialState>(ReplayJson.Bytes(initialState),
             Fitting.FitEvalContract.Json)!;
         ScenarioInitialAdmission.Prepare(data, owned, state);

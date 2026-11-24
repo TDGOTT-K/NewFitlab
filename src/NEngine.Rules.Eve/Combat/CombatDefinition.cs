@@ -30,7 +30,8 @@ public sealed class CombatDefinition
     internal CombatDefinition(ulong seed, ShipDefinition[] ships, ShipDefinition[] bodies, int[] shipEntities,
         int[] droneEntities, FittedModule[] modules, int missileCapacity, DroneDefinition[] drones,
         bool destructionLifecycle = false, bool reloadLifecycle = false, bool stationLifecycle = false,
-        bool replayProjection = false, bool scriptControls = false, DisplacementRequest[]? displacements = null)
+        bool replayProjection = false, bool scriptControls = false, DisplacementRequest[]? displacements = null,
+        int pulseHitCapacity = 0)
     {
         Seed = seed;
         this.ships = ships;
@@ -47,6 +48,7 @@ public sealed class CombatDefinition
         MissileCapacity = missileCapacity;
         this.drones = drones;
         this.displacements = displacements ?? [];
+        PulseHitCapacity = pulseHitCapacity;
         DestructionLifecycle = destructionLifecycle;
         ReloadLifecycle = reloadLifecycle;
         StationLifecycle = stationLifecycle;
@@ -69,6 +71,7 @@ public sealed class CombatDefinition
     public bool ReplayProjection { get; }
     public bool ScriptControls { get; }
     internal bool LiveControls { get; }
+    internal int PulseHitCapacity { get; }
     public EntityId Ship(int ordinal) => new(shipEntities[ordinal], 0);
     public EntityId Drone(int ordinal) => new(droneEntities[ordinal], 0);
     public EntityId Module(int ordinal) => new(bodies.Length + ordinal, 0);

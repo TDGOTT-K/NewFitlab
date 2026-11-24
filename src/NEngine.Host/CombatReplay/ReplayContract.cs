@@ -39,6 +39,8 @@ public sealed record ReplayCommand(string Ship, string Action, string? Module = 
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public DisplacementRequest? Displacement { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public RadialPulseRequest? RadialPulse { get; init; }
 }
 public sealed record ScenarioCommand(int Tick, string Owner, ReplayCommand Command);
 public sealed record MissingField(string Field, string Scope, string Reason);

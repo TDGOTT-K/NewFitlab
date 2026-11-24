@@ -58,7 +58,8 @@ internal sealed partial class ReplayProjection
                     Heading = Point(positions[(e.CauseSequence, 5)]) };
             }
             if (e.Code >= 10000 && e.Code is not ((int)ProjectionFact.Deactivated
-                or (int)ProjectionFact.LockStarted or (int)ProjectionFact.LockCompleted)) continue;
+                or (int)ProjectionFact.LockStarted or (int)ProjectionFact.LockCompleted
+                or (int)ProjectionFact.RadialPulseHit)) continue;
             if (e.Code == (int)EveEvent.DroneStateChanged)
             { DroneEvent(e, positions, result); continue; }
             if (e.Code is (int)EveEvent.ThermalRoll or (int)EveEvent.ThermalChance
@@ -119,6 +120,12 @@ internal sealed partial class ReplayProjection
                     details["pos"] = Array.AsReadOnly(positions[(e.Sequence, 2)]);
                     details["projectileId"] = launches[e.CauseSequence];
                 }
+            }
+            if (e.Code == (int)ProjectionFact.RadialPulseHit)
+            {
+                var loss = applied.GetValueOrDefault((e.Sequence, e.Source, e.Target)) ?? new double[3];
+                details["damage"] = new { em = 0d, th = e.Value, ki = 0d, ex = 0d };
+                details["applied"] = new { shield = loss[0], armor = loss[1], hull = loss[2] };
             }
             if (e.Code == (int)EveEvent.MissileLaunched)
             {
@@ -191,6 +198,7 @@ internal sealed partial class ReplayProjection
         (EveEvent)ProjectionFact.Deactivated => "deactivated",
         (EveEvent)ProjectionFact.LockStarted => "lockStarted",
         (EveEvent)ProjectionFact.LockCompleted => "lockCompleted",
+        (EveEvent)ProjectionFact.RadialPulseHit => "radialPulseHit",
         EveEvent.TurretResolved => runtime.Definition.IsDrone(e.Source) ? "droneHit" : "turretShot",
         EveEvent.MissileLaunched => "missileLaunched", EveEvent.MissileImpacted => "missileImpact",
         EveEvent.EnergyResolved => "energy", EveEvent.RepairApplied => "repair", EveEvent.LockLost => "lockLost",

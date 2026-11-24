@@ -9,6 +9,7 @@ public sealed record FittedScenario(ulong Seed, int DurationSeconds, IReadOnlyLi
     bool ScriptControls = false)
 {
     public IReadOnlyList<DisplacementRequest>? Displacements { get; init; }
+    public int PulseCommandsPerTick { get; init; }
 }
 
 public sealed record FittedShip(string Id, string Team, FitInput Fit, FittedInitialState State);

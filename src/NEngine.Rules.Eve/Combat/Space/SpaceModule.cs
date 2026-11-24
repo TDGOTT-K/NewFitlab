@@ -2,6 +2,7 @@ using NEngine.Kernel.Attributes;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Fitted;
 using NEngine.Rules.Eve.Combat.Capacitor;
+using NEngine.Rules.Eve.Combat.Defense;
 using NEngine.Rules.Eve.Combat.Station;
 
 namespace NEngine.Rules.Eve.Combat.Space;
@@ -47,6 +48,7 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
     private FittedCommands attributes = null!;
     private StationApi? station;
     private StationCommands? stationCommands;
+    private DefenseCommands? pulseDamage;
 
     public void Initialize(ModuleContext context)
     {
@@ -74,6 +76,7 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
 
     public void Bind(ModuleContext context)
     {
+        if (definition.PulseHitCapacity > 0) pulseDamage = DefenseCommands.Bind(context);
         fitted = context.Api<FittedApi>(EveModules.Id(EveModule.Fitted));
         attributes = FittedCommands.Bind(context, definition);
         if (definition.LiveControls)
@@ -97,6 +100,8 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
         { StartDisplacement(item, context); return; }
         if (definition.LiveControls && item.Data.Code == DelayedDisplacement.CompleteCode)
         { CompleteDisplacement(item, context); return; }
+        if (definition.LiveControls && item.Data.Code == RadialPulse.Code)
+        { EmitPulse(item, context); return; }
         if (definition.LiveControls && item.Data.Code is >= 2 and <= 6)
         { Navigate(item, context); return; }
         AdvanceShips(context);

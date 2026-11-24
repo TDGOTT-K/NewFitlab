@@ -115,7 +115,7 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
     }
 
     // Boundary scratch: filled during activation, drained in DamageBatch of the same boundary, so it is
-    // always empty when the kernel captures or hashes state. One hit per weapon per boundary at most.
+    // always empty when the kernel captures or hashes state. Reserve weapons, missiles and authored pulse fan-out.
     private BoundaryBuffer<Hit> hits = null!;
     private readonly DamageBatchCounters work = new();
     private TargetThenArrival targetOrder = null!;
@@ -128,7 +128,8 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
 
     public void Initialize(ModuleContext context)
     {
-        hits = context.CreateBoundaryBuffer<Hit>(Math.Max(1, definition.Modules.Length + definition.MissileCapacity));
+        var capacity = definition.Modules.Length + definition.MissileCapacity + definition.PulseHitCapacity;
+        hits = context.CreateBoundaryBuffer<Hit>(Math.Max(1, capacity));
         rows = context.CreateTable(new DefenseCodec());
         for (var i = 0; i < definition.BodyCount; i++)
         {

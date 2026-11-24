@@ -44,7 +44,7 @@ public static partial class CombatAdmission
 
     private static CombatAdmissionResult Compile(CombatScenario input, bool replayProjection,
         bool scriptControls, IReadOnlyDictionary<CompiledFit, FitResult>? evaluated,
-        DisplacementRequest[]? displacements = null)
+        DisplacementRequest[]? displacements = null, int pulseCommandsPerTick = 0)
     {
         var bodiesInput = new CombatShipInput[input.Ships.Count];
         for (var i = 0; i < bodiesInput.Length; i++) bodiesInput[i] = input.Ships[i];
@@ -159,7 +159,8 @@ public static partial class CombatAdmission
             compiledModules, (int)projectiles, drones,
             prepared || input.Commands is not null || input.DroneCommands is not null,
             input.ReloadCommands is not null,
-            input.Station is not null, replayProjection, scriptControls, displacements);
+            input.Station is not null, replayProjection, scriptControls, displacements,
+            pulseCommandsPerTick * Math.Max(0, hull - 1));
         var factories = new List<IModuleFactory>
         {
             new CapacitorFactory(combat), new DefenseFactory(combat), new SpaceFactory(combat),
@@ -228,7 +229,8 @@ public static partial class CombatAdmission
         events += combat.Displacements.Length;
         commandWork += combat.Displacements.Length;
         var kernel = SimulationAdmission.Compile(new(capacity, combat.EntityCount, EvePhases.Count, events,
-            BoundaryBudget: 64 * (capacity + 4 + commandWork), factories, seeds, EvePhases.Policies(),
+            BoundaryBudget: 64 * (capacity + 4 + commandWork) + combat.PulseHitCapacity,
+            factories, seeds, EvePhases.Policies(),
             MaxBufferedEvents: 1 << 20));
         return kernel.Accepted
             ? new(new CombatSession(combat, kernel.Value!), CombatAdmissionError.None, "")

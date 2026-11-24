@@ -5,9 +5,12 @@ using NEngine.Rules.Eve.Combat.Space;
 
 namespace NEngine.Host.CombatReplay;
 
-internal static class ScenarioDisplacements
+internal static class ScenarioAuthoredCommands
 {
-    internal const string Action = "displaceAfter";
+    internal const string Displace = "displaceAfter";
+    internal const string Pulse = "radialPulse";
+
+    internal static bool AuthoredOnly(string action) => action is Displace or Pulse;
 
     internal static ScenarioInput OwnInput(ScenarioInput input)
     {
@@ -18,17 +21,21 @@ internal static class ScenarioDisplacements
         {
             var command = authored.Command;
             var path = "commands/" + index++;
-            if (command.Action == Action)
+            var extra = command is { Module: not null } or { Target: not null } or { Range: not null }
+                or { Quantity: not null } or { Enabled: not null } or { ChargeTypeId: not null };
+            if (command.Action == Displace)
             {
-                if (command.Displacement is not { } request || !request.IsValid()
-                    || command is { Module: not null } or { Target: not null } or { Range: not null }
-                        or { Quantity: not null } or { Enabled: not null } or { ChargeTypeId: not null })
+                if (command.Displacement is not { } request || !request.IsValid() || extra)
                     throw new ScenarioFault("INVALID_INPUT", path + "/command/displacement");
                 if (++count > CombatAdmission.ScenarioDisplacementLimit)
                     throw new ScenarioFault("INVALID_INPUT", "commands/displacement");
             }
             else if (command.Displacement is not null)
                 throw new ScenarioFault("INVALID_INPUT", path + "/command/displacement");
+            if (command.Action == Pulse
+                ? command.RadialPulse is not { } pulse || !pulse.IsValid() || extra
+                : command.RadialPulse is not null)
+                throw new ScenarioFault("INVALID_INPUT", path + "/command/radialPulse");
         }
         return JsonSerializer.Deserialize<ScenarioInput>(ReplayJson.Bytes(input), FitEvalContract.Json)!;
     }
