@@ -42,7 +42,7 @@ internal static class ScenarioAdmission
             input.Scripts is { Count: > 0 })
         {
             Displacements = input.Commands?.Where(c => c.Command.Action == ScenarioAuthoredCommands.Displace)
-                .Select(c => c.Command.Displacement!.Value).ToArray(),
+                .Select(c => c.Command.Displacement!.Value.ToRequest()).ToArray(),
             PulseCommandsPerTick = (input.Commands ?? []).Where(c => c.Command.Action == ScenarioAuthoredCommands.Pulse)
                 .GroupBy(c => c.Tick).Select(g => Math.Min(g.Count(), CombatAdmission.ReplayCommandSeedLimit))
                 .DefaultIfEmpty().Max(),

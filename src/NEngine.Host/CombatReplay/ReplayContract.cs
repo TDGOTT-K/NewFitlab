@@ -30,6 +30,14 @@ public sealed record InitialShipState(string Id, Vec3 Position, Vec3 Velocity, I
 public sealed record ReplayInitialState(IReadOnlyList<InitialShipState> Ships);
 public sealed record SetupLocation(string File, int Line, int Column);
 public sealed record ScenarioSupply(int Loaded, int Reserve);
+public readonly record struct ScenarioDisplacement(Vec3 Offset, long DelayUs)
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool ReportCompletion { get; init; }
+
+    internal DisplacementRequest ToRequest() => new(Offset, DelayUs) { ReportCompletion = ReportCompletion };
+}
+
 public sealed record ReplayCommand(string Ship, string Action, string? Module = null, string? Target = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] long? TimeUs = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double? Range = null,
@@ -38,7 +46,7 @@ public sealed record ReplayCommand(string Ship, string Action, string? Module = 
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? ChargeTypeId = null)
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public DisplacementRequest? Displacement { get; init; }
+    public ScenarioDisplacement? Displacement { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public RadialPulseRequest? RadialPulse { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

@@ -50,6 +50,12 @@ internal sealed partial class ReplayProjection
             { SpawnProjectile(e, positions, result); continue; }
             if (e.Code == (int)ProjectionFact.ProjectileRemoved)
             { RemoveProjectile(e, positions, result); continue; }
+            if (e.Code == (int)ProjectionFact.DisplacementCompleted)
+            {
+                result.Add(Event(e.TimeUs, "displacementCompleted", Name(e.Source), null, null,
+                    new() { ["commandSeq"] = commandIds[e.Sequence] }));
+                continue;
+            }
             if (e.Code == (int)ProjectionFact.PositionX && e.Reason == 3)
             {
                 var body = projectiles[e.Subject.Index];

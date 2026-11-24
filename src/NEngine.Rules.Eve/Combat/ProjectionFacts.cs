@@ -9,7 +9,7 @@ public enum ProjectionFact
 {
     PositionX = 10001, PositionY, PositionZ, ProjectileSpawned, ProjectileRemoved,
     AppliedShield, AppliedArmor, AppliedHull, LockStarted, LockCompleted, Deactivated, CommandIdentity,
-    RadialPulseHit,
+    RadialPulseHit, DisplacementCompleted,
 }
 
 internal static class ProjectionFacts

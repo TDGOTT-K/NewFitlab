@@ -6,6 +6,9 @@ namespace NEngine.Rules.Eve.Combat.Space;
 /// <summary>A scenario-authored relative offset in metres and a delay from the command time.</summary>
 public readonly record struct DisplacementRequest(Vec3 Offset, long DelayUs)
 {
+    /// <summary>Include the successful completion in combat replay output.</summary>
+    public bool ReportCompletion { get; init; }
+
     public bool IsValid() => DelayUs > 0 && Offset != Vec3.Zero && Finite(Offset);
 
     internal static bool Finite(Vec3 value) =>
@@ -43,8 +46,16 @@ internal sealed partial class SpaceModule
     {
         var ship = item.Data.Entity;
         if (!context.Api<DefenseApi>(EveModules.Id(EveModule.Defense)).InSpace(ship)) return;
+        var request = definition.Displacements[(int)item.Data.Token];
         Advance(ship, context.TimeUs);
-        Displace(ship, definition.Displacements[(int)item.Data.Token].Offset);
+        Displace(ship, request.Offset);
+        if (definition.ReplayProjection && request.ReportCompletion)
+        {
+            var completion = context.Emit((int)ProjectionFact.DisplacementCompleted, ship, EntityId.None,
+                EntityId.None, 0);
+            ProjectionFacts.CommandIdentity(context, ship, EntityId.None, EntityId.None,
+                completion, item.Data.OrderKey);
+        }
     }
 
     private void Displace(EntityId ship, Vec3 offset)
