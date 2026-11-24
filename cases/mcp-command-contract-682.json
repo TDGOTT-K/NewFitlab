@@ -131,6 +131,38 @@
     ]
   },
   {
+    "id": "frames-tick-int32-bounds",
+    "discovery": [
+      {"tool":"scenario.frames","checks":{
+        "required":["sessionId","fromTick","toTick"],
+        "properties/fromTick":{"type":"integer","minimum":0,"maximum":2147483647},
+        "properties/toTick":{"type":"integer","minimum":0,"maximum":2147483647}
+      }}
+    ],
+    "input": {
+      "seed":17,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+        "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+        "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+      }}]
+    },
+    "invalidOpen": [],
+    "steps": [
+      {"tool":"scenario.frames","arguments":{"fromTick":0,"toTick":0},
+       "checks":{"frames/0/tick":0,"records":[null]}},
+      {"tool":"scenario.frames","arguments":{"fromTick":2147483648,"toTick":0},
+       "error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.frames","arguments":{"fromTick":0,"toTick":2147483648},
+       "error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.frames","arguments":{"fromTick":-1,"toTick":0},
+       "error":true,"checks":{"code":-32602,"data/code":"INVALID_INPUT","data/path":"tickRange"}},
+      {"tool":"scenario.frames","arguments":{"fromTick":1,"toTick":0},
+       "error":true,"checks":{"code":-32602,"data/code":"INVALID_INPUT","data/path":"tickRange"}},
+      {"tool":"scenario.frames","arguments":{"fromTick":0,"toTick":1},
+       "error":true,"checks":{"code":-32602,"data/code":"INVALID_INPUT","data/path":"tickRange"}}
+    ]
+  },
+  {
     "id": "independent-auto-repeat-open-apply",
     "discovery": [
       {

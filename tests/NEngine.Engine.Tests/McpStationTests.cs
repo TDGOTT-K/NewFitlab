@@ -41,7 +41,7 @@ public sealed class McpStationTests
         foreach (var step in test["steps"]!.AsArray())
         {
             var args = step!["arguments"]!.DeepClone(); args["sessionId"] = sessionId;
-            args["opId"] = Guid.NewGuid().ToString();
+            if (args["expectedRevision"] is not null) args["opId"] = Guid.NewGuid().ToString();
             var response = await client.Tool(step["tool"]!.GetValue<string>(), args);
             Assert.Equal(step["error"]?.GetValue<bool>() ?? false, response["isError"]?.GetValue<bool>() ?? false);
             var result = response["structuredContent"]!;

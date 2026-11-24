@@ -87,7 +87,7 @@ internal static partial class McpToolCatalog
             DirectionalContactsSchema(), readOnly: true),
         Tool("scenario.frames", "Read completed frames and records for a tick range.", Required(
             ["sessionId", "fromTick", "toTick"], ("sessionId", String()),
-            ("fromTick", Integer()), ("toTick", Integer()))),
+            ("fromTick", Integer(0, int.MaxValue)), ("toTick", Integer(0, int.MaxValue)))),
         Tool("scenario.cancel", "Request an active step to stop at a tick boundary.", SessionSchema()),
         Tool("scenario.export", "Export a combat replay to a path.", Required(
             ["sessionId", "path"], ("sessionId", String()), ("path", String()))),
