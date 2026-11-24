@@ -111,13 +111,14 @@ internal sealed partial class ScriptObservation(ReplayProjection projection, Rep
         var visible = frame.Events.Where(e => e.Kind == "warpFailed"
             && e.SourceId is not null && own.Contains(e.SourceId)
             || (e.SourceId is not null || e.TargetId is not null)
+            && e.Kind != "radialPulseResolved"
             && (e.SourceId is null || ids.Contains(e.SourceId)) && (e.TargetId is null || ids.Contains(e.TargetId))
             && (e.Kind == "destroyed" || e.SourceId is not null && own.Contains(e.SourceId))).ToHashSet();
 
         // Do not forward raw details or sequence. Only approved owner-result codes cross
         // this owner-only command-result boundary; HP/cap, hidden IDs and global counters stay private.
         var droneResults = DroneResults(frame, own, ids);
-        return Array.AsReadOnly(frame.Events.Where(e => e.Kind is not ("radialPulseHit" or "radialPulseResolved")
+        return Array.AsReadOnly(frame.Events.Where(e => e.Kind != "radialPulseHit"
                 && (visible.Contains(e) || droneResults.ContainsKey(e.Seq)))
             .Select(e => droneResults.TryGetValue(e.Seq, out var result) ? result
                 : new ScriptEvent(e.TimeUs, e.Kind, e.SourceId,
