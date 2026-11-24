@@ -1,6 +1,7 @@
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Drones;
+using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Station;
 
 namespace NEngine.Host.CombatReplay;
@@ -82,7 +83,10 @@ internal sealed partial class ReplayProjection
             var source = Name(e.Source);
             var target = Name(e.Target);
             var module = e.Subject != EntityId.None ? ModulePath(runtime.Definition.ModuleOf(e.Subject)) : null;
-            var details = new Dictionary<string, object?> { ["reason"] = EveReasonText.Of((EveReason)e.Reason) };
+            // Pulse hits carry the damage channel in the numerical reason slot.
+            var isPulse = e.Code == (int)ProjectionFact.RadialPulseHit;
+            var details = new Dictionary<string, object?>
+                { ["reason"] = EveReasonText.Of(isPulse ? EveReason.None : (EveReason)e.Reason) };
             if (e.Code is (int)EveEvent.StationDocked or (int)EveEvent.StationUndocked
                 or (int)EveEvent.StationResupplied)
             {
@@ -121,12 +125,19 @@ internal sealed partial class ReplayProjection
                     details["projectileId"] = launches[e.CauseSequence];
                 }
             }
-            if (e.Code == (int)ProjectionFact.RadialPulseHit)
+            if (isPulse)
             {
                 if (commandIds.TryGetValue(e.Sequence, out var pulseCommandSeq))
                     details["commandSeq"] = pulseCommandSeq;
                 var loss = applied.GetValueOrDefault((e.Sequence, e.Source, e.Target)) ?? new double[3];
-                details["damage"] = new { em = 0d, th = e.Value, ki = 0d, ex = 0d };
+                var channel = (PulseDamageChannel)e.Reason;
+                details["damage"] = new
+                {
+                    em = channel == PulseDamageChannel.Em ? e.Value : 0d,
+                    th = channel == PulseDamageChannel.Thermal ? e.Value : 0d,
+                    ki = channel == PulseDamageChannel.Kinetic ? e.Value : 0d,
+                    ex = channel == PulseDamageChannel.Explosive ? e.Value : 0d,
+                };
                 details["applied"] = new { shield = loss[0], armor = loss[1], hull = loss[2] };
             }
             if (e.Code == (int)EveEvent.MissileLaunched)

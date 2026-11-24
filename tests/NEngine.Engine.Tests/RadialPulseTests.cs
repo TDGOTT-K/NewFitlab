@@ -1,5 +1,7 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using NEngine.Host.CombatReplay;
+using NEngine.Host.Fitting;
 using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Admission;
 using Xunit;
@@ -170,12 +172,18 @@ public sealed class RadialPulseTests
     }
 
     [Theory]
-    [InlineData(0L)]
-    [InlineData(1_000_000L)]
-    public async Task Two_fixed_centers_keep_independent_due_times_and_hit_attribution(long laterUs)
+    [InlineData(0L, PulseDamageChannel.Em, "em", "em", 50)]
+    [InlineData(0L, PulseDamageChannel.Explosive, "explosive", "ex", 25)]
+    [InlineData(0L, PulseDamageChannel.Kinetic, "kinetic", "ki", 30)]
+    [InlineData(1_000_000L, PulseDamageChannel.Thermal, null, "th", 40)]
+    public async Task Two_fixed_centers_keep_independent_due_times_and_hit_attribution(long laterUs,
+        PulseDamageChannel channel, string? wireChannel, string damageKey, double applied)
     {
         var first = DelayedPulse with { RadialPulseAfter = new(new(600, 0, 0), Due - At, 600, 50) };
-        var second = DelayedPulse with { RadialPulseAfter = new(new(1010, 0, 0), Due - At + laterUs, 100, 25) };
+        var second = DelayedPulse with
+        {
+            RadialPulseAfter = new(new(1010, 0, 0), Due - At + laterUs, 100, 50) { DamageChannel = channel },
+        };
         var input = Input(new(1, "red", first), new(1, "red", second)) with { DurationSeconds = 4 };
         var session = CombatReplaySession.Open(Shared.Data, input);
         try
@@ -187,24 +195,44 @@ public sealed class RadialPulseTests
             using var file = new ReplayTestFile();
             session.Export(file.Path);
             file.Verify();
+            var recorded = file.Read()[2]["record"]!["commands"]!;
+            Assert.Null(recorded[0]!["command"]!["radialPulseAfter"]!["damageChannel"]);
+            Assert.Equal(wireChannel, (string?)recorded[1]!["command"]!["radialPulseAfter"]!["damageChannel"]);
             var hits = session.Step("due", session.Revision, 2, 30_000).Frames.SelectMany(f => f.Events)
                 .Where(e => e.Kind == "radialPulseHit").ToArray();
             Assert.Equal(new[] { "inside", "source", "inside" }, hits.Select(e => e.TargetId));
             Assert.All(hits.Take(2), hit => AssertHit(hit, 0L, Due, 40));
-            AssertHit(hits[2], 1L, Due + laterUs, 20);
+            AssertHit(hits[2], 1L, Due + laterUs, applied, damageKey);
             session.Export(file.Path);
             file.Verify();
         }
         finally { await session.CloseAsync(); }
     }
 
-    private static void AssertHit(ReplayEvent hit, long commandSeq, long timeUs, double shieldLoss)
+    private static void AssertHit(ReplayEvent hit, long commandSeq, long timeUs, double shieldLoss, string key = "th")
     {
         Assert.Equal("source", hit.SourceId);
         Assert.Equal(commandSeq, hit.Details["commandSeq"]);
         Assert.Equal(timeUs, hit.TimeUs);
+        var damage = JsonSerializer.SerializeToElement(hit.Details["damage"]);
+        foreach (var name in new[] { "em", "ex", "ki", "th" })
+            Assert.Equal(name == key ? 50 : 0, damage.GetProperty(name).GetDouble());
         Assert.Equal(shieldLoss, JsonSerializer.SerializeToElement(hit.Details["applied"])
             .GetProperty("shield").GetDouble(), 9);
+    }
+
+    [Theory]
+    [InlineData("\"unknown\"")]
+    [InlineData("\"EM\"")]
+    [InlineData("1")]
+    [InlineData("null")]
+    [InlineData("[\"em\",\"thermal\"]")]
+    public void Rejects_invalid_damage_channel_json(string selector)
+    {
+        var input = JsonNode.Parse(ReplayJson.Bytes(Input(new ScenarioCommand(1, "red", DelayedPulse))))!;
+        input["commands"]![0]!["command"]!["radialPulseAfter"]!["damageChannel"] = JsonNode.Parse(selector);
+        var fault = Assert.Throws<JsonException>(() => input.Deserialize<ScenarioInput>(FitEvalContract.Json));
+        Assert.Equal("$.commands[0].command.radialPulseAfter.damageChannel", fault.Path);
     }
 
     [Fact]
@@ -217,12 +245,13 @@ public sealed class RadialPulseTests
     }
 
     [Theory]
-    [InlineData(0, 0)]
-    [InlineData(0, -1)]
-    [InlineData(double.NaN, 1)]
-    public void Rejects_invalid_delayed_geometry(double x, long delayUs)
+    [InlineData(0, 0, PulseDamageChannel.Thermal)]
+    [InlineData(0, -1, PulseDamageChannel.Thermal)]
+    [InlineData(double.NaN, 1, PulseDamageChannel.Thermal)]
+    [InlineData(0, 1, (PulseDamageChannel)4)]
+    public void Rejects_invalid_delayed_pulse(double x, long delayUs, PulseDamageChannel channel)
     {
-        var request = new DelayedRadialPulseRequest(new(x, 200, -300), delayUs, 100, 50);
+        var request = new DelayedRadialPulseRequest(new(x, 200, -300), delayUs, 100, 50) { DamageChannel = channel };
         var input = Input(new ScenarioCommand(1, "red", DelayedPulse with { RadialPulseAfter = request }));
         var fault = Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, input));
         Assert.Equal("INVALID_INPUT", fault.Code);

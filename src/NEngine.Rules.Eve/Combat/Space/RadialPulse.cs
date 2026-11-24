@@ -50,18 +50,26 @@ internal sealed partial class SpaceModule
     }
 
     private void ResolvePulse(ModuleContext context, DefenseApi defense, EntityId source, EntityId excluded,
-        in Vec3 origin, double radius, double amount, long commandSeq = -1)
+        in Vec3 origin, double radius, double amount, PulseDamageChannel channel = PulseDamageChannel.Thermal,
+        long commandSeq = -1)
     {
-        var thermal = new DamageVector(0, 0, 0, 1);
+        var profile = channel switch
+        {
+            PulseDamageChannel.Em => new DamageVector(1, 0, 0, 0),
+            PulseDamageChannel.Explosive => new DamageVector(0, 1, 0, 0),
+            PulseDamageChannel.Kinetic => new DamageVector(0, 0, 1, 0),
+            _ => new DamageVector(0, 0, 0, 1),
+        };
         for (var i = 0; i < definition.Ships.Length; i++)
         {
             var target = definition.Ship(i);
             if (target == excluded || !defense.InSpace(target)) continue;
             if (!RadialPulse.Includes(Sample(target, context.TimeUs).Position - origin, radius)) continue;
-            var cause = context.Emit((int)ProjectionFact.RadialPulseHit, source, target, EntityId.None, amount);
+            var cause = context.Emit((int)ProjectionFact.RadialPulseHit, source, target, EntityId.None, amount,
+                reason: (int)channel);
             if (commandSeq >= 0)
                 ProjectionFacts.CommandIdentity(context, source, target, EntityId.None, cause, commandSeq);
-            pulseDamage!.Damage(source, target, EntityId.None, cause, amount, thermal);
+            pulseDamage!.Damage(source, target, EntityId.None, cause, amount, profile);
         }
     }
 }
