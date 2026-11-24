@@ -2,6 +2,7 @@ using System.Text.Json;
 using NEngine.Dogma.Fit;
 using NEngine.Host.CombatReplay;
 using Xunit;
+using Xunit.Sdk;
 
 namespace NEngine.Engine.Tests;
 
@@ -76,8 +77,7 @@ public sealed class ParallelLockTests
                     + $"Memory.limit=s.maxLockedTargets;Memory.results=[];for(let i=0;i<{count};i++)"
                     + "Memory.results.push(s.lockTarget('t'+i));};") };
         var session = CombatReplaySession.Open(Shared.Data, input);
-        var first = session.Step("start", 0).Frames.Single();
-        Assert.Equal(limit, first.Entities.Single(e => e.Id == "a").Locks.Count);
+        var first = AssertFirstStepCapacity(skills, limit, session.Step("start", 0));
         using var observed = JsonDocument.Parse(ReplayJson.Bytes(session.Observe("red")));
         using var memory = JsonDocument.Parse(observed.RootElement.GetProperty("memory").GetString()!);
         var own = observed.RootElement.GetProperty("observation").GetProperty("ships").EnumerateArray()
@@ -110,6 +110,47 @@ public sealed class ParallelLockTests
         Assert.Equal(ReplayJson.Hash(new { acquisition = "independent-per-target-v1",
             capacity = "fitted-maxLockedTargets", occupancy = "pending-and-completed" }),
             ReplayJson.Hash(parameters["targeting"]));
+    }
+
+    private static ReplayFrame AssertFirstStepCapacity(int skills, int expected, StepResult step)
+    {
+        var frame = step.Frames.Single();
+        var locks = frame.Entities.Single(e => e.Id == "a").Locks;
+        try { Assert.Equal(expected, locks.Count); }
+        catch (EqualException failure)
+        {
+            var evidence = ReplayJson.Text(new
+            {
+                skills, expected, actual = locks.Count, frame.Tick, record = step.Records.Single(), frame.Events, locks,
+            });
+            throw new XunitException(failure.Message + "\nfirstStep=" + evidence, failure);
+        }
+        return frame;
+    }
+
+    [Fact]
+    public void First_step_capacity_failure_reports_the_original_script_commands_events_and_locks()
+    {
+        var locks = new[] { new ReplayLock("t8", "locking", 1, 9_000_000) };
+        var record = new TickRecord(1,
+            [new(0, "red", "script", 0, new("a", "lock", Target: "t0", TimeUs: 1)),
+             new(1, "red", "input", 1, new("a", "lock", Target: "t8"))],
+            [new { owner = "red", fault = (string?)null, memory = new { op = "keep" } }], []);
+        var frame = new ReplayFrame(1, 1_000_000, "synthetic",
+            [new("a", [], [], [], null, null, "alive", null, locks, [], new(null, null, null),
+                new Dictionary<string, double?>())], [],
+            [new(0, 1, "commandRejected", "a", "t0", null)
+                { Details = new Dictionary<string, object?> { ["reason"] = "OUT_OF_RANGE" } },
+             new(1, 1, "commandApplied", "a", "t8", null)]);
+        var step = new StepResult("start", 1, 1, true, [frame], [record], 0, 1, null);
+        Assert.Same(frame, AssertFirstStepCapacity(5, 1, step with { Records = [] }));
+
+        var failure = Assert.Throws<XunitException>(() => AssertFirstStepCapacity(5, 8, step));
+        var equality = Assert.Throws<EqualException>(() => Assert.Equal(8, 1));
+        Assert.Equal(equality.Message, Assert.IsType<EqualException>(failure.InnerException).Message);
+        var evidence = ReplayJson.Text(new
+            { skills = 5, expected = 8, actual = 1, tick = 1, record, frame.Events, locks });
+        Assert.Equal(equality.Message + "\nfirstStep=" + evidence, failure.Message);
     }
 
     [Fact]
