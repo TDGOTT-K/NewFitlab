@@ -102,6 +102,10 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
         { CompleteDisplacement(item, context); return; }
         if (definition.LiveControls && item.Data.Code == RadialPulse.Code)
         { EmitPulse(item, context); return; }
+        if (definition.LiveControls && item.Data.Code == DelayedRadialPulse.StartCode)
+        { StartDelayedPulse(item, context); return; }
+        if (definition.LiveControls && item.Data.Code == DelayedRadialPulse.DueCode)
+        { ResolveDelayedPulse(item, context); return; }
         if (definition.LiveControls && item.Data.Code is >= 2 and <= 6)
         { Navigate(item, context); return; }
         AdvanceShips(context);

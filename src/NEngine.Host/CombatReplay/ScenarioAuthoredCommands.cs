@@ -9,13 +9,15 @@ internal static class ScenarioAuthoredCommands
 {
     internal const string Displace = "displaceAfter";
     internal const string Pulse = "radialPulse";
+    internal const string DelayedPulse = "radialPulseAfter";
 
-    internal static bool AuthoredOnly(string action) => action is Displace or Pulse;
+    internal static bool AuthoredOnly(string action) => action is Displace or Pulse or DelayedPulse;
 
     internal static ScenarioInput OwnInput(ScenarioInput input)
     {
         // Validate before canonical JSON serialization, which cannot write non-finite components.
         var count = 0;
+        var hasDelayedPulse = false;
         var index = 0;
         foreach (var authored in input.Commands ?? [])
         {
@@ -36,6 +38,14 @@ internal static class ScenarioAuthoredCommands
                 ? command.RadialPulse is not { } pulse || !pulse.IsValid() || extra
                 : command.RadialPulse is not null)
                 throw new ScenarioFault("INVALID_INPUT", path + "/command/radialPulse");
+            if (command.Action == DelayedPulse)
+            {
+                if (hasDelayedPulse || command.RadialPulseAfter is not { } delayed || !delayed.IsValid() || extra)
+                    throw new ScenarioFault("INVALID_INPUT", path + "/command/radialPulseAfter");
+                hasDelayedPulse = true;
+            }
+            else if (command.RadialPulseAfter is not null)
+                throw new ScenarioFault("INVALID_INPUT", path + "/command/radialPulseAfter");
         }
         return JsonSerializer.Deserialize<ScenarioInput>(ReplayJson.Bytes(input), FitEvalContract.Json)!;
     }
