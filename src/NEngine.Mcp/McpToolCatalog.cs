@@ -204,8 +204,10 @@ internal static partial class McpToolCatalog
             ("serviceDurationUs", Integer(1, 3_600_000_000)), ("chargeTypeId", Integer(0)),
             ("initialQuantity", Integer(0))));
         stations["maxItems"] = 1;
+        var seed = Integer(0);
+        seed["maximum"] = (decimal)ulong.MaxValue;
         return Required(["seed", "durationSeconds", "teams", "ships"],
-            ("seed", Integer(0)), ("durationSeconds", Integer(1, 3600)),
+            ("seed", seed), ("durationSeconds", Integer(1, 3600)),
             ("ruleSetId", Nullable(String())), ("allowOfflineUnsupported", Boolean()),
             ("teams", Array(team)), ("ships", Array(ship)), ("commands", Nullable(Array(command))),
             ("scripts", Nullable(scripts)), ("setup", Nullable(String())), ("stations", Nullable(stations)),

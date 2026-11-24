@@ -31,7 +31,8 @@ public sealed class McpStationTests
         var input = test["input"]!;
         foreach (var invalid in test["invalidOpen"]!.AsArray())
         {
-            var bad = input.DeepClone(); bad["commands"] = invalid!.DeepClone();
+            var bad = invalid as JsonObject ?? input.DeepClone();
+            if (invalid is JsonArray) bad["commands"] = invalid.DeepClone();
             var error = await client.Tool("scenario.open", bad);
             Assert.True(error["isError"]!.GetValue<bool>());
             Assert.Equal(-32602, error["structuredContent"]!["code"]!.GetValue<int>());

@@ -64,6 +64,34 @@
     ]
   },
   {
+    "id": "uint64-seed-boundary",
+    "discovery": [
+      {"tool":"scenario.open","checks":{
+        "properties/seed":{"type":"integer","minimum":0,"maximum":18446744073709551615}
+      }}
+    ],
+    "input": {
+      "seed":18446744073709551615,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+        "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+        "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+      }}]
+    },
+    "invalidOpen": [
+      {
+        "seed":18446744073709551616,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+        "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+          "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+          "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+        }}]
+      }
+    ],
+    "steps": [
+      {"tool":"scenario.step","arguments":{"expectedRevision":0,"ticks":1,"budgetMs":30000},
+       "checks":{"tick":1,"rejections":[]}}
+    ]
+  },
+  {
     "id": "independent-auto-repeat-open-apply",
     "discovery": [
       {
