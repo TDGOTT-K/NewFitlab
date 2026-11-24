@@ -12,6 +12,8 @@ public sealed class ScenarioRpcTests
     private static string Op() => Guid.NewGuid().ToString();
     private static JsonNode Input => JsonNode.Parse(File.ReadAllText(Path.Combine(ScenarioStdioClient.Root,
         "tests/fixtures/combat-replay-v1/rifter.request.json")))!;
+    private static JsonNode DirectionalContacts => JsonNode.Parse(File.ReadAllText(Path.Combine(
+        ScenarioStdioClient.Root, "tests/fixtures/combat-replay-v1/directional-contacts.json")))!;
     private static JsonNode Fit => Input["ships"]![0]!["fit"]!;
     private static JsonNode Result(JsonNode reply)
     { Assert.True(reply["error"] is null, reply.ToJsonString()); return reply["result"]!; }
@@ -22,8 +24,7 @@ public sealed class ScenarioRpcTests
     [Fact]
     public async Task Directional_contacts_filter_the_current_owner_observation_over_stdio()
     {
-        var fixture = JsonNode.Parse(File.ReadAllText(Path.Combine(ScenarioStdioClient.Root,
-            "tests/fixtures/combat-replay-v1/directional-contacts.json")))!;
+        var fixture = DirectionalContacts;
         await using var client = new ScenarioStdioClient();
         var sessionId = Session(await client.Query("scenario.open", fixture["input"]!));
         Result(await client.Query("scenario.step", new { sessionId, opId = Op(), expectedRevision = 0 }));
@@ -40,6 +41,37 @@ public sealed class ScenarioRpcTests
         Assert.True(JsonNode.DeepEquals(before, Result(await client.Query("scenario.frames", range))));
         Assert.Equal(1, Result(await client.Query("scenario.observe", new { sessionId, owner = "red" }))
             ["revision"]!.GetValue<int>());
+    }
+
+    [Fact]
+    public async Task Directional_contacts_are_discoverable_and_read_only_over_mcp()
+    {
+        const string name = "scenario.directionalContacts";
+        await using var client = new McpStdioClient();
+        Result(await client.Query("initialize", new { protocolVersion = "2025-06-18" }));
+        var tools = Result(await client.Query("tools/list", new { }))["tools"]!.AsArray();
+        var tool = Assert.Single(tools, t => t!["name"]!.GetValue<string>() == name)!;
+        Assert.True(tool["annotations"]!["readOnlyHint"]!.GetValue<bool>());
+        var fixture = DirectionalContacts;
+        var schema = tool["inputSchema"]!;
+        Assert.True(JsonNode.DeepEquals(fixture["mcpRequired"], schema["required"]));
+        Assert.True(JsonNode.DeepEquals(JsonNode.Parse("""["x","y","z"]"""),
+            schema["properties"]!["direction"]!["required"]));
+        var opened = await client.Tool("scenario.open", fixture["input"]!);
+        var sessionId = opened["structuredContent"]!["sessionId"]!.GetValue<string>();
+        var step = await client.Tool("scenario.step", new { sessionId, opId = Op(), expectedRevision = 0 });
+        foreach (var sample in fixture["queries"]!.AsArray())
+        {
+            var args = sample!["params"]!;
+            args["sessionId"] = sessionId;
+            var reply = await client.Tool(name, args);
+            Assert.Equal(sample["error"] is not null, reply["isError"]?.GetValue<bool>() ?? false);
+            var payload = reply["structuredContent"];
+            Assert.True(JsonNode.DeepEquals(sample["result"] ?? sample["error"], payload), reply.ToJsonString());
+        }
+        var observation = await client.Tool("scenario.observe", new { sessionId, owner = "red" });
+        Assert.Equal(step["structuredContent"]!["revision"]!.GetValue<int>(),
+            observation["structuredContent"]!["revision"]!.GetValue<int>());
     }
 
     [Theory]

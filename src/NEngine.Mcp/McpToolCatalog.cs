@@ -83,6 +83,8 @@ internal static class McpToolCatalog
         Tool("scenario.apply", "Queue a manual command or submit a script bundle.", ScenarioApplySchema()),
         Tool("scenario.observe", "Read an owner observation and committed Memory.", Required(
             ["sessionId", "owner"], ("sessionId", String()), ("owner", String()))),
+        Tool("scenario.directionalContacts", "Read matching contact IDs in current owner observation order.",
+            DirectionalContactsSchema(), readOnly: true),
         Tool("scenario.frames", "Read completed frames and records for a tick range.", Required(
             ["sessionId", "fromTick", "toTick"], ("sessionId", String()),
             ("fromTick", Integer()), ("toTick", Integer()))),
@@ -219,6 +221,31 @@ internal static class McpToolCatalog
         return result;
     }
 
+    private static JsonObject DirectionalContactsSchema()
+    {
+        var tick = Integer(0, int.MaxValue);
+        tick["description"] = "Current published observation tick.";
+        var observer = String();
+        observer["description"] = "Owned ship ID in the observation.";
+        var component = Number();
+        component["minimum"] = -double.MaxValue;
+        component["maximum"] = double.MaxValue;
+        var direction = Required(["x", "y", "z"],
+            ("x", component), ("y", component.DeepClone()), ("z", component.DeepClone()));
+        direction["description"] = "Finite nonzero world-coordinate vector. Magnitude is ignored.";
+        var range = Number();
+        range["minimum"] = 0;
+        range["maximum"] = double.MaxValue;
+        range["description"] = "Finite maximum range in metres, inclusive.";
+        var cone = Number();
+        cone["minimum"] = 0;
+        cone["maximum"] = 360;
+        cone["description"] = "Full cone angle in degrees. The cone edge is included.";
+        return Required(["sessionId", "owner", "tick", "observerId", "direction", "rangeMetres", "coneDegrees"],
+            ("sessionId", String()), ("owner", String()), ("tick", tick), ("observerId", observer),
+            ("direction", direction), ("rangeMetres", range), ("coneDegrees", cone));
+    }
+
     private static JsonObject FitSchema()
     {
         var module = Required(["rack", "index", "typeId", "state"],
@@ -284,8 +311,13 @@ internal static class McpToolCatalog
         return result;
     }
 
-    private static JsonObject Tool(string name, string description, JsonObject schema)
-        => new() { ["name"] = name, ["description"] = description, ["inputSchema"] = schema };
+    private static JsonObject Tool(string name, string description, JsonObject schema, bool readOnly = false)
+    {
+        var tool = new JsonObject { ["name"] = name, ["description"] = description, ["inputSchema"] = schema };
+        if (readOnly)
+            tool["annotations"] = new JsonObject { ["readOnlyHint"] = true };
+        return tool;
+    }
 
     private static JsonObject String() => new() { ["type"] = "string" };
     private static JsonObject Uuid() => new() { ["type"] = "string", ["format"] = "uuid" };
