@@ -103,7 +103,7 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
         { StartDisplacement(item, context); return; }
         if (definition.LiveControls && item.Data.Code == DelayedDisplacement.CompleteCode)
         { CompleteDisplacement(item, context); return; }
-        if (definition.LiveControls && item.Data.Code == RadialPulse.Code)
+        if (definition.LiveControls && RadialPulse.IsPulseCode(item.Data.Code))
         { EmitPulse(item, context); return; }
         if (definition.LiveControls && item.Data.Code == DelayedRadialPulse.StartCode)
         { StartDelayedPulse(item, context); return; }

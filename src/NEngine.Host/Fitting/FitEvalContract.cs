@@ -48,13 +48,12 @@ public static class FitEvalContract
         var resolver = new DefaultJsonTypeInfoResolver();
         resolver.Modifiers.Add(info =>
         {
-            if (info.Type == typeof(DelayedRadialPulseRequest))
-            {
+            if (info.Type == typeof(RadialPulseRequest) || info.Type == typeof(DelayedRadialPulseRequest))
                 info.Properties.Single(p => p.Name == "damageChannel").ShouldSerialize =
                     static (_, channel) => (PulseDamageChannel)channel! != PulseDamageChannel.Thermal;
+            if (info.Type == typeof(DelayedRadialPulseRequest))
                 info.Properties.Single(p => p.Name == "reportResolution").ShouldSerialize =
                     static (_, report) => (bool)report!;
-            }
         });
         var options = new JsonSerializerOptions
         {

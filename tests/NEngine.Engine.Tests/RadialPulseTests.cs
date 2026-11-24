@@ -31,27 +31,39 @@ public sealed class RadialPulseTests
                 """);
     }
 
-    [Fact]
-    public async Task Samples_moving_source_and_resolves_inclusive_hits_in_ship_order()
+    [Theory]
+    [InlineData(null, "th", 40)]
+    [InlineData("thermal", "th", 40)]
+    [InlineData("em", "em", 50)]
+    [InlineData("explosive", "ex", 25)]
+    [InlineData("kinetic", "ki", 30)]
+    public async Task Samples_moving_source_and_replays_inclusive_hits_in_the_selected_channel(
+        string? selector, string key, double shieldLoss)
     {
-        var session = CombatReplaySession.Open(Shared.Data, Input(new ScenarioCommand(1, "red", Pulse)));
+        var payload = JsonSerializer.SerializeToNode(Pulse, FitEvalContract.Json)!;
+        if (selector is not null) payload["radialPulse"]!["damageChannel"] = selector;
+        var pulse = payload.Deserialize<ReplayCommand>(FitEvalContract.Json)!;
+        var replay = await RunPulse(pulse, selector == "thermal" ? null : selector, key, shieldLoss);
+        if (selector == "thermal") Assert.Equal(await RunPulse(Pulse, null, key, shieldLoss), replay);
+    }
+
+    private static async Task<byte[]> RunPulse(ReplayCommand pulse, string? wireChannel, string key, double shieldLoss)
+    {
+        var session = CombatReplaySession.Open(Shared.Data, Input(new ScenarioCommand(1, "red", pulse)));
         try
         {
-            Assert.True(session.Apply("manual", 0, "red", [Pulse]).Accepted);
+            Assert.True(session.Apply("manual", 0, "red", [pulse]).Accepted);
             var frames = session.Step("step", session.Revision, 2, 30_000).Frames;
             var hits = frames[0].Events.Where(e => e.Kind == "radialPulseHit").ToArray();
             Assert.Equal(new[] { "edge", "inside" }, hits.Select(e => e.TargetId));
             Assert.All(hits, hit =>
             {
-                Assert.Equal("source", hit.SourceId);
-                Assert.Equal(At, hit.TimeUs);
-                var damage = JsonSerializer.SerializeToElement(hit.Details["damage"]);
-                Assert.Equal(50, damage.GetProperty("th").GetDouble());
+                AssertHit(hit, null, At, shieldLoss, key);
                 var applied = JsonSerializer.SerializeToElement(hit.Details["applied"]);
-                Assert.Equal(40, applied.GetProperty("shield").GetDouble());
                 Assert.Equal(0, applied.GetProperty("armor").GetDouble());
                 Assert.Equal(0, applied.GetProperty("hull").GetDouble());
             });
+            Assert.Equal(0L, Assert.Single(frames[0].Events, e => e.Kind == "commandApplied").Details["commandSeq"]);
             Assert.Equal("UNSUPPORTED_MECHANISM",
                 Assert.Single(frames[0].Events, e => e.Kind == "commandRejected").Details["reason"]);
             Assert.DoesNotContain(frames[1].Events, e => e.Kind == "radialPulseHit");
@@ -59,9 +71,13 @@ public sealed class RadialPulseTests
             session.Export(file.Path);
             file.Verify();
             var lines = file.Read();
-            lines[2]["record"]!["commands"]![0]!["command"]!["radialPulse"]!["thermalDamage"] = 51;
+            var recorded = lines[2]["record"]!["commands"]![0]!["command"]!["radialPulse"]!;
+            Assert.Equal(wireChannel, (string?)recorded["damageChannel"]);
+            var canonical = ReplayJson.Bytes(lines);
+            recorded["thermalDamage"] = 51;
             file.Write(lines);
             Assert.Equal("record.commands", ReplayVerifier.Verify(Shared.Data, file.Path).Path);
+            return canonical;
         }
         finally { await session.CloseAsync(); }
     }
@@ -93,9 +109,11 @@ public sealed class RadialPulseTests
     [InlineData(double.PositiveInfinity, 50)]
     [InlineData(1000, -1)]
     [InlineData(1000, double.NaN)]
-    public void Rejects_invalid_authored_payload(double radius, double damage)
+    [InlineData(1000, 50, (PulseDamageChannel)4)]
+    public void Rejects_invalid_authored_payload(double radius, double damage,
+        PulseDamageChannel channel = PulseDamageChannel.Thermal)
     {
-        var command = Pulse with { RadialPulse = new(radius, damage) };
+        var command = Pulse with { RadialPulse = new(radius, damage) { DamageChannel = channel } };
         var input = Input(new ScenarioCommand(1, "red", command));
         var fault = Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, input));
         Assert.Equal("INVALID_INPUT", fault.Code);
@@ -228,10 +246,10 @@ public sealed class RadialPulseTests
         finally { await session.CloseAsync(); }
     }
 
-    private static void AssertHit(ReplayEvent hit, long commandSeq, long timeUs, double shieldLoss, string key = "th")
+    private static void AssertHit(ReplayEvent hit, long? commandSeq, long timeUs, double shieldLoss, string key = "th")
     {
         Assert.Equal("source", hit.SourceId);
-        Assert.Equal(commandSeq, hit.Details["commandSeq"]);
+        Assert.Equal(commandSeq, hit.Details.TryGetValue("commandSeq", out var seq) ? seq : null);
         Assert.Equal(timeUs, hit.TimeUs);
         var damage = JsonSerializer.SerializeToElement(hit.Details["damage"]);
         foreach (var name in new[] { "em", "ex", "ki", "th" })
@@ -248,10 +266,13 @@ public sealed class RadialPulseTests
     [InlineData("[\"em\",\"thermal\"]")]
     public void Rejects_invalid_damage_channel_json(string selector)
     {
-        var input = JsonNode.Parse(ReplayJson.Bytes(Input(new ScenarioCommand(1, "red", DelayedPulse))))!;
-        input["commands"]![0]!["command"]!["radialPulseAfter"]!["damageChannel"] = JsonNode.Parse(selector);
-        var fault = Assert.Throws<JsonException>(() => input.Deserialize<ScenarioInput>(FitEvalContract.Json));
-        Assert.Equal("$.commands[0].command.radialPulseAfter.damageChannel", fault.Path);
+        foreach (var pulse in new[] { Pulse, DelayedPulse })
+        {
+            var input = JsonNode.Parse(ReplayJson.Bytes(Input(new ScenarioCommand(1, "red", pulse))))!;
+            input["commands"]![0]!["command"]![pulse.Action]!["damageChannel"] = JsonNode.Parse(selector);
+            var fault = Assert.Throws<JsonException>(() => input.Deserialize<ScenarioInput>(FitEvalContract.Json));
+            Assert.Equal($"$.commands[0].command.{pulse.Action}.damageChannel", fault.Path);
+        }
     }
 
     [Fact]
