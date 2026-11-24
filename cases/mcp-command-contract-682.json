@@ -452,5 +452,59 @@
          "events/kind=radialPulseResolved/commandSeq":0
        }}
     ]
+  },
+  {
+    "id": "step-revision-int64-boundary",
+    "discovery": [
+      {"tool":"scenario.step","checks":{
+        "properties/expectedRevision":{"type":"integer","minimum":0,"maximum":9223372036854775807}
+      }}
+    ],
+    "input": {
+      "seed":17,"durationSeconds":2,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+        "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+        "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+      }}]
+    },
+    "invalidOpen": [],
+    "steps": [
+      {"tool":"scenario.step","arguments":{"expectedRevision":-1},
+       "error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.step","arguments":{"expectedRevision":9223372036854775808},
+       "error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.step","arguments":{"expectedRevision":0,"budgetMs":30000},
+       "checks":{"revision":1,"tick":1}},
+      {"tool":"scenario.step","arguments":{"expectedRevision":9223372036854775807},
+       "error":true,"checks":{"code":-32001,"data/code":"REVISION_MISMATCH","data/path":"expectedRevision",
+                              "data/details":{"revision":1,"tick":1}}}
+    ]
+  },
+  {
+    "id": "apply-revision-int64-boundary",
+    "discovery": [
+      {"tool":"scenario.apply","checks":{
+        "properties/expectedRevision":{"type":"integer","minimum":0,"maximum":9223372036854775807}
+      }}
+    ],
+    "input": {
+      "seed":17,"durationSeconds":2,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+        "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+        "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+      }}]
+    },
+    "invalidOpen": [],
+    "steps": [
+      {"tool":"scenario.apply","arguments":{"expectedRevision":-1,"owner":"red","commands":[]},
+       "error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":9223372036854775808,"owner":"red","commands":[]},
+       "error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":0,"owner":"red","commands":[]},
+       "checks":{"accepted":true,"revision":1}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":9223372036854775807,"owner":"red","commands":[]},
+       "error":true,"checks":{"code":-32001,"data/code":"REVISION_MISMATCH","data/path":"expectedRevision",
+                              "data/details":{"revision":1,"tick":0}}}
+    ]
   }
 ]
