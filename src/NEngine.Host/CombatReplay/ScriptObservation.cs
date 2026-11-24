@@ -117,7 +117,7 @@ internal sealed partial class ScriptObservation(ReplayProjection projection, Rep
         // Do not forward raw details or sequence. Only approved owner-result codes cross
         // this owner-only command-result boundary; HP/cap, hidden IDs and global counters stay private.
         var droneResults = DroneResults(frame, own, ids);
-        return Array.AsReadOnly(frame.Events.Where(e => e.Kind != "radialPulseHit"
+        return Array.AsReadOnly(frame.Events.Where(e => e.Kind is not ("radialPulseHit" or "displacementCompleted")
                 && (visible.Contains(e) || droneResults.ContainsKey(e.Seq)))
             .Select(e => droneResults.TryGetValue(e.Seq, out var result) ? result
                 : new ScriptEvent(e.TimeUs, e.Kind, e.SourceId,

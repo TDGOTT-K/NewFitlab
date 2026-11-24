@@ -13,7 +13,9 @@ public sealed class DelayedDisplacementTests
     private const long Due = 2_500_000;
     private static readonly Vec3 Offset = new(1_000, -250, 125);
     private static ReplayCommand Move => new("a", "displaceAfter", TimeUs: Start)
-        { Displacement = new(Offset, Due - Start) };
+        { Displacement = new DisplacementRequest(Offset, Due - Start) };
+    private static ReplayCommand ReportedMove => Move with
+        { Displacement = Move.Displacement!.Value with { ReportCompletion = true } };
     private static ScenarioInput Input(params ScenarioCommand[] commands) => new(839, 4,
         [new("red", "Red", "#f00"), new("blue", "Blue", "#00f")],
         [new("a", "red", "A", CombatReplaySessionTests.Fit("[Rifter, sandbox]\n"))], commands,
@@ -58,7 +60,7 @@ public sealed class DelayedDisplacementTests
     public async Task Destroyed_ship_is_not_moved_by_its_pending_command()
     {
         var weapon = CombatReplaySessionTests.Fit("[Rifter, killer]\n\n\n125mm Gatling AutoCannon II, EMP S\n", true);
-        var input = Input(new(1, "red", Move), new(2, "blue", new("k", "activate", "high:0", "a", 1_000_001)));
+        var input = Input(new(1, "red", ReportedMove), new(2, "blue", new("k", "activate", "high:0", "a", 1_000_001)));
         input = input with
         {
             Ships = [.. input.Ships, new("k", "blue", "K", weapon)],
@@ -71,6 +73,7 @@ public sealed class DelayedDisplacementTests
             var frames = session.Step("all", 0, 4, 30_000).Frames;
             var destroyed = Assert.Single(frames.SelectMany(f => f.Events), e => e.Kind == "destroyed");
             Assert.InRange(destroyed.TimeUs, Start + 1, Due - 1);
+            Assert.DoesNotContain(frames.SelectMany(f => f.Events), e => e.Kind == "displacementCompleted");
             var victim = frames.Last().Entities.Single(e => e.Id == "a");
             Assert.Equal("destroyed", victim.State);
             Assert.Equal(new double[] { 500, 0, 0 }, victim.Pos);
@@ -78,23 +81,42 @@ public sealed class DelayedDisplacementTests
         finally { await session.CloseAsync(); }
     }
 
-    [Fact]
-    public async Task Export_verifies_authored_move_and_rejects_forged_input()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Export_verifies_pending_and_completed_moves_and_rejects_forged_input(bool report)
     {
-        var session = CombatReplaySession.Open(Shared.Data, Input(new ScenarioCommand(1, "red", Move)));
+        var move = report ? ReportedMove : Move;
+        var session = CombatReplaySession.Open(Shared.Data,
+            Input(new(1, "red", move), new(1, "red", Move), new(1, "red", move)));
         try
         {
             session.Apply("manual", 0, "red", [Move]);
-            var frames = session.Step("all", 1, 4, 30_000).Frames;
-            Assert.Single(frames[0].Events, e => e.Kind == "commandApplied" && e.TimeUs == Start);
-            Assert.Single(frames[0].Events, e => e.Kind == "commandRejected");
-            Assert.Equal(-230, frames[2].Entities.Single().Pos[1]);
-            Assert.Equal(-230, frames[3].Entities.Single().Pos[1]);
+            var pending = session.Step("pending", 1, 1, 30_000);
+            var first = Assert.Single(pending.Frames);
+            Assert.Equal(3, first.Events.Count(e => e.Kind == "commandApplied" && e.TimeUs == Start));
+            Assert.Single(first.Events, e => e.Kind == "commandRejected");
+            Assert.DoesNotContain(first.Events, e => e.Kind == "displacementCompleted");
             using var file = new ReplayTestFile();
             session.Export(file.Path);
             file.Verify();
+            var frames = session.Step("finish", pending.Revision, 3, 30_000).Frames;
+            var completed = frames.SelectMany(f => f.Events).Where(e => e.Kind == "displacementCompleted");
+            Assert.Equal(report ? [(Due, "a", 0L), (Due, "a", 2L)] : [],
+                completed.Select(e => (e.TimeUs, e.SourceId, (long)e.Details["commandSeq"]!)));
+            Assert.All(completed, e => { Assert.Null(e.TargetId); Assert.Null(e.Module); });
+            Assert.Equal(-730, frames[1].Entities.Single().Pos[1]);
+            Assert.Equal(-730, frames[2].Entities.Single().Pos[1]);
+            session.Export(file.Path);
+            file.Verify();
             var lines = file.Read();
-            lines[2]["record"]!["commands"]![0]!["command"]!["displacement"]!["delayUs"] = 1;
+            var wireEvents = lines[4]["frame"]!["events"]!.AsArray()
+                .Where(e => e!["kind"]!.GetValue<string>() == "displacementCompleted");
+            Assert.Equal(report ? [0L, 2L] : [], wireEvents.Select(e => e!["commandSeq"]!.GetValue<long>()));
+            Assert.All(wireEvents, e => Assert.False(e!.AsObject().ContainsKey("details")));
+            var displacement = lines[2]["record"]!["commands"]![0]!["command"]!["displacement"]!;
+            Assert.Equal(report ? true : (bool?)null, displacement["reportCompletion"]?.GetValue<bool>());
+            displacement["delayUs"] = 1;
             file.Write(lines);
             Assert.Equal("record.commands", ReplayVerifier.Verify(Shared.Data, file.Path).Path);
         }
