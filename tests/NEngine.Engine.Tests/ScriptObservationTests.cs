@@ -83,6 +83,7 @@ public sealed partial class ScenarioScriptTests
     [InlineData(1e-150, 1e-10)]
     [InlineData(1e-150, 1e-20)]
     [InlineData(1e-150, 1e-175)]
+    [InlineData(7.888609052210118e-31, double.Epsilon)] // 2^-100
     public async Task Contact_motion_serializes_and_reaches_the_next_script_tick(double offset, double speed)
     {
         const string source = "module.exports.loop=()=>{Memory.relative=Game.getObjectById('b').relative.a;};";

@@ -196,8 +196,9 @@ internal sealed partial class ScriptObservation(ReplayProjection projection, Rep
 
         // Scale the offset by an exact power of two when the cross magnitude itself
         // overflows or a short distance would amplify underflow in the cross components.
-        // With a normal squared distance the scale is finite and the offset length is at most one.
-        var scale = Math.ScaleB(1, -Math.ILogB(distance) - 1);
+        // Keep the scaled short offset at least one to avoid rounding half of double.Epsilon
+        // to zero. For distances at least one, keep the scaled offset below one to avoid overflow.
+        var scale = Math.ScaleB(1, -Math.ILogB(distance) - (distance < 1 ? 0 : 1));
         var scaledCross = Vec3.Cross(p * scale, v);
         return Hypot(scaledCross) / (distance * scale);
     }
