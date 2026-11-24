@@ -31,11 +31,13 @@ public sealed class McpStationTests
         var input = test["input"]!;
         foreach (var invalid in test["invalidOpen"]!.AsArray())
         {
-            var bad = invalid as JsonObject ?? input.DeepClone();
+            var spec = invalid as JsonObject;
+            var bad = spec?["arguments"] ?? spec ?? input.DeepClone();
             if (invalid is JsonArray) bad["commands"] = invalid.DeepClone();
             var error = await client.Tool("scenario.open", bad);
             Assert.True(error["isError"]!.GetValue<bool>());
             Assert.Equal(-32602, error["structuredContent"]!["code"]!.GetValue<int>());
+            if (spec?["checks"] is { } checks) Checks(id, error["structuredContent"]!, checks);
         }
         var sessionId = Content(await client.Tool("scenario.open", input))["sessionId"]!.GetValue<string>();
         foreach (var step in test["steps"]!.AsArray())
