@@ -106,7 +106,8 @@ internal sealed partial class ReplayWorld : IPartitionRules, IPartitionSimulatio
             return Reject(record, "INVALID_TIME");
         if (ScenarioAuthoredCommands.AuthoredOnly(input.Action))
             return AuthoredCommand(context, command.Subject, record, time);
-        if (input.Displacement is not null || input.RadialPulse is not null) return Reject(record, "INVALID_ARGS");
+        if (input.Displacement is not null || input.RadialPulse is not null || input.RadialPulseAfter is not null)
+            return Reject(record, "INVALID_ARGS");
         if (input.Action is "dock" or "undock" or "resupply")
         {
             _ = context.TryLocal(command.Subject, out var subject);

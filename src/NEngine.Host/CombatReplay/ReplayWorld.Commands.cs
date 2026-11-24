@@ -40,6 +40,12 @@ internal sealed partial class ReplayWorld
         _ = context.TryLocal(subject, out var ship);
         if (record.Command.Action == ScenarioAuthoredCommands.Pulse)
             return [RadialPulse.Emit(time, record.CommandSeq, ship, record.Command.RadialPulse!.Value)];
+        if (record.Command.Action == ScenarioAuthoredCommands.DelayedPulse)
+        {
+            if (record.Command.RadialPulseAfter!.Value.DelayUs > long.MaxValue - time)
+                return Reject(record, "INVALID_ARGS");
+            return [DelayedRadialPulse.Start(time, record.CommandSeq, ship)];
+        }
         var request = record.Command.Displacement!.Value;
         if (request.DelayUs > long.MaxValue - time) return Reject(record, "INVALID_ARGS");
         var requestIndex = Definition.Displacements.IndexOf(request);

@@ -145,6 +145,28 @@ public sealed class FittedMicroJumpTests
     }
 
     [Fact]
+    public async Task Delayed_pulse_samples_the_fitted_jump_destination_at_the_shared_deadline()
+    {
+        const long due = 10 * Second;
+        var pulse = new ReplayCommand("tackle", "radialPulseAfter", TimeUs: Second)
+            { RadialPulseAfter = new(new(100_000, 0, 0), due - Second, 100, 50) };
+        var input = Input(Read("cases/combat/commands"), "disruptor", Activate(Second), new(1, "tackle", pulse));
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        try
+        {
+            var frames = session.Step("all", 0, input.DurationSeconds, 30_000).Frames;
+            var hit = Assert.Single(frames.SelectMany(f => f.Events), e => e.Kind == "radialPulseHit");
+            Assert.Equal("pilot", hit.TargetId);
+            Assert.Equal(due, hit.TimeUs);
+            Assert.Equal(100_000, Pilot(frames.Single(f => f.Tick == 10)).Pos[0]);
+            using var file = new ReplayTestFile();
+            session.Export(file.Path);
+            file.Verify();
+        }
+        finally { await session.CloseAsync(); }
+    }
+
+    [Fact]
     public async Task Script_activates_the_fitted_slot_through_verified_replay()
     {
         var input = Input(Read("cases/combat/commands"), "disruptor") with

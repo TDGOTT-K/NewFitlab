@@ -19,6 +19,8 @@ public static partial class CombatAdmission
             return Failure("ships/durationSeconds");
         if (input.PulseCommandsPerTick is < 0 or > ReplayCommandSeedLimit)
             return Failure("commands/radialPulse");
+        if (input.DelayedPulse is { } pulse && !pulse.IsValid())
+            return Failure("commands/radialPulseAfter");
         var requests = input.Displacements ?? [];
         if (requests.Count > ScenarioDisplacementLimit) return Failure("commands/displacement");
         DisplacementRequest[] displacements = requests.Count == 0 ? [] : new DisplacementRequest[requests.Count];
@@ -124,7 +126,8 @@ public static partial class CombatAdmission
         var combat = Compile(new(input.Seed, bodies,
             Station: input.Station is null ? null : new StationInput(input.Station.ServiceDurationUs)),
             replayProjection: true, scriptControls: input.ScriptControls, evaluated: results,
-            displacements: displacements, pulseCommandsPerTick: input.PulseCommandsPerTick);
+            displacements: displacements, pulseCommandsPerTick: input.PulseCommandsPerTick,
+            delayedPulse: input.DelayedPulse);
         var normalized = new FittedInitialState[input.Ships.Count];
         for (var s = 0; s < normalized.Length; s++)
         {
