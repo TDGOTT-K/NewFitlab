@@ -46,12 +46,18 @@ internal sealed partial class SpaceModule
 
         var origin = Sample(source, context.TimeUs).Position;
         var amount = BitConverter.Int64BitsToDouble(item.Data.Token);
+        ResolvePulse(context, defense, source, source, origin, item.Data.Value, amount);
+    }
+
+    private void ResolvePulse(ModuleContext context, DefenseApi defense, EntityId source, EntityId excluded,
+        in Vec3 origin, double radius, double amount)
+    {
         var thermal = new DamageVector(0, 0, 0, 1);
         for (var i = 0; i < definition.Ships.Length; i++)
         {
             var target = definition.Ship(i);
-            if (target == source || !defense.InSpace(target)) continue;
-            if (!RadialPulse.Includes(Sample(target, context.TimeUs).Position - origin, item.Data.Value)) continue;
+            if (target == excluded || !defense.InSpace(target)) continue;
+            if (!RadialPulse.Includes(Sample(target, context.TimeUs).Position - origin, radius)) continue;
             var cause = context.Emit((int)ProjectionFact.RadialPulseHit, source, target, EntityId.None, amount);
             pulseDamage!.Damage(source, target, EntityId.None, cause, amount, thermal);
         }

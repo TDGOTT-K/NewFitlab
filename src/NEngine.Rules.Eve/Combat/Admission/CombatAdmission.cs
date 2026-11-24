@@ -44,7 +44,8 @@ public static partial class CombatAdmission
 
     private static CombatAdmissionResult Compile(CombatScenario input, bool replayProjection,
         bool scriptControls, IReadOnlyDictionary<CompiledFit, FitResult>? evaluated,
-        DisplacementRequest[]? displacements = null, int pulseCommandsPerTick = 0)
+        DisplacementRequest[]? displacements = null, int pulseCommandsPerTick = 0,
+        DelayedRadialPulseRequest? delayedPulse = null)
     {
         var bodiesInput = new CombatShipInput[input.Ships.Count];
         for (var i = 0; i < bodiesInput.Length; i++) bodiesInput[i] = input.Ships[i];
@@ -160,7 +161,7 @@ public static partial class CombatAdmission
             prepared || input.Commands is not null || input.DroneCommands is not null,
             input.ReloadCommands is not null,
             input.Station is not null, replayProjection, scriptControls, displacements,
-            pulseCommandsPerTick * Math.Max(0, hull - 1));
+            pulseCommandsPerTick * Math.Max(0, hull - 1) + (delayedPulse.HasValue ? hull : 0), delayedPulse);
         var factories = new List<IModuleFactory>
         {
             new CapacitorFactory(combat), new DefenseFactory(combat), new SpaceFactory(combat),
@@ -225,9 +226,10 @@ public static partial class CombatAdmission
         foreach (var admittedDrone in drones)
             if (admittedDrone.Parameters.RuntimeOrders) events += 2;
         var commandWork = replayProjection ? ReplayCapacity(combat, ref events) : 0;
-        // One completion per authored request, including cases where all delays cross the same boundary.
-        events += combat.Displacements.Length;
-        commandWork += combat.Displacements.Length;
+        // One completion per delayed request, including cases where all delays cross the same boundary.
+        var delayedCompletions = combat.Displacements.Length + (delayedPulse.HasValue ? 1 : 0);
+        events += delayedCompletions;
+        commandWork += delayedCompletions;
         var kernel = SimulationAdmission.Compile(new(capacity, combat.EntityCount, EvePhases.Count, events,
             BoundaryBudget: 64 * (capacity + 4 + commandWork) + combat.PulseHitCapacity,
             factories, seeds, EvePhases.Policies(),

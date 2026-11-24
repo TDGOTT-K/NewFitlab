@@ -10,6 +10,7 @@ public sealed record FittedScenario(ulong Seed, int DurationSeconds, IReadOnlyLi
 {
     public IReadOnlyList<DisplacementRequest>? Displacements { get; init; }
     public int PulseCommandsPerTick { get; init; }
+    public DelayedRadialPulseRequest? DelayedPulse { get; init; }
 }
 
 public sealed record FittedShip(string Id, string Team, FitInput Fit, FittedInitialState State);
