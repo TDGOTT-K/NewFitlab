@@ -19,6 +19,7 @@ internal static class ReplayControls
         ModuleKind.Injection => EveModule.Injection, ModuleKind.Ecm => EveModule.Ecm,
         ModuleKind.SensorDamp => EveModule.Damp, ModuleKind.TrackingDisruption => EveModule.Disruption,
         ModuleKind.WarpDisruption => EveModule.Warp, ModuleKind.StasisWeb => EveModule.Web,
+        ModuleKind.MicroJumpDrive => EveModule.Space,
         ModuleKind.TargetPainter => EveModule.Painter, ModuleKind.RemoteCapacitor => EveModule.RemoteCapacitor,
         _ => EveModule.Turrets,
     };

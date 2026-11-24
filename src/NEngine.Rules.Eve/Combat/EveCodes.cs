@@ -108,6 +108,8 @@ public enum EveReason
     DroneControlReset,
     DroneUncontrolled,
     DroneDamage,
+    MicroJumpInhibited,
+    ReactivationDelay,
 }
 
 /// <summary>Cold-path text for outputs and differential projections. Never compare these strings in rules.</summary>
@@ -167,6 +169,8 @@ public static class EveReasonText
         EveReason.DroneControlReset => "DRONE_CONTROL_RESET",
         EveReason.DroneUncontrolled => "DRONE_UNCONTROLLED",
         EveReason.DroneDamage => "DAMAGE",
+        EveReason.MicroJumpInhibited => "MICROJUMP_INHIBITED",
+        EveReason.ReactivationDelay => "REACTIVATION_DELAY",
         _ => throw new System.ArgumentOutOfRangeException(nameof(reason)),
     };
 }

@@ -61,7 +61,10 @@ public sealed record CombatModuleInput(
     EcmParameters? Ecm = null, DampParameters? Damp = null, DisruptionParameters? Disruption = null,
     TurretAttributeSlots? TurretSlots = null, long? StopAtUs = null, WarpParameters? Warp = null,
     double? WebPercent = null, double? PainterPercent = null, int RepairAmountSlot = -1,
-    RemoteCapacitorSlots? RemoteCapacitor = null, int ReloadChargeTypeId = 0);
+    RemoteCapacitorSlots? RemoteCapacitor = null, int ReloadChargeTypeId = 0)
+{
+    internal MicroJumpParameters? MicroJump { get; init; }
+}
 
 public enum CombatAdmissionError : byte
 {

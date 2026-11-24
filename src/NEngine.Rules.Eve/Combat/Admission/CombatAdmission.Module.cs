@@ -26,6 +26,7 @@ public static partial class CombatAdmission
         if ((m.Kind == ModuleKind.Ecm) != (m.Ecm is not null)) return CombatAdmissionError.Value;
         if ((m.Kind == ModuleKind.SensorDamp) != (m.Damp is not null)) return CombatAdmissionError.Value;
         if ((m.Kind == ModuleKind.WarpDisruption) != (m.Warp is not null)) return CombatAdmissionError.Value;
+        if ((m.Kind == ModuleKind.MicroJumpDrive) != (m.MicroJump is not null)) return CombatAdmissionError.Value;
         if ((m.Kind == ModuleKind.TrackingDisruption) != (m.Disruption is not null)
             || (m.StopAtUs is not null && m.Kind is not
                 (ModuleKind.TrackingDisruption or ModuleKind.WarpDisruption
@@ -155,7 +156,8 @@ public static partial class CombatAdmission
                 || m.ReloadCapacity != 0 || m.ReloadDurationUs != 0 || m.AutomaticReload || m.ReloadReserve != 0)
                 return CombatAdmissionError.Value;
         }
-        else if (m.Target is not null || !Positive(m.RepairAmount) || m.Ammo != 0 || m.AmmoPerActivation != 0)
+        else if (m.Target is not null || m.Kind != ModuleKind.MicroJumpDrive && !Positive(m.RepairAmount)
+            || m.Ammo != 0 || m.AmmoPerActivation != 0)
             return CombatAdmissionError.Value;
         var key = m.Kind is ModuleKind.LocalRepair or ModuleKind.Neutralizer or ModuleKind.Nos
             or ModuleKind.Injection or ModuleKind.Ecm or ModuleKind.SensorDamp or ModuleKind.TrackingDisruption
@@ -179,7 +181,7 @@ public static partial class CombatAdmission
             Injection: m.Injection, Ecm: m.Ecm, Damp: m.Damp, Disruption: m.Disruption,
             TurretSlots: m.TurretSlots, StopAtUs: m.StopAtUs, Warp: m.Warp, WebPercent: m.WebPercent,
             PainterPercent: m.PainterPercent, RepairAmountSlot: m.RepairAmountSlot, RemoteCapacitor: m.RemoteCapacitor,
-            ReloadChargeTypeId: m.ReloadChargeTypeId);
+            ReloadChargeTypeId: m.ReloadChargeTypeId) { MicroJump = m.MicroJump };
         return CombatAdmissionError.None;
     }
 

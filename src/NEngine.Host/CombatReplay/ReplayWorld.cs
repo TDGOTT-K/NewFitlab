@@ -183,7 +183,10 @@ internal sealed partial class ReplayWorld : IPartitionRules, IPartitionSimulatio
         if (input.Action == "activate" && input.TimeUs is null && thermal.Burned(entity))
             return Reject(record, "MODULE_BURNED_OUT");
         var weapon = module.Kind is ModuleKind.Turret or ModuleKind.Missile;
-        var targeted = module.Kind is not (ModuleKind.LocalRepair or ModuleKind.Injection);
+        var jump = module.Kind == ModuleKind.MicroJumpDrive;
+        var targeted = !jump && module.Kind is not (ModuleKind.LocalRepair or ModuleKind.Injection);
+        if (jump && input.Target is not null) return Reject(record, "INVALID_ARGS");
+        if (jump && input.Action == "setAutoRepeat") return Reject(record, "UNSUPPORTED_MECHANISM");
         var deferEligibility = input.Action == "activate" && input.TimeUs is not null && targeted;
         if (!deferEligibility && !Kernel.Api<DefenseApi>(EveModules.Id(EveModule.Defense))
             .InSpace(Definition.Ship(module.Ship)))
@@ -199,6 +202,7 @@ internal sealed partial class ReplayWorld : IPartitionRules, IPartitionSimulatio
             ModuleKind.Injection => EveModule.Injection, ModuleKind.Ecm => EveModule.Ecm,
             ModuleKind.RemoteCapacitor => EveModule.RemoteCapacitor,
             ModuleKind.LocalRepair or ModuleKind.RemoteRepair => EveModule.Repairs,
+            ModuleKind.MicroJumpDrive => EveModule.Space,
             _ => (EveModule)(-1),
         };
         var code = 0;

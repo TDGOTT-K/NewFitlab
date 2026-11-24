@@ -39,7 +39,7 @@ public sealed class FittedCommands
     {
         var source = fitted.Resolve(module);
         var sourceShip = definition.Ship(source.Ship);
-        var targetShip = definition.Ship(source.Target);
+        var targetShip = source.Kind == ModuleKind.MicroJumpDrive ? sourceShip : definition.Ship(source.Target);
         // Web strength changes the desired velocity, including on expiry/removal. End the previous
         // interval before the fitted owner publishes the new speed. Non-live captures remain tick-sampled.
         // Other runtime effects change sensors, signatures or weapons, not motion parameters.

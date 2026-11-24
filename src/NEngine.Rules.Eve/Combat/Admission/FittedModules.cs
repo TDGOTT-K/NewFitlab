@@ -23,7 +23,7 @@ internal static class FittedModules
             var path = item.Path!;
             double A(int attr) => values[path].GetValueOrDefault(attr, fit.Data.Attribute(attr).DefaultValue);
             var active = item.State >= ModuleState.Active;
-            if (CombatMechanisms.Variant(fit, item, kind.Value, values[path]))
+            if (CombatMechanisms.Variant(fit, item, kind.Value, effectId, values[path]))
             {
                 if (active) return Unsupported(ship.Id, item, effectId, "variant outside C1-C8 runtime coverage");
                 // Online-only unsupported actions remain inert; later activation is rejected.
@@ -32,7 +32,8 @@ internal static class FittedModules
             string? target = null;
             foreach (var state in ship.State.Modules)
                 if (state.Path == path) target = state.TargetId;
-            if (target is not null && kind is ModuleKind.LocalRepair or ModuleKind.Injection)
+            if (target is not null
+                && kind is ModuleKind.LocalRepair or ModuleKind.Injection or ModuleKind.MicroJumpDrive)
                 return Invalid(ship.Id + "/" + path + "/target");
             if (!FittedModuleParameters.Cycle(A(kind is ModuleKind.Turret or ModuleKind.Missile ? 51 : 73),
                 out var cycle))
@@ -40,6 +41,13 @@ internal static class FittedModules
             var module = FittedModuleParameters.Source(new(path, kind.Value, active, target, 0,
                 cycle, A(54), A(6), default, FitPath: path), fit, item, values, effectId,
                 input.DurationSeconds * 1_000_000L);
+            if (kind == ModuleKind.MicroJumpDrive)
+            {
+                if (!FittedModuleParameters.Cycle(A(669), out var cooldown) || !double.IsFinite(A(973))
+                    || A(973) <= 0 || A(906) != 1 || item.State == ModuleState.Overload)
+                    return Unsupported(ship.Id, item, effectId, "drive requires a cold fitted spool and cooldown");
+                module = module with { MicroJump = new(cooldown, A(973)) };
+            }
             if (kind is ModuleKind.StasisWeb or ModuleKind.TargetPainter)
                 module = module with { StopAtUs = input.DurationSeconds * 1_000_000L };
             if (kind is ModuleKind.Turret or ModuleKind.Missile or ModuleKind.Injection)

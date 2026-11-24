@@ -160,7 +160,7 @@ public readonly record struct LayerDefinition(double Capacity, double Hitpoints,
 public enum ModuleKind : byte
 {
     Turret, LocalRepair, Missile, Neutralizer, Nos, Injection, Ecm, SensorDamp, TrackingDisruption,
-    WarpDisruption, StasisWeb, TargetPainter, RemoteRepair, RemoteCapacitor,
+    WarpDisruption, StasisWeb, TargetPainter, RemoteRepair, RemoteCapacitor, MicroJumpDrive,
 }
 
 /// <summary>
@@ -187,6 +187,7 @@ public readonly record struct FittedModule(
     public LiveWeaponSlots? LiveWeapon { get; init; }
     public LiveSourceSlots? LiveSource { get; init; }
     public bool Online { get; init; } = true;
+    internal MicroJumpParameters? MicroJump { get; init; }
 }
 
 public enum RepairLayer : byte { Shield, Armor, Hull }
@@ -212,5 +213,10 @@ public sealed record DisruptionParameters(double Tracking, double Optimal, doubl
 
 public sealed record TurretAttributeSlots(int Tracking, int Optimal, int Falloff);
 
-/// <summary>Fitted conventional effect 39 strength (105), applied additively to recipient status (104).</summary>
-public sealed record WarpParameters(int Strength);
+/// <summary>Fitted warp disruption strength (105), applied additively to recipient status (104).</summary>
+public sealed record WarpParameters(int Strength)
+{
+    internal bool ScramblesMicroJump { get; init; }
+}
+
+internal sealed record MicroJumpParameters(long CooldownUs, double SignaturePercent);

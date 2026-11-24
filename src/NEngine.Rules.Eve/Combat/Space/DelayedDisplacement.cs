@@ -44,8 +44,13 @@ internal sealed partial class SpaceModule
         var ship = item.Data.Entity;
         if (!context.Api<DefenseApi>(EveModules.Id(EveModule.Defense)).InSpace(ship)) return;
         Advance(ship, context.TimeUs);
+        Displace(ship, definition.Displacements[(int)item.Data.Token].Offset);
+    }
+
+    private void Displace(EntityId ship, Vec3 offset)
+    {
         var anchor = rows.Read(ship);
-        var position = anchor.Position + definition.Displacements[(int)item.Data.Token].Offset;
+        var position = anchor.Position + offset;
         if (!DisplacementRequest.Finite(position)) throw new ArithmeticException("Non-finite displacement endpoint.");
         rows.Write(ship, anchor with { Position = position });
     }

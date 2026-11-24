@@ -137,6 +137,8 @@ internal static class ReplayCorpus
             ["combat-parallel-locks"] =
                 "Separate command-source fixture: ParallelLockTests compares public acquisition and verifies replay;"
                 + " no extra check or R1 pass credit.",
+            ["combat-fitted-micro-jump"] =
+                "Separate frozen comparison, fitted script activation and public replay: FittedMicroJumpTests.",
             ["combat-heat-passive-absolute"] = thermal + " Preserve absolute resource anchors after actual burnout.",
             ["combat-heat-passive-clamp"] = thermal + " Clamp only to reduced capacity after actual burnout.",
         };
@@ -170,7 +172,7 @@ internal static class ReplayCorpus
         "combat-missile-large-fast", "combat-missile-large-slow", "combat-missile-light-expiry",
         "combat-missile-quantized-down", "combat-missile-quantized-up",
         "combat-missile-small-fast", "combat-missile-small-slow", "combat-station-resupply",
-        "combat-cycle-end", "combat-parallel-locks",
+        "combat-cycle-end", "combat-parallel-locks", "combat-fitted-micro-jump",
     ];
 
     // These two pre-existing source-fixtures use filename identity, without an embedded id/schema.
