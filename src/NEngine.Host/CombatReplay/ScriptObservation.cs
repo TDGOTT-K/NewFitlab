@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Text.Json.Serialization;
 using NEngine.Rules.Eve.Combat;
+using NEngine.Scripting;
 
 namespace NEngine.Host.CombatReplay;
 
@@ -163,11 +164,7 @@ internal sealed partial class ScriptObservation(ReplayProjection projection, Rep
     {
         var p = Point(entity.Pos) - Point(observer.Pos);
         var v = Point(entity.Vel) - Point(observer.Vel);
-        // Keep the ordered sum of squares for ordinary observations and match the cone's
-        // range calculation when the squared distance overflows or loses precision to underflow.
-        var squaredDistance = SquaredLength(p);
-        var useHypot = !double.IsNormal(squaredDistance) && p != Vec3.Zero;
-        var distance = useHypot ? Hypot(p) : Math.Sqrt(squaredDistance);
+        var distance = SampledDistance.Measure(p.X, p.Y, p.Z, out var useHypot);
         if (!(distance > 0))
             return new ScriptRelative(distance, null, null,
                 new { transversal = "notObserved", angular = "notObserved" });
@@ -183,7 +180,7 @@ internal sealed partial class ScriptObservation(ReplayProjection projection, Rep
     private static double Transversal(Vec3 p, Vec3 v, double distance)
     {
         var cross = Vec3.Cross(p, v);
-        var squared = SquaredLength(cross);
+        var squared = SampledDistance.Squared(cross.X, cross.Y, cross.Z);
         if (double.IsNormal(squared)) return Math.Sqrt(squared) / distance;
 
         // Keep stationary pairs on the fast path. At distances >= 1 the division
@@ -204,7 +201,5 @@ internal sealed partial class ScriptObservation(ReplayProjection projection, Rep
         return Hypot(scaledCross) / (distance * scale);
     }
 
-    private static double SquaredLength(Vec3 p) => p.X * p.X + p.Y * p.Y + p.Z * p.Z;
-
-    private static double Hypot(Vec3 p) => double.Hypot(double.Hypot(p.X, p.Y), p.Z);
+    private static double Hypot(Vec3 p) => SampledDistance.Hypot(p.X, p.Y, p.Z);
 }

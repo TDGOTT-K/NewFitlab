@@ -13,7 +13,7 @@ internal readonly struct ContactCone(double x, double y, double z, double range,
 
     internal bool Contains(double x, double y, double z)
     {
-        if (double.Hypot(double.Hypot(x, y), z) > range)
+        if (SampledDistance.Measure(x, y, z, out _) > range)
             return false;
         // The apex lies in every cone, and a full sphere needs no angle calculation.
         if ((x == 0 && y == 0 && z == 0) || halfAngle == Math.PI)
@@ -25,7 +25,7 @@ internal readonly struct ContactCone(double x, double y, double z, double range,
         var crossY = axis.Z * point.X - axis.X * point.Z;
         var crossZ = axis.X * point.Y - axis.Y * point.X;
         var dot = axis.X * point.X + axis.Y * point.Y + axis.Z * point.Z;
-        return Math.Atan2(double.Hypot(double.Hypot(crossX, crossY), crossZ), dot) <= halfAngle;
+        return Math.Atan2(SampledDistance.Hypot(crossX, crossY, crossZ), dot) <= halfAngle;
     }
 
     private static (double X, double Y, double Z) Scale(double x, double y, double z)
