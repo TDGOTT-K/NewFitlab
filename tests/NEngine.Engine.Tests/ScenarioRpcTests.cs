@@ -42,6 +42,30 @@ public sealed class ScenarioRpcTests
             ["revision"]!.GetValue<int>());
     }
 
+    [Fact]
+    public async Task Directional_queries_include_the_published_distance_and_exclude_its_lower_neighbor()
+    {
+        var input = JsonNode.Parse(File.ReadAllText(Path.Combine(ScenarioStdioClient.Root,
+            "tests/fixtures/combat-replay-v1/directional-distance-boundary.json")))!;
+        await using var client = new ScenarioStdioClient(new FittingRpcServer(new(Shared.Data),
+            new(Shared.Data) { ScriptSpeed = 0.01 }));
+        var sessionId = Session(await client.Query("scenario.open", input));
+        const string owner = "red", observerId = "observer";
+        var observed = Result(await client.Query("scenario.observe", new { sessionId, owner }));
+        var tick = observed["tick"]!.GetValue<int>();
+        var contact = observed["observation"]!["ships"]!.AsArray().Single(s => (string?)s!["id"] == "contact")!;
+        var distance = contact["relative"]![observerId]!["distance"]!.GetValue<double>();
+        Task<JsonNode> Query(double rangeMetres) => client.Query("scenario.directionalContacts", new
+            { sessionId, owner, tick, observerId, direction = new { x = 1, y = 0, z = 0 }, rangeMetres,
+                coneDegrees = 360 });
+        Assert.Equal((0, 3d), (tick, distance));
+        Assert.Equal("contact", (string?)Assert.Single(Result(await Query(distance)).AsArray()));
+        Assert.Empty(Result(await Query(double.BitDecrement(distance))).AsArray());
+        Result(await client.Query("scenario.step", new { sessionId, opId = Op(), expectedRevision = 0 }));
+        var memory = (string?)Result(await client.Query("scenario.observe", new { sessionId, owner }))["memory"];
+        Assert.Equal("{\"boundary\":[0,3,[\"contact\"],[]]}", memory);
+    }
+
     [Theory]
     [InlineData(true, true)]
     [InlineData(true, false)]
