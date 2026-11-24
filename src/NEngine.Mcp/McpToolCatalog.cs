@@ -106,13 +106,13 @@ internal static class McpToolCatalog
         var signature = Number(); signature["exclusiveMinimum"] = 0;
         var range = Number(); range["minimum"] = 0;
         var angular = Number(); angular["minimum"] = 0;
-        foreach (var number in new[] { signature, range, angular }) number["maximum"] = double.MaxValue;
+        var target = Required(["signatureRadiusMeters", "rangeMeters", "angularSpeedRadPerSecond"],
+            ("signatureRadiusMeters", signature), ("rangeMeters", range), ("angularSpeedRadPerSecond", angular));
+        target["description"] = "Target measurements must be finite double-precision numbers.";
         var path = String(); path["pattern"] = "^(high|med|low|rig|sub):(0|[1-9][0-9]*)$";
         return Required(["schemaVersion", "fit", "modulePath", "target"],
             ("schemaVersion", new JsonObject { ["const"] = "turret-application-v1" }),
-            ("fit", FitSchema()), ("modulePath", path),
-            ("target", Required(["signatureRadiusMeters", "rangeMeters", "angularSpeedRadPerSecond"],
-                ("signatureRadiusMeters", signature), ("rangeMeters", range), ("angularSpeedRadPerSecond", angular))));
+            ("fit", FitSchema()), ("modulePath", path), ("target", target));
     }
 
     internal static bool Contains(string name)
@@ -259,15 +259,11 @@ internal static class McpToolCatalog
         tick["description"] = "Current published observation tick.";
         var observer = String();
         observer["description"] = "Owned ship ID in the observation.";
-        var component = Number();
-        component["minimum"] = -double.MaxValue;
-        component["maximum"] = double.MaxValue;
         var direction = Required(["x", "y", "z"],
-            ("x", component), ("y", component.DeepClone()), ("z", component.DeepClone()));
+            ("x", Number()), ("y", Number()), ("z", Number()));
         direction["description"] = "Finite nonzero world-coordinate vector. Magnitude is ignored.";
         var range = Number();
         range["minimum"] = 0;
-        range["maximum"] = double.MaxValue;
         range["description"] = "Finite maximum range in metres, inclusive.";
         var cone = Number();
         cone["minimum"] = 0;

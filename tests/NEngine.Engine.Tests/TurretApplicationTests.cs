@@ -220,9 +220,11 @@ public sealed class TurretApplicationTests
         foreach (var key in new[] { "required", "additionalProperties" })
             Assert.True(JsonNode.DeepEquals(published["target"]![key], schema["properties"]!["target"]![key]));
         foreach (var target in published["target"]!["properties"]!.AsObject())
-            foreach (var constraint in target.Value!.AsObject().Where(p => p.Key != "description"))
+            foreach (var constraint in target.Value!.AsObject().Where(p => p.Key is not ("description" or "maximum")))
                 Assert.True(JsonNode.DeepEquals(constraint.Value,
                     schema["properties"]!["target"]!["properties"]![target.Key]![constraint.Key]));
+        Assert.All(schema["properties"]!["target"]!["properties"]!.AsObject(),
+            property => Assert.Null(property.Value!["maximum"]));
         var baseline = Request();
         foreach (var request in new[] { baseline, Request(Artillery["samples"]![0]), Request(Artillery["samples"]![2]),
             Request(Artillery["samples"]![12]), baseline with { Fit = baseline.Fit with
