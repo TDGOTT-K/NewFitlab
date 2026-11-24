@@ -46,6 +46,7 @@
       {"id": "far", "min": {"x": 8, "y": -6, "z": -6}, "max": {"x": 18, "y": -1, "z": 6}}
     ]
   },
+  "mcpRequired": ["sessionId", "owner", "tick", "observerId", "direction", "rangeMetres", "coneDegrees"],
   "queries": [
     {
       "params": {
