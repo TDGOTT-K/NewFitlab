@@ -26,9 +26,15 @@ internal static class ProjectionFacts
             && (item.Data.Code is >= 2 and <= 6 or 8 or RadialPulse.Code);
         if (!definition.ReplayProjection || item.Data.Value != -1 && !spaceCommand
             && item.Data.Module != StationFactory.Module) return;
+        CommandIdentity(context, source, target, subject, outcome, item.Data.OrderKey);
+    }
+
+    internal static void CommandIdentity(ModuleContext context, EntityId source, EntityId target, EntityId subject,
+        long cause, long commandSeq)
+    {
         // Split the integer so no command sequence loses precision in the numerical fact payload.
         context.Emit((int)ProjectionFact.CommandIdentity, source, target, subject,
-            unchecked((uint)item.Data.OrderKey), outcome, (int)(item.Data.OrderKey >> 32));
+            unchecked((uint)commandSeq), cause, (int)(commandSeq >> 32));
     }
 
     internal static void Beam(ModuleContext context, CombatDefinition definition, long cause,

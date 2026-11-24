@@ -123,6 +123,8 @@ internal sealed partial class ReplayProjection
             }
             if (e.Code == (int)ProjectionFact.RadialPulseHit)
             {
+                if (commandIds.TryGetValue(e.Sequence, out var pulseCommandSeq))
+                    details["commandSeq"] = pulseCommandSeq;
                 var loss = applied.GetValueOrDefault((e.Sequence, e.Source, e.Target)) ?? new double[3];
                 details["damage"] = new { em = 0d, th = e.Value, ki = 0d, ex = 0d };
                 details["applied"] = new { shield = loss[0], armor = loss[1], hull = loss[2] };

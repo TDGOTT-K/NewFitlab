@@ -16,9 +16,9 @@ public static class DelayedRadialPulse
     internal const int StartCode = 14;
     internal const int DueCode = 15;
 
-    public static EventSeed Start(long timeUs, long orderKey, EntityId ship) =>
+    public static EventSeed Start(long timeUs, long orderKey, EntityId ship, int pulseIndex) =>
         new(timeUs, EvePhases.Id(EvePhase.PreDecisionReload), orderKey, EveModules.Id(EveModule.Space),
-            StartCode, ship, 0, -1);
+            StartCode, ship, pulseIndex, -1);
 }
 
 internal sealed partial class SpaceModule
@@ -31,17 +31,20 @@ internal sealed partial class SpaceModule
             inSpace, inSpace ? EveReason.None : EveReason.EntityNotInSpace);
         if (!inSpace) return;
 
-        var due = checked(context.TimeUs + definition.DelayedPulse!.Value.DelayUs);
+        var pulse = definition.DelayedPulses[(int)item.Data.Token];
+        var due = checked(context.TimeUs + pulse.DelayUs);
         // Motion commits, displacement and warp arrivals all precede sampling at the due time.
         context.Schedule(new(due, EvePhases.Id(EvePhase.PreDecisionReload), item.Data.OrderKey, context.Id,
-            DelayedRadialPulse.DueCode, author, 0, 0));
+            DelayedRadialPulse.DueCode, author, item.Data.Token, 0));
     }
 
     private void ResolveDelayedPulse(in ScheduledEvent item, ModuleContext context)
     {
-        var pulse = definition.DelayedPulse!.Value;
+        var pulse = definition.DelayedPulses[(int)item.Data.Token];
         var defense = context.Api<DefenseApi>(EveModules.Id(EveModule.Defense));
+        // Keep the existing single-pulse event digest for recorded replays.
+        var commandSeq = definition.DelayedPulses.Length > 1 ? item.Data.OrderKey : -1;
         ResolvePulse(context, defense, item.Data.Entity, EntityId.None, pulse.Center,
-            pulse.RadiusMetres, pulse.ThermalDamage);
+            pulse.RadiusMetres, pulse.ThermalDamage, commandSeq);
     }
 }

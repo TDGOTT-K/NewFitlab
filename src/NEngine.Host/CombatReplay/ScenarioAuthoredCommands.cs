@@ -17,7 +17,7 @@ internal static class ScenarioAuthoredCommands
     {
         // Validate before canonical JSON serialization, which cannot write non-finite components.
         var count = 0;
-        var hasDelayedPulse = false;
+        var delayedPulses = 0;
         var index = 0;
         foreach (var authored in input.Commands ?? [])
         {
@@ -40,9 +40,9 @@ internal static class ScenarioAuthoredCommands
                 throw new ScenarioFault("INVALID_INPUT", path + "/command/radialPulse");
             if (command.Action == DelayedPulse)
             {
-                if (hasDelayedPulse || command.RadialPulseAfter is not { } delayed || !delayed.IsValid() || extra)
+                if (++delayedPulses > CombatAdmission.ScenarioDelayedPulseLimit
+                    || command.RadialPulseAfter is not { } delayed || !delayed.IsValid() || extra)
                     throw new ScenarioFault("INVALID_INPUT", path + "/command/radialPulseAfter");
-                hasDelayedPulse = true;
             }
             else if (command.RadialPulseAfter is not null)
                 throw new ScenarioFault("INVALID_INPUT", path + "/command/radialPulseAfter");

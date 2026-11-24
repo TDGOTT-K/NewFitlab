@@ -8,7 +8,7 @@ namespace NEngine.Rules.Eve.Combat.Space;
 /// <summary>A single scenario-authored pulse. Damage is raw thermal hitpoints before Defense.</summary>
 public readonly record struct RadialPulseRequest(double RadiusMetres, double ThermalDamage)
 {
-    // Simultaneous pulses share a Defense batch. Leave headroom for its other admitted damage sources.
+    // The 2x divisor leaves headroom for delayed completions and other admitted Defense damage sources.
     public bool IsValid() => double.IsFinite(RadiusMetres) && RadiusMetres > 0
         && ThermalDamage > 0 && ThermalDamage <= double.MaxValue / (2 * CombatAdmission.ReplayCommandSeedLimit);
 }
@@ -50,7 +50,7 @@ internal sealed partial class SpaceModule
     }
 
     private void ResolvePulse(ModuleContext context, DefenseApi defense, EntityId source, EntityId excluded,
-        in Vec3 origin, double radius, double amount)
+        in Vec3 origin, double radius, double amount, long commandSeq = -1)
     {
         var thermal = new DamageVector(0, 0, 0, 1);
         for (var i = 0; i < definition.Ships.Length; i++)
@@ -59,6 +59,8 @@ internal sealed partial class SpaceModule
             if (target == excluded || !defense.InSpace(target)) continue;
             if (!RadialPulse.Includes(Sample(target, context.TimeUs).Position - origin, radius)) continue;
             var cause = context.Emit((int)ProjectionFact.RadialPulseHit, source, target, EntityId.None, amount);
+            if (commandSeq >= 0)
+                ProjectionFacts.CommandIdentity(context, source, target, EntityId.None, cause, commandSeq);
             pulseDamage!.Damage(source, target, EntityId.None, cause, amount, thermal);
         }
     }
