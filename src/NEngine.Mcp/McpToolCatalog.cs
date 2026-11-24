@@ -196,8 +196,20 @@ internal static class McpToolCatalog
             ("color", String()));
         var ship = Required(["id", "team", "name", "fit"], ("id", String()), ("team", String()),
             ("name", String()), ("fit", FitSchema()));
+        var offset = Required(["x", "y", "z"], ("x", Number()), ("y", Number()), ("z", Number()));
+        offset["description"] = "Finite, nonzero relative XYZ offset in metres.";
+        var delay = Integer(1, long.MaxValue);
+        delay["description"] = "Delay from the authored command time in microseconds.";
+        var report = Boolean();
+        report["default"] = false;
+        report["description"] = "Emit displacementCompleted when the displacement succeeds.";
+        var displacement = Nullable(Required(["offset", "delayUs"],
+            ("offset", offset), ("delayUs", delay), ("reportCompletion", report)));
+        displacement["description"] = "Required payload for action=displaceAfter, a scenario-authored move.";
+        var authored = AuthoredCommandSchema();
+        authored["properties"]!["displacement"] = displacement;
         var command = Required(["tick", "owner", "command"], ("tick", Integer()),
-            ("owner", String()), ("command", AuthoredCommandSchema()));
+            ("owner", String()), ("command", authored));
         var bundle = BundleSchema();
         var scripts = new JsonObject { ["type"] = "object", ["additionalProperties"] = bundle };
         var stations = Array(Required(["id", "serviceDurationUs"], ("id", String()),

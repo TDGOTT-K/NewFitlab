@@ -1,5 +1,40 @@
 [
   {
+    "id": "authored-displacement-completion",
+    "discovery": [],
+    "input": {
+      "seed":1044,"durationSeconds":3,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+        "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+        "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+      }}],
+      "setup":"setup.place('rifter',[10,20,30],[0,0,0]);",
+      "commands":[
+        {"tick":1,"owner":"red","command":{
+          "ship":"rifter","action":"displaceAfter","timeUs":250000,
+          "displacement":{"offset":{"x":1000.5,"y":-250.25,"z":125.5},"delayUs":1250000,"reportCompletion":true}
+        }},
+        {"tick":1,"owner":"red","command":{
+          "ship":"rifter","action":"displaceAfter","timeUs":250000,
+          "displacement":{"offset":{"x":-5.5,"y":10.25,"z":-1.5},"delayUs":2250000}
+        }}
+      ]
+    },
+    "invalidOpen": [],
+    "steps": [
+      {"tool":"scenario.step","arguments":{"expectedRevision":0,"ticks":3,"budgetMs":30000},
+       "checks":{
+         "tick":3,"rejections":[],
+         "frames/0/entities/id=rifter/pos":[10,20,30],
+         "frames/1/entities/id=rifter/pos":[1010.5,-230.25,155.5],
+         "frames/2/entities/id=rifter/pos":[1005,-220,154],
+         "events/kind=displacementCompleted/timeUs":1500000,
+         "events/kind=displacementCompleted/sourceId":"rifter",
+         "events/kind=displacementCompleted/commandSeq":0
+       }}
+    ]
+  },
+  {
     "id": "station-quantity-unchanged",
     "discovery": [
       {
@@ -82,6 +117,21 @@
               "chargeTypeId":{
                 "oneOf":[{"type":"integer","minimum":1,"maximum":2147483647},{"type":"null"}],
                 "description":"Required for action=reload: CURRENT admitted charge type only. No charge switching, injector/drone/group reload or new family admission. Rules retains cycle/reload/full-magazine/reserve eligibility and inventory ownership."
+              },
+              "displacement":{
+                "oneOf":[{
+                  "type":"object","required":["offset","delayUs"],"additionalProperties":false,
+                  "properties":{
+                    "offset":{"type":"object","required":["x","y","z"],"additionalProperties":false,
+                      "properties":{"x":{"type":"number"},"y":{"type":"number"},"z":{"type":"number"}},
+                      "description":"Finite, nonzero relative XYZ offset in metres."},
+                    "delayUs":{"type":"integer","minimum":1,"maximum":9223372036854775807,
+                      "description":"Delay from the authored command time in microseconds."},
+                    "reportCompletion":{"type":"boolean","default":false,
+                      "description":"Emit displacementCompleted when the displacement succeeds."}
+                  }
+                },{"type":"null"}],
+                "description":"Required payload for action=displaceAfter, a scenario-authored move."
               },
               "radialPulse":{
                 "oneOf":[{
