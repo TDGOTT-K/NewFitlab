@@ -24,7 +24,7 @@ internal static class ProjectionFacts
             ? EveEvent.CommandAccepted : EveEvent.CommandRejected), source, target, subject, 0,
             reason: (int)reason);
         var spaceCommand = item.Data.Module == EveModules.Id(EveModule.Space)
-            && (item.Data.Code is >= 2 and <= 6 or 8 or RadialPulse.Code);
+            && (item.Data.Code is >= 2 and <= 6 or 8 || RadialPulse.IsPulseCode(item.Data.Code));
         if (!definition.ReplayProjection || item.Data.Value != -1 && !spaceCommand
             && item.Data.Module != StationFactory.Module) return;
         CommandIdentity(context, source, target, subject, outcome, item.Data.OrderKey);

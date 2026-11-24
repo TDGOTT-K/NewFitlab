@@ -5,21 +5,48 @@ using NEngine.Rules.Eve.Combat.Defense;
 
 namespace NEngine.Rules.Eve.Combat.Space;
 
-/// <summary>A single scenario-authored pulse. Damage is raw thermal hitpoints before Defense.</summary>
+/// <summary>A single scenario-authored pulse. ThermalDamage is raw hitpoints in the selected channel.</summary>
 public readonly record struct RadialPulseRequest(double RadiusMetres, double ThermalDamage)
 {
+    /// <summary>The damage channel applied by Defense. Defaults to thermal.</summary>
+    public PulseDamageChannel DamageChannel { get; init; }
+
     // The 2x divisor leaves headroom for delayed completions and other admitted Defense damage sources.
     public bool IsValid() => double.IsFinite(RadiusMetres) && RadiusMetres > 0
+        && DamageChannel is >= PulseDamageChannel.Thermal and <= PulseDamageChannel.Kinetic
         && ThermalDamage > 0 && ThermalDamage <= double.MaxValue / (2 * CombatAdmission.ReplayCommandSeedLimit);
 }
 
 public static class RadialPulse
 {
-    internal const int Code = 13;
+    private const int ThermalCode = 13;
+    private const int EmCode = 18;
+    private const int ExplosiveCode = 19;
+    private const int KineticCode = 20;
 
-    public static EventSeed Emit(long timeUs, long orderKey, EntityId ship, in RadialPulseRequest request) =>
-        new(timeUs, EvePhases.Id(EvePhase.PreDecisionReload), orderKey, EveModules.Id(EveModule.Space),
-            Code, ship, BitConverter.DoubleToInt64Bits(request.ThermalDamage), request.RadiusMetres);
+    public static EventSeed Emit(long timeUs, long orderKey, EntityId ship, in RadialPulseRequest request)
+    {
+        // Keep both doubles intact and preserve the original thermal seed.
+        var code = request.DamageChannel switch
+        {
+            PulseDamageChannel.Em => EmCode,
+            PulseDamageChannel.Explosive => ExplosiveCode,
+            PulseDamageChannel.Kinetic => KineticCode,
+            _ => ThermalCode,
+        };
+        return new(timeUs, EvePhases.Id(EvePhase.PreDecisionReload), orderKey, EveModules.Id(EveModule.Space),
+            code, ship, BitConverter.DoubleToInt64Bits(request.ThermalDamage), request.RadiusMetres);
+    }
+
+    internal static bool IsPulseCode(int code) => code is ThermalCode or EmCode or ExplosiveCode or KineticCode;
+
+    internal static PulseDamageChannel Channel(int code) => code switch
+    {
+        EmCode => PulseDamageChannel.Em,
+        ExplosiveCode => PulseDamageChannel.Explosive,
+        KineticCode => PulseDamageChannel.Kinetic,
+        _ => PulseDamageChannel.Thermal,
+    };
 
     internal static bool Includes(in Vec3 offset, double radius)
     {
@@ -46,12 +73,12 @@ internal sealed partial class SpaceModule
 
         var origin = Sample(source, context.TimeUs).Position;
         var amount = BitConverter.Int64BitsToDouble(item.Data.Token);
-        ResolvePulse(context, defense, source, source, origin, item.Data.Value, amount);
+        ResolvePulse(context, defense, source, source, origin, item.Data.Value, amount,
+            RadialPulse.Channel(item.Data.Code));
     }
 
     private void ResolvePulse(ModuleContext context, DefenseApi defense, EntityId source, EntityId excluded,
-        in Vec3 origin, double radius, double amount, PulseDamageChannel channel = PulseDamageChannel.Thermal,
-        long commandSeq = -1)
+        in Vec3 origin, double radius, double amount, PulseDamageChannel channel, long commandSeq = -1)
     {
         var profile = channel switch
         {
