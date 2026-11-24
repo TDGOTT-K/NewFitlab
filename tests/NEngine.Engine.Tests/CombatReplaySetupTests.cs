@@ -19,7 +19,7 @@ public sealed class CombatReplaySetupTests
     [Fact]
     public void Documented_setup_json_initializes_t0_and_hashes_decoded_utf8_source()
     {
-        const string source = "// 初始状态\nsetup.place('a',[100,20,30],[1,2,3]);"
+        const string source = "// 初始状态\nsetup.place('a',[100,20,30],[1,2,5]);"
             + "setup.setFractions('a',{shield:.25,armor:.5});setup.setFractions('a',{capacitor:.75});"
             + "setup.lock('a','c');";
         var json = JsonSerializer.Serialize(Pair() with { Setup = source }, FitEvalContract.Json);
@@ -28,7 +28,10 @@ public sealed class CombatReplaySetupTests
         var frame = session.InitialFrame.Entities.Single(e => e.Id == "a");
         var basis = session.Manifest.Entities.Single(e => e.Id == "a").Base;
         Assert.Equal(new double[] { 100, 20, 30 }, frame.Pos);
-        Assert.Equal(new double[] { 1, 2, 3 }, frame.Vel);
+        Assert.Equal(new double[] { 1, 2, 5 }, frame.Vel);
+        var inverseSpeed = 1 / Math.Sqrt(30);
+        Assert.Equal(ReplayJson.Bytes(new[] { inverseSpeed, 2 * inverseSpeed, 5 * inverseSpeed }),
+            ReplayJson.Bytes(frame.Heading));
         Assert.Equal(basis["shield"] * .25, frame.Hp![0]);
         Assert.Equal(basis["armor"] * .5, frame.Hp[1]);
         Assert.Equal(basis["hull"], frame.Hp[2]);
@@ -41,6 +44,14 @@ public sealed class CombatReplaySetupTests
         Assert.Null(CombatReplaySession.Open(Shared.Data, Pair()).Manifest.SetupSourceHash);
         Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<ScenarioInput>(
             json.Replace("\"name\":\"A\"", "\"name\":\"A\",\"position\":[0,0,0]"), FitEvalContract.Json));
+    }
+
+    [Theory, InlineData("1e-175"), InlineData("2e-162"), InlineData("5e-324"), InlineData("1e175")]
+    public void Initial_heading_keeps_direction_when_velocity_squares_leave_normal_range(string speed)
+    {
+        var input = Pair() with { Setup = $"setup.place('c',[1e-150,0,0],[0,{speed},0]);" };
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        Assert.Equal(new double[] { 0, 1, 0 }, session.InitialFrame.Entities.Single(e => e.Id == "c").Heading);
     }
 
     [Theory]

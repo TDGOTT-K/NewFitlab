@@ -162,8 +162,19 @@ internal sealed partial class ReplayProjection
     private T Api<T>(EveModule module) where T : class => runtime.Kernel.Api<T>(EveModules.Id(module));
     private static string ModulePath(FittedModule module) => module.Id;
     private static IReadOnlyList<double> Vector(Vec3 v) => Array.AsReadOnly(new[] { v.X, v.Y, v.Z });
-    private static IReadOnlyList<double> Heading(Vec3 v) =>
-        Vector(v == Vec3.Zero ? new(1, 0, 0) : v * (1 / v.Length()));
+    private static IReadOnlyList<double> Heading(Vec3 v)
+    {
+        if (v == Vec3.Zero) return Vector(new(1, 0, 0));
+
+        // Preserve the ordered sum of squares and reciprocal multiplication for ordinary velocities.
+        var squaredLength = v.X * v.X + v.Y * v.Y + v.Z * v.Z;
+        if (double.IsNormal(squaredLength)) return Vector(v * (1 / Math.Sqrt(squaredLength)));
+
+        // Scale first so a finite nonzero velocity has a squared length between 1 and 3.
+        var largest = Math.Max(Math.Abs(v.X), Math.Max(Math.Abs(v.Y), Math.Abs(v.Z)));
+        var scaled = new Vec3(v.X / largest, v.Y / largest, v.Z / largest);
+        return Vector(scaled * (1 / scaled.Length()));
+    }
     private static ReadOnlyDictionary<string, T> Frozen<T>(Dictionary<string, T> values) => new(values);
     private static readonly (string Name, int Attribute)[] BaseAttributes =
     [
