@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Numerics;
 using System.Text.Json.Serialization;
 using NEngine.Rules.Eve.Combat;
 using NEngine.Scripting;
@@ -163,11 +164,19 @@ internal sealed partial class ScriptObservation(ReplayProjection projection, Rep
     private static object Relative(ReplayEntity observer, ReplayEntity entity)
     {
         var p = Point(entity.Pos) - Point(observer.Pos);
-        var v = Point(entity.Vel) - Point(observer.Vel);
+        var targetVelocity = Point(entity.Vel);
+        var observerVelocity = Point(observer.Vel);
+        var v = targetVelocity - observerVelocity;
         var distance = SampledDistance.Measure(p.X, p.Y, p.Z, out var useHypot);
         if (!(distance > 0))
             return new ScriptRelative(distance, null, null,
                 new { transversal = "notObserved", angular = "notObserved" });
+
+        if ((double.IsInfinity(v.X) || double.IsInfinity(v.Y) || double.IsInfinity(v.Z)) && double.IsFinite(distance))
+        {
+            var speed = TransversalAfterOverflow(p, targetVelocity, observerVelocity, distance);
+            return new ScriptRelative(distance, speed, speed / distance, null);
+        }
 
         // Cross-product magnitude avoids cancellation in |v|² - radial² near parallel motion.
         // Normalize the exceptional offset first so it doesn't overflow or underflow the cross product.
@@ -199,6 +208,39 @@ internal sealed partial class ScriptObservation(ReplayProjection projection, Rep
         var scale = Math.ScaleB(1, -Math.ILogB(distance) - (distance < 1 ? 0 : 1));
         var scaledCross = Vec3.Cross(p * scale, v);
         return Hypot(scaledCross) / (distance * scale);
+    }
+
+    private const int BinaryUnitExponent = -1074; // double.Epsilon is 2^-1074.
+
+    private static double TransversalAfterOverflow(Vec3 p, Vec3 target, Vec3 observer, double distance)
+    {
+        // Use exact integer multiples of double.Epsilon so radial terms cancel even when the
+        // relative velocity exceeds double.MaxValue, and tiny transverse terms survive.
+        var vx = BinaryUnits(target.X) - BinaryUnits(observer.X);
+        var vy = BinaryUnits(target.Y) - BinaryUnits(observer.Y);
+        var vz = BinaryUnits(target.Z) - BinaryUnits(observer.Z);
+        var px = BinaryUnits(p.X);
+        var py = BinaryUnits(p.Y);
+        var pz = BinaryUnits(p.Z);
+        var x = py * vz - pz * vy;
+        var y = pz * vx - px * vz;
+        var z = px * vy - py * vx;
+        var squared = x * x + y * y + z * z;
+
+        // Take the square root at a safe scale. An even shift keeps the scale of the
+        // root an exact power of two, with guard bits retained before conversion to double.
+        var shift = Math.Max(0, (int)squared.GetBitLength() - 62) & ~1;
+        var distanceExponent = Math.ILogB(distance);
+        var scaledDistance = Math.ScaleB(distance, -distanceExponent);
+        var scaledSpeed = Math.Sqrt((ulong)(squared >> shift)) / scaledDistance;
+        return Math.ScaleB(scaledSpeed, shift / 2 + 2 * BinaryUnitExponent - distanceExponent);
+    }
+
+    private static BigInteger BinaryUnits(double value)
+    {
+        if (value == 0) return BigInteger.Zero;
+        var exponent = Math.Max(BinaryUnitExponent, Math.ILogB(value) - 52);
+        return new BigInteger(Math.ScaleB(value, -exponent)) << (exponent - BinaryUnitExponent);
     }
 
     private static double Hypot(Vec3 p) => SampledDistance.Hypot(p.X, p.Y, p.Z);

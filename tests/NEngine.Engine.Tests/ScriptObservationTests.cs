@@ -104,6 +104,40 @@ public sealed partial class ScenarioScriptTests
         finally { await session.CloseAsync(); }
     }
 
+    [Theory]
+    [InlineData(1)]
+    [InlineData(double.Epsilon)]
+    public async Task Initial_contact_motion_serializes_with_overflowing_radial_difference(double speed)
+    {
+        var setup = "setup.place('a',[0,0,0],[-1e308,0,0]);"
+            + FormattableString.Invariant($"setup.place('b',[1,0,0],[1e308,{speed:R},0]);");
+        await AssertInitialContactMotion(setup, 1, speed, speed);
+    }
+
+    [Fact]
+    public async Task Initial_contact_motion_serializes_with_overflowing_diagonal_radial_difference()
+    {
+        const string setup = "setup.place('a',[0,0,0],[-3*2**1021,-4*2**1021,0]);"
+            + "setup.place('b',[3,4,0],[3*2**1021,4*2**1021,5]);";
+        await AssertInitialContactMotion(setup, 5, 5, 1);
+    }
+
+    private static async Task AssertInitialContactMotion(string setup, double distance, double speed, double angular)
+    {
+        var session = CombatReplaySession.Open(Shared.Data, Input() with { Setup = setup },
+            new(Shared.Data) { ScriptSpeed = 0.01 });
+        try
+        {
+            var snapshot = Snapshot(session);
+            Assert.Equal(0, snapshot["time"]!.GetValue<int>());
+            var relative = Ship(snapshot, "b")["relative"]!["a"]!;
+            Assert.Equal(distance, relative["distance"]!.GetValue<double>());
+            Assert.Equal(speed, relative["transversal"]!.GetValue<double>());
+            Assert.Equal(angular, relative["angular"]!.GetValue<double>());
+        }
+        finally { await session.CloseAsync(); }
+    }
+
     private static JsonNode Ship(JsonNode snapshot, string id) => snapshot["ships"]!.AsArray()
         .Single(s => s!["id"]!.GetValue<string>() == id)!;
     private static JsonNode RunSnapshot(JsonNode snapshot, string body)
