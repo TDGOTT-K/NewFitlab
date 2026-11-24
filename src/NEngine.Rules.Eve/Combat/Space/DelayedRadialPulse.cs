@@ -3,11 +3,26 @@ using NEngine.Rules.Eve.Combat.Defense;
 
 namespace NEngine.Rules.Eve.Combat.Space;
 
+public enum PulseDamageChannel
+{
+    Thermal = 0,
+    Em,
+    Explosive,
+    Kinetic,
+}
+
 /// <summary>A fixed world-space point in metres with a delay from the authored command time.</summary>
+/// <param name="Center">Fixed world-space center in metres.</param>
+/// <param name="DelayUs">Delay from the authored command time in microseconds.</param>
+/// <param name="RadiusMetres">Inclusive radius around the center in metres.</param>
+/// <param name="ThermalDamage">Raw hitpoints in the selected channel, using the original payload field name.</param>
 public readonly record struct DelayedRadialPulseRequest(Vec3 Center, long DelayUs, double RadiusMetres,
     double ThermalDamage)
 {
+    public PulseDamageChannel DamageChannel { get; init; }
+
     public bool IsValid() => DelayUs > 0 && DisplacementRequest.Finite(Center)
+        && DamageChannel is >= PulseDamageChannel.Thermal and <= PulseDamageChannel.Kinetic
         && new RadialPulseRequest(RadiusMetres, ThermalDamage).IsValid();
 }
 
@@ -45,6 +60,6 @@ internal sealed partial class SpaceModule
         // Keep the existing single-pulse event digest for recorded replays.
         var commandSeq = definition.DelayedPulses.Length > 1 ? item.Data.OrderKey : -1;
         ResolvePulse(context, defense, item.Data.Entity, EntityId.None, pulse.Center,
-            pulse.RadiusMetres, pulse.ThermalDamage, commandSeq);
+            pulse.RadiusMetres, pulse.ThermalDamage, pulse.DamageChannel, commandSeq);
     }
 }

@@ -1,7 +1,9 @@
 using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 using NEngine.Dogma.Fit;
+using NEngine.Rules.Eve.Combat.Space;
 
 namespace NEngine.Host.Fitting;
 
@@ -43,16 +45,25 @@ public static class FitEvalContract
 
     private static JsonSerializerOptions CreateJson()
     {
+        var resolver = new DefaultJsonTypeInfoResolver();
+        resolver.Modifiers.Add(info =>
+        {
+            if (info.Type == typeof(DelayedRadialPulseRequest))
+                info.Properties.Single(p => p.Name == "damageChannel").ShouldSerialize =
+                    static (_, channel) => (PulseDamageChannel)channel! != PulseDamageChannel.Thermal;
+        });
         var options = new JsonSerializerOptions
         {
             PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
             UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
             RespectRequiredConstructorParameters = true,
             RespectNullableAnnotations = true,
+            TypeInfoResolver = resolver,
         };
         options.Converters.Add(new LowercaseEnum<Rack>());
         options.Converters.Add(new LowercaseEnum<ModuleState>());
         options.Converters.Add(new LowercaseEnum<IssueSeverity>());
+        options.Converters.Add(new LowercaseEnum<PulseDamageChannel>());
         options.MakeReadOnly(populateMissingResolver: true);
         return options;
     }
