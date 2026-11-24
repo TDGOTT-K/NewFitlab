@@ -188,7 +188,7 @@ public sealed class TypeVariationsTests
         // The accepted mutation-preference tail stays before variations, including nonempty false/true rows.
         var tables = new StaticTables { MutaPreferences = [new(47699, 20, false), new(52228, 73, true)] };
         using var empty = new MemoryStream(); StaticFormat.Write(tables, empty);
-        var at = (int)empty.Length - 12;
+        var at = (int)empty.Length - 24; // Empty variations and booster effects extensions.
         tables.TypeVariations = [new(1, 0, 0)];
         using var output = new MemoryStream(); StaticFormat.Write(tables, output);
         var bytes = output.ToArray();

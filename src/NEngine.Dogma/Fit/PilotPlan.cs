@@ -35,6 +35,10 @@ public sealed class PilotPlan(StaticData data)
     private readonly SkillRequirementMetadata metadata = new(data);
 
     public PilotPlanResult Analyze(IReadOnlyList<PilotPlanSlot> draft, SkillProfile profile, PilotPlanSlot? selected)
+        => Analyze(draft, profile, selected, null);
+
+    public PilotPlanResult Analyze(IReadOnlyList<PilotPlanSlot> draft, SkillProfile profile, PilotPlanSlot? selected,
+        IReadOnlyDictionary<int, int[]>? boosterSelections)
     {
         var issues = new List<FitIssue>();
         var prerequisites = new List<PilotPlanRequirement>();
@@ -56,7 +60,7 @@ public sealed class PilotPlan(StaticData data)
         var measurements = new List<PilotPlanSelection>();
         if (admitted.Count > 0)
         {
-            var readings = PilotPlanProgram.Build(data, admitted, profile, issues);
+            var readings = PilotPlanProgram.Build(data, admitted, profile, issues, boosterSelections);
             foreach (var (row, index) in admitted.Select((row, index) => (row, index)))
                 measurements.Add(Measure(row, index + 1, readings, issues));
         }

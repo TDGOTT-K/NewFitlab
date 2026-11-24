@@ -11,6 +11,7 @@ public sealed partial class StaticData
 {
     private readonly StaticTables t;
     private readonly int[] typeIndex, attributeIndex, effectIndex;
+    private readonly int[] boosterEffectIndex;
     private readonly Dictionary<int, int> groupIndex = [], mutaIndex = [];
     private readonly HashSet<int> mutationResultTypes = [];
     private readonly Dictionary<(int MutaplasmidTypeId, int AttributeId), bool> mutaPreferences = [];
@@ -22,6 +23,7 @@ public sealed partial class StaticData
         typeIndex = Dense(t.Types, r => r.TypeId);
         attributeIndex = Dense(t.Attributes, r => r.AttributeId);
         effectIndex = Dense(t.Effects, r => r.EffectId);
+        boosterEffectIndex = Dense(t.BoosterEffects, r => r.EffectId);
         for (var i = 0; i < t.Groups.Length; i++) groupIndex.Add(t.Groups[i].GroupId, i);
         for (var i = 0; i < t.Mutaplasmids.Length; i++) mutaIndex.Add(t.Mutaplasmids[i].TypeId, i);
         foreach (var mapping in t.MutaMappings) mutationResultTypes.Add(mapping.ResultTypeId);
@@ -109,6 +111,8 @@ public sealed partial class StaticData
 
     public bool TryGetEffect(int effectId, out EffectDef row) => TryGet(t.Effects, effectIndex, effectId, out row);
     public ref readonly EffectDef Effect(int effectId) => ref t.Effects[Require(effectIndex, effectId, "effect")];
+    public bool TryGetBoosterEffect(int effectId, out BoosterEffectDeclaration row)
+        => TryGet(t.BoosterEffects, boosterEffectIndex, effectId, out row);
     public ReadOnlySpan<Modifier> Modifiers(in EffectDef effect)
         => t.Modifiers.AsSpan(effect.ModifierStart, effect.ModifierCount);
 

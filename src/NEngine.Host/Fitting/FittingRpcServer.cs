@@ -158,7 +158,7 @@ public sealed class FittingRpcServer
         "fit.evaluate" => evaluator.Evaluate(Read<FitEvalRequest>(parameters)),
         "fit.explainAttribute" => explanation.Explain(
             CharacterSkillContract.Read<AttributeExplanationRequest>(parameters)),
-        "plan.analyze" => pilotPlan.Analyze(CharacterSkillContract.Read<PilotPlanRequest>(parameters)),
+        "plan.analyze" => pilotPlan.Analyze(parameters),
         "fit.turretApplication" => TurretApplicationJson.Serialize(turretApplication.Project(
             CharacterSkillContract.Read<TurretApplicationRequest>(parameters))),
         "fit.capacitorUsage" => capacitorUsage.Project(
