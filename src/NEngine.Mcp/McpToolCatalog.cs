@@ -197,7 +197,7 @@ internal static class McpToolCatalog
         var ship = Required(["id", "team", "name", "fit"], ("id", String()), ("team", String()),
             ("name", String()), ("fit", FitSchema()));
         var command = Required(["tick", "owner", "command"], ("tick", Integer()),
-            ("owner", String()), ("command", ReplayCommandSchema()));
+            ("owner", String()), ("command", AuthoredCommandSchema()));
         var bundle = BundleSchema();
         var scripts = new JsonObject { ["type"] = "object", ["additionalProperties"] = bundle };
         var stations = Array(Required(["id", "serviceDurationUs"], ("id", String()),
@@ -210,6 +210,24 @@ internal static class McpToolCatalog
             ("teams", Array(team)), ("ships", Array(ship)), ("commands", Nullable(Array(command))),
             ("scripts", Nullable(scripts)), ("setup", Nullable(String())), ("stations", Nullable(stations)),
             ("grids", ScenarioGridsSchema()));
+    }
+
+    private static JsonObject AuthoredCommandSchema()
+    {
+        var radius = Number();
+        radius["exclusiveMinimum"] = 0;
+        radius["description"] = "Finite inclusive radius in metres, centred on the source at command time.";
+        var damage = Number();
+        damage["exclusiveMinimum"] = 0;
+        damage["description"] = "Raw hitpoints in the selected damage channel, subject to the Host admission limit.";
+        var channel = Enum("thermal", "em", "explosive", "kinetic");
+        channel["default"] = "thermal";
+        var pulse = Nullable(Required(["radiusMetres", "thermalDamage"],
+            ("radiusMetres", radius), ("thermalDamage", damage), ("damageChannel", channel)));
+        pulse["description"] = "Required payload for action=radialPulse, an immediate scenario-authored pulse.";
+        var command = ReplayCommandSchema();
+        command["properties"]!["radialPulse"] = pulse;
+        return command;
     }
 
     private static JsonObject ScenarioGridsSchema()
