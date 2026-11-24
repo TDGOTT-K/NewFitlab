@@ -1,0 +1,32 @@
+{
+  "seed": 17,
+  "durationSeconds": 5,
+  "teams": [
+    {"id": "red", "name": "Red", "color": "#c44"},
+    {"id": "blue", "name": "Blue", "color": "#44c"}
+  ],
+  "ships": [
+    {
+      "id": "observer", "team": "red", "name": "Observer",
+      "fit": {
+        "schemaVersion": "fit-eval-v1", "hullTypeId": 587,
+        "modules": [], "drones": [], "implants": [], "boosters": [],
+        "skills": {"defaultLevel": 5, "levels": {}}
+      }
+    },
+    {
+      "id": "contact", "team": "blue", "name": "Contact",
+      "fit": {
+        "schemaVersion": "fit-eval-v1", "hullTypeId": 587,
+        "modules": [], "drones": [], "implants": [], "boosters": [],
+        "skills": {"defaultLevel": 5, "levels": {}}
+      }
+    }
+  ],
+  "setup": "setup.place('observer',[0,0,0],[0,0,0]);setup.place('contact',[2,2,1],[0,0,0]);",
+  "scripts": {
+    "red": {
+      "main.js": "module.exports.loop = () => { const distance = Game.getObjectById('contact').relative.observer.distance; const query = range => Game.directionalContacts('observer', {x: 1, y: 0, z: 0}, range, 360); Memory.boundary = [Game.time, distance, query(distance), query(2.9999999999999996)]; };"
+    }
+  }
+}
