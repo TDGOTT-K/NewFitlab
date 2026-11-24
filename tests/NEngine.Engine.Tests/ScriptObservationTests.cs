@@ -11,13 +11,6 @@ public sealed partial class ScenarioScriptTests
          new("other", new(edge, -10000, -10000), new(20000, 10000, 10000))];
     private static JsonNode Snapshot(CombatReplaySession session) => Node(session.Observe("red"))["observation"]!;
 
-    private static string CanonicalObservationText(object snapshot)
-    {
-        var text = typeof(ReplayJson).GetMethod("Text", System.Reflection.BindingFlags.Static
-            | System.Reflection.BindingFlags.NonPublic)!.MakeGenericMethod(snapshot.GetType());
-        return (string)text.Invoke(null, [snapshot])!;
-    }
-
     [Fact]
     public async Task Direct_observation_writer_matches_canonical_bytes_for_each_owner()
     {
@@ -27,16 +20,12 @@ public sealed partial class ScenarioScriptTests
         var session = CombatReplaySession.Open(Shared.Data, input);
         try
         {
-            var writer = typeof(CombatReplaySession).Assembly.GetType(
-                "NEngine.Host.CombatReplay.ScriptObservationJson")!;
-            var write = writer.GetMethod("Text", System.Reflection.BindingFlags.Static
-                | System.Reflection.BindingFlags.NonPublic)!;
             foreach (var owner in new[] { "red", "blue" })
             {
                 var observed = session.Observe(owner);
-                var snapshot = observed.GetType().GetProperty("observation")!.GetValue(observed)!;
-                var canonical = CanonicalObservationText(snapshot);
-                var direct = (string)write.Invoke(null, [snapshot])!;
+                var snapshot = (ScriptSnapshot)observed.GetType().GetProperty("observation")!.GetValue(observed)!;
+                var canonical = ReplayJson.Text(snapshot);
+                var direct = ScriptObservationJson.Text(snapshot);
                 Assert.Equal(Encoding.UTF8.GetBytes(canonical), Encoding.UTF8.GetBytes(direct));
             }
         }
@@ -46,11 +35,6 @@ public sealed partial class ScenarioScriptTests
     [Fact]
     public void Direct_observation_writer_preserves_null_empty_and_large_integer_values()
     {
-        var snapshotType = typeof(CombatReplaySession).Assembly.GetType(
-            "NEngine.Host.CombatReplay.ScriptSnapshot")!;
-        var writer = snapshotType.Assembly.GetType("NEngine.Host.CombatReplay.ScriptObservationJson")!;
-        var write = writer.GetMethod("Text", System.Reflection.BindingFlags.Static
-            | System.Reflection.BindingFlags.NonPublic)!;
         IReadOnlyDictionary<string, object?> ship = new Dictionary<string, object?>
         {
             ["unicode"] = "雪 🚀 " + (char)34 + (char)10,
@@ -63,11 +47,33 @@ public sealed partial class ScenarioScriptTests
                 }),
             ["nullable"] = null,
         };
-        var ships = Array.AsReadOnly(new[] { ship });
-        var snapshot = Activator.CreateInstance(snapshotType, [31, "owner-α", ships, Array.Empty<object>(), null])!;
-        var canonical = CanonicalObservationText(snapshot);
-        var direct = (string)write.Invoke(null, [snapshot])!;
+        var snapshot = new ScriptSnapshot(31, "owner-α", Array.AsReadOnly(new[] { ship }), Array.Empty<object>());
+        var canonical = ReplayJson.Text(snapshot);
+        var direct = ScriptObservationJson.Text(snapshot);
         Assert.Equal(Encoding.UTF8.GetBytes(canonical), Encoding.UTF8.GetBytes(direct));
+    }
+
+    [Theory]
+    [InlineData(1e200)]
+    [InlineData(1e-200)]
+    public async Task Displaced_contact_at_inclusive_range_is_serialized_for_the_next_tick(double offset)
+    {
+        const string source = "module.exports.loop=()=>{Memory.distance=Game.getObjectById('b').relative.a.distance;};";
+        var move = new ReplayCommand("b", "displaceAfter") { Displacement = new(new(offset, 0, 0), 250_000) };
+        var input = Input(source, 2) with { Setup = null, Commands = [new(1, "blue", move)] };
+        var session = CombatReplaySession.Open(Shared.Data, input, new(Shared.Data) { ScriptSpeed = 0.01 });
+        try
+        {
+            session.Step("displace", 0);
+            var contact = Assert.Single(session.DirectionalContacts("red", 1, "a", new(1, 0, 0), offset, 0));
+            Assert.Equal("b", contact);
+            var distance = Ship(Snapshot(session), contact)["relative"]!["a"]!["distance"]!.GetValue<double>();
+            Assert.Equal(offset, distance);
+            Assert.Equal(2, Assert.Single(session.Step("observe", 1).Frames).Tick);
+            var memory = JsonNode.Parse(Node(session.Observe("red"))["memory"]!.GetValue<string>())!;
+            Assert.Equal(distance, memory["distance"]!.GetValue<double>());
+        }
+        finally { await session.CloseAsync(); }
     }
 
     private static JsonNode Ship(JsonNode snapshot, string id) => snapshot["ships"]!.AsArray()
