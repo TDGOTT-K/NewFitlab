@@ -49,8 +49,12 @@ public static class FitEvalContract
         resolver.Modifiers.Add(info =>
         {
             if (info.Type == typeof(DelayedRadialPulseRequest))
+            {
                 info.Properties.Single(p => p.Name == "damageChannel").ShouldSerialize =
                     static (_, channel) => (PulseDamageChannel)channel! != PulseDamageChannel.Thermal;
+                info.Properties.Single(p => p.Name == "reportResolution").ShouldSerialize =
+                    static (_, report) => (bool)report!;
+            }
         });
         var options = new JsonSerializerOptions
         {

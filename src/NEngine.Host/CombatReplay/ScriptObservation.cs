@@ -111,6 +111,7 @@ internal sealed partial class ScriptObservation(ReplayProjection projection, Rep
         var visible = frame.Events.Where(e => e.Kind == "warpFailed"
             && e.SourceId is not null && own.Contains(e.SourceId)
             || (e.SourceId is not null || e.TargetId is not null)
+            && e.Kind != "radialPulseResolved"
             && (e.SourceId is null || ids.Contains(e.SourceId)) && (e.TargetId is null || ids.Contains(e.TargetId))
             && (e.Kind == "destroyed" || e.SourceId is not null && own.Contains(e.SourceId))).ToHashSet();
 
