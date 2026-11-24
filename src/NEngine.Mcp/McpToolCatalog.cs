@@ -3,7 +3,7 @@ using NEngine.Host.Fitting;
 
 namespace NEngine.Mcp;
 
-internal static class McpToolCatalog
+internal static partial class McpToolCatalog
 {
     private static readonly JsonObject[] tools =
     [
@@ -212,30 +212,14 @@ internal static class McpToolCatalog
             ("grids", ScenarioGridsSchema()));
     }
 
-    private static JsonObject AuthoredCommandSchema()
-    {
-        var radius = Number();
-        radius["exclusiveMinimum"] = 0;
-        radius["description"] = "Finite inclusive radius in metres, centred on the source at command time.";
-        var damage = Number();
-        damage["exclusiveMinimum"] = 0;
-        damage["description"] = "Raw hitpoints in the selected damage channel, subject to the Host admission limit.";
-        var channel = Enum("thermal", "em", "explosive", "kinetic");
-        channel["default"] = "thermal";
-        var pulse = Nullable(Required(["radiusMetres", "thermalDamage"],
-            ("radiusMetres", radius), ("thermalDamage", damage), ("damageChannel", channel)));
-        pulse["description"] = "Required payload for action=radialPulse, an immediate scenario-authored pulse.";
-        var command = ReplayCommandSchema();
-        command["properties"]!["radialPulse"] = pulse;
-        return command;
-    }
+    private static JsonObject WorldPointSchema()
+        => Required(["x", "y", "z"], ("x", Number()), ("y", Number()), ("z", Number()));
 
     private static JsonObject ScenarioGridsSchema()
     {
         var id = String();
         id["minLength"] = 1;
-        var point = Required(["x", "y", "z"], ("x", Number()), ("y", Number()), ("z", Number()));
-        var grid = Required(["id", "min", "max"], ("id", id), ("min", point), ("max", point.DeepClone()));
+        var grid = Required(["id", "min", "max"], ("id", id), ("min", WorldPointSchema()), ("max", WorldPointSchema()));
         var grids = Nullable(Array(grid));
         grids["description"] = "Non-overlapping grids with unique IDs and half-open bounds in metres. "
             + "On each axis, coordinates are finite and min is inclusive and less than the exclusive max. "
