@@ -122,12 +122,21 @@ public sealed class RadialPulseTests
         finally { await session.CloseAsync(); }
     }
 
-    [Fact]
-    public async Task Fixed_point_pulse_samples_due_positions_after_displacement_and_replays()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Fixed_point_pulse_samples_due_positions_after_displacement_and_replays(bool report)
     {
+        var payload = JsonSerializer.SerializeToNode(DelayedPulse, FitEvalContract.Json)!;
+        payload["radialPulseAfter"]!["reportResolution"] = report;
+        var pulse = payload.Deserialize<ReplayCommand>(FitEvalContract.Json)!;
+        if (!report) Assert.Equal(ReplayJson.Bytes(DelayedPulse), ReplayJson.Bytes(pulse));
+        var miss = pulse with { Ship = "edge", RadialPulseAfter = pulse.RadialPulseAfter!.Value with
+            { Center = new(10_000, 0, 0) } };
         var move = new ReplayCommand("inside", "displaceAfter", TimeUs: At)
             { Displacement = new(new(-101, 0, 0), Due - At) };
-        var input = Input(new(1, "red", DelayedPulse), new(1, "blue", move)) with
+        var input = Input(report ? [new(1, "red", pulse), new(1, "blue", move), new(1, "red", miss)]
+            : [new(1, "red", pulse), new(1, "blue", move)]) with
         {
             DurationSeconds = 4,
             Setup = """
@@ -140,7 +149,7 @@ public sealed class RadialPulseTests
         var session = CombatReplaySession.Open(Shared.Data, input);
         try
         {
-            Assert.True(session.Apply("manual", 0, "red", [DelayedPulse]).Accepted);
+            Assert.True(session.Apply("manual", 0, "red", [pulse]).Accepted);
             var pending = session.Step("pending", session.Revision, 2, 30_000).Frames;
             Assert.Single(pending[0].Events,
                 e => e.Kind == "commandApplied" && e.SourceId == "source" && e.TimeUs == At);
@@ -148,12 +157,14 @@ public sealed class RadialPulseTests
                 Assert.Single(pending[0].Events, e => e.Kind == "commandRejected").Details["reason"]);
             Assert.All(pending, frame =>
             {
-                Assert.DoesNotContain(frame.Events, e => e.Kind == "radialPulseHit");
+                Assert.DoesNotContain(frame.Events, e => e.Kind is "radialPulseHit" or "radialPulseResolved");
                 Assert.Equal(session.InitialFrame.Entities.Select(e => e.Hp![0]), frame.Entities.Select(e => e.Hp![0]));
             });
             using var file = new ReplayTestFile();
             session.Export(file.Path);
             file.Verify();
+            var recorded = file.Read()[2]["record"]!["commands"]![1]!["command"]!["radialPulseAfter"]!;
+            Assert.Equal(report ? true : (bool?)null, (bool?)recorded["reportResolution"]);
             var frames = session.Step("due", session.Revision, 2, 30_000).Frames;
             var hits = frames[0].Events.Where(e => e.Kind == "radialPulseHit").ToArray();
             Assert.Equal(new[] { "edge", "inside", "source" }, hits.Select(e => e.TargetId));
@@ -164,9 +175,17 @@ public sealed class RadialPulseTests
                 var applied = JsonSerializer.SerializeToElement(hit.Details["applied"]);
                 Assert.Equal(40, applied.GetProperty("shield").GetDouble());
             });
-            Assert.DoesNotContain(frames[1].Events, e => e.Kind == "radialPulseHit");
+            Assert.DoesNotContain(frames[1].Events, e => e.Kind is "radialPulseHit" or "radialPulseResolved");
             session.Export(file.Path);
             file.Verify();
+            var wireEvents = file.Read()[4]["frame"]!["events"]!.AsArray()
+                .Where(e => (string?)e!["kind"] == "radialPulseResolved");
+            string[] authors = report ? ["source", "edge"] : [];
+            Assert.Equal(ReplayJson.Bytes(authors.Select((sourceId, i) => new
+            {
+                seq = hits[^1].Seq + 1 + i, timeUs = Due, kind = "radialPulseResolved",
+                sourceId, targetId = (string?)null, module = (string?)null, commandSeq = 1L + i,
+            })), ReplayJson.Bytes(wireEvents));
         }
         finally { await session.CloseAsync(); }
     }

@@ -58,6 +58,12 @@ internal sealed partial class ReplayProjection
                     Velocity = Point(positions[(e.CauseSequence, 4)]),
                     Heading = Point(positions[(e.CauseSequence, 5)]) };
             }
+            if (e.Code == (int)ProjectionFact.RadialPulseResolved)
+            {
+                result.Add(Event(e.TimeUs, "radialPulseResolved", Name(e.Source), null, null,
+                    new() { ["commandSeq"] = commandIds[e.Sequence] }));
+                continue;
+            }
             if (e.Code >= 10000 && e.Code is not ((int)ProjectionFact.Deactivated
                 or (int)ProjectionFact.LockStarted or (int)ProjectionFact.LockCompleted
                 or (int)ProjectionFact.RadialPulseHit)) continue;

@@ -7,6 +7,7 @@ namespace NEngine.Rules.Eve.Combat;
 /// <summary>Opt-in numerical facts for cold replay projection; no UI, strings, JSON or allocations in ticks.</summary>
 public enum ProjectionFact
 {
+    RadialPulseResolved = 10015, // 10014 is reserved for authored displacement completion (#1016).
     PositionX = 10001, PositionY, PositionZ, ProjectileSpawned, ProjectileRemoved,
     AppliedShield, AppliedArmor, AppliedHull, LockStarted, LockCompleted, Deactivated, CommandIdentity,
     RadialPulseHit,

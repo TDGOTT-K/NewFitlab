@@ -21,6 +21,9 @@ public readonly record struct DelayedRadialPulseRequest(Vec3 Center, long DelayU
 {
     public PulseDamageChannel DamageChannel { get; init; }
 
+    /// <summary>Include the due-time evaluation in combat replay, even when it hits nothing.</summary>
+    public bool ReportResolution { get; init; }
+
     public bool IsValid() => DelayUs > 0 && DisplacementRequest.Finite(Center)
         && DamageChannel is >= PulseDamageChannel.Thermal and <= PulseDamageChannel.Kinetic
         && new RadialPulseRequest(RadiusMetres, ThermalDamage).IsValid();
@@ -57,9 +60,18 @@ internal sealed partial class SpaceModule
     {
         var pulse = definition.DelayedPulses[(int)item.Data.Token];
         var defense = context.Api<DefenseApi>(EveModules.Id(EveModule.Defense));
+        var author = item.Data.Entity;
         // Keep the existing single-pulse event digest for recorded replays.
         var commandSeq = definition.DelayedPulses.Length > 1 ? item.Data.OrderKey : -1;
-        ResolvePulse(context, defense, item.Data.Entity, EntityId.None, pulse.Center,
+        ResolvePulse(context, defense, author, EntityId.None, pulse.Center,
             pulse.RadiusMetres, pulse.ThermalDamage, pulse.DamageChannel, commandSeq);
+        if (definition.ReplayProjection && pulse.ReportResolution)
+        {
+            var resolution = context.Emit((int)ProjectionFact.RadialPulseResolved, author, EntityId.None,
+                EntityId.None, 0);
+            // Even a single pulse's resolution carries the original command sequence.
+            ProjectionFacts.CommandIdentity(context, author, EntityId.None, EntityId.None,
+                resolution, item.Data.OrderKey);
+        }
     }
 }
