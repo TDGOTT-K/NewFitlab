@@ -27,7 +27,7 @@ internal static class ScenarioAuthoredCommands
                 or { Quantity: not null } or { Enabled: not null } or { ChargeTypeId: not null };
             if (command.Action == Displace)
             {
-                if (command.Displacement is not { } request || !request.ToRequest().IsValid() || extra)
+                if (command.Displacement is not { } request || !request.IsValid() || extra)
                     throw new ScenarioFault("INVALID_INPUT", path + "/command/displacement");
                 if (++count > CombatAdmission.ScenarioDisplacementLimit)
                     throw new ScenarioFault("INVALID_INPUT", "commands/displacement");

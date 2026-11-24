@@ -13,7 +13,7 @@ public sealed class DelayedDisplacementTests
     private const long Due = 2_500_000;
     private static readonly Vec3 Offset = new(1_000, -250, 125);
     private static ReplayCommand Move => new("a", "displaceAfter", TimeUs: Start)
-        { Displacement = new(Offset, Due - Start) };
+        { Displacement = new DisplacementRequest(Offset, Due - Start) };
     private static ReplayCommand ReportedMove => Move with
         { Displacement = Move.Displacement!.Value with { ReportCompletion = true } };
     private static ScenarioInput Input(params ScenarioCommand[] commands) => new(839, 4,
@@ -110,6 +110,10 @@ public sealed class DelayedDisplacementTests
             session.Export(file.Path);
             file.Verify();
             var lines = file.Read();
+            var wireEvents = lines[4]["frame"]!["events"]!.AsArray()
+                .Where(e => e!["kind"]!.GetValue<string>() == "displacementCompleted");
+            Assert.Equal(report ? [0L, 2L] : [], wireEvents.Select(e => e!["commandSeq"]!.GetValue<long>()));
+            Assert.All(wireEvents, e => Assert.False(e!.AsObject().ContainsKey("details")));
             var displacement = lines[2]["record"]!["commands"]![0]!["command"]!["displacement"]!;
             Assert.Equal(report ? true : (bool?)null, displacement["reportCompletion"]?.GetValue<bool>());
             displacement["delayUs"] = 1;

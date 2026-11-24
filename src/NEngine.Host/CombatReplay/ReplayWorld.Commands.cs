@@ -48,7 +48,7 @@ internal sealed partial class ReplayWorld
             var pulseIndex = Definition.DelayedPulses.IndexOf(pulse);
             return [DelayedRadialPulse.Start(time, record.CommandSeq, ship, pulseIndex)];
         }
-        var request = record.Command.Displacement!.Value.ToRequest();
+        var request = record.Command.Displacement!.Value;
         if (request.DelayUs > long.MaxValue - time) return Reject(record, "INVALID_ARGS");
         var requestIndex = Definition.Displacements.IndexOf(request);
         return [DelayedDisplacement.Start(time, record.CommandSeq, ship, requestIndex)];

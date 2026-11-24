@@ -2,6 +2,7 @@ using NEngine.Host.Fitting;
 using NEngine.Dogma.Fit;
 using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Space;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace NEngine.Host.CombatReplay;
@@ -30,14 +31,6 @@ public sealed record InitialShipState(string Id, Vec3 Position, Vec3 Velocity, I
 public sealed record ReplayInitialState(IReadOnlyList<InitialShipState> Ships);
 public sealed record SetupLocation(string File, int Line, int Column);
 public sealed record ScenarioSupply(int Loaded, int Reserve);
-public readonly record struct ScenarioDisplacement(Vec3 Offset, long DelayUs)
-{
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-    public bool ReportCompletion { get; init; }
-
-    internal DisplacementRequest ToRequest() => new(Offset, DelayUs) { ReportCompletion = ReportCompletion };
-}
-
 public sealed record ReplayCommand(string Ship, string Action, string? Module = null, string? Target = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] long? TimeUs = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double? Range = null,
@@ -45,13 +38,31 @@ public sealed record ReplayCommand(string Ship, string Action, string? Module = 
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? Enabled = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? ChargeTypeId = null)
 {
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public ScenarioDisplacement? Displacement { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull), JsonConverter(typeof(DisplacementRequestJson))]
+    public DisplacementRequest? Displacement { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public RadialPulseRequest? RadialPulse { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public DelayedRadialPulseRequest? RadialPulseAfter { get; init; }
 }
+
+// The engine request keeps its typed API and the Host controls the replay wire shape.
+internal sealed class DisplacementRequestJson : JsonConverter<DisplacementRequest>
+{
+    private readonly record struct Payload(Vec3 Offset, long DelayUs,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool ReportCompletion = false);
+
+    public override DisplacementRequest Read(ref Utf8JsonReader reader, Type typeToConvert,
+        JsonSerializerOptions options)
+    {
+        var payload = JsonSerializer.Deserialize<Payload>(ref reader, options);
+        return new(payload.Offset, payload.DelayUs) { ReportCompletion = payload.ReportCompletion };
+    }
+
+    public override void Write(Utf8JsonWriter writer, DisplacementRequest value, JsonSerializerOptions options) =>
+        JsonSerializer.Serialize(writer, new Payload(value.Offset, value.DelayUs, value.ReportCompletion), options);
+}
+
 public sealed record ScenarioCommand(int Tick, string Owner, ReplayCommand Command);
 public sealed record MissingField(string Field, string Scope, string Reason);
 public sealed record MechanismDiagnostic(string Path, int TypeId, int EffectId, string Reason);
