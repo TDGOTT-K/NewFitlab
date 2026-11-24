@@ -18,13 +18,21 @@ internal sealed class ScenarioWorker
     internal ScenarioWorker(CombatReplaySession session)
     {
         Session = session;
-        var thread = new Thread(() =>
-        {
-            foreach (var work in queue.GetConsumingEnumerable()) work();
-            queue.Dispose(); stopping.Dispose();
-            exited.SetResult();
-        }) { IsBackground = true, Name = "scenario:" + session.SessionId };
+        var thread = new Thread(Consume) { IsBackground = true, Name = "scenario:" + session.SessionId };
         thread.Start();
+    }
+
+    private void Consume()
+    {
+        foreach (var work in queue.GetConsumingEnumerable()) work();
+
+        // The enumerator can finish while Close is still inside CompleteAdding.
+        lock (gate)
+        {
+            queue.Dispose();
+            stopping.Dispose();
+        }
+        exited.SetResult();
     }
 
     internal Task<object> Run(Func<CancellationToken, object> operation, Task delivered)
