@@ -42,9 +42,11 @@ internal sealed partial class ReplayWorld
             return [RadialPulse.Emit(time, record.CommandSeq, ship, record.Command.RadialPulse!.Value)];
         if (record.Command.Action == ScenarioAuthoredCommands.DelayedPulse)
         {
-            if (record.Command.RadialPulseAfter!.Value.DelayUs > long.MaxValue - time)
-                return Reject(record, "INVALID_ARGS");
-            return [DelayedRadialPulse.Start(time, record.CommandSeq, ship)];
+            var pulse = record.Command.RadialPulseAfter!.Value;
+            if (pulse.DelayUs > long.MaxValue - time) return Reject(record, "INVALID_ARGS");
+            // Equal payloads can use the same definition; the order key identifies each command.
+            var pulseIndex = Definition.DelayedPulses.IndexOf(pulse);
+            return [DelayedRadialPulse.Start(time, record.CommandSeq, ship, pulseIndex)];
         }
         var request = record.Command.Displacement!.Value;
         if (request.DelayUs > long.MaxValue - time) return Reject(record, "INVALID_ARGS");

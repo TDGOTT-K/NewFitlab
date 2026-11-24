@@ -26,12 +26,13 @@ public sealed class CombatDefinition
     private readonly FittedModule[] modules;
     private readonly DroneDefinition[] drones;
     private readonly DisplacementRequest[] displacements;
+    private readonly DelayedRadialPulseRequest[] delayedPulses;
 
     internal CombatDefinition(ulong seed, ShipDefinition[] ships, ShipDefinition[] bodies, int[] shipEntities,
         int[] droneEntities, FittedModule[] modules, int missileCapacity, DroneDefinition[] drones,
         bool destructionLifecycle = false, bool reloadLifecycle = false, bool stationLifecycle = false,
         bool replayProjection = false, bool scriptControls = false, DisplacementRequest[]? displacements = null,
-        int pulseHitCapacity = 0, DelayedRadialPulseRequest? delayedPulse = null)
+        int pulseHitCapacity = 0, DelayedRadialPulseRequest[]? delayedPulses = null)
     {
         Seed = seed;
         this.ships = ships;
@@ -49,7 +50,7 @@ public sealed class CombatDefinition
         this.drones = drones;
         this.displacements = displacements ?? [];
         PulseHitCapacity = pulseHitCapacity;
-        DelayedPulse = delayedPulse;
+        this.delayedPulses = delayedPulses ?? [];
         DestructionLifecycle = destructionLifecycle;
         ReloadLifecycle = reloadLifecycle;
         StationLifecycle = stationLifecycle;
@@ -65,6 +66,7 @@ public sealed class CombatDefinition
     public int MissileCapacity { get; }
     public ReadOnlySpan<DroneDefinition> Drones => drones;
     public ReadOnlySpan<DisplacementRequest> Displacements => displacements;
+    public ReadOnlySpan<DelayedRadialPulseRequest> DelayedPulses => delayedPulses;
     public bool HasDrones => Drones.Length != 0;
     public bool DestructionLifecycle { get; }
     public bool ReloadLifecycle { get; }
@@ -73,7 +75,6 @@ public sealed class CombatDefinition
     public bool ScriptControls { get; }
     internal bool LiveControls { get; }
     internal int PulseHitCapacity { get; }
-    internal DelayedRadialPulseRequest? DelayedPulse { get; }
     public EntityId Ship(int ordinal) => new(shipEntities[ordinal], 0);
     public EntityId Drone(int ordinal) => new(droneEntities[ordinal], 0);
     public EntityId Module(int ordinal) => new(bodies.Length + ordinal, 0);

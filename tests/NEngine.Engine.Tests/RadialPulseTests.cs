@@ -65,16 +65,21 @@ public sealed class RadialPulseTests
     }
 
     [Fact]
-    public async Task Same_time_pulses_share_the_existing_command_budget()
+    public async Task Two_due_pulses_fit_alongside_a_full_immediate_pulse_batch()
     {
         const int limit = CombatAdmission.ReplayCommandSeedLimit;
-        var pulse = Pulse with { RadialPulse = new(10_000, 1) };
-        var commands = Enumerable.Repeat(new ScenarioCommand(1, "red", pulse), limit + 1).ToArray();
-        var session = CombatReplaySession.Open(Shared.Data, Input(commands));
+        var pulse = Pulse with { TimeUs = Due, RadialPulse = new(10_000, 1) };
+        var delayed = DelayedPulse with { RadialPulseAfter = new(new(0, 0, 0), Due - At, 10_000, 1) };
+        var commands = Enumerable.Repeat(new ScenarioCommand(3, "red", pulse), limit + 1);
+        var input = Input([new(1, "red", delayed), new(1, "red", delayed), .. commands]) with { DurationSeconds = 3 };
+        var session = CombatReplaySession.Open(Shared.Data, input);
         try
         {
-            var events = Assert.Single(session.Step("step", 0).Frames).Events;
-            Assert.Equal(limit * 3, events.Count(e => e.Kind == "radialPulseHit"));
+            var events = session.Step("step", 0, 3, 30_000).Frames[2].Events;
+            var hits = events.Where(e => e.Kind == "radialPulseHit").ToArray();
+            Assert.Equal(limit * 3 + 2 * 4, hits.Length);
+            Assert.All(hits.Take(4), hit => Assert.Equal(0L, hit.Details["commandSeq"]));
+            Assert.All(hits.Skip(4).Take(4), hit => Assert.Equal(1L, hit.Details["commandSeq"]));
             Assert.Equal("COMMAND_LIMIT",
                 Assert.Single(events, e => e.Kind == "commandRejected").Details["reason"]);
         }
@@ -164,13 +169,51 @@ public sealed class RadialPulseTests
         finally { await session.CloseAsync(); }
     }
 
-    [Fact]
-    public void Rejects_second_delayed_pulse_even_on_another_tick()
+    [Theory]
+    [InlineData(0L)]
+    [InlineData(1_000_000L)]
+    public async Task Two_fixed_centers_keep_independent_due_times_and_hit_attribution(long laterUs)
     {
-        var input = Input(new(1, "red", DelayedPulse), new(2, "red", DelayedPulse));
+        var first = DelayedPulse with { RadialPulseAfter = new(new(600, 0, 0), Due - At, 600, 50) };
+        var second = DelayedPulse with { RadialPulseAfter = new(new(1010, 0, 0), Due - At + laterUs, 100, 25) };
+        var input = Input(new(1, "red", first), new(1, "red", second)) with { DurationSeconds = 4 };
+        var session = CombatReplaySession.Open(Shared.Data, input);
+        try
+        {
+            var pending = session.Step("pending", 0, 2, 30_000).Frames.SelectMany(f => f.Events).ToArray();
+            Assert.Equal(new object?[] { 0L, 1L }, pending.Where(e => e.Kind == "commandApplied")
+                .Select(e => e.Details["commandSeq"]));
+            Assert.DoesNotContain(pending, e => e.Kind == "radialPulseHit");
+            using var file = new ReplayTestFile();
+            session.Export(file.Path);
+            file.Verify();
+            var hits = session.Step("due", session.Revision, 2, 30_000).Frames.SelectMany(f => f.Events)
+                .Where(e => e.Kind == "radialPulseHit").ToArray();
+            Assert.Equal(new[] { "inside", "source", "inside" }, hits.Select(e => e.TargetId));
+            Assert.All(hits.Take(2), hit => AssertHit(hit, 0L, Due, 40));
+            AssertHit(hits[2], 1L, Due + laterUs, 20);
+            session.Export(file.Path);
+            file.Verify();
+        }
+        finally { await session.CloseAsync(); }
+    }
+
+    private static void AssertHit(ReplayEvent hit, long commandSeq, long timeUs, double shieldLoss)
+    {
+        Assert.Equal("source", hit.SourceId);
+        Assert.Equal(commandSeq, hit.Details["commandSeq"]);
+        Assert.Equal(timeUs, hit.TimeUs);
+        Assert.Equal(shieldLoss, JsonSerializer.SerializeToElement(hit.Details["applied"])
+            .GetProperty("shield").GetDouble(), 9);
+    }
+
+    [Fact]
+    public void Rejects_third_delayed_pulse_even_on_another_tick()
+    {
+        var input = Input(new(1, "red", DelayedPulse), new(1, "red", DelayedPulse), new(2, "red", DelayedPulse));
         var fault = Assert.Throws<ScenarioFault>(() => CombatReplaySession.Open(Shared.Data, input));
         Assert.Equal("INVALID_INPUT", fault.Code);
-        Assert.Equal("commands/1/command/radialPulseAfter", fault.Path);
+        Assert.Equal("commands/2/command/radialPulseAfter", fault.Path);
     }
 
     [Theory]

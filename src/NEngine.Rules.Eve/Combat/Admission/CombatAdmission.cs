@@ -45,7 +45,7 @@ public static partial class CombatAdmission
     private static CombatAdmissionResult Compile(CombatScenario input, bool replayProjection,
         bool scriptControls, IReadOnlyDictionary<CompiledFit, FitResult>? evaluated,
         DisplacementRequest[]? displacements = null, int pulseCommandsPerTick = 0,
-        DelayedRadialPulseRequest? delayedPulse = null)
+        DelayedRadialPulseRequest[]? delayedPulses = null)
     {
         var bodiesInput = new CombatShipInput[input.Ships.Count];
         for (var i = 0; i < bodiesInput.Length; i++) bodiesInput[i] = input.Ships[i];
@@ -156,12 +156,13 @@ public static partial class CombatAdmission
         if (droneOrdersError != CombatAdmissionError.None) return Reject(droneOrdersError, "droneCommands");
         var compiledModules = new FittedModule[modules.Count];
         modules.CopyTo(compiledModules);
+        var delayedPulseCount = delayedPulses?.Length ?? 0;
         var combat = new CombatDefinition(input.Seed, shipDefinitions, bodies, shipEntities, droneEntities,
             compiledModules, (int)projectiles, drones,
             prepared || input.Commands is not null || input.DroneCommands is not null,
             input.ReloadCommands is not null,
             input.Station is not null, replayProjection, scriptControls, displacements,
-            pulseCommandsPerTick * Math.Max(0, hull - 1) + (delayedPulse.HasValue ? hull : 0), delayedPulse);
+            pulseCommandsPerTick * Math.Max(0, hull - 1) + delayedPulseCount * hull, delayedPulses);
         var factories = new List<IModuleFactory>
         {
             new CapacitorFactory(combat), new DefenseFactory(combat), new SpaceFactory(combat),
@@ -227,7 +228,7 @@ public static partial class CombatAdmission
             if (admittedDrone.Parameters.RuntimeOrders) events += 2;
         var commandWork = replayProjection ? ReplayCapacity(combat, ref events) : 0;
         // One completion per delayed request, including cases where all delays cross the same boundary.
-        var delayedCompletions = combat.Displacements.Length + (delayedPulse.HasValue ? 1 : 0);
+        var delayedCompletions = combat.Displacements.Length + delayedPulseCount;
         events += delayedCompletions;
         commandWork += delayedCompletions;
         var kernel = SimulationAdmission.Compile(new(capacity, combat.EntityCount, EvePhases.Count, events,

@@ -46,8 +46,8 @@ internal static class ScenarioAdmission
             PulseCommandsPerTick = (input.Commands ?? []).Where(c => c.Command.Action == ScenarioAuthoredCommands.Pulse)
                 .GroupBy(c => c.Tick).Select(g => Math.Min(g.Count(), CombatAdmission.ReplayCommandSeedLimit))
                 .DefaultIfEmpty().Max(),
-            DelayedPulse = input.Commands?.SingleOrDefault(
-                c => c.Command.Action == ScenarioAuthoredCommands.DelayedPulse)?.Command.RadialPulseAfter,
+            DelayedPulses = input.Commands?.Where(c => c.Command.Action == ScenarioAuthoredCommands.DelayedPulse)
+                .Select(c => c.Command.RadialPulseAfter!.Value).ToArray(),
         });
         var admitted = result.Value ?? throw ScenarioFitProjection.Fault(result.Failure!);
         return new(admitted.Combat, ScenarioFitProjection.Requested(input, admitted.RequestedFits),
