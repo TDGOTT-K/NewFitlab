@@ -54,6 +54,7 @@ public sealed class ScenarioRpcTests
         Assert.True(tool["annotations"]!["readOnlyHint"]!.GetValue<bool>());
         var fixture = DirectionalContacts;
         var schema = tool["inputSchema"]!;
+        Assert.True(JsonNode.DeepEquals(fixture["mcpObserverId"], schema["properties"]!["observerId"]));
         Assert.True(JsonNode.DeepEquals(fixture["mcpRequired"], schema["required"]));
         Assert.True(JsonNode.DeepEquals(JsonNode.Parse("""["x","y","z"]"""),
             schema["properties"]!["direction"]!["required"]));
