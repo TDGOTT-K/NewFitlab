@@ -12,7 +12,7 @@ internal sealed class ScenarioGrids(IReadOnlyList<ScenarioGrid>? grids)
         for (var i = 0; i < grids.Count; i++)
         {
             var g = grids[i];
-            if (string.IsNullOrEmpty(g.Id) || !ids.Add(g.Id) || !Finite(g.Min) || !Finite(g.Max)
+            if (g is null || string.IsNullOrEmpty(g.Id) || !ids.Add(g.Id) || !Finite(g.Min) || !Finite(g.Max)
                 || g.Min.X >= g.Max.X || g.Min.Y >= g.Max.Y || g.Min.Z >= g.Max.Z)
                 throw new ScenarioFault("INVALID_INPUT", "grids/" + i);
             for (var j = 0; j < i; j++)
