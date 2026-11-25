@@ -193,8 +193,8 @@ internal static partial class McpToolCatalog
 
     private static JsonObject ScenarioOpenSchema()
     {
-        var team = Required(["id", "name", "color"], ("id", String()), ("name", String()),
-            ("color", String()));
+        var team = Required(["id", "name", "color"], ("id", String()), ("name", String()), ("color", String()));
+        team["properties"]!["id"]!["minLength"] = 1;
         var ship = Required(["id", "team", "name", "fit"], ("id", String()), ("team", String()),
             ("name", String()), ("fit", FitSchema()));
         var command = Required(["tick", "owner", "command"], ("tick", Integer()),
