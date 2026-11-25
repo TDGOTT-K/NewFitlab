@@ -26,7 +26,8 @@ internal static class ScenarioAdmission
             throw new ScenarioFault("INVALID_INPUT", "ships/name", "Live names must be unique per owner");
         var stations = input.Stations ?? [];
         // Protocol owner endpoints share one external identity namespace.
-        if (stations.Count > 1 || stations.Any(s => string.IsNullOrEmpty(s.Id)
+        if (stations.Count > 1 || stations.Any(s => s is null
+            || string.IsNullOrEmpty(s.Id)
             || stations.Count(x => x.Id == s.Id) != 1 || input.Ships.Any(ship => ship.Id == s.Id)))
             throw new ScenarioFault("INVALID_INPUT", "stations");
         foreach (var command in input.Commands ?? [])
