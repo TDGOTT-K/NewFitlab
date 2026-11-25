@@ -12,6 +12,7 @@
       "commands":[
         {"tick":1,"owner":"red","command":{
           "ship":"rifter","action":"displaceAfter","timeUs":250000,
+          "module":null,"target":null,"range":null,"quantity":null,"enabled":null,"chargeTypeId":null,
           "displacement":{"offset":{"x":1000.5,"y":-250.25,"z":125.5},"delayUs":1250000,"reportCompletion":true}
         }},
         {"tick":1,"owner":"red","command":{
@@ -239,6 +240,13 @@
         "tool":"scenario.open",
         "checks":{
           "properties/commands/oneOf/0/items/properties/command":{
+            "anyOf":[
+              {"properties":{"action":{"not":{"type":"string","enum":["displaceAfter","radialPulse","radialPulseAfter"]}}}},
+              {"properties":{
+                "module":{"type":"null"},"target":{"type":"null"},"range":{"type":"null"},
+                "quantity":{"type":"null"},"enabled":{"type":"null"},"chargeTypeId":{"type":"null"}
+              }}
+            ],
             "type":"object","required":["ship","action"],"additionalProperties":false,
             "allOf":[
               {
@@ -371,7 +379,19 @@
     "invalidOpen":[
       [{"tick":1,"owner":"red","command":{"ship":"r1","action":"setAutoRepeat","module":"high:0","enabled":false,"unrelated":1}}],
       [{"tick":1,"owner":"red","command":{"ship":"r1","action":"setAutoRepeat","module":"high:0","enabled":"false"}}],
-      [{"tick":1,"owner":"red","command":{"ship":"r1","action":"setAutoRepeat","module":"high:0","enabled":0}}]
+      [{"tick":1,"owner":"red","command":{"ship":"r1","action":"setAutoRepeat","module":"high:0","enabled":0}}],
+      [{"tick":1,"owner":"red","command":{"ship":"r1","action":"displaceAfter","module":"high:0",
+        "displacement":{"offset":{"x":1,"y":0,"z":0},"delayUs":500000}}}],
+      [{"tick":1,"owner":"red","command":{"ship":"r1","action":"displaceAfter","target":"r2",
+        "displacement":{"offset":{"x":1,"y":0,"z":0},"delayUs":500000}}}],
+      [{"tick":1,"owner":"red","command":{"ship":"r1","action":"radialPulse","range":0,
+        "radialPulse":{"radiusMetres":1000,"thermalDamage":50}}}],
+      [{"tick":1,"owner":"red","command":{"ship":"r1","action":"radialPulse","quantity":1,
+        "radialPulse":{"radiusMetres":1000,"thermalDamage":50}}}],
+      [{"tick":1,"owner":"red","command":{"ship":"r1","action":"radialPulseAfter","enabled":false,
+        "radialPulseAfter":{"center":{"x":0,"y":0,"z":0},"delayUs":500000,"radiusMetres":100,"thermalDamage":50}}}],
+      [{"tick":1,"owner":"red","command":{"ship":"r1","action":"radialPulseAfter","chargeTypeId":185,
+        "radialPulseAfter":{"center":{"x":0,"y":0,"z":0},"delayUs":500000,"radiusMetres":100,"thermalDamage":50}}}]
     ],
     "steps":[
       {"tool":"scenario.step","arguments":{"expectedRevision":0,"ticks":5,"budgetMs":30000},
@@ -445,6 +465,7 @@
       "setup":"setup.place('source',[0,0,0],[0,0,0]);setup.place('target',[1000,0,0],[0,0,0]);",
       "commands":[{"tick":1,"owner":"red","command":{
         "ship":"source","action":"radialPulse","timeUs":500000,
+        "module":null,"target":null,"range":null,"quantity":null,"enabled":null,"chargeTypeId":null,
         "radialPulse":{"radiusMetres":1000,"thermalDamage":50,"damageChannel":"kinetic"}
       }}]
     },
@@ -486,6 +507,7 @@
       "setup":"setup.place('source',[0,0,0],[0,0,0]);setup.place('target',[1100,200,-300],[0,0,0]);",
       "commands":[{"tick":1,"owner":"red","command":{
         "ship":"source","action":"radialPulseAfter","timeUs":500000,
+        "module":null,"target":null,"range":null,"quantity":null,"enabled":null,"chargeTypeId":null,
         "radialPulseAfter":{"center":{"x":1000,"y":200,"z":-300},"delayUs":2000000,"radiusMetres":100,
           "thermalDamage":50,"damageChannel":"kinetic","reportResolution":true}
       }}]
