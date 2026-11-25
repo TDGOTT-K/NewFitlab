@@ -62,6 +62,28 @@ public sealed class BoosterPlanReceiptTests
         Assert.Equal((string?)receipt["receiptHash"], (string?)sameRoll["receipt"]!["receiptHash"]);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task PlanFocusDoesNotChangeTargetedRollOrReceipt(bool hasFocus)
+    {
+        await using var host = new ScenarioStdioClient();
+        var request = Request();
+        request["target"] = JsonNode.Parse("""{"kind":"booster","slot":1,"typeId":9950}""");
+        var baseline = Result(await host.Query(Roll, request));
+        var selection = hasFocus ? JsonNode.Parse("""{"kind":"implant","slot":8,"typeId":27147}""") : null;
+        request["plan"]!["selected"] = selection;
+        var rolled = Result(await host.Query(Roll, request));
+        Assert.True(JsonNode.DeepEquals(baseline, rolled));
+
+        var current = rolled["resultPlan"]!;
+        current["selected"] = selection?.DeepClone();
+        var verified = Result(await host.Query(Verify,
+            new { schemaVersion = Version, receipt = rolled["receipt"], currentPlan = current }));
+        Assert.Equal("verified", (string?)verified["status"]);
+        Assert.Equal("matches", (string?)verified["currentPlanMatch"]);
+    }
+
     [Fact]
     public async Task SingleBoosterRollPreservesOtherChoicesAndRejectsStaleOrUnsupportedInput()
     {

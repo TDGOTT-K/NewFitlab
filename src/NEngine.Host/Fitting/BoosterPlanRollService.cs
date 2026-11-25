@@ -58,18 +58,13 @@ internal sealed class BoosterPlanRollService(StaticData data, PilotPlanAnalysis 
     }
 
     private PilotPlanAnalysis.AdmittedDraft Admit(JsonElement input)
-    {
-        var request = CharacterSkillContract.Read<PilotPlanSelectionRequest>(input);
-        if (input.TryGetProperty("selected", out _))
-            throw RpcFault.InvalidParams("Omit selected in captured plans. Use target to roll one booster.");
-        return plans.AdmitSelection(request);
-    }
+        => plans.AdmitSelection(CharacterSkillContract.Read<PilotPlanSelectionRequest>(input));
 
     private ReplayResult? Replay(PilotPlanAnalysis.AdmittedDraft draft, PlanSlotRequest? target, long seed,
         out string? reason)
     {
-        var focus = target?.Admit();
-        if (focus is not null && (focus.Kind != PilotPlanKind.Booster || !draft.Rows.Contains(focus)))
+        var targetSlot = target?.Admit();
+        if (targetSlot is not null && (targetSlot.Kind != PilotPlanKind.Booster || !draft.Rows.Contains(targetSlot)))
             throw RpcFault.InvalidParams("Target must match a captured booster kind, slot and typeId.");
 
         var boosters = draft.BoosterEffects!;
@@ -86,8 +81,8 @@ internal sealed class BoosterPlanRollService(StaticData data, PilotPlanAnalysis 
             return null;
         }
 
-        var roster = focus is null ? draft.Rows
-            : draft.Rows.Where(row => row.Kind == PilotPlanKind.Implant || row == focus).ToArray();
+        var roster = targetSlot is null ? draft.Rows
+            : draft.Rows.Where(row => row.Kind == PilotPlanKind.Implant || row == targetSlot).ToArray();
         var doses = new List<BoosterDose>();
         var applied = new Dictionary<int, int[]>();
         foreach (var booster in boosters)

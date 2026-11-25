@@ -8,11 +8,8 @@
     "positiveInt": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
     "seed": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
     "plan": {
-      "description": "Captured pilot-plan-v2 draft, including choices and explicit pilot. Omit selected.",
-      "allOf": [
-        { "$ref": "urn:newfitlab:pilot-plan-v2#/$defs/request" },
-        { "not": { "required": ["selected"] } }
-      ]
+      "description": "Captured pilot-plan-v2 draft. Optional selected is analysis focus and has no effect on the roll or receipt identity.",
+      "$ref": "urn:newfitlab:pilot-plan-v2#/$defs/request"
     },
     "target": {
       "type": "object",
