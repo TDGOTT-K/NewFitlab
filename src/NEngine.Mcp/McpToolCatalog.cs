@@ -193,26 +193,37 @@ internal static partial class McpToolCatalog
 
     private static JsonObject ScenarioOpenSchema()
     {
-        var team = Required(["id", "name", "color"], ("id", String()), ("name", String()),
-            ("color", String()));
-        var ship = Required(["id", "team", "name", "fit"], ("id", String()), ("team", String()),
-            ("name", String()), ("fit", FitSchema()));
-        var command = Required(["tick", "owner", "command"], ("tick", Integer()),
+        const int maxDurationSeconds = 3600;
+        var team = Required(["id", "name", "color"], ("id", String()), ("name", String()), ("color", String()));
+        team["properties"]!["id"]!["minLength"] = 1;
+        var ship = Required(["id", "team", "name", "fit"], ("id", new JsonObject
+            { ["type"] = "string", ["minLength"] = 1 }), ("team", String()), ("name", String()), ("fit", FitSchema()));
+        var ships = Array(ship);
+        ships["minItems"] = 1;
+        ships["maxItems"] = 100;
+        var tick = Integer(1, maxDurationSeconds);
+        tick["description"] = "Authored command tick. Must be at most the scenario's durationSeconds.";
+        var command = Required(["tick", "owner", "command"], ("tick", tick),
             ("owner", String()), ("command", AuthoredCommandSchema()));
-        var bundle = BundleSchema();
-        var scripts = new JsonObject { ["type"] = "object", ["additionalProperties"] = bundle };
+        var scripts = new JsonObject
+        {
+            ["type"] = "object",
+            ["maxProperties"] = 10,
+            ["description"] = "Each script owner key must match a team ID in teams.",
+            ["additionalProperties"] = BundleSchema(),
+        };
         var initialQuantity = Integer(0, 100_000_000);
         initialQuantity["description"] = "Starting ammunition is limited by fitted cargo capacity for the charge type.";
-        var stations = Array(Required(["id", "serviceDurationUs"], ("id", String()),
-            ("serviceDurationUs", Integer(1, 3_600_000_000)), ("chargeTypeId", Integer(0, int.MaxValue)),
-            ("initialQuantity", initialQuantity)));
+        var stations = Array(Required(["id", "serviceDurationUs"], ("id", new JsonObject
+            { ["type"] = "string", ["minLength"] = 1 }), ("serviceDurationUs", Integer(1, 3_600_000_000)),
+            ("chargeTypeId", Integer(0, int.MaxValue)), ("initialQuantity", initialQuantity)));
         stations["maxItems"] = 1;
         var seed = Integer(0);
         seed["maximum"] = (decimal)ulong.MaxValue;
         return Required(["seed", "durationSeconds", "teams", "ships"],
-            ("seed", seed), ("durationSeconds", Integer(1, 3600)),
+            ("seed", seed), ("durationSeconds", Integer(1, maxDurationSeconds)),
             ("ruleSetId", Nullable(String())), ("allowOfflineUnsupported", Boolean()),
-            ("teams", Array(team)), ("ships", Array(ship)), ("commands", Nullable(Array(command))),
+            ("teams", Array(team)), ("ships", ships), ("commands", Nullable(Array(command))),
             ("scripts", Nullable(scripts)), ("setup", Nullable(String())), ("stations", Nullable(stations)),
             ("grids", ScenarioGridsSchema()));
     }
@@ -234,11 +245,26 @@ internal static partial class McpToolCatalog
 
     private static JsonObject ScenarioApplySchema()
     {
+        var command = ReplayCommandSchema();
+        command["properties"]!["ship"]!["minLength"] = 1;
+        command["properties"]!["action"]!["minLength"] = 1;
         var result = Required(["sessionId", "opId", "expectedRevision", "owner"],
             ("sessionId", String()), ("opId", Uuid()), ("expectedRevision", Integer(0, long.MaxValue)),
-            ("owner", String()), ("commands", Array(ReplayCommandSchema())), ("source", BundleSchema()));
-        result["oneOf"] = new JsonArray(new JsonObject { ["required"] = Strings("commands") },
-            new JsonObject { ["required"] = Strings("source") });
+            ("owner", String()), ("commands", Nullable(Array(command))),
+            ("source", Nullable(BundleSchema())));
+        result["properties"]!["owner"]!["minLength"] = 1;
+        result["description"] = "Supply exactly one non-null payload. Omit the other payload or set it to null.";
+        result["oneOf"] = new JsonArray(
+            new JsonObject
+            {
+                ["required"] = Strings("commands"),
+                ["properties"] = new JsonObject { ["commands"] = new JsonObject { ["type"] = "array" } },
+            },
+            new JsonObject
+            {
+                ["required"] = Strings("source"),
+                ["properties"] = new JsonObject { ["source"] = new JsonObject { ["type"] = "object" } },
+            });
         return result;
     }
 
@@ -248,8 +274,7 @@ internal static partial class McpToolCatalog
         tick["description"] = "Current published observation tick.";
         var observer = String();
         observer["description"] = "Owned ship ID in the observation.";
-        var direction = Required(["x", "y", "z"],
-            ("x", Number()), ("y", Number()), ("z", Number()));
+        var direction = NonzeroVectorSchema();
         direction["description"] = "Finite nonzero world-coordinate vector. Magnitude is ignored.";
         var range = Number();
         range["minimum"] = 0;
@@ -302,7 +327,7 @@ internal static partial class McpToolCatalog
             + "Rules retains cycle/reload/full-magazine/reserve eligibility and inventory ownership.";
         return Required(["ship", "action"],
             ("ship", String()), ("action", String()), ("module", Nullable(String())),
-            ("target", Nullable(String())), ("timeUs", Nullable(Integer())),
+            ("target", Nullable(String())), ("timeUs", Nullable(Integer(long.MinValue, long.MaxValue))),
             ("range", Nullable(Number())), ("quantity", Nullable(Integer(1, 100_000_000))),
             ("enabled", Nullable(Boolean())), ("chargeTypeId", charge));
     }

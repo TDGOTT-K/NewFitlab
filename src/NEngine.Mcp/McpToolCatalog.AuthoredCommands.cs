@@ -4,6 +4,13 @@ namespace NEngine.Mcp;
 
 internal static partial class McpToolCatalog
 {
+    private static JsonObject NonzeroVectorSchema()
+    {
+        var vector = WorldPointSchema();
+        vector["not"] = new JsonObject { ["const"] = new JsonObject { ["x"] = 0, ["y"] = 0, ["z"] = 0 } };
+        return vector;
+    }
+
     private static JsonObject AuthoredCommandSchema()
     {
         var radius = Number();
@@ -33,7 +40,7 @@ internal static partial class McpToolCatalog
             ("reportResolution", report)));
         delayed["description"] = "Required payload for action=radialPulseAfter, a delayed scenario-authored pulse.";
 
-        var offset = WorldPointSchema();
+        var offset = NonzeroVectorSchema();
         offset["description"] = "Finite, nonzero relative XYZ offset in metres.";
         var completion = Boolean();
         completion["default"] = false;
@@ -43,9 +50,40 @@ internal static partial class McpToolCatalog
         displacement["description"] = "Required payload for action=displaceAfter, a scenario-authored move.";
 
         var command = ReplayCommandSchema();
+        command["allOf"] = new JsonArray(PulsePayloadPresence("radialPulse"), PulsePayloadPresence("radialPulseAfter"));
         command["properties"]!["radialPulse"] = pulse;
         command["properties"]!["radialPulseAfter"] = delayed;
         command["properties"]!["displacement"] = displacement;
+        command["if"] = new JsonObject
+        {
+            ["properties"] = new JsonObject { ["action"] = new JsonObject { ["const"] = "displaceAfter" } },
+        };
+        command["then"] = new JsonObject
+        {
+            ["required"] = Strings("displacement"),
+            ["properties"] = new JsonObject { ["displacement"] = new JsonObject { ["type"] = "object" } },
+        };
+        command["else"] = new JsonObject
+        {
+            ["properties"] = new JsonObject { ["displacement"] = new JsonObject { ["type"] = "null" } },
+        };
         return command;
     }
+
+    private static JsonObject PulsePayloadPresence(string action) => new()
+    {
+        ["if"] = new JsonObject
+        {
+            ["properties"] = new JsonObject { ["action"] = new JsonObject { ["const"] = action } },
+        },
+        ["then"] = new JsonObject
+        {
+            ["required"] = Strings(action),
+            ["properties"] = new JsonObject { [action] = new JsonObject { ["type"] = "object" } },
+        },
+        ["else"] = new JsonObject
+        {
+            ["properties"] = new JsonObject { [action] = new JsonObject { ["type"] = "null" } },
+        },
+    };
 }

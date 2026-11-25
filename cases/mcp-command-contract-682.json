@@ -17,17 +17,32 @@
         {"tick":1,"owner":"red","command":{
           "ship":"rifter","action":"displaceAfter","timeUs":250000,
           "displacement":{"offset":{"x":-5.5,"y":10.25,"z":-1.5},"delayUs":2250000}
+        }},
+        {"tick":1,"owner":"red","command":{
+          "ship":"rifter","action":"displaceAfter","timeUs":250000,
+          "displacement":{"offset":{"x":0,"y":-7,"z":0},"delayUs":2500000}
+        }},
+        {"tick":1,"owner":"red","command":{
+          "ship":"rifter","action":"radialPulseAfter","timeUs":250000,
+          "radialPulseAfter":{"center":{"x":0,"y":0,"z":0},"delayUs":500000,"radiusMetres":1,
+            "thermalDamage":50,"reportResolution":true}
         }}
       ]
     },
-    "invalidOpen": [],
+    "invalidOpen": [
+      [{"tick":1,"owner":"red","command":{"ship":"rifter","action":"displaceAfter",
+        "displacement":{"offset":{"x":0,"y":0,"z":0},"delayUs":1250000}}}],
+      [{"tick":1,"owner":"red","command":{"ship":"rifter","action":"displaceAfter",
+        "displacement":{"offset":{"x":-0,"y":-0.0,"z":0},"delayUs":1250000}}}]
+    ],
     "steps": [
       {"tool":"scenario.step","arguments":{"expectedRevision":0,"ticks":3,"budgetMs":30000},
        "checks":{
          "tick":3,"rejections":[],
          "frames/0/entities/id=rifter/pos":[10,20,30],
          "frames/1/entities/id=rifter/pos":[1010.5,-230.25,155.5],
-         "frames/2/entities/id=rifter/pos":[1005,-220,154],
+         "frames/2/entities/id=rifter/pos":[1005,-227,154],
+         "events/kind=radialPulseResolved/timeUs":750000,
          "events/kind=displacementCompleted/timeUs":1500000,
          "events/kind=displacementCompleted/sourceId":"rifter",
          "events/kind=displacementCompleted/commandSeq":0
@@ -45,7 +60,7 @@
               {"type":"array","maxItems":1,"items":{
                 "type":"object","additionalProperties":false,"required":["id","serviceDurationUs"],
                 "properties":{
-                  "id":{"type":"string"},
+                  "id":{"type":"string","minLength":1},
                   "serviceDurationUs":{"type":"integer","minimum":1,"maximum":3600000000},
                   "chargeTypeId":{"type":"integer","minimum":0,"maximum":2147483647},
                   "initialQuantity":{
@@ -59,13 +74,17 @@
           },
           "properties/commands/oneOf/0/items/properties/command/properties/quantity": {
             "oneOf":[{"type":"integer","minimum":1,"maximum":100000000},{"type":"null"}]
+          },
+          "properties/commands/oneOf/0/items/properties/tick": {
+            "type":"integer","minimum":1,"maximum":3600,
+            "description":"Authored command tick. Must be at most the scenario's durationSeconds."
           }
         }
       },
       {
         "tool": "scenario.apply",
         "checks": {
-          "properties/commands/items/properties/quantity": {
+          "properties/commands/oneOf/0/items/properties/quantity": {
             "oneOf":[{"type":"integer","minimum":1,"maximum":100000000},{"type":"null"}]
           }
         }
@@ -82,13 +101,27 @@
         "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
       }}],
       "commands":[
-        {"tick":1,"owner":"red","command":{"ship":"rifter","action":"dock","target":"jita"}},
+        {"tick":1,"owner":"red","command":{"ship":"rifter","action":"dock","target":" jita "}},
         {"tick":2,"owner":"red","command":{"ship":"rifter","action":"resupply","quantity":7}},
         {"tick":14,"owner":"red","command":{"ship":"rifter","action":"undock"}}
       ],
-      "stations":[{"id":"jita","serviceDurationUs":5000000,"chargeTypeId":185,"initialQuantity":10}]
+      "stations":[{"id":" jita ","serviceDurationUs":5000000,"chargeTypeId":185,"initialQuantity":10}]
     },
     "invalidOpen": [
+      [{"tick":0,"owner":"red","command":{"ship":"rifter","action":"undock"}}],
+      [{"tick":15,"owner":"red","command":{"ship":"rifter","action":"undock"}}],
+      [{"tick":3601,"owner":"red","command":{"ship":"rifter","action":"undock"}}],
+      {
+        "arguments": {
+          "seed":17,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+          "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+            "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+            "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+          }}],
+          "stations":[{"id":"","serviceDurationUs":5000000}]
+        },
+        "checks":{"data/code":"INVALID_INPUT","data/path":"stations"}
+      },
       {
         "seed":17,"durationSeconds":14,"teams":[{"id":"red","name":"Red","color":"#c44"}],
         "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
@@ -121,7 +154,7 @@
         "commands":[{"ship":"rifter","action":"resupply","quantity":100}]},
        "checks":{"accepted":true,"revision":2}},
       {"tool":"scenario.step","arguments":{"expectedRevision":2,"ticks":7,"budgetMs":30000},
-       "checks":{"tick":14,"events/kind=resupplied/targetId":"jita",
+       "checks":{"tick":14,"events/kind=resupplied/targetId":" jita ",
          "events/kind=resupplied/quantity":100,"events/kind=resupplied/chargeTypeId":185,
          "rejections":[],"frames/6/stations/0/ships/rifter":"undocked"}}
     ]
@@ -130,7 +163,9 @@
     "id": "uint64-seed-boundary",
     "discovery": [
       {"tool":"scenario.open","checks":{
-        "properties/seed":{"type":"integer","minimum":0,"maximum":18446744073709551615}
+        "properties/seed":{"type":"integer","minimum":0,"maximum":18446744073709551615},
+        "properties/ships/minItems":1,
+        "properties/ships/maxItems":100
       }}
     ],
     "input": {
@@ -179,15 +214,30 @@
   },
   {
     "id": "step-budget-omitted",
-    "discovery": [],
+    "discovery": [
+      {"tool":"scenario.open","checks":{
+        "properties/teams/items/properties/id":{"type":"string","minLength":1}
+      }}
+    ],
     "input": {
-      "seed":17,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
-      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+      "seed":17,"durationSeconds":1,"teams":[{"id":" red team ","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":" red team ","name":"Rifter","fit":{
         "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
         "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
       }}]
     },
-    "invalidOpen": [],
+    "invalidOpen": [
+      {
+        "arguments": {
+          "seed":17,"durationSeconds":1,"teams":[{"id":"","name":"Red","color":"#c44"}],
+          "ships":[{"id":"rifter","team":"","name":"Rifter","fit":{
+            "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+            "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+          }}]
+        },
+        "checks":{"data/code":"INVALID_INPUT","data/path":"teams"}
+      }
+    ],
     "steps": [
       {"tool":"scenario.step","arguments":{"expectedRevision":0,"ticks":1},
        "checks":{"tick":1,"revision":1}}
@@ -196,6 +246,9 @@
   {
     "id": "frames-tick-int32-bounds",
     "discovery": [
+      {"tool":"scenario.open","checks":{
+        "properties/ships/items/properties/id":{"type":"string","minLength":1}
+      }},
       {"tool":"scenario.frames","checks":{
         "required":["sessionId","fromTick","toTick"],
         "properties/fromTick":{"type":"integer","minimum":0,"maximum":2147483647},
@@ -204,15 +257,28 @@
     ],
     "input": {
       "seed":17,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
-      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+      "ships":[{"id":" red rifter ","team":"red","name":"Rifter","fit":{
         "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
         "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
-      }}]
+      }}],
+      "setup":"setup.place(' red rifter ',[10,20,30],[0,0,0]);"
     },
-    "invalidOpen": [],
+    "invalidOpen": [
+      {
+        "arguments":{
+          "seed":17,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+          "ships":[{"id":"","team":"red","name":"Rifter","fit":{
+            "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+            "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+          }}]
+        },
+        "checks":{"data/code":"INVALID_INPUT","data/path":""}
+      }
+    ],
     "steps": [
       {"tool":"scenario.frames","arguments":{"fromTick":0,"toTick":0},
-       "checks":{"frames/0/tick":0,"records":[null]}},
+       "checks":{"frames/0/tick":0,"frames/0/entities/0/id":" red rifter ",
+                 "frames/0/entities/0/pos":[10,20,30],"records":[null]}},
       {"tool":"scenario.frames","arguments":{"fromTick":2147483648,"toTick":0},
        "error":true,"checks":{"code":-32602}},
       {"tool":"scenario.frames","arguments":{"fromTick":0,"toTick":2147483648},
@@ -233,11 +299,24 @@
         "checks":{
           "properties/commands/oneOf/0/items/properties/command":{
             "type":"object","required":["ship","action"],"additionalProperties":false,
+            "allOf":[
+              {
+                "if":{"properties":{"action":{"const":"radialPulse"}}},
+                "then":{"required":["radialPulse"],"properties":{"radialPulse":{"type":"object"}}},
+                "else":{"properties":{"radialPulse":{"type":"null"}}}
+              },
+              {
+                "if":{"properties":{"action":{"const":"radialPulseAfter"}}},
+                "then":{"required":["radialPulseAfter"],"properties":{"radialPulseAfter":{"type":"object"}}},
+                "else":{"properties":{"radialPulseAfter":{"type":"null"}}}
+              }
+            ],
             "properties":{
               "ship":{"type":"string"},"action":{"type":"string"},
               "module":{"oneOf":[{"type":"string"},{"type":"null"}]},
               "target":{"oneOf":[{"type":"string"},{"type":"null"}]},
-              "timeUs":{"oneOf":[{"type":"integer"},{"type":"null"}]},
+              "timeUs":{"oneOf":[
+                {"type":"integer","minimum":-9223372036854775808,"maximum":9223372036854775807},{"type":"null"}]},
               "range":{"oneOf":[{"type":"number"},{"type":"null"}]},
               "quantity":{"oneOf":[{"type":"integer","minimum":1,"maximum":100000000},{"type":"null"}]},
               "enabled":{"oneOf":[{"type":"boolean"},{"type":"null"}]},
@@ -251,6 +330,7 @@
                   "properties":{
                     "offset":{"type":"object","required":["x","y","z"],"additionalProperties":false,
                       "properties":{"x":{"type":"number"},"y":{"type":"number"},"z":{"type":"number"}},
+                      "not":{"const":{"x":0,"y":0,"z":0}},
                       "description":"Finite, nonzero relative XYZ offset in metres."},
                     "delayUs":{"type":"integer","minimum":1,"maximum":9223372036854775807,
                       "description":"Delay from the authored command time in microseconds."},
@@ -294,20 +374,24 @@
                 },{"type":"null"}],
                 "description":"Required payload for action=radialPulseAfter, a delayed scenario-authored pulse."
               }
-            }
+            },
+            "if":{"properties":{"action":{"const":"displaceAfter"}}},
+            "then":{"required":["displacement"],"properties":{"displacement":{"type":"object"}}},
+            "else":{"properties":{"displacement":{"type":"null"}}}
           }
         }
       },
       {
         "tool":"scenario.apply",
         "checks":{
-          "properties/commands/items":{
+          "properties/commands/oneOf/0/items":{
             "type":"object","required":["ship","action"],"additionalProperties":false,
             "properties":{
-              "ship":{"type":"string"},"action":{"type":"string"},
+              "ship":{"type":"string","minLength":1},"action":{"type":"string","minLength":1},
               "module":{"oneOf":[{"type":"string"},{"type":"null"}]},
               "target":{"oneOf":[{"type":"string"},{"type":"null"}]},
-              "timeUs":{"oneOf":[{"type":"integer"},{"type":"null"}]},
+              "timeUs":{"oneOf":[
+                {"type":"integer","minimum":-9223372036854775808,"maximum":9223372036854775807},{"type":"null"}]},
               "range":{"oneOf":[{"type":"number"},{"type":"null"}]},
               "quantity":{"oneOf":[{"type":"integer","minimum":1,"maximum":100000000},{"type":"null"}]},
               "enabled":{"oneOf":[{"type":"boolean"},{"type":"null"}]},
@@ -426,7 +510,13 @@
         "radialPulse":{"radiusMetres":1000,"thermalDamage":50,"damageChannel":"kinetic"}
       }}]
     },
-    "invalidOpen": [],
+    "invalidOpen": [
+      [{"tick":1,"owner":"red","command":{"ship":"source","action":"radialPulse"}}],
+      [{"tick":1,"owner":"red","command":{"ship":"source","action":"radialPulse","radialPulse":null}}],
+      [{"tick":1,"owner":"red","command":{
+        "ship":"source","action":"stop","radialPulse":{"radiusMetres":1000,"thermalDamage":50}
+      }}]
+    ],
     "steps": [
       {"tool":"scenario.step","arguments":{"expectedRevision":0,"ticks":1,"budgetMs":30000},
        "checks":{
@@ -462,7 +552,15 @@
           "thermalDamage":50,"damageChannel":"kinetic","reportResolution":true}
       }}]
     },
-    "invalidOpen": [],
+    "invalidOpen": [
+      [{"tick":1,"owner":"red","command":{"ship":"source","action":"radialPulseAfter"}}],
+      [{"tick":1,"owner":"red","command":{"ship":"source","action":"radialPulseAfter","radialPulseAfter":null}}],
+      [{"tick":1,"owner":"red","command":{
+        "ship":"source","action":"stop",
+        "radialPulseAfter":{"center":{"x":1000,"y":200,"z":-300},"delayUs":2000000,
+          "radiusMetres":100,"thermalDamage":50}
+      }}]
+    ],
     "steps": [
       {"tool":"scenario.step","arguments":{"expectedRevision":0,"ticks":2,"budgetMs":30000},
        "checks":{
@@ -509,9 +607,62 @@
     ]
   },
   {
+    "id": "initial-script-owner-limit",
+    "discovery": [
+      {"tool":"scenario.open","checks":{
+        "required":["seed","durationSeconds","teams","ships"],
+        "properties/scripts":{"oneOf":[
+          {"type":"object","maxProperties":10,"description":"Each script owner key must match a team ID in teams.",
+           "additionalProperties":{"type":"object","required":["main.js"],"additionalProperties":{"type":"string"}}},
+          {"type":"null"}
+        ]}
+      }}
+    ],
+    "input": {
+      "seed":17,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+        "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+        "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+      }}],
+      "scripts":{}
+    },
+    "invalidOpen": [
+      {
+        "arguments": {
+          "seed":17,"durationSeconds":1,
+          "teams":[
+            {"id":"red","name":"Red","color":"#c44"},
+            {"id":"t1","name":"T1","color":"#c44"},{"id":"t2","name":"T2","color":"#c44"},
+            {"id":"t3","name":"T3","color":"#c44"},{"id":"t4","name":"T4","color":"#c44"},
+            {"id":"t5","name":"T5","color":"#c44"},{"id":"t6","name":"T6","color":"#c44"},
+            {"id":"t7","name":"T7","color":"#c44"},{"id":"t8","name":"T8","color":"#c44"},
+            {"id":"t9","name":"T9","color":"#c44"},{"id":"t10","name":"T10","color":"#c44"}
+          ],
+          "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+            "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+            "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+          }}],
+          "scripts":{
+            "red":{"main.js":"module.exports.loop=()=>{};"},
+            "t1":{"main.js":"module.exports.loop=()=>{};"},"t2":{"main.js":"module.exports.loop=()=>{};"},
+            "t3":{"main.js":"module.exports.loop=()=>{};"},"t4":{"main.js":"module.exports.loop=()=>{};"},
+            "t5":{"main.js":"module.exports.loop=()=>{};"},"t6":{"main.js":"module.exports.loop=()=>{};"},
+            "t7":{"main.js":"module.exports.loop=()=>{};"},"t8":{"main.js":"module.exports.loop=()=>{};"},
+            "t9":{"main.js":"module.exports.loop=()=>{};"},"t10":{"main.js":"module.exports.loop=()=>{};"}
+          }
+        },
+        "checks":{"data/code":"INVALID_INPUT","data/path":"scripts","data/details":"At most 10 owners"}
+      }
+    ],
+    "steps": [
+      {"tool":"scenario.step","arguments":{"expectedRevision":0,"budgetMs":30000},"checks":{"tick":1}}
+    ]
+  },
+  {
     "id": "apply-revision-int64-boundary",
     "discovery": [
       {"tool":"scenario.apply","checks":{
+        "properties/owner":{"type":"string","minLength":1},
         "properties/expectedRevision":{"type":"integer","minimum":0,"maximum":9223372036854775807}
       }}
     ],
@@ -524,15 +675,109 @@
     },
     "invalidOpen": [],
     "steps": [
+      {"tool":"scenario.apply","arguments":{"expectedRevision":0,"owner":"",
+         "commands":[{"ship":"rifter","action":"stop"}]},
+       "error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":0,"owner":"red",
+         "commands":[{"ship":"","action":"stop"}]},
+       "error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":0,"owner":"red",
+         "commands":[{"ship":"rifter","action":""}]},
+       "error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":0,"owner":"",
+         "source":{"main.js":"module.exports.loop=()=>{};"}},
+       "error":true,"checks":{"code":-32602}},
       {"tool":"scenario.apply","arguments":{"expectedRevision":-1,"owner":"red","commands":[]},
        "error":true,"checks":{"code":-32602}},
       {"tool":"scenario.apply","arguments":{"expectedRevision":9223372036854775808,"owner":"red","commands":[]},
        "error":true,"checks":{"code":-32602}},
-      {"tool":"scenario.apply","arguments":{"expectedRevision":0,"owner":"red","commands":[]},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":0,"owner":"red",
+         "commands":[{"ship":"rifter","action":"stop"}]},
        "checks":{"accepted":true,"revision":1}},
       {"tool":"scenario.apply","arguments":{"expectedRevision":9223372036854775807,"owner":"red","commands":[]},
        "error":true,"checks":{"code":-32001,"data/code":"REVISION_MISMATCH","data/path":"expectedRevision",
                               "data/details":{"revision":1,"tick":0}}}
+    ]
+  },
+  {
+    "id": "apply-nullable-inactive-payload",
+    "discovery": [
+      {"tool":"scenario.apply","checks":{
+        "required":["sessionId","opId","expectedRevision","owner"],
+        "additionalProperties":false,
+        "properties/commands/oneOf/0/type":"array",
+        "properties/commands/oneOf/1":{"type":"null"},
+        "properties/source":{"oneOf":[
+          {"type":"object","required":["main.js"],"additionalProperties":{"type":"string"}},
+          {"type":"null"}
+        ]},
+        "oneOf":[
+          {"required":["commands"],"properties":{"commands":{"type":"array"}}},
+          {"required":["source"],"properties":{"source":{"type":"object"}}}
+        ]
+      }}
+    ],
+    "input": {
+      "seed":17,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+        "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+        "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+      }}]
+    },
+    "invalidOpen": [],
+    "steps": [
+      {"tool":"scenario.apply","arguments":{"expectedRevision":0,"owner":"red","commands":[]},
+       "checks":{"accepted":true,"revision":1}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":1,"owner":"red","commands":[],"source":null},
+       "checks":{"accepted":true,"revision":2}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":2,"owner":"red",
+         "source":{"main.js":"module.exports.loop=()=>{};"}},
+       "checks":{"accepted":true,"revision":3}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":3,"owner":"red","commands":null,
+         "source":{"main.js":"module.exports.loop=()=>{Memory.loaded=true;};"}},
+       "checks":{"accepted":true,"revision":4}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":4,"owner":"red","commands":[],
+         "source":{"main.js":"module.exports.loop=()=>{};"}},
+       "error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":4,"owner":"red","commands":null,"source":null},
+       "error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":4,"owner":"red"},
+       "error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.step","arguments":{"expectedRevision":4,"budgetMs":30000},
+       "checks":{"tick":1,"revision":5,"rejections":[]}},
+      {"tool":"scenario.observe","arguments":{"owner":"red"},"checks":{"memory":"{\"loaded\":true}"}}
+    ]
+  },
+  {
+    "id": "authored-time-int64-replay",
+    "discovery": [],
+    "input": {
+      "seed":17,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+        "schemaVersion":"fit-eval-v1","hullTypeId":587,
+        "modules":[{"rack":"high","index":0,"typeId":2889,"state":"online","chargeTypeId":185}],
+        "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+      }}],
+      "stations":[{"id":"jita","serviceDurationUs":5000000,"chargeTypeId":185,"initialQuantity":10}],
+      "commands":[
+        {"tick":1,"owner":"red","command":{
+          "ship":"rifter","action":"dock","target":"jita","timeUs":-9223372036854775808
+        }},
+        {"tick":1,"owner":"red","command":{
+          "ship":"rifter","action":"dock","target":"jita","timeUs":4611686018427387904
+        }}
+      ]
+    },
+    "invalidOpen": [],
+    "steps": [
+      {"tool":"scenario.step","arguments":{"expectedRevision":0,"ticks":1,"budgetMs":30000},
+       "checks":{
+         "completed":true,
+         "records/0/commands/0/command/timeUs":-9223372036854775808,
+         "records/0/commands/1/command/timeUs":4611686018427387904,
+         "rejections/0/reason":"INVALID_TIME",
+         "rejections/1/reason":"INVALID_TIME"
+       }}
     ]
   }
 ]

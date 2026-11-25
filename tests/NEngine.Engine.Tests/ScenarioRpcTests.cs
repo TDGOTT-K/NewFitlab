@@ -55,10 +55,7 @@ public sealed class ScenarioRpcTests
         var fixture = DirectionalContacts;
         var schema = tool["inputSchema"]!;
         Assert.True(JsonNode.DeepEquals(fixture["mcpRequired"], schema["required"]));
-        Assert.True(JsonNode.DeepEquals(JsonNode.Parse("""["x","y","z"]"""),
-            schema["properties"]!["direction"]!["required"]));
-        Assert.All(schema["properties"]!["direction"]!["properties"]!.AsObject(),
-            axis => Assert.True(JsonNode.DeepEquals(JsonNode.Parse("""{"type":"number"}"""), axis.Value)));
+        Assert.True(JsonNode.DeepEquals(fixture["mcpDirection"], schema["properties"]!["direction"]));
         const string open = "scenario.open";
         var openSchema = Assert.Single(tools, t => t!["name"]!.GetValue<string>() == open)!["inputSchema"]!;
         Assert.DoesNotContain(openSchema["required"]!.AsArray(), field => field!.GetValue<string>() == "grids");
