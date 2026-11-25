@@ -77,6 +77,35 @@
     ]
   },
   {
+    "id": "null-grid-entry-admission",
+    "discovery": [],
+    "input": {
+      "seed":17,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+        "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+        "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+      }}],
+      "grids":[{"id":"arena","min":{"x":-10,"y":-10,"z":-10},"max":{"x":10,"y":10,"z":10}}]
+    },
+    "invalidOpen": [
+      {
+        "arguments": {
+          "seed":17,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+          "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+            "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+            "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+          }}],
+          "grids":[{"id":"arena","min":{"x":-10,"y":-10,"z":-10},"max":{"x":10,"y":10,"z":10}},null]
+        },
+        "checks":{"data/code":"INVALID_INPUT","data/path":"grids/1"}
+      }
+    ],
+    "steps": [
+      {"tool":"scenario.step","arguments":{"expectedRevision":0,"ticks":1,"budgetMs":30000},
+       "checks":{"tick":1,"completed":true,"rejections":[]}}
+    ]
+  },
+  {
     "id": "authored-displacement-completion",
     "discovery": [],
     "input": {
