@@ -46,6 +46,7 @@
       {"id": "far", "min": {"x": 8, "y": -6, "z": -6}, "max": {"x": 18, "y": -1, "z": 6}}
     ]
   },
+  "mcpObserverId": {"type": "string", "minLength": 1, "description": "Owned ship ID in the observation."},
   "mcpRequired": ["sessionId", "owner", "tick", "observerId", "direction", "rangeMetres", "coneDegrees"],
   "queries": [
     {
@@ -72,6 +73,20 @@
     {
       "params": {
         "owner": "red", "tick": 1, "observerId": "range-edge",
+        "direction": {"x": 1, "y": 0, "z": 0}, "rangeMetres": 5, "coneDegrees": 90
+      },
+      "error": {
+        "code": -32602,
+        "message": "INVALID_INPUT",
+        "data": {
+          "code": "INVALID_INPUT", "path": "observerId",
+          "message": "INVALID_INPUT: observerId", "details": null
+        }
+      }
+    },
+    {
+      "params": {
+        "owner": "red", "tick": 1, "observerId": "",
         "direction": {"x": 1, "y": 0, "z": 0}, "rangeMetres": 5, "coneDegrees": 90
       },
       "error": {
