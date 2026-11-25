@@ -86,9 +86,10 @@ internal static partial class McpToolCatalog
             ["sessionId", "owner"], ("sessionId", String()), ("owner", String()))),
         Tool("scenario.directionalContacts", "Read matching contact IDs in current owner observation order.",
             DirectionalContactsSchema(), readOnly: true),
-        Tool("scenario.frames", "Read completed frames and records for a tick range.", Required(
+        Tool("scenario.frames", "Read completed frames and records for an inclusive tick range. "
+            + "Require fromTick <= toTick <= the session's latest completed tick.", Required(
             ["sessionId", "fromTick", "toTick"], ("sessionId", String()),
-            ("fromTick", Integer(0, int.MaxValue)), ("toTick", Integer(0, int.MaxValue)))),
+            ("fromTick", Integer(0, 3600)), ("toTick", Integer(0, 3600)))),
         Tool("scenario.cancel", "Request an active step to stop at a tick boundary.", SessionSchema()),
         Tool("scenario.export", "Export a combat replay to a path.", Required(
             ["sessionId", "path"], ("sessionId", String()), ("path", String()))),
