@@ -65,7 +65,7 @@
       {
         "tool": "scenario.apply",
         "checks": {
-          "properties/commands/items/properties/quantity": {
+          "properties/commands/oneOf/0/items/properties/quantity": {
             "oneOf":[{"type":"integer","minimum":1,"maximum":100000000},{"type":"null"}]
           }
         }
@@ -301,7 +301,7 @@
       {
         "tool":"scenario.apply",
         "checks":{
-          "properties/commands/items":{
+          "properties/commands/oneOf/0/items":{
             "type":"object","required":["ship","action"],"additionalProperties":false,
             "properties":{
               "ship":{"type":"string"},"action":{"type":"string"},
@@ -533,6 +533,55 @@
       {"tool":"scenario.apply","arguments":{"expectedRevision":9223372036854775807,"owner":"red","commands":[]},
        "error":true,"checks":{"code":-32001,"data/code":"REVISION_MISMATCH","data/path":"expectedRevision",
                               "data/details":{"revision":1,"tick":0}}}
+    ]
+  },
+  {
+    "id": "apply-nullable-inactive-payload",
+    "discovery": [
+      {"tool":"scenario.apply","checks":{
+        "required":["sessionId","opId","expectedRevision","owner"],
+        "additionalProperties":false,
+        "properties/commands/oneOf/0/type":"array",
+        "properties/commands/oneOf/1":{"type":"null"},
+        "properties/source":{"oneOf":[
+          {"type":"object","required":["main.js"],"additionalProperties":{"type":"string"}},
+          {"type":"null"}
+        ]},
+        "oneOf":[
+          {"required":["commands"],"properties":{"commands":{"type":"array"}}},
+          {"required":["source"],"properties":{"source":{"type":"object"}}}
+        ]
+      }}
+    ],
+    "input": {
+      "seed":17,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+        "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+        "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+      }}]
+    },
+    "invalidOpen": [],
+    "steps": [
+      {"tool":"scenario.apply","arguments":{"expectedRevision":0,"owner":"red","commands":[]},
+       "checks":{"accepted":true,"revision":1}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":1,"owner":"red","commands":[],"source":null},
+       "checks":{"accepted":true,"revision":2}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":2,"owner":"red",
+         "source":{"main.js":"module.exports.loop=()=>{};"}},
+       "checks":{"accepted":true,"revision":3}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":3,"owner":"red","commands":null,
+         "source":{"main.js":"module.exports.loop=()=>{Memory.loaded=true;};"}},
+       "checks":{"accepted":true,"revision":4}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":4,"owner":"red","commands":[],
+         "source":{"main.js":"module.exports.loop=()=>{};"}},
+       "error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":4,"owner":"red","commands":null,"source":null},
+       "error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":4,"owner":"red"},
+       "error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.step","arguments":{"expectedRevision":4,"budgetMs":30000},
+       "checks":{"tick":1,"revision":5,"rejections":[]}},
+      {"tool":"scenario.observe","arguments":{"owner":"red"},"checks":{"memory":"{\"loaded\":true}"}}
     ]
   }
 ]
