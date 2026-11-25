@@ -195,8 +195,8 @@ internal static partial class McpToolCatalog
     {
         var team = Required(["id", "name", "color"], ("id", String()), ("name", String()),
             ("color", String()));
-        var ship = Required(["id", "team", "name", "fit"], ("id", String()), ("team", String()),
-            ("name", String()), ("fit", FitSchema()));
+        var ship = Required(["id", "team", "name", "fit"], ("id", String()), ("team", new JsonObject
+            { ["type"] = "string", ["minLength"] = 1 }), ("name", String()), ("fit", FitSchema()));
         var command = Required(["tick", "owner", "command"], ("tick", Integer()),
             ("owner", String()), ("command", AuthoredCommandSchema()));
         var bundle = BundleSchema();
