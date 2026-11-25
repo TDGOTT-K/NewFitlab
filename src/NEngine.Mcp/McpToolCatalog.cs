@@ -248,8 +248,7 @@ internal static partial class McpToolCatalog
         tick["description"] = "Current published observation tick.";
         var observer = String();
         observer["description"] = "Owned ship ID in the observation.";
-        var direction = Required(["x", "y", "z"], ("x", Number()), ("y", Number()), ("z", Number()));
-        direction["not"] = new JsonObject { ["const"] = new JsonObject { ["x"] = 0, ["y"] = 0, ["z"] = 0 } };
+        var direction = NonzeroVectorSchema();
         direction["description"] = "Finite nonzero world-coordinate vector. Magnitude is ignored.";
         var range = Number();
         range["minimum"] = 0;

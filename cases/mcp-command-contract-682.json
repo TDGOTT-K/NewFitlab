@@ -17,17 +17,32 @@
         {"tick":1,"owner":"red","command":{
           "ship":"rifter","action":"displaceAfter","timeUs":250000,
           "displacement":{"offset":{"x":-5.5,"y":10.25,"z":-1.5},"delayUs":2250000}
+        }},
+        {"tick":1,"owner":"red","command":{
+          "ship":"rifter","action":"displaceAfter","timeUs":250000,
+          "displacement":{"offset":{"x":0,"y":-7,"z":0},"delayUs":2500000}
+        }},
+        {"tick":1,"owner":"red","command":{
+          "ship":"rifter","action":"radialPulseAfter","timeUs":250000,
+          "radialPulseAfter":{"center":{"x":0,"y":0,"z":0},"delayUs":500000,"radiusMetres":1,
+            "thermalDamage":50,"reportResolution":true}
         }}
       ]
     },
-    "invalidOpen": [],
+    "invalidOpen": [
+      [{"tick":1,"owner":"red","command":{"ship":"rifter","action":"displaceAfter",
+        "displacement":{"offset":{"x":0,"y":0,"z":0},"delayUs":1250000}}}],
+      [{"tick":1,"owner":"red","command":{"ship":"rifter","action":"displaceAfter",
+        "displacement":{"offset":{"x":-0,"y":-0.0,"z":0},"delayUs":1250000}}}]
+    ],
     "steps": [
       {"tool":"scenario.step","arguments":{"expectedRevision":0,"ticks":3,"budgetMs":30000},
        "checks":{
          "tick":3,"rejections":[],
          "frames/0/entities/id=rifter/pos":[10,20,30],
          "frames/1/entities/id=rifter/pos":[1010.5,-230.25,155.5],
-         "frames/2/entities/id=rifter/pos":[1005,-220,154],
+         "frames/2/entities/id=rifter/pos":[1005,-227,154],
+         "events/kind=radialPulseResolved/timeUs":750000,
          "events/kind=displacementCompleted/timeUs":1500000,
          "events/kind=displacementCompleted/sourceId":"rifter",
          "events/kind=displacementCompleted/commandSeq":0
@@ -251,6 +266,7 @@
                   "properties":{
                     "offset":{"type":"object","required":["x","y","z"],"additionalProperties":false,
                       "properties":{"x":{"type":"number"},"y":{"type":"number"},"z":{"type":"number"}},
+                      "not":{"const":{"x":0,"y":0,"z":0}},
                       "description":"Finite, nonzero relative XYZ offset in metres."},
                     "delayUs":{"type":"integer","minimum":1,"maximum":9223372036854775807,
                       "description":"Delay from the authored command time in microseconds."},
