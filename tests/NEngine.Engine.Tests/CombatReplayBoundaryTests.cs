@@ -218,6 +218,8 @@ public sealed class CombatReplayBoundaryTests(ITestOutputHelper output)
         var collision = input with { Stations = [new("rifter", 5_000_000, 185, 10)] };
         Assert.Equal("stations", Assert.Throws<ScenarioFault>(() =>
             CombatReplaySession.Open(Shared.Data, collision)).Path);
+        Assert.Equal("stations", Assert.Throws<ScenarioFault>(() =>
+            CombatReplaySession.Open(Shared.Data, input with { Stations = [null!] })).Path);
     }
 
     [Fact]
