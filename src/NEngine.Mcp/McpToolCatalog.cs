@@ -199,8 +199,13 @@ internal static partial class McpToolCatalog
             ("name", String()), ("fit", FitSchema()));
         var command = Required(["tick", "owner", "command"], ("tick", Integer()),
             ("owner", String()), ("command", AuthoredCommandSchema()));
-        var bundle = BundleSchema();
-        var scripts = new JsonObject { ["type"] = "object", ["additionalProperties"] = bundle };
+        var scripts = new JsonObject
+        {
+            ["type"] = "object",
+            ["maxProperties"] = 10,
+            ["description"] = "Each script owner key must match a team ID in teams.",
+            ["additionalProperties"] = BundleSchema(),
+        };
         var initialQuantity = Integer(0, 100_000_000);
         initialQuantity["description"] = "Starting ammunition is limited by fitted cargo capacity for the charge type.";
         var stations = Array(Required(["id", "serviceDurationUs"], ("id", String()),

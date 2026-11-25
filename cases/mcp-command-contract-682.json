@@ -509,6 +509,58 @@
     ]
   },
   {
+    "id": "initial-script-owner-limit",
+    "discovery": [
+      {"tool":"scenario.open","checks":{
+        "required":["seed","durationSeconds","teams","ships"],
+        "properties/scripts":{"oneOf":[
+          {"type":"object","maxProperties":10,"description":"Each script owner key must match a team ID in teams.",
+           "additionalProperties":{"type":"object","required":["main.js"],"additionalProperties":{"type":"string"}}},
+          {"type":"null"}
+        ]}
+      }}
+    ],
+    "input": {
+      "seed":17,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+        "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+        "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+      }}],
+      "scripts":{}
+    },
+    "invalidOpen": [
+      {
+        "arguments": {
+          "seed":17,"durationSeconds":1,
+          "teams":[
+            {"id":"red","name":"Red","color":"#c44"},
+            {"id":"t1","name":"T1","color":"#c44"},{"id":"t2","name":"T2","color":"#c44"},
+            {"id":"t3","name":"T3","color":"#c44"},{"id":"t4","name":"T4","color":"#c44"},
+            {"id":"t5","name":"T5","color":"#c44"},{"id":"t6","name":"T6","color":"#c44"},
+            {"id":"t7","name":"T7","color":"#c44"},{"id":"t8","name":"T8","color":"#c44"},
+            {"id":"t9","name":"T9","color":"#c44"},{"id":"t10","name":"T10","color":"#c44"}
+          ],
+          "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+            "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+            "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+          }}],
+          "scripts":{
+            "red":{"main.js":"module.exports.loop=()=>{};"},
+            "t1":{"main.js":"module.exports.loop=()=>{};"},"t2":{"main.js":"module.exports.loop=()=>{};"},
+            "t3":{"main.js":"module.exports.loop=()=>{};"},"t4":{"main.js":"module.exports.loop=()=>{};"},
+            "t5":{"main.js":"module.exports.loop=()=>{};"},"t6":{"main.js":"module.exports.loop=()=>{};"},
+            "t7":{"main.js":"module.exports.loop=()=>{};"},"t8":{"main.js":"module.exports.loop=()=>{};"},
+            "t9":{"main.js":"module.exports.loop=()=>{};"},"t10":{"main.js":"module.exports.loop=()=>{};"}
+          }
+        },
+        "checks":{"data/code":"INVALID_INPUT","data/path":"scripts","data/details":"At most 10 owners"}
+      }
+    ],
+    "steps": [
+      {"tool":"scenario.step","arguments":{"expectedRevision":0,"budgetMs":30000},"checks":{"tick":1}}
+    ]
+  },
+  {
     "id": "apply-revision-int64-boundary",
     "discovery": [
       {"tool":"scenario.apply","checks":{
