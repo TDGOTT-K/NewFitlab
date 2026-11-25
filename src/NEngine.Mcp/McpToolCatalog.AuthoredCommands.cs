@@ -43,6 +43,7 @@ internal static partial class McpToolCatalog
         displacement["description"] = "Required payload for action=displaceAfter, a scenario-authored move.";
 
         var command = ReplayCommandSchema();
+        command["allOf"] = new JsonArray(PulsePayloadPresence("radialPulse"), PulsePayloadPresence("radialPulseAfter"));
         command["properties"]!["radialPulse"] = pulse;
         command["properties"]!["radialPulseAfter"] = delayed;
         command["properties"]!["displacement"] = displacement;
@@ -61,4 +62,21 @@ internal static partial class McpToolCatalog
         };
         return command;
     }
+
+    private static JsonObject PulsePayloadPresence(string action) => new()
+    {
+        ["if"] = new JsonObject
+        {
+            ["properties"] = new JsonObject { ["action"] = new JsonObject { ["const"] = action } },
+        },
+        ["then"] = new JsonObject
+        {
+            ["required"] = Strings(action),
+            ["properties"] = new JsonObject { [action] = new JsonObject { ["type"] = "object" } },
+        },
+        ["else"] = new JsonObject
+        {
+            ["properties"] = new JsonObject { [action] = new JsonObject { ["type"] = "null" } },
+        },
+    };
 }
