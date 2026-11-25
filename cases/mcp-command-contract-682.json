@@ -130,7 +130,9 @@
     "id": "uint64-seed-boundary",
     "discovery": [
       {"tool":"scenario.open","checks":{
-        "properties/seed":{"type":"integer","minimum":0,"maximum":18446744073709551615}
+        "properties/seed":{"type":"integer","minimum":0,"maximum":18446744073709551615},
+        "properties/ships/minItems":1,
+        "properties/ships/maxItems":100
       }}
     ],
     "input": {
