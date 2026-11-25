@@ -311,7 +311,7 @@
           "properties/commands/oneOf/0/items":{
             "type":"object","required":["ship","action"],"additionalProperties":false,
             "properties":{
-              "ship":{"type":"string"},"action":{"type":"string"},
+              "ship":{"type":"string","minLength":1},"action":{"type":"string","minLength":1},
               "module":{"oneOf":[{"type":"string"},{"type":"null"}]},
               "target":{"oneOf":[{"type":"string"},{"type":"null"}]},
               "timeUs":{"oneOf":[{"type":"integer"},{"type":"null"}]},
@@ -519,6 +519,7 @@
     "id": "apply-revision-int64-boundary",
     "discovery": [
       {"tool":"scenario.apply","checks":{
+        "properties/owner":{"type":"string","minLength":1},
         "properties/expectedRevision":{"type":"integer","minimum":0,"maximum":9223372036854775807}
       }}
     ],
@@ -531,11 +532,24 @@
     },
     "invalidOpen": [],
     "steps": [
+      {"tool":"scenario.apply","arguments":{"expectedRevision":0,"owner":"",
+         "commands":[{"ship":"rifter","action":"stop"}]},
+       "error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":0,"owner":"red",
+         "commands":[{"ship":"","action":"stop"}]},
+       "error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":0,"owner":"red",
+         "commands":[{"ship":"rifter","action":""}]},
+       "error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":0,"owner":"",
+         "source":{"main.js":"module.exports.loop=()=>{};"}},
+       "error":true,"checks":{"code":-32602}},
       {"tool":"scenario.apply","arguments":{"expectedRevision":-1,"owner":"red","commands":[]},
        "error":true,"checks":{"code":-32602}},
       {"tool":"scenario.apply","arguments":{"expectedRevision":9223372036854775808,"owner":"red","commands":[]},
        "error":true,"checks":{"code":-32602}},
-      {"tool":"scenario.apply","arguments":{"expectedRevision":0,"owner":"red","commands":[]},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":0,"owner":"red",
+         "commands":[{"ship":"rifter","action":"stop"}]},
        "checks":{"accepted":true,"revision":1}},
       {"tool":"scenario.apply","arguments":{"expectedRevision":9223372036854775807,"owner":"red","commands":[]},
        "error":true,"checks":{"code":-32001,"data/code":"REVISION_MISMATCH","data/path":"expectedRevision",
