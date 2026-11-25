@@ -58,18 +58,12 @@ public static class ReplayJson
                 if (sortObjects)
                 {
                     foreach (var property in element.EnumerateObject().OrderBy(p => p.Name, StringComparer.Ordinal))
-                    {
-                        writer.WritePropertyName(property.Name);
-                        Write(writer, property.Value);
-                    }
+                        WriteProperty(writer, element, property, true);
                 }
                 else
                 {
                     foreach (var property in element.EnumerateObject())
-                    {
-                        writer.WritePropertyName(property.Name);
-                        Write(writer, property.Value, false);
-                    }
+                        WriteProperty(writer, element, property, false);
                 }
                 writer.WriteEndObject();
                 break;
@@ -90,5 +84,19 @@ public static class ReplayJson
                 break;
             default: element.WriteTo(writer); break;
         }
+    }
+
+    private static void WriteProperty(Utf8JsonWriter writer, JsonElement parent, JsonProperty property,
+        bool sortObjects)
+    {
+        writer.WritePropertyName(property.Name);
+        var value = property.Value;
+        // Command timestamps deserialize as Int64. A double spelling can use an exponent even for an exact integer.
+        if (property.NameEquals("timeUs") && value.ValueKind == JsonValueKind.Number
+            && parent.TryGetProperty("ship", out _) && parent.TryGetProperty("action", out _)
+            && value.TryGetInt64(out var timeUs))
+            writer.WriteNumberValue(timeUs);
+        else
+            Write(writer, value, sortObjects);
     }
 }

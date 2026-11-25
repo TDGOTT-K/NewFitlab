@@ -534,5 +534,37 @@
        "error":true,"checks":{"code":-32001,"data/code":"REVISION_MISMATCH","data/path":"expectedRevision",
                               "data/details":{"revision":1,"tick":0}}}
     ]
+  },
+  {
+    "id": "authored-time-int64-replay",
+    "discovery": [],
+    "input": {
+      "seed":17,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+        "schemaVersion":"fit-eval-v1","hullTypeId":587,
+        "modules":[{"rack":"high","index":0,"typeId":2889,"state":"online","chargeTypeId":185}],
+        "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+      }}],
+      "stations":[{"id":"jita","serviceDurationUs":5000000,"chargeTypeId":185,"initialQuantity":10}],
+      "commands":[
+        {"tick":1,"owner":"red","command":{
+          "ship":"rifter","action":"dock","target":"jita","timeUs":-9223372036854775808
+        }},
+        {"tick":1,"owner":"red","command":{
+          "ship":"rifter","action":"dock","target":"jita","timeUs":4611686018427387904
+        }}
+      ]
+    },
+    "invalidOpen": [],
+    "steps": [
+      {"tool":"scenario.step","arguments":{"expectedRevision":0,"ticks":1,"budgetMs":30000},
+       "checks":{
+         "completed":true,
+         "records/0/commands/0/command/timeUs":-9223372036854775808,
+         "records/0/commands/1/command/timeUs":4611686018427387904,
+         "rejections/0/reason":"INVALID_TIME",
+         "rejections/1/reason":"INVALID_TIME"
+       }}
+    ]
   }
 ]
