@@ -87,4 +87,30 @@ internal static partial class McpToolCatalog
             ["properties"] = new JsonObject { [action] = new JsonObject { ["type"] = "null" } },
         },
     };
+
+    private static JsonObject AuthoredCommandsSchema(JsonObject item)
+    {
+        var commands = Array(item);
+        commands["allOf"] = new JsonArray(
+            AuthoredActionLimit("displaceAfter", 128), AuthoredActionLimit("radialPulseAfter", 2));
+        return Nullable(commands);
+    }
+
+    private static JsonObject AuthoredActionLimit(string action, int maximum) => new()
+    {
+        ["contains"] = new JsonObject
+        {
+            ["required"] = Strings("command"),
+            ["properties"] = new JsonObject
+            {
+                ["command"] = new JsonObject
+                {
+                    ["required"] = Strings("action"),
+                    ["properties"] = new JsonObject { ["action"] = new JsonObject { ["const"] = action } },
+                },
+            },
+        },
+        ["minContains"] = 0,
+        ["maxContains"] = maximum,
+    };
 }
