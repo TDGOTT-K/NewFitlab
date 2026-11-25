@@ -234,9 +234,13 @@ internal static partial class McpToolCatalog
 
     private static JsonObject ScenarioApplySchema()
     {
+        var command = ReplayCommandSchema();
+        command["properties"]!["ship"]!["minLength"] = 1;
+        command["properties"]!["action"]!["minLength"] = 1;
         var result = Required(["sessionId", "opId", "expectedRevision", "owner"],
             ("sessionId", String()), ("opId", Uuid()), ("expectedRevision", Integer(0, long.MaxValue)),
-            ("owner", String()), ("commands", Array(ReplayCommandSchema())), ("source", BundleSchema()));
+            ("owner", String()), ("commands", Array(command)), ("source", BundleSchema()));
+        result["properties"]!["owner"]!["minLength"] = 1;
         result["oneOf"] = new JsonArray(new JsonObject { ["required"] = Strings("commands") },
             new JsonObject { ["required"] = Strings("source") });
         return result;
