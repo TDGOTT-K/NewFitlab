@@ -1,7 +1,12 @@
 [
   {
     "id": "paid-armor-stop-then-dock-681",
-    "discovery": [],
+    "discovery": [
+      {"tool":"scenario.export","checks":{
+        "properties/path/pattern":
+          "[^\\u0009-\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+      }}
+    ],
     "invalidOpen": [],
     "input": {
       "seed": 17,
@@ -27,6 +32,10 @@
       ]
     },
     "steps":[
+      {"tool":"scenario.export","arguments":{"path":""},"error":true,
+       "checks":{"code":-32602,"message":"path is required."}},
+      {"tool":"scenario.export","arguments":{"path":" \t\r\n\u0085\u00a0\u3000"},"error":true,
+       "checks":{"code":-32602,"message":"path is required."}},
       {
         "tool":"scenario.step",
         "arguments":{"expectedRevision":0,"ticks":10,"budgetMs":30000},
