@@ -83,7 +83,7 @@ internal static partial class McpToolCatalog
             ("budgetMs", Integer(1, int.MaxValue)))),
         Tool("scenario.apply", "Queue a manual command or submit a script bundle.", ScenarioApplySchema()),
         Tool("scenario.observe", "Read an owner observation and committed Memory.", Required(
-            ["sessionId", "owner"], ("sessionId", String()), ("owner", String()))),
+            ["sessionId", "owner"], ("sessionId", String()), ("owner", NonemptyString()))),
         Tool("scenario.directionalContacts", "Read matching contact IDs in current owner observation order.",
             DirectionalContactsSchema(), readOnly: true),
         Tool("scenario.frames", "Read completed frames and records for a tick range.", Required(
@@ -259,7 +259,7 @@ internal static partial class McpToolCatalog
         cone["maximum"] = 360;
         cone["description"] = "Full cone angle in degrees. The cone edge is included.";
         return Required(["sessionId", "owner", "tick", "observerId", "direction", "rangeMetres", "coneDegrees"],
-            ("sessionId", String()), ("owner", String()), ("tick", tick), ("observerId", observer),
+            ("sessionId", String()), ("owner", NonemptyString()), ("tick", tick), ("observerId", observer),
             ("direction", direction), ("rangeMetres", range), ("coneDegrees", cone));
     }
 
@@ -337,6 +337,7 @@ internal static partial class McpToolCatalog
     }
 
     private static JsonObject String() => new() { ["type"] = "string" };
+    private static JsonObject NonemptyString() => new() { ["type"] = "string", ["minLength"] = 1 };
     private static JsonObject Uuid() => new() { ["type"] = "string", ["format"] = "uuid" };
     private static JsonObject Boolean() => new() { ["type"] = "boolean" };
 
