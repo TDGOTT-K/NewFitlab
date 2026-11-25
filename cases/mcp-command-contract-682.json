@@ -1,5 +1,82 @@
 [
   {
+    "id": "relative-script-bundle-paths",
+    "discovery": [
+      {"tool":"scenario.open","checks":{
+        "properties/scripts/oneOf/0/additionalProperties/propertyNames/not/pattern":
+          "\\\\|(?:^|/)\\.{0,2}(?:/|(?![\\s\\S]))"
+      }},
+      {"tool":"scenario.apply","checks":{
+        "properties/source/oneOf/0/propertyNames/not/pattern":"\\\\|(?:^|/)\\.{0,2}(?:/|(?![\\s\\S]))"
+      }}
+    ],
+    "input": {
+      "seed":17,"durationSeconds":2,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+        "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+        "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+      }}],
+      "scripts":{"red":{
+        "main.js":"module.exports.loop=()=>{Memory.phase=require('./lib/Phase');};",
+        "lib/Phase.js":"module.exports = 'initial';"
+      }}
+    },
+    "invalidOpen": [
+      {"arguments":{"seed":17,"durationSeconds":2,"teams":[{"id":"red","name":"Red","color":"#c44"}],"ships":[],
+                    "scripts":{"red":{"main.js":"","":""}}},
+       "checks":{"data/code":"INVALID_INPUT","data/path":"scripts/red"}},
+      {"arguments":{"seed":17,"durationSeconds":2,"teams":[{"id":"red","name":"Red","color":"#c44"}],"ships":[],
+                    "scripts":{"red":{"main.js":"","/lib/Phase.js":""}}},
+       "checks":{"data/code":"INVALID_INPUT","data/path":"scripts/red"}},
+      {"arguments":{"seed":17,"durationSeconds":2,"teams":[{"id":"red","name":"Red","color":"#c44"}],"ships":[],
+                    "scripts":{"red":{"main.js":"","lib\\Phase.js":""}}},
+       "checks":{"data/code":"INVALID_INPUT","data/path":"scripts/red"}},
+      {"arguments":{"seed":17,"durationSeconds":2,"teams":[{"id":"red","name":"Red","color":"#c44"}],"ships":[],
+                    "scripts":{"red":{"main.js":"","lib//Phase.js":""}}},
+       "checks":{"data/code":"INVALID_INPUT","data/path":"scripts/red"}},
+      {"arguments":{"seed":17,"durationSeconds":2,"teams":[{"id":"red","name":"Red","color":"#c44"}],"ships":[],
+                    "scripts":{"red":{"main.js":"","lib/./Phase.js":""}}},
+       "checks":{"data/code":"INVALID_INPUT","data/path":"scripts/red"}},
+      {"arguments":{"seed":17,"durationSeconds":2,"teams":[{"id":"red","name":"Red","color":"#c44"}],"ships":[],
+                    "scripts":{"red":{"main.js":"","lib/../Phase.js":""}}},
+       "checks":{"data/code":"INVALID_INPUT","data/path":"scripts/red"}},
+      {"arguments":{"seed":17,"durationSeconds":2,"teams":[{"id":"red","name":"Red","color":"#c44"}],"ships":[],
+                    "scripts":{"red":{"main.js":"","lib/":""}}},
+       "checks":{"data/code":"INVALID_INPUT","data/path":"scripts/red"}}
+    ],
+    "steps": [
+      {"tool":"scenario.step","arguments":{"expectedRevision":0,"budgetMs":30000},
+       "checks":{"tick":1,"revision":1,"rejections":[]}},
+      {"tool":"scenario.observe","arguments":{"owner":"red"},"checks":{"memory":"{\"phase\":\"initial\"}"}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":1,"owner":"red","source":{"main.js":"","":""}},
+       "error":true,"checks":{"code":-32602,"data/code":"INVALID_INPUT","data/path":"source"}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":1,"owner":"red",
+         "source":{"main.js":"","/lib/Phase.js":""}},
+       "error":true,"checks":{"code":-32602,"data/code":"INVALID_INPUT","data/path":"source"}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":1,"owner":"red",
+         "source":{"main.js":"","lib\\Phase.js":""}},
+       "error":true,"checks":{"code":-32602,"data/code":"INVALID_INPUT","data/path":"source"}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":1,"owner":"red",
+         "source":{"main.js":"","lib//Phase.js":""}},
+       "error":true,"checks":{"code":-32602,"data/code":"INVALID_INPUT","data/path":"source"}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":1,"owner":"red",
+         "source":{"main.js":"","lib/./Phase.js":""}},
+       "error":true,"checks":{"code":-32602,"data/code":"INVALID_INPUT","data/path":"source"}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":1,"owner":"red",
+         "source":{"main.js":"","lib/../Phase.js":""}},
+       "error":true,"checks":{"code":-32602,"data/code":"INVALID_INPUT","data/path":"source"}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":1,"owner":"red","source":{"main.js":"","lib/":""}},
+       "error":true,"checks":{"code":-32602,"data/code":"INVALID_INPUT","data/path":"source"}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":1,"owner":"red","source":{
+        "main.js":"module.exports.loop=()=>{Memory.phase=require('./lib/Phase');};",
+        "lib/Phase.js":"module.exports = 'replacement';"
+      }},"checks":{"accepted":true,"revision":2,"effectiveTick":2}},
+      {"tool":"scenario.step","arguments":{"expectedRevision":2,"budgetMs":30000},
+       "checks":{"tick":2,"revision":3,"rejections":[]}},
+      {"tool":"scenario.observe","arguments":{"owner":"red"},"checks":{"memory":"{\"phase\":\"replacement\"}"}}
+    ]
+  },
+  {
     "id": "authored-displacement-completion",
     "discovery": [],
     "input": {
@@ -515,7 +592,13 @@
         "required":["seed","durationSeconds","teams","ships"],
         "properties/scripts":{"oneOf":[
           {"type":"object","maxProperties":10,"description":"Each script owner key must match a team ID in teams.",
-           "additionalProperties":{"type":"object","required":["main.js"],"additionalProperties":{"type":"string"}}},
+           "additionalProperties":{
+             "type":"object","required":["main.js"],"additionalProperties":{"type":"string"},
+             "propertyNames":{
+               "description":"Use slash-separated paths with no backslashes or empty, '.' or '..' segments.",
+               "not":{"pattern":"\\\\|(?:^|/)\\.{0,2}(?:/|(?![\\s\\S]))"}
+             }
+           }},
           {"type":"null"}
         ]}
       }}
@@ -596,7 +679,11 @@
         "properties/commands/oneOf/0/type":"array",
         "properties/commands/oneOf/1":{"type":"null"},
         "properties/source":{"oneOf":[
-          {"type":"object","required":["main.js"],"additionalProperties":{"type":"string"}},
+          {"type":"object","required":["main.js"],"additionalProperties":{"type":"string"},
+           "propertyNames":{
+             "description":"Use slash-separated paths with no backslashes or empty, '.' or '..' segments.",
+             "not":{"pattern":"\\\\|(?:^|/)\\.{0,2}(?:/|(?![\\s\\S]))"}
+           }},
           {"type":"null"}
         ]},
         "oneOf":[
