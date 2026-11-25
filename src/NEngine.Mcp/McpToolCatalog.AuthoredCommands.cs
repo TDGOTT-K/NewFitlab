@@ -46,6 +46,14 @@ internal static partial class McpToolCatalog
         command["properties"]!["radialPulse"] = pulse;
         command["properties"]!["radialPulseAfter"] = delayed;
         command["properties"]!["displacement"] = displacement;
+
+        var ordinaryAction = new JsonObject { ["not"] = Enum("displaceAfter", "radialPulse", "radialPulseAfter") };
+        var inactiveFields = new JsonObject();
+        foreach (var field in new[] { "module", "target", "range", "quantity", "enabled", "chargeTypeId" })
+            inactiveFields[field] = new JsonObject { ["type"] = "null" };
+        command["anyOf"] = new JsonArray(
+            new JsonObject { ["properties"] = new JsonObject { ["action"] = ordinaryAction } },
+            new JsonObject { ["properties"] = inactiveFields });
         return command;
     }
 }
