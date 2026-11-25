@@ -42,7 +42,7 @@ public sealed class McpStationTests
         var sessionId = Content(await client.Tool("scenario.open", input))["sessionId"]!.GetValue<string>();
         foreach (var step in test["steps"]!.AsArray())
         {
-            var args = step!["arguments"]!.DeepClone(); args["sessionId"] = sessionId;
+            var args = step!["arguments"]!.DeepClone(); args["sessionId"] ??= sessionId;
             if (args["expectedRevision"] is not null) args["opId"] = Guid.NewGuid().ToString();
             var response = await client.Tool(step["tool"]!.GetValue<string>(), args);
             Assert.Equal(step["error"]?.GetValue<bool>() ?? false, response["isError"]?.GetValue<bool>() ?? false);
