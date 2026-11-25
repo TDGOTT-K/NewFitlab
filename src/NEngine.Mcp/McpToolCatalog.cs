@@ -78,25 +78,20 @@ internal static partial class McpToolCatalog
             SkillAdjustmentSchema()),
         Tool("scenario.open", "Admit and open a combat scenario.", ScenarioOpenSchema()),
         Tool("scenario.step", "Advance a scenario by up to the requested ticks.", Required(
-            ["sessionId", "opId", "expectedRevision"], ("sessionId", String()), ("opId", Uuid()),
+            ["sessionId", "opId", "expectedRevision"], ("sessionId", NonblankString()), ("opId", Uuid()),
             ("expectedRevision", Integer(0, long.MaxValue)), ("ticks", Integer(1, 3600)),
             ("budgetMs", Integer(1, int.MaxValue)))),
         Tool("scenario.apply", "Queue a manual command or submit a script bundle.", ScenarioApplySchema()),
         Tool("scenario.observe", "Read an owner observation and committed Memory.", Required(
-            ["sessionId", "owner"], ("sessionId", String()), ("owner", String()))),
+            ["sessionId", "owner"], ("sessionId", NonblankString()), ("owner", String()))),
         Tool("scenario.directionalContacts", "Read matching contact IDs in current owner observation order.",
             DirectionalContactsSchema(), readOnly: true),
         Tool("scenario.frames", "Read completed frames and records for a tick range.", Required(
-            ["sessionId", "fromTick", "toTick"], ("sessionId", String()),
+            ["sessionId", "fromTick", "toTick"], ("sessionId", NonblankString()),
             ("fromTick", Integer(0, int.MaxValue)), ("toTick", Integer(0, int.MaxValue)))),
         Tool("scenario.cancel", "Request an active step to stop at a tick boundary.", SessionSchema()),
         Tool("scenario.export", "Export a combat replay to a path.", Required(
-            ["sessionId", "path"], ("sessionId", String()), ("path", new JsonObject
-            {
-                ["type"] = "string",
-                // Use the Host's .NET whitespace set so validators agree across regex dialects.
-                ["pattern"] = @"[^\u0009-\u000D\u0020\u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]",
-            }))),
+            ["sessionId", "path"], ("sessionId", NonblankString()), ("path", NonblankString()))),
         Tool("scenario.close", "Close a scenario and release its resources.", SessionSchema()),
     ];
 
@@ -240,31 +235,6 @@ internal static partial class McpToolCatalog
         return grids;
     }
 
-    private static JsonObject ScenarioApplySchema()
-    {
-        var command = ReplayCommandSchema();
-        command["properties"]!["ship"]!["minLength"] = 1;
-        command["properties"]!["action"]!["minLength"] = 1;
-        var result = Required(["sessionId", "opId", "expectedRevision", "owner"],
-            ("sessionId", String()), ("opId", Uuid()), ("expectedRevision", Integer(0, long.MaxValue)),
-            ("owner", String()), ("commands", Nullable(Array(command))),
-            ("source", Nullable(BundleSchema())));
-        result["properties"]!["owner"]!["minLength"] = 1;
-        result["description"] = "Supply exactly one non-null payload. Omit the other payload or set it to null.";
-        result["oneOf"] = new JsonArray(
-            new JsonObject
-            {
-                ["required"] = Strings("commands"),
-                ["properties"] = new JsonObject { ["commands"] = new JsonObject { ["type"] = "array" } },
-            },
-            new JsonObject
-            {
-                ["required"] = Strings("source"),
-                ["properties"] = new JsonObject { ["source"] = new JsonObject { ["type"] = "object" } },
-            });
-        return result;
-    }
-
     private static JsonObject DirectionalContactsSchema()
     {
         var tick = Integer(0, int.MaxValue);
@@ -282,7 +252,7 @@ internal static partial class McpToolCatalog
         cone["maximum"] = 360;
         cone["description"] = "Full cone angle in degrees. The cone edge is included.";
         return Required(["sessionId", "owner", "tick", "observerId", "direction", "rangeMetres", "coneDegrees"],
-            ("sessionId", String()), ("owner", String()), ("tick", tick), ("observerId", observer),
+            ("sessionId", NonblankString()), ("owner", String()), ("tick", tick), ("observerId", observer),
             ("direction", direction), ("rangeMetres", range), ("coneDegrees", cone));
     }
 
@@ -333,7 +303,7 @@ internal static partial class McpToolCatalog
     private static JsonObject BundleSchema()
         => new() { ["type"] = "object", ["required"] = Strings("main.js"), ["additionalProperties"] = String() };
 
-    private static JsonObject SessionSchema() => Required(["sessionId"], ("sessionId", String()));
+    private static JsonObject SessionSchema() => Required(["sessionId"], ("sessionId", NonblankString()));
 
     private static JsonObject Shape(params (string Name, JsonNode Value)[] fields)
         => CreateShape([], fields);
@@ -360,6 +330,14 @@ internal static partial class McpToolCatalog
     }
 
     private static JsonObject String() => new() { ["type"] = "string" };
+
+    private static JsonObject NonblankString() => new()
+    {
+        ["type"] = "string",
+        // Use the Host's .NET whitespace set so validators agree across regex dialects.
+        ["pattern"] = @"[^\u0009-\u000D\u0020\u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]",
+    };
+
     private static JsonObject Uuid() => new() { ["type"] = "string", ["format"] = "uuid" };
     private static JsonObject Boolean() => new() { ["type"] = "boolean" };
 
