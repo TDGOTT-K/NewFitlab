@@ -196,8 +196,8 @@ internal static partial class McpToolCatalog
         const int maxDurationSeconds = 3600;
         var team = Required(["id", "name", "color"], ("id", String()), ("name", String()),
             ("color", String()));
-        var ship = Required(["id", "team", "name", "fit"], ("id", String()), ("team", String()),
-            ("name", String()), ("fit", FitSchema()));
+        var ship = Required(["id", "team", "name", "fit"], ("id", new JsonObject
+            { ["type"] = "string", ["minLength"] = 1 }), ("team", String()), ("name", String()), ("fit", FitSchema()));
         var tick = Integer(1, maxDurationSeconds);
         tick["description"] = "Authored command tick. Must be at most the scenario's durationSeconds.";
         var command = Required(["tick", "owner", "command"], ("tick", tick),

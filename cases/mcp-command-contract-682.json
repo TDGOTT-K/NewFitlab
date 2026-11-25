@@ -203,6 +203,9 @@
   {
     "id": "frames-tick-int32-bounds",
     "discovery": [
+      {"tool":"scenario.open","checks":{
+        "properties/ships/items/properties/id":{"type":"string","minLength":1}
+      }},
       {"tool":"scenario.frames","checks":{
         "required":["sessionId","fromTick","toTick"],
         "properties/fromTick":{"type":"integer","minimum":0,"maximum":2147483647},
@@ -211,15 +214,28 @@
     ],
     "input": {
       "seed":17,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
-      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+      "ships":[{"id":" red rifter ","team":"red","name":"Rifter","fit":{
         "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
         "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
-      }}]
+      }}],
+      "setup":"setup.place(' red rifter ',[10,20,30],[0,0,0]);"
     },
-    "invalidOpen": [],
+    "invalidOpen": [
+      {
+        "arguments":{
+          "seed":17,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+          "ships":[{"id":"","team":"red","name":"Rifter","fit":{
+            "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+            "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+          }}]
+        },
+        "checks":{"data/code":"INVALID_INPUT","data/path":""}
+      }
+    ],
     "steps": [
       {"tool":"scenario.frames","arguments":{"fromTick":0,"toTick":0},
-       "checks":{"frames/0/tick":0,"records":[null]}},
+       "checks":{"frames/0/tick":0,"frames/0/entities/0/id":" red rifter ",
+                 "frames/0/entities/0/pos":[10,20,30],"records":[null]}},
       {"tool":"scenario.frames","arguments":{"fromTick":2147483648,"toTick":0},
        "error":true,"checks":{"code":-32602}},
       {"tool":"scenario.frames","arguments":{"fromTick":0,"toTick":2147483648},
