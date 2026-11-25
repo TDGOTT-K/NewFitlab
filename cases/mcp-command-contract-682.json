@@ -45,7 +45,7 @@
               {"type":"array","maxItems":1,"items":{
                 "type":"object","additionalProperties":false,"required":["id","serviceDurationUs"],
                 "properties":{
-                  "id":{"type":"string"},
+                  "id":{"type":"string","minLength":1},
                   "serviceDurationUs":{"type":"integer","minimum":1,"maximum":3600000000},
                   "chargeTypeId":{"type":"integer","minimum":0,"maximum":2147483647},
                   "initialQuantity":{
@@ -82,13 +82,24 @@
         "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
       }}],
       "commands":[
-        {"tick":1,"owner":"red","command":{"ship":"rifter","action":"dock","target":"jita"}},
+        {"tick":1,"owner":"red","command":{"ship":"rifter","action":"dock","target":" jita "}},
         {"tick":2,"owner":"red","command":{"ship":"rifter","action":"resupply","quantity":7}},
         {"tick":14,"owner":"red","command":{"ship":"rifter","action":"undock"}}
       ],
-      "stations":[{"id":"jita","serviceDurationUs":5000000,"chargeTypeId":185,"initialQuantity":10}]
+      "stations":[{"id":" jita ","serviceDurationUs":5000000,"chargeTypeId":185,"initialQuantity":10}]
     },
     "invalidOpen": [
+      {
+        "arguments": {
+          "seed":17,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+          "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+            "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+            "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+          }}],
+          "stations":[{"id":"","serviceDurationUs":5000000}]
+        },
+        "checks":{"data/code":"INVALID_INPUT","data/path":"stations"}
+      },
       {
         "seed":17,"durationSeconds":14,"teams":[{"id":"red","name":"Red","color":"#c44"}],
         "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
@@ -121,7 +132,7 @@
         "commands":[{"ship":"rifter","action":"resupply","quantity":100}]},
        "checks":{"accepted":true,"revision":2}},
       {"tool":"scenario.step","arguments":{"expectedRevision":2,"ticks":7,"budgetMs":30000},
-       "checks":{"tick":14,"events/kind=resupplied/targetId":"jita",
+       "checks":{"tick":14,"events/kind=resupplied/targetId":" jita ",
          "events/kind=resupplied/quantity":100,"events/kind=resupplied/chargeTypeId":185,
          "rejections":[],"frames/6/stations/0/ships/rifter":"undocked"}}
     ]
