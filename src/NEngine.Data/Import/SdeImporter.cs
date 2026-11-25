@@ -62,6 +62,7 @@ public static partial class SdeImporter
 
         var modifiers = new List<Modifier>();
         var effects = new List<EffectDef>();
+        var boosterEffects = new List<BoosterEffectDeclaration>();
         foreach (var r in Rows(zip, "dogmaEffects").OrderBy(Id))
         {
             var start = modifiers.Count;
@@ -75,6 +76,13 @@ public static partial class SdeImporter
                 Int(r, "dischargeAttributeID"), Int(r, "rangeAttributeID"), Int(r, "falloffAttributeID"),
                 Int(r, "trackingSpeedAttributeID"), Int(r, "resistanceAttributeID"),
                 start, modifiers.Count - start, nameStart, nameLength));
+            if (r.TryGetProperty("fittingUsageChanceAttributeID", out var chance))
+            {
+                var label = r.TryGetProperty("displayName", out var displayName)
+                    && displayName.TryGetProperty("en", out var english) ? english.GetString() ?? "" : "";
+                var (labelStart, labelLength) = names.Add(label);
+                boosterEffects.Add(new(Id(r), chance.GetInt32(), labelStart, labelLength));
+            }
         }
 
         var dogma = Rows(zip, "typeDogma").ToDictionary(r => Id(r), r => r);
@@ -139,6 +147,7 @@ public static partial class SdeImporter
             MutaMappings = maps, MutaPreferences = preferences, Names = names.ToArray(),
             MarketGroups = marketGroups, TypeMarkets = [.. typeMarkets],
             TypeVariations = [.. variations],
+            BoosterEffects = [.. boosterEffects],
             TypeDescriptions = [.. descriptions.Types], DescriptionTranslations = [.. descriptions.Translations],
             DescriptionBytes = descriptions.Bytes(),
             LocalizedNames = localized.OrderBy(n => n.Kind).ThenBy(n => n.Id).ThenBy(n => n.Language).ToArray(),

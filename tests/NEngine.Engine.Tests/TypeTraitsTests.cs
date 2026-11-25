@@ -147,7 +147,7 @@ public sealed class TypeTraitsTests
         foreach (var row in controls.RootElement.EnumerateArray()) buffer.Add(row);
         buffer.CopyTo(tables);
         using var output = new MemoryStream(); StaticFormat.Write(tables, output);
-        var bytes = output.ToArray(); var extensionAt = (int)prefix.Length - 12 - 12 - 28;
+        var bytes = output.ToArray(); var extensionAt = (int)prefix.Length - 12 - 12 - 12 - 28;
         Assert.Equal(prefix.ToArray().AsSpan(0, extensionAt).ToArray(), bytes.AsSpan(0, extensionAt).ToArray());
         var data = StaticData.FromTables(StaticFormat.Read(bytes));
         await using var host = new ScenarioStdioClient(new FittingRpcServer(new FittingSession(data)));

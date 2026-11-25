@@ -43,6 +43,10 @@ public readonly record struct EffectDef(
     int TrackingSpeedAttributeId, int ResistanceAttributeId,
     int ModifierStart, int ModifierCount, int NameStart, int NameLength);
 
+[StructLayout(LayoutKind.Sequential, Pack = 4)]
+public readonly record struct BoosterEffectDeclaration(int EffectId, int ChanceAttributeId,
+    int DisplayNameStart, int DisplayNameLength);
+
 public enum ModifierFunc : byte
 {
     ItemModifier, LocationModifier, LocationGroupModifier,

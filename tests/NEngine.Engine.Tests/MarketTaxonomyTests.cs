@@ -134,7 +134,7 @@ public sealed class MarketTaxonomyTests
             TypeMarkets = [new(587, 1)] };
         using var output = new MemoryStream(); StaticFormat.Write(tables, output);
         var bytes = output.ToArray();
-        var tail = bytes.Length - 12 - 12 - 28 - 20 - 32; // empty variations/preferences/traits/descriptions follow
+        var tail = bytes.Length - 12 - 12 - 12 - 28 - 20 - 32; // Empty later extensions and market tables.
         Assert.Equal(0x4B4D464Eu, BitConverter.ToUInt32(bytes, tail));
         Assert.Equal(tables.MarketGroups, StaticFormat.Read(bytes).MarketGroups);
         Assert.Equal(tables.TypeMarkets, StaticFormat.Read(bytes).TypeMarkets);

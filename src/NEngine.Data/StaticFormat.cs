@@ -23,6 +23,8 @@ internal static class StaticFormat
     private const int MutationPreferenceVersion = 1;
     private const uint VariationsMagic = 0x5256464E; // "NFVR"
     private const int VariationsVersion = 1;
+    private const uint BoosterEffectsMagic = 0x4542464E; // "NFBE"
+    private const int BoosterEffectsVersion = 1;
 
     public static void Write(StaticTables t, Stream stream)
     {
@@ -68,6 +70,9 @@ internal static class StaticFormat
         w.Write(VariationsMagic);
         w.Write(VariationsVersion);
         Table(w, t.TypeVariations);
+        w.Write(BoosterEffectsMagic);
+        w.Write(BoosterEffectsVersion);
+        Table(w, t.BoosterEffects);
     }
 
     public static StaticTables Read(ReadOnlySpan<byte> bytes)
@@ -111,6 +116,9 @@ internal static class StaticFormat
         if (r.Remaining < 8 || r.UInt32() != VariationsMagic || r.Int32() != VariationsVersion)
             throw new InvalidDataException("Static data needs type variations extension v1. Re-run import.");
         tables.TypeVariations = r.RequiredTable<TypeVariationRow>("type variations extension v1");
+        if (r.Remaining < 8 || r.UInt32() != BoosterEffectsMagic || r.Int32() != BoosterEffectsVersion)
+            throw new InvalidDataException("Static data needs booster effects extension v1. Re-run import.");
+        tables.BoosterEffects = r.RequiredTable<BoosterEffectDeclaration>("booster effects extension v1");
         return tables;
     }
 

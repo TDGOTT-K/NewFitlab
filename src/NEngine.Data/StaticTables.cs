@@ -25,6 +25,7 @@ internal sealed class StaticTables
     public byte[] DescriptionBytes = [];
     public TypeTraitsRow[] TypeTraits = [];
     public TypeVariationRow[] TypeVariations = [];
+    public BoosterEffectDeclaration[] BoosterEffects = [];
     public TraitSkillRow[] TraitSkills = [];
     public TraitBonusRow[] TraitBonuses = [];
     public TraitTranslationRow[] TraitTranslations = [];

@@ -10,7 +10,7 @@ namespace NEngine.Dogma.Fit;
 internal sealed class PilotPlanProgram(Dictionary<ItemAttribute, int> slots, AttributeState state)
 {
     public static PilotPlanProgram? Build(StaticData data, IReadOnlyList<PilotPlanSlot> admitted,
-        SkillProfile profile, List<FitIssue> issues)
+        SkillProfile profile, List<FitIssue> issues, IReadOnlyDictionary<int, int[]>? boosterSelections)
     {
         var items = new List<FitItem>();
         FitItems.Add(items, data, ItemKind.Character, FitItems.CharacterType, null, ModuleState.Online, -1, 0);
@@ -30,6 +30,10 @@ internal sealed class PilotPlanProgram(Dictionary<ItemAttribute, int> slots, Att
             {
                 var id = reference.EffectId;
                 if (SpecialEffects.Ignored.Contains(id)) continue;
+                if (item.Kind == ItemKind.Booster && boosterSelections is not null
+                    && data.TryGetBoosterEffect(id, out _)
+                    && Array.BinarySearch(boosterSelections[item.TypeId], id) < 0)
+                    continue;
                 var reason = AddEffect(data, items, location, targets, edges, item, id);
                 if (reason is null) continue;
                 complete = false;
