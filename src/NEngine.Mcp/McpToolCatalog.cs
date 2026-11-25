@@ -311,7 +311,7 @@ internal static partial class McpToolCatalog
             + "Rules retains cycle/reload/full-magazine/reserve eligibility and inventory ownership.";
         return Required(["ship", "action"],
             ("ship", String()), ("action", String()), ("module", Nullable(String())),
-            ("target", Nullable(String())), ("timeUs", Nullable(Integer())),
+            ("target", Nullable(String())), ("timeUs", Nullable(Integer(long.MinValue, long.MaxValue))),
             ("range", Nullable(Number())), ("quantity", Nullable(Integer(1, 100_000_000))),
             ("enabled", Nullable(Boolean())), ("chargeTypeId", charge));
     }

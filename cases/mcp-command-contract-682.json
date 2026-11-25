@@ -522,7 +522,8 @@
               "ship":{"type":"string"},"action":{"type":"string"},
               "module":{"oneOf":[{"type":"string"},{"type":"null"}]},
               "target":{"oneOf":[{"type":"string"},{"type":"null"}]},
-              "timeUs":{"oneOf":[{"type":"integer"},{"type":"null"}]},
+              "timeUs":{"oneOf":[
+                {"type":"integer","minimum":-9223372036854775808,"maximum":9223372036854775807},{"type":"null"}]},
               "range":{"oneOf":[{"type":"number"},{"type":"null"}]},
               "quantity":{"oneOf":[{"type":"integer","minimum":1,"maximum":100000000},{"type":"null"}]},
               "enabled":{"oneOf":[{"type":"boolean"},{"type":"null"}]},
@@ -604,7 +605,8 @@
               "ship":{"type":"string"},"action":{"type":"string"},
               "module":{"oneOf":[{"type":"string"},{"type":"null"}]},
               "target":{"oneOf":[{"type":"string"},{"type":"null"}]},
-              "timeUs":{"oneOf":[{"type":"integer"},{"type":"null"}]},
+              "timeUs":{"oneOf":[
+                {"type":"integer","minimum":-9223372036854775808,"maximum":9223372036854775807},{"type":"null"}]},
               "range":{"oneOf":[{"type":"number"},{"type":"null"}]},
               "quantity":{"oneOf":[{"type":"integer","minimum":1,"maximum":100000000},{"type":"null"}]},
               "enabled":{"oneOf":[{"type":"boolean"},{"type":"null"}]},
