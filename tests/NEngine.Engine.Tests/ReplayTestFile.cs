@@ -6,10 +6,10 @@ using NEngine.Host.CombatReplay;
 
 namespace NEngine.Engine.Tests;
 
-internal sealed class ReplayTestFile : IDisposable
+internal sealed class ReplayTestFile(string prefix = "") : IDisposable
 {
     internal string Path { get; } = System.IO.Path.Combine(System.IO.Path.GetTempPath(),
-        Guid.NewGuid() + ".nfreplay.jsonl.gz");
+        prefix + Guid.NewGuid() + ".nfreplay.jsonl.gz");
     internal List<JsonNode> Read()
     {
         using var input = File.OpenRead(Path);

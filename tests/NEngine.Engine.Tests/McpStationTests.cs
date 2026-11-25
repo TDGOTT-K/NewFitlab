@@ -57,7 +57,7 @@ public sealed class McpStationTests
             }
             Checks(id, result, step["checks"]!);
         }
-        using var file = new ReplayTestFile();
+        using var file = new ReplayTestFile("station replay ");
         Content(await client.Tool("scenario.export", new { sessionId, path = file.Path })); file.Verify();
         Content(await client.Tool("scenario.close", new { sessionId }));
     }
