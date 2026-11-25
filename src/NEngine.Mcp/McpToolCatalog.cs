@@ -198,6 +198,9 @@ internal static partial class McpToolCatalog
             ("color", String()));
         var ship = Required(["id", "team", "name", "fit"], ("id", String()), ("team", String()),
             ("name", String()), ("fit", FitSchema()));
+        var ships = Array(ship);
+        ships["minItems"] = 1;
+        ships["maxItems"] = 100;
         var tick = Integer(1, maxDurationSeconds);
         tick["description"] = "Authored command tick. Must be at most the scenario's durationSeconds.";
         var command = Required(["tick", "owner", "command"], ("tick", tick),
@@ -215,7 +218,7 @@ internal static partial class McpToolCatalog
         return Required(["seed", "durationSeconds", "teams", "ships"],
             ("seed", seed), ("durationSeconds", Integer(1, maxDurationSeconds)),
             ("ruleSetId", Nullable(String())), ("allowOfflineUnsupported", Boolean()),
-            ("teams", Array(team)), ("ships", Array(ship)), ("commands", Nullable(Array(command))),
+            ("teams", Array(team)), ("ships", ships), ("commands", Nullable(Array(command))),
             ("scripts", Nullable(scripts)), ("setup", Nullable(String())), ("stations", Nullable(stations)),
             ("grids", ScenarioGridsSchema()));
     }
