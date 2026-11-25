@@ -196,6 +196,7 @@ internal static partial class McpToolCatalog
         const int maxDurationSeconds = 3600;
         var team = Required(["id", "name", "color"], ("id", String()), ("name", String()),
             ("color", String()));
+        team["properties"]!["id"]!["minLength"] = 1;
         var ship = Required(["id", "team", "name", "fit"], ("id", String()), ("team", String()),
             ("name", String()), ("fit", FitSchema()));
         var tick = Integer(1, maxDurationSeconds);
