@@ -308,7 +308,18 @@ internal static partial class McpToolCatalog
     }
 
     private static JsonObject BundleSchema()
-        => new() { ["type"] = "object", ["required"] = Strings("main.js"), ["additionalProperties"] = String() };
+        => new()
+        {
+            ["type"] = "object",
+            ["required"] = Strings("main.js"),
+            ["additionalProperties"] = String(),
+            ["propertyNames"] = new JsonObject
+            {
+                ["description"] = "Use slash-separated paths with no backslashes or empty, '.' or '..' segments.",
+                // Match the actual end so a final newline stays part of its segment.
+                ["not"] = new JsonObject { ["pattern"] = """\\|(?:^|/)\.{0,2}(?:/|(?![\s\S]))""" },
+            },
+        };
 
     private static JsonObject SessionSchema() => Required(["sessionId"], ("sessionId", String()));
 
