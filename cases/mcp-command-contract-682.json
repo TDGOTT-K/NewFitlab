@@ -294,7 +294,10 @@
                 },{"type":"null"}],
                 "description":"Required payload for action=radialPulseAfter, a delayed scenario-authored pulse."
               }
-            }
+            },
+            "if":{"properties":{"action":{"const":"displaceAfter"}}},
+            "then":{"required":["displacement"],"properties":{"displacement":{"type":"object"}}},
+            "else":{"properties":{"displacement":{"type":"null"}}}
           }
         }
       },
