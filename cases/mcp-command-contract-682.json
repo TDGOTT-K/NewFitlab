@@ -48,7 +48,10 @@
                   "id":{"type":"string"},
                   "serviceDurationUs":{"type":"integer","minimum":1,"maximum":3600000000},
                   "chargeTypeId":{"type":"integer","minimum":0,"maximum":2147483647},
-                  "initialQuantity":{"type":"integer","minimum":0}
+                  "initialQuantity":{
+                    "type":"integer","minimum":0,"maximum":100000000,
+                    "description":"Starting ammunition is limited by fitted cargo capacity for the charge type."
+                  }
                 }
               }},
               {"type":"null"}
@@ -94,6 +97,21 @@
           "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
         }}],
         "stations":[{"id":"jita","serviceDurationUs":5000000,"chargeTypeId":2147483648,"initialQuantity":10}]
+      },
+      {
+        "arguments": {
+          "seed":17,"durationSeconds":14,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+          "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+            "schemaVersion":"fit-eval-v1","hullTypeId":587,
+            "modules":[
+              {"rack":"low","index":0,"typeId":1319,"state":"online"},
+              {"rack":"high","index":0,"typeId":2889,"state":"online","chargeTypeId":185}
+            ],
+            "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+          }}],
+          "stations":[{"id":"jita","serviceDurationUs":5000000,"chargeTypeId":185,"initialQuantity":100000001}]
+        },
+        "checks":{"data/code":"INVALID_INPUT","data/path":"rifter/station/initialQuantity"}
       }
     ],
     "steps": [
