@@ -12,6 +12,11 @@ function Get-CiScratchRoot {
   return 'D:/AO-Scratch-NewFitlab-CI'
 }
 
+function Get-CiPerformanceDirectory([string]$ScratchRoot, [string]$Run) {
+  if ($env:FITLAB_JOB_ROOT) { return Join-Path $ScratchRoot 'engine/performance' }
+  return Join-Path $env:RUNNER_TEMP "newfitlab-performance/$Run"
+}
+
 function Invoke-CiStorageCheck {
   param([string]$Stage, [string[]]$StorageArguments = @())
   # Completion records describe process return, not admission; callers still enforce the native exit code.
@@ -105,7 +110,7 @@ if ($Initialize) {
   $run="$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
   $diagnostics=Join-Path $env:NENGINE_CI_SCRATCH_ROOT "engine/diagnostics/$job/$run"
   $temporary=Join-Path $env:NENGINE_CI_SCRATCH_ROOT "engine/temp/$job/$run"
-  $performance=Join-Path $env:RUNNER_TEMP "newfitlab-performance/$run"
+  $performance=Get-CiPerformanceDirectory $env:NENGINE_CI_SCRATCH_ROOT $run
   foreach ($path in @($diagnostics, $temporary, $performance)) {
     if (Test-Path -LiteralPath $path) { throw "Preserve existing output; path is not fresh: $path" }
   }
