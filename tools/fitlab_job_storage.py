@@ -107,6 +107,8 @@ def relocate(key, category):
         src.rename(dest)
 
 def admit(repo):
+    if shutil.disk_usage("C:/").free < 4_000_000_000:
+        raise RuntimeError("C: below 4 GB operating headroom; waiting for manual reclamation.")
     total=size(ACTIVE)+size(ROOT/"review")+size(ROOT/"local-active")
     for checkout in CHECKOUT.values():
         total+=size(checkout)+size(checkout.parent.parent/"_temp")
