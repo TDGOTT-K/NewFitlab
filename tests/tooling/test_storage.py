@@ -160,6 +160,7 @@ class StorageTests(unittest.TestCase):
         . ./tools/runtime-diagnostics.ps1
         $env:NENGINE_CI_SCRATCH_ROOT=$args[0]
         $env:NENGINE_DIAGNOSTICS_DIR=Join-Path $args[0] 'rejected-diagnostics'
+        $env:NENGINE_TRACE_STAGE='denied'
         $env:NENGINE_BENCHMARK_DIAGNOSTICS='1'
         function python { $global:LASTEXITCODE=1 }
         try { Invoke-RuntimeDiagnostics 'denied' { throw 'Action ran.' }; throw 'Unexpected admission.' } catch {

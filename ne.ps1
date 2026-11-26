@@ -102,7 +102,9 @@ try {
     }
   }
   $crashOptions=@()
-  if ($Command -in @('ci', 'test')) { $crashOptions=@('--blame-crash', '--blame-crash-dump-type', 'mini') }
+  if ($Command -in @('ci', 'test') -and $env:NENGINE_CAPTURE_CRASH_DUMP -eq '1') {
+    $crashOptions=@('--blame-crash', '--blame-crash-dump-type', 'mini')
+  }
   if ((& $exe --version).Trim() -ne (Get-Content global.json | ConvertFrom-Json).sdk.version) {
     throw 'SDK does not match global.json.'
   }

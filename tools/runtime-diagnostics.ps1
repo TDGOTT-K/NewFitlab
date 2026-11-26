@@ -19,7 +19,9 @@ function Get-RuntimeDiagnosticSettings {
 function Invoke-RuntimeDiagnostics {
   param([string]$Name, [scriptblock]$Action)
 
-  if (!$env:NENGINE_DIAGNOSTICS_DIR -or $env:NENGINE_BENCHMARK_DIAGNOSTICS -ne '1') {
+  # Scope EventPipe to the dedicated cold-fit process tree or one requested investigation.
+  $selected = $Name -eq 'fit-performance' -or $env:NENGINE_TRACE_STAGE -eq $Name
+  if (!$selected -or !$env:NENGINE_DIAGNOSTICS_DIR -or $env:NENGINE_BENCHMARK_DIAGNOSTICS -ne '1') {
     & $Action
     return
   }

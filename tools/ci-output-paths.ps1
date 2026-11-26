@@ -2,6 +2,13 @@ param([switch]$Initialize)
 
 # Future-job output routing only. Existing workspace/runtime/tool-cache locations are not relocated.
 function Get-CiScratchRoot {
+  if ($env:FITLAB_JOB_ROOT) {
+    $expected="D:/FitLabData/active/NewFitlab-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+    if ([IO.Path]::GetFullPath($expected) -ne [IO.Path]::GetFullPath($env:FITLAB_JOB_ROOT)) {
+      throw 'Invalid operator-assigned job root.'
+    }
+    return $expected
+  }
   return 'D:/AO-Scratch-NewFitlab-CI'
 }
 
