@@ -79,7 +79,7 @@ internal static partial class McpToolCatalog
         Tool("scenario.open", "Admit and open a combat scenario.", ScenarioOpenSchema()),
         Tool("scenario.step", "Advance a scenario by up to the requested ticks.", Required(
             ["sessionId", "opId", "expectedRevision"], ("sessionId", String()), ("opId", Uuid()),
-            ("expectedRevision", Integer(0, long.MaxValue)), ("ticks", Integer(1, 3600)),
+            ("expectedRevision", Integer(0, long.MaxValue)), ("ticks", StepTicksSchema()),
             ("budgetMs", Integer(1, int.MaxValue)))),
         Tool("scenario.apply", "Queue a manual command or submit a script bundle.", ScenarioApplySchema()),
         Tool("scenario.observe", "Read an owner observation and committed Memory.", Required(
@@ -118,6 +118,13 @@ internal static partial class McpToolCatalog
 
     internal static bool Contains(string name)
         => tools.Any(tool => tool["name"]!.GetValue<string>() == name);
+
+    private static JsonObject StepTicksSchema()
+    {
+        var schema = Integer(1, 3600);
+        schema["default"] = 1;
+        return schema;
+    }
 
     private static JsonObject AttributeExplanationSchema()
     {
