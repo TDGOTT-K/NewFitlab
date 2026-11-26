@@ -80,7 +80,8 @@ internal static partial class McpToolCatalog
         Tool("scenario.step", "Advance a scenario by up to the requested ticks.", Required(
             ["sessionId", "opId", "expectedRevision"], ("sessionId", String()), ("opId", Uuid()),
             ("expectedRevision", Integer(0, long.MaxValue)), ("ticks", Integer(1, 3600)),
-            ("budgetMs", Integer(1, int.MaxValue)))),
+            ("budgetMs", new JsonObject
+                { ["type"] = "integer", ["minimum"] = 1, ["maximum"] = int.MaxValue, ["default"] = 2000 }))),
         Tool("scenario.apply", "Queue a manual command or submit a script bundle.", ScenarioApplySchema()),
         Tool("scenario.observe", "Read an owner observation and committed Memory.", Required(
             ["sessionId", "owner"], ("sessionId", String()), ("owner", String()))),
