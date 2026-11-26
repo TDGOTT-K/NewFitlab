@@ -220,11 +220,14 @@ internal static partial class McpToolCatalog
         stations["maxItems"] = 1;
         var seed = Integer(0);
         seed["maximum"] = (decimal)ulong.MaxValue;
+        var setup = Nullable(String());
+        setup["description"] = "JavaScript source run once before tick zero using the setup builder API. "
+            + "Omit, use null, or pass an empty string to keep the default initial state.";
         return Required(["seed", "durationSeconds", "teams", "ships"],
             ("seed", seed), ("durationSeconds", Integer(1, maxDurationSeconds)),
             ("ruleSetId", RuleSetIdSchema()), ("allowOfflineUnsupported", Boolean()),
             ("teams", Array(team)), ("ships", Array(ship)), ("commands", Nullable(Array(command))),
-            ("scripts", Nullable(scripts)), ("setup", Nullable(String())), ("stations", Nullable(stations)),
+            ("scripts", Nullable(scripts)), ("setup", setup), ("stations", Nullable(stations)),
             ("grids", ScenarioGridsSchema()));
     }
 
