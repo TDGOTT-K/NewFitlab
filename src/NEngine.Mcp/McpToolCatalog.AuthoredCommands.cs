@@ -4,6 +4,13 @@ namespace NEngine.Mcp;
 
 internal static partial class McpToolCatalog
 {
+    private static JsonObject NonzeroVectorSchema()
+    {
+        var vector = WorldPointSchema();
+        vector["not"] = new JsonObject { ["const"] = new JsonObject { ["x"] = 0, ["y"] = 0, ["z"] = 0 } };
+        return vector;
+    }
+
     private static JsonObject AuthoredCommandSchema()
     {
         var radius = Number();
@@ -33,7 +40,7 @@ internal static partial class McpToolCatalog
             ("reportResolution", report)));
         delayed["description"] = "Required payload for action=radialPulseAfter, a delayed scenario-authored pulse.";
 
-        var offset = WorldPointSchema();
+        var offset = NonzeroVectorSchema();
         offset["description"] = "Finite, nonzero relative XYZ offset in metres.";
         var completion = Boolean();
         completion["default"] = false;
