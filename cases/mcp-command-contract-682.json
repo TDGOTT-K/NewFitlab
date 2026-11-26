@@ -259,6 +259,7 @@
     "discovery": [
       {"tool":"scenario.step","checks":{
         "required":["sessionId","opId","expectedRevision"],
+        "properties/ticks":{"type":"integer","minimum":1,"maximum":3600,"default":1},
         "properties/budgetMs":{"type":"integer","minimum":1,"maximum":2147483647}
       }}
     ],
@@ -275,6 +276,22 @@
        "error":true,"checks":{"code":-32602}},
       {"tool":"scenario.step","arguments":{"expectedRevision":0,"ticks":1,"budgetMs":2147483647},
        "checks":{"tick":1,"revision":1,"completed":true}}
+    ]
+  },
+  {
+    "id": "step-ticks-omitted",
+    "discovery": [],
+    "input": {
+      "seed":17,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+        "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+        "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+      }}]
+    },
+    "invalidOpen": [],
+    "steps": [
+      {"tool":"scenario.step","arguments":{"expectedRevision":0,"budgetMs":30000},
+       "checks":{"tick":1,"revision":1}}
     ]
   },
   {
