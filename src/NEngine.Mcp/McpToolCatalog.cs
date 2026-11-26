@@ -96,6 +96,7 @@ internal static partial class McpToolCatalog
                 ["type"] = "string",
                 // Use the Host's .NET whitespace set so validators agree across regex dialects.
                 ["pattern"] = @"[^\u0009-\u000D\u0020\u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]",
+                ["not"] = new JsonObject { ["pattern"] = @"\u0000" },
             }))),
         Tool("scenario.close", "Close a scenario and release its resources.", SessionSchema()),
     ];
