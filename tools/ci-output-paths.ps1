@@ -2,7 +2,19 @@ param([switch]$Initialize)
 
 # Future-job output routing only. Existing workspace/runtime/tool-cache locations are not relocated.
 function Get-CiScratchRoot {
+  if ($env:FITLAB_JOB_ROOT) {
+    $expected="D:/FitLabData/active/NewFitlab-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+    if ([IO.Path]::GetFullPath($expected) -ne [IO.Path]::GetFullPath($env:FITLAB_JOB_ROOT)) {
+      throw 'Invalid operator-assigned job root.'
+    }
+    return $expected
+  }
   return 'D:/AO-Scratch-NewFitlab-CI'
+}
+
+function Get-CiPerformanceDirectory([string]$ScratchRoot, [string]$Run) {
+  if ($env:FITLAB_JOB_ROOT) { return Join-Path $ScratchRoot "engine/diagnostics/performance/$Run" }
+  return Join-Path $env:RUNNER_TEMP "newfitlab-performance/$Run"
 }
 
 function Invoke-CiStorageCheck {
@@ -98,7 +110,7 @@ if ($Initialize) {
   $run="$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
   $diagnostics=Join-Path $env:NENGINE_CI_SCRATCH_ROOT "engine/diagnostics/$job/$run"
   $temporary=Join-Path $env:NENGINE_CI_SCRATCH_ROOT "engine/temp/$job/$run"
-  $performance=Join-Path $env:RUNNER_TEMP "newfitlab-performance/$run"
+  $performance=Get-CiPerformanceDirectory $env:NENGINE_CI_SCRATCH_ROOT $run
   foreach ($path in @($diagnostics, $temporary, $performance)) {
     if (Test-Path -LiteralPath $path) { throw "Preserve existing output; path is not fresh: $path" }
   }

@@ -71,10 +71,17 @@ class StorageTests(unittest.TestCase):
         $ErrorActionPreference='Stop'
         . ./tools/runtime-diagnostics.ps1
         $originalTemp=$env:TEMP; $originalTmp=$env:TMP
+        $env:RUNNER_TEMP=Join-Path $args[0] 'runner'
+        $env:FITLAB_JOB_ROOT=$null
+        if ((Get-CiPerformanceDirectory $args[0] '105-1') -ne
+            (Join-Path $env:RUNNER_TEMP 'newfitlab-performance/105-1')) { throw 'Legacy performance root changed.' }
+        $env:FITLAB_JOB_ROOT=$args[0]
         $env:NENGINE_CI_SCRATCH_ROOT=$args[0]
         $env:NENGINE_CI_ORIGINAL_TEMP=Join-Path $args[0] 'original-temp'
         $env:NENGINE_CI_ORIGINAL_TMP=Join-Path $args[0] 'original-tmp'
-        $env:NENGINE_CI_PERFORMANCE_DIR=Join-Path $args[0] 'original-performance'
+        $env:NENGINE_CI_PERFORMANCE_DIR=Get-CiPerformanceDirectory $args[0] '105-1'
+        if ($env:NENGINE_CI_PERFORMANCE_DIR -ne (Join-Path $args[0] 'engine/diagnostics/performance/105-1')) {
+          throw 'Managed performance diagnostics must stay under the job root.' }
         $env:NENGINE_DIAGNOSTICS_DIR=Join-Path $args[0] 'nonperformance'
         function Stop-RunMonitor {}
         function Start-RunMonitor {}
@@ -160,6 +167,7 @@ class StorageTests(unittest.TestCase):
         . ./tools/runtime-diagnostics.ps1
         $env:NENGINE_CI_SCRATCH_ROOT=$args[0]
         $env:NENGINE_DIAGNOSTICS_DIR=Join-Path $args[0] 'rejected-diagnostics'
+        $env:NENGINE_TRACE_STAGE='denied'
         $env:NENGINE_BENCHMARK_DIAGNOSTICS='1'
         function python { $global:LASTEXITCODE=1 }
         try { Invoke-RuntimeDiagnostics 'denied' { throw 'Action ran.' }; throw 'Unexpected admission.' } catch {

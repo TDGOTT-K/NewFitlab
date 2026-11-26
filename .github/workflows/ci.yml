@@ -41,6 +41,11 @@ jobs:
         shell: pwsh
         run: throw 'Untrusted PRs require isolated CI; repository code will not run on the operator host.'
 
+      - name: Admit shared FitLab storage
+        id: storage
+        shell: pwsh
+        run: C:/Main/IT/Python/3.9/python.exe D:/AI/disk-relief/fitlab_job_storage.py open
+
       - uses: actions/checkout@v4
         id: checkout
         with:
@@ -98,6 +103,9 @@ jobs:
         shell: pwsh
         run: ./ne.ps1 data
 
+      - name: Check active storage before build
+        shell: pwsh
+        run: C:/Main/IT/Python/3.9/python.exe D:/AI/disk-relief/fitlab_job_storage.py check
       - name: Build and test (no oracle)
         shell: pwsh
         run: |
@@ -108,6 +116,9 @@ jobs:
             Tee-Object $ciLog
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+      - name: Check active storage before case checks
+        shell: pwsh
+        run: C:/Main/IT/Python/3.9/python.exe D:/AI/disk-relief/fitlab_job_storage.py check
       - name: ne check
         shell: pwsh
         run: ./ne.ps1 check --json "$env:NENGINE_DIAGNOSTICS_DIR/check-head.json"
@@ -175,3 +186,8 @@ jobs:
         if: success() && steps.output_paths.outcome == 'success'
         shell: pwsh
         run: ./tools/ci-clean-run.ps1 -JobStatus '${{ job.status }}'
+
+      - name: Close shared FitLab storage
+        if: always() && steps.storage.outcome == 'success'
+        shell: pwsh
+        run: C:/Main/IT/Python/3.9/python.exe D:/AI/disk-relief/fitlab_job_storage.py close --status '${{ job.status }}'
