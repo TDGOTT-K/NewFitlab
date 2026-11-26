@@ -14,7 +14,8 @@ from pathlib import Path
 GIB = 1024 ** 3
 OPERATING_HEADROOM = GIB
 DIAGNOSTIC_HEADROOM = 2 * GIB
-SCRATCH_LIMIT = 40 * GIB
+MANAGED = bool(os.environ.get('FITLAB_JOB_ROOT'))
+SCRATCH_LIMIT = 9_000_000_000 if MANAGED else 40 * GIB
 SCRATCH_FREE = 10 * GIB
 RECOVERY = (
     "Preserve existing TRX/traces. Free capacity explicitly or select another results/temporary volume; "
@@ -152,7 +153,7 @@ def main(argv=None):
     parser.add_argument("--report-only", action="store_true")
     parser.add_argument("--ci-workspace", action="store_true")
     parser.add_argument("--scratch-root")
-    parser.add_argument("--scratch-expected-bytes", type=int, default=16 * GIB)
+    parser.add_argument("--scratch-expected-bytes", type=int, default=1_000_000_000 if MANAGED else 16 * GIB)
     parser.add_argument("--timing-id", default="")
     args = parser.parse_args(argv)
     context = {"stage": args.stage, "invocation": args.timing_id or f"python-{os.getpid()}", "pid": os.getpid()}

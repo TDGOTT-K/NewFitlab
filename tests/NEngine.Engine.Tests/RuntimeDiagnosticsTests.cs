@@ -25,6 +25,9 @@ public sealed class RuntimeDiagnosticsTests
               $env:NENGINE_BENCHMARK_DIAGNOSTICS='1'
               $env:DOTNET_EnableEventPipe=$null
               $env:DOTNET_EventPipeConfig='original'
+              $env:NENGINE_TRACE_STAGE=$null
+              Invoke-RuntimeDiagnostics 'ci-test' { if ($env:DOTNET_EnableEventPipe) { throw 'Broad trace.' } }
+              $env:NENGINE_TRACE_STAGE='child'
               Invoke-RuntimeDiagnostics 'child' {
                 & (Join-Path $env:DOTNET_ROOT 'dotnet.exe') `
                   tools/NEngine.DataTool/bin/Release/net10.0/NEngine.DataTool.dll invalid 2>$null
@@ -35,6 +38,7 @@ public sealed class RuntimeDiagnosticsTests
               }
               $traces=@(Get-ChildItem $scratch.FullName -Filter '*.nettrace')
               if ($traces.Count -ne 1 -or $traces[0].Length -lt 100) { throw 'Managed child trace missing.' }
+              $env:NENGINE_TRACE_STAGE='throw'
               try { Invoke-RuntimeDiagnostics 'throw' { throw 'expected' } } catch {
                 if ($_.ToString() -ne 'expected') { throw }
               }
