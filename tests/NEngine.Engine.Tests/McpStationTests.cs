@@ -36,10 +36,22 @@ public sealed class McpStationTests
             if (invalid is JsonArray) bad["commands"] = invalid.DeepClone();
             var error = await client.Tool("scenario.open", bad);
             Assert.True(error["isError"]!.GetValue<bool>());
-            Assert.Equal(-32602, error["structuredContent"]!["code"]!.GetValue<int>());
+            Assert.Equal(spec?["checks"]?["code"]?.GetValue<int>() ?? -32602,
+                error["structuredContent"]!["code"]!.GetValue<int>());
             if (spec?["checks"] is { } checks) Checks(id, error["structuredContent"]!, checks);
         }
-        var sessionId = Content(await client.Tool("scenario.open", input))["sessionId"]!.GetValue<string>();
+        var opened = Content(await client.Tool("scenario.open", input));
+        var sessionId = opened["sessionId"]!.GetValue<string>();
+        if (test["ruleSetIdRoundTrip"]?.GetValue<bool>() == true)
+        {
+            var args = input.DeepClone();
+            foreach (var ruleSetId in new[] { null, opened["manifest"]!["ruleSetId"]!.GetValue<string>() })
+            {
+                args["ruleSetId"] = ruleSetId;
+                var next = Content(await client.Tool("scenario.open", args));
+                Content(await client.Tool("scenario.close", new { sessionId = next["sessionId"]!.GetValue<string>() }));
+            }
+        }
         foreach (var step in test["steps"]!.AsArray())
         {
             var args = step!["arguments"]!.DeepClone(); args["sessionId"] = sessionId;
