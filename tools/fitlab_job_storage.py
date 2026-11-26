@@ -86,13 +86,20 @@ def stamp(pid):
         kernel.CloseHandle(h)
 
 def relocate(key, category):
+    if re.fullmatch(r"worker-[0-9a-f]{32}",key):
+        src,dest=ROOT/"local-active"/key,ROOT/category/key
+        ordinary(src);ordinary(dest)
+        if src.exists():
+            dest.parent.mkdir(exist_ok=True)
+            src.rename(dest)
+        return
     if not re.fullmatch(r'(NewFitlab|NewFitLabGui)-[1-9]\d*-[1-9]\d*',key):
         raise ValueError("Invalid local lease")
     src=ACTIVE/key
     dest=ROOT/category/key
     ordinary(src)
     ordinary(dest)
-    if category == "held" and key.startswith("NewFitLabGui-") and src.is_dir():
+    if category == "held" and key.startswith("NewFitLabGui-") and src.is_dir() and not (src/"review-complete").exists():
         # Checkout clean would otherwise erase the only copy after an interrupted capture.
         work = CHECKOUT["NewFitLabGui"]
         for rel in ("test-results","output/review-evidence"):

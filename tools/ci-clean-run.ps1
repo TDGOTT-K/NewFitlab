@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'
 if ($JobStatus -ne 'success') { Write-Output 'Retained unsuccessful/cancelled run evidence.'; return }
 . (Join-Path $PSScriptRoot 'cleanup-paths.ps1')
 . (Join-Path $PSScriptRoot 'ci-output-paths.ps1')
-$root = Get-CiScratchRoot
+$root = if (!$FixtureRoot) { Get-CiScratchRoot }
 if ($FixtureRoot) {
   $root = Assert-CleanupPath ([IO.Path]::GetTempPath()) $FixtureRoot
   if ([IO.Path]::GetDirectoryName($root) -ne [IO.Path]::GetTempPath().TrimEnd('\', '/') -or

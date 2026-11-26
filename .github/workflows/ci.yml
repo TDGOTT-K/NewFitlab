@@ -103,6 +103,9 @@ jobs:
         shell: pwsh
         run: ./ne.ps1 data
 
+      - name: Check active storage before build
+        shell: pwsh
+        run: C:/Main/IT/Python/3.9/python.exe D:/AI/disk-relief/fitlab_job_storage.py check
       - name: Build and test (no oracle)
         shell: pwsh
         run: |
@@ -113,6 +116,9 @@ jobs:
             Tee-Object $ciLog
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+      - name: Check active storage before case checks
+        shell: pwsh
+        run: C:/Main/IT/Python/3.9/python.exe D:/AI/disk-relief/fitlab_job_storage.py check
       - name: ne check
         shell: pwsh
         run: ./ne.ps1 check --json "$env:NENGINE_DIAGNOSTICS_DIR/check-head.json"
