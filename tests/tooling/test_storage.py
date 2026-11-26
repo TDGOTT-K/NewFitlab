@@ -80,7 +80,7 @@ class StorageTests(unittest.TestCase):
         $env:NENGINE_CI_ORIGINAL_TEMP=Join-Path $args[0] 'original-temp'
         $env:NENGINE_CI_ORIGINAL_TMP=Join-Path $args[0] 'original-tmp'
         $env:NENGINE_CI_PERFORMANCE_DIR=Get-CiPerformanceDirectory $args[0] '105-1'
-        if ($env:NENGINE_CI_PERFORMANCE_DIR -ne (Join-Path $args[0] 'engine/performance')) {
+        if ($env:NENGINE_CI_PERFORMANCE_DIR -ne (Join-Path $args[0] 'engine/diagnostics/performance/105-1')) {
           throw 'Managed performance diagnostics must stay under the job root.' }
         $env:NENGINE_DIAGNOSTICS_DIR=Join-Path $args[0] 'nonperformance'
         function Stop-RunMonitor {}

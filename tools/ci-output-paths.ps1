@@ -13,7 +13,7 @@ function Get-CiScratchRoot {
 }
 
 function Get-CiPerformanceDirectory([string]$ScratchRoot, [string]$Run) {
-  if ($env:FITLAB_JOB_ROOT) { return Join-Path $ScratchRoot 'engine/performance' }
+  if ($env:FITLAB_JOB_ROOT) { return Join-Path $ScratchRoot "engine/diagnostics/performance/$Run" }
   return Join-Path $env:RUNNER_TEMP "newfitlab-performance/$Run"
 }
 
