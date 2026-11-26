@@ -91,7 +91,11 @@ internal static partial class McpToolCatalog
             ("fromTick", Integer(0, int.MaxValue)), ("toTick", Integer(0, int.MaxValue)))),
         Tool("scenario.cancel", "Request an active step to stop at a tick boundary.", SessionSchema()),
         Tool("scenario.export", "Export a combat replay to a path.", Required(
-            ["sessionId", "path"], ("sessionId", String()), ("path", String()))),
+            ["sessionId", "path"], ("sessionId", String()), ("path", new JsonObject
+            {
+                ["type"] = "string",
+                ["not"] = new JsonObject { ["pattern"] = @"\u0000" },
+            }))),
         Tool("scenario.close", "Close a scenario and release its resources.", SessionSchema()),
     ];
 
