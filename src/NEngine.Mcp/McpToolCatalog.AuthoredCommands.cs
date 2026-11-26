@@ -46,6 +46,19 @@ internal static partial class McpToolCatalog
         command["properties"]!["radialPulse"] = pulse;
         command["properties"]!["radialPulseAfter"] = delayed;
         command["properties"]!["displacement"] = displacement;
+        command["if"] = new JsonObject
+        {
+            ["properties"] = new JsonObject { ["action"] = new JsonObject { ["const"] = "displaceAfter" } },
+        };
+        command["then"] = new JsonObject
+        {
+            ["required"] = Strings("displacement"),
+            ["properties"] = new JsonObject { ["displacement"] = new JsonObject { ["type"] = "object" } },
+        };
+        command["else"] = new JsonObject
+        {
+            ["properties"] = new JsonObject { ["displacement"] = new JsonObject { ["type"] = "null" } },
+        };
         return command;
     }
 }
