@@ -115,7 +115,14 @@ def relocate(key, category):
         dest.parent.mkdir(exist_ok=True)
         src.rename(dest)
 
+def cleaning():
+    path=ROOT/"manual-clean.json"
+    if not path.exists():return False
+    marker=json.loads(path.read_text())
+    return stamp(marker["pid"])==marker["created"]
+
 def admit(repo):
+    if cleaning():raise RuntimeError("Manual disk reclamation is still running.")
     if shutil.disk_usage("C:/").free < 4_000_000_000:
         raise RuntimeError("C: below 4 GB operating headroom; waiting for manual reclamation.")
     total=size(ACTIVE)+size(ROOT/"review")+size(ROOT/"local-active")
