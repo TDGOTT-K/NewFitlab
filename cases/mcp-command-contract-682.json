@@ -222,8 +222,8 @@
     "discovery": [
       {"tool":"scenario.frames","checks":{
         "required":["sessionId","fromTick","toTick"],
-        "properties/fromTick":{"type":"integer","minimum":0,"maximum":2147483647},
-        "properties/toTick":{"type":"integer","minimum":0,"maximum":2147483647}
+        "properties/fromTick":{"type":"integer","minimum":0,"maximum":3600},
+        "properties/toTick":{"type":"integer","minimum":0,"maximum":3600}
       }}
     ],
     "input": {
@@ -246,7 +246,13 @@
       {"tool":"scenario.frames","arguments":{"fromTick":1,"toTick":0},
        "error":true,"checks":{"code":-32602,"data/code":"INVALID_INPUT","data/path":"tickRange"}},
       {"tool":"scenario.frames","arguments":{"fromTick":0,"toTick":1},
-       "error":true,"checks":{"code":-32602,"data/code":"INVALID_INPUT","data/path":"tickRange"}}
+       "error":true,"checks":{"code":-32602,"data/code":"INVALID_INPUT","data/path":"tickRange"}},
+      {"tool":"scenario.frames","arguments":{"fromTick":0,"toTick":3601},
+       "error":true,"checks":{"code":-32602,"data/code":"INVALID_INPUT","data/path":"tickRange"}},
+      {"tool":"scenario.step","arguments":{"expectedRevision":0,"ticks":1},
+       "checks":{"tick":1}},
+      {"tool":"scenario.frames","arguments":{"fromTick":1,"toTick":1},
+       "checks":{"frames/0/tick":1}}
     ]
   },
   {
