@@ -42,6 +42,7 @@ class FitRetentionTests(unittest.TestCase):
                        RUNNER_TEMP=str(runner), NENGINE_CI_SCRATCH_ROOT=str(scratch),
                        NENGINE_CI_PERFORMANCE_DIR=str(source), NENGINE_DIAGNOSTICS_DIR=str(durable),
                        FIXTURE_STORAGE_EXIT="0", GITHUB_ACTIONS="true", NENGINE_CI_PATH_MODE="nonperformance")
+            env.pop("FITLAB_JOB_ROOT", None)
 
             def collect(error=None, **settings):
                 result = subprocess.run(["pwsh", "-NoProfile", "-Command", "& { " + script + " }", str(scratch)],
@@ -52,6 +53,8 @@ class FitRetentionTests(unittest.TestCase):
             collect(FIXTURE_SAMPLE="1")
             self.assertTrue(list(durable.glob("host-*.json")))
             collect(error="current run diagnostics directory", FIXTURE_DEFAULT_ROOT="1")
+            collect(error="Invalid operator-assigned job root.", FIXTURE_DEFAULT_ROOT="1",
+                    FITLAB_JOB_ROOT=str(scratch))
             self.assertFalse(retained.exists())
             collect()
             empty = json.loads((retained / "inventory.json").read_text(encoding="utf-8"))
