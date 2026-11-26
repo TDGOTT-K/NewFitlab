@@ -102,7 +102,9 @@ try {
     }
   }
   $crashOptions=@()
-  if ($Command -in @('ci', 'test')) { $crashOptions=@('--blame-crash', '--blame-crash-dump-type', 'mini') }
+  if ($Command -in @('ci', 'test') -and $env:NENGINE_CAPTURE_CRASH_DUMP -eq '1') {
+    $crashOptions=@('--blame-crash', '--blame-crash-dump-type', 'mini')
+  }
   if ((& $exe --version).Trim() -ne (Get-Content global.json | ConvertFrom-Json).sdk.version) {
     throw 'SDK does not match global.json.'
   }
@@ -311,7 +313,9 @@ try {
       Stop-RunMonitor
     } catch { Write-Warning "Failure diagnostic monitor cleanup failed: $_" }
   }
-  if ($storageAdmitted -and $Command -eq 'ci' -and ($commandFailed -or $commandExitCode -ne 0) -and
+  # Managed performance diagnostics are already sealed with the job root; only legacy CI needs a copy.
+  if (!$env:FITLAB_JOB_ROOT -and $storageAdmitted -and $Command -eq 'ci' -and
+      ($commandFailed -or $commandExitCode -ne 0) -and
       $env:GITHUB_ACTIONS -eq 'true' -and $env:NENGINE_CI_PATH_MODE -eq 'performance') {
     try {
       . (Join-Path $PSScriptRoot 'tools/ci-retain-fit.ps1')

@@ -16,6 +16,7 @@ public sealed class FittingRpcServer
     private readonly FitEvaluator evaluator;
     private readonly AttributeExplanation explanation;
     private readonly PilotPlanAnalysis pilotPlan;
+    private readonly BoosterPlanRollService boosterRolls;
     private readonly CapacitorUsage capacitorUsage;
     private readonly CapacitorAverage capacitorAverage;
     private readonly CapacitorDiscrete capacitorDiscrete;
@@ -42,6 +43,7 @@ public sealed class FittingRpcServer
         evaluator = new(session); catalog = new(session.Data); skills = new(session.Data);
         explanation = new(session);
         pilotPlan = new(session.Data);
+        boosterRolls = new(session.Data, pilotPlan);
         capacitorUsage = new(session);
         capacitorAverage = new(session);
         capacitorDiscrete = new(session);
@@ -185,6 +187,9 @@ public sealed class FittingRpcServer
         "skills.projectPoints" => skillPoints.Project(CharacterSkillContract.Read<SkillPointRequest>(parameters)),
         "skills.adjustPrerequisites" => skillAdjustment.Adjust(
             CharacterSkillContract.Read<SkillAdjustmentRequest>(parameters)),
+        "plan.rollBoosters" => boosterRolls.Roll(CharacterSkillContract.Read<BoosterPlanRollRequest>(parameters)),
+        "plan.verifyBoosterReceipt" => boosterRolls.Verify(
+            CharacterSkillContract.Read<BoosterPlanVerifyRequest>(parameters)),
         "engine.info" => Info(parameters),
         _ => throw new RpcFault(-32601, "Method not found."),
     };
