@@ -212,6 +212,7 @@ internal static partial class McpToolCatalog
         stations["maxItems"] = 1;
         var seed = Integer(0);
         seed["maximum"] = (decimal)ulong.MaxValue;
+        ship["properties"]!["team"]!["minLength"] = 1;
         return Required(["seed", "durationSeconds", "teams", "ships"],
             ("seed", seed), ("durationSeconds", Integer(1, maxDurationSeconds)),
             ("ruleSetId", Nullable(String())), ("allowOfflineUnsupported", Boolean()),
