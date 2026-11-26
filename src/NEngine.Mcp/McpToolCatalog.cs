@@ -212,9 +212,13 @@ internal static partial class McpToolCatalog
         stations["maxItems"] = 1;
         var seed = Integer(0);
         seed["maximum"] = (decimal)ulong.MaxValue;
+        var allowOfflineUnsupported = Boolean();
+        allowOfflineUnsupported["default"] = false;
+        allowOfflineUnsupported["description"] =
+            "By default, unsupported effects are rejected. Set true to try taking affected modules offline.";
         return Required(["seed", "durationSeconds", "teams", "ships"],
             ("seed", seed), ("durationSeconds", Integer(1, maxDurationSeconds)),
-            ("ruleSetId", Nullable(String())), ("allowOfflineUnsupported", Boolean()),
+            ("ruleSetId", Nullable(String())), ("allowOfflineUnsupported", allowOfflineUnsupported),
             ("teams", Array(team)), ("ships", Array(ship)), ("commands", Nullable(Array(command))),
             ("scripts", Nullable(scripts)), ("setup", Nullable(String())), ("stations", Nullable(stations)),
             ("grids", ScenarioGridsSchema()));
