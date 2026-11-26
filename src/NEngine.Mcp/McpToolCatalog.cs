@@ -206,9 +206,9 @@ internal static partial class McpToolCatalog
         var scripts = new JsonObject { ["type"] = "object", ["additionalProperties"] = bundle };
         var initialQuantity = Integer(0, 100_000_000);
         initialQuantity["description"] = "Starting ammunition is limited by fitted cargo capacity for the charge type.";
-        var stations = Array(Required(["id", "serviceDurationUs"], ("id", String()),
-            ("serviceDurationUs", Integer(1, 3_600_000_000)), ("chargeTypeId", Integer(0, int.MaxValue)),
-            ("initialQuantity", initialQuantity)));
+        var stations = Array(Required(["id", "serviceDurationUs"], ("id", new JsonObject
+            { ["type"] = "string", ["minLength"] = 1 }), ("serviceDurationUs", Integer(1, 3_600_000_000)),
+            ("chargeTypeId", Integer(0, int.MaxValue)), ("initialQuantity", initialQuantity)));
         stations["maxItems"] = 1;
         var seed = Integer(0);
         seed["maximum"] = (decimal)ulong.MaxValue;
