@@ -47,7 +47,7 @@ public sealed class McpStationTests
             var response = await client.Tool(step["tool"]!.GetValue<string>(), args);
             Assert.Equal(step["error"]?.GetValue<bool>() ?? false, response["isError"]?.GetValue<bool>() ?? false);
             var result = response["structuredContent"]!;
-            if (result["frames"] is JsonArray frames)
+            if (result is JsonObject && result["frames"] is JsonArray frames)
             {
                 result["events"] = new JsonArray(frames.SelectMany(f => f!["events"]!.AsArray())
                     .Select(e => e!.DeepClone()).ToArray());

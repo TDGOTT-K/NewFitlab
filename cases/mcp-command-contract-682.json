@@ -491,13 +491,15 @@
   {
     "id": "step-revision-int64-boundary",
     "discovery": [
+      {"tool":"scenario.observe","checks":{"properties/owner":{"type":"string","minLength":1}}},
+      {"tool":"scenario.directionalContacts","checks":{"properties/owner":{"type":"string","minLength":1}}},
       {"tool":"scenario.step","checks":{
         "properties/expectedRevision":{"type":"integer","minimum":0,"maximum":9223372036854775807}
       }}
     ],
     "input": {
-      "seed":17,"durationSeconds":2,"teams":[{"id":"red","name":"Red","color":"#c44"}],
-      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+      "seed":17,"durationSeconds":2,"teams":[{"id":" red ","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":" red ","name":"Rifter","fit":{
         "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
         "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
       }}]
@@ -510,6 +512,20 @@
        "error":true,"checks":{"code":-32602}},
       {"tool":"scenario.step","arguments":{"expectedRevision":0,"budgetMs":30000},
        "checks":{"revision":1,"tick":1}},
+      {"tool":"scenario.observe","arguments":{"owner":""},
+       "error":true,"checks":{"code":-32602,"data/code":"INVALID_INPUT","data/path":"owner"}},
+      {"tool":"scenario.observe","arguments":{"owner":"red"},
+       "error":true,"checks":{"code":-32602,"data/code":"INVALID_INPUT","data/path":"owner"}},
+      {"tool":"scenario.directionalContacts","arguments":{"owner":"","tick":0,"observerId":"rifter",
+        "direction":{"x":1,"y":0,"z":0},"rangeMetres":100,"coneDegrees":360},
+       "error":true,"checks":{"code":-32602,"data/code":"INVALID_INPUT","data/path":"owner"}},
+      {"tool":"scenario.directionalContacts","arguments":{"owner":"red","tick":1,"observerId":"rifter",
+        "direction":{"x":1,"y":0,"z":0},"rangeMetres":100,"coneDegrees":360},
+       "error":true,"checks":{"code":-32602,"data/code":"INVALID_INPUT","data/path":"owner"}},
+      {"tool":"scenario.directionalContacts","arguments":{"owner":" red ","tick":1,"observerId":"rifter",
+        "direction":{"x":1,"y":0,"z":0},"rangeMetres":100,"coneDegrees":360},"checks":{}},
+      {"tool":"scenario.observe","arguments":{"owner":" red "},
+       "checks":{"owner":" red ","revision":1,"tick":1,"entities/0/id":"rifter"}},
       {"tool":"scenario.step","arguments":{"expectedRevision":9223372036854775807},
        "error":true,"checks":{"code":-32001,"data/code":"REVISION_MISMATCH","data/path":"expectedRevision",
                               "data/details":{"revision":1,"tick":1}}}
