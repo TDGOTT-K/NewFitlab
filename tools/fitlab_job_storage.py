@@ -99,11 +99,13 @@ def relocate(key, category):
     dest=ROOT/category/key
     ordinary(src)
     ordinary(dest)
-    if category == "held" and key.startswith("NewFitLabGui-") and src.is_dir() and not (src/"review-complete").exists():
+    if key.startswith("NewFitLabGui-") and src.is_dir():
         # Checkout clean would otherwise erase the only copy after an interrupted capture.
         work = CHECKOUT["NewFitLabGui"]
+        verified=(src/"review-complete").is_file()
+        archive=ROOT/"cold"/key if verified and category=="held" else src
         for rel in ("test-results","output/review-evidence"):
-            source, target = work/rel, src/"checkout"/rel
+            source, target = work/rel, archive/"checkout"/rel
             ordinary(source)
             ordinary(target)
             if source.is_dir():
