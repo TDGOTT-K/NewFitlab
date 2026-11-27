@@ -121,7 +121,8 @@ class StorageTests(unittest.TestCase):
         $env:NENGINE_CI_PATH_MODE=$null
         $env:NENGINE_DOTNET_ROOT=$args[0]
         function Test-Path { param($LiteralPath)
-          ($LiteralPath -like '*/dotnet.exe') -or (Microsoft.PowerShell.Management\Test-Path -LiteralPath $LiteralPath)
+          ([IO.Path]::GetFileName($LiteralPath) -eq 'dotnet.exe') -or
+            (Microsoft.PowerShell.Management\Test-Path -LiteralPath $LiteralPath)
         }
         function python { $global:LASTEXITCODE=1 }
         try { & ./ne.ps1 bench; throw 'Unexpected admission.' } catch {
