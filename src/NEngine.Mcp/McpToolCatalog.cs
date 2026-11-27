@@ -228,10 +228,23 @@ internal static partial class McpToolCatalog
         seed["maximum"] = (decimal)ulong.MaxValue;
         return Required(["seed", "durationSeconds", "teams", "ships"],
             ("seed", seed), ("durationSeconds", Integer(1, maxDurationSeconds)),
-            ("ruleSetId", Nullable(String())), ("allowOfflineUnsupported", Boolean()),
+            ("ruleSetId", RuleSetIdSchema()), ("allowOfflineUnsupported", Boolean()),
             ("teams", Array(team)), ("ships", Array(ship)), ("commands", Nullable(Array(command))),
             ("scripts", Nullable(scripts)), ("setup", Nullable(String())), ("stations", Nullable(stations)),
             ("grids", ScenarioGridsSchema()));
+    }
+
+    private static JsonObject RuleSetIdSchema()
+    {
+        var id = new JsonObject
+        {
+            ["type"] = "string",
+            ["pattern"] = "^sha256:[0-9a-f]{64}$",
+            ["maxLength"] = 71,
+        };
+        var schema = Nullable(id);
+        schema["description"] = "Omit or use null for the active rule set. A string must match manifest.ruleSetId.";
+        return schema;
     }
 
     private static JsonObject WorldPointSchema()

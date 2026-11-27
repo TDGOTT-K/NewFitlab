@@ -162,6 +162,51 @@
     ]
   },
   {
+    "id": "scenario-open-rule-set-id",
+    "discovery": [
+      {"tool":"scenario.open","checks":{
+        "required":["seed","durationSeconds","teams","ships"],
+        "properties/ruleSetId":{
+          "oneOf":[{"type":"string","pattern":"^sha256:[0-9a-f]{64}$","maxLength":71},{"type":"null"}],
+          "description":"Omit or use null for the active rule set. A string must match manifest.ruleSetId."
+        }
+      }}
+    ],
+    "input": {
+      "seed":17,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+        "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+        "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+      }}]
+    },
+    "invalidOpen": [
+      {
+        "arguments":{
+          "seed":17,"durationSeconds":1,"ruleSetId":"sha256:bad","teams":[{"id":"red","name":"Red","color":"#c44"}],
+          "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+            "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+            "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+          }}]
+        },
+        "checks":{"code":-32008,"data/code":"VERSION_MISMATCH","data/path":"ruleSetId"}
+      },
+      {
+        "arguments":{
+          "seed":17,"durationSeconds":1,
+          "ruleSetId":"sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "teams":[{"id":"red","name":"Red","color":"#c44"}],
+          "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+            "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+            "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+          }}]
+        },
+        "checks":{"code":-32008,"data/code":"VERSION_MISMATCH","data/path":"ruleSetId"}
+      }
+    ],
+    "ruleSetIdRoundTrip": true,
+    "steps": []
+  },
+  {
     "id": "step-budget-int32-boundary",
     "discovery": [
       {"tool":"scenario.step","checks":{
