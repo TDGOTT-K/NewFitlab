@@ -1,5 +1,45 @@
 [
   {
+    "id": "setup-source-discovery",
+    "discovery": [
+      {"tool":"scenario.open","checks":{
+        "required":["seed","durationSeconds","teams","ships"],
+        "properties/setup":{
+          "oneOf":[{"type":"string"},{"type":"null"}],
+          "description":"JavaScript source run once before tick zero using the setup builder API. Omit, use null, or pass an empty string to keep the default initial state."
+        }
+      }}
+    ],
+    "input": {
+      "seed":1044,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+        "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+        "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+      }}],
+      "setup":"setup.place('rifter',[10,20,30],[0,0,0]);"
+    },
+    "invalidOpen": [
+      {
+        "arguments":{
+          "seed":1044,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+          "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+            "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+            "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+          }}],
+          "setup":"setup.unknown();"
+        },
+        "checks":{
+          "data/code":"INVALID_SETUP","data/path":"setup",
+          "data/setupLocation":{"file":"setup.js","line":1,"column":7}
+        }
+      }
+    ],
+    "steps": [
+      {"tool":"scenario.step","arguments":{"expectedRevision":0,"ticks":1,"budgetMs":30000},
+       "checks":{"tick":1,"revision":1,"frames/0/entities/id=rifter/pos":[10,20,30]}}
+    ]
+  },
+  {
     "id": "authored-displacement-completion",
     "discovery": [],
     "input": {
