@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using NEngine.Host.CombatReplay;
 using NEngine.Host.Fitting;
+using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Admission;
 using Xunit;
