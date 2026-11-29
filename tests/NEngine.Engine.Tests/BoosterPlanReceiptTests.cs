@@ -43,6 +43,9 @@ public sealed class BoosterPlanReceiptTests
         var rolled = Result(await host.Query(Roll, request));
         Assert.Equal("rolled", (string?)rolled["status"]);
         var receipt = rolled["receipt"]!;
+        // Pre-refactor Host receipt for the pinned SDE and identical request.
+        Assert.Equal("4b7d7616484820a848f7f65f4580fba07bd38d61e95199fc2d4f142ed5c4a190",
+            (string?)receipt["receiptHash"]);
         var payload = receipt["payload"]!;
         var dose = Assert.Single(payload["doses"]!.AsArray())!;
         Assert.Equal(2268, (double)dose["durationSeconds"]!);
