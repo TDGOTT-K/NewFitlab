@@ -1,3 +1,4 @@
+using System.Numerics;
 using NEngine.Kernel.Determinism;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Admission;
@@ -67,7 +68,10 @@ public static class RadialPulse
         // At an inclusive boundary that error can move an exact contact outside the sphere.
         // Normalize the largest component to [1, 2) with a binary exponent instead. This keeps
         // the ordered sum of squares in range and preserves the significant bits of the inputs.
-        var shift = -Math.ILogB(largest);
+        var bits = (ulong)BitConverter.DoubleToInt64Bits(largest);
+        var biasedExponent = (int)(bits >> 52);
+        // For subnormals the highest set fraction bit counts from the 2^-1074 unit.
+        var shift = biasedExponent == 0 ? 1074 - BitOperations.Log2(bits) : 1023 - biasedExponent;
         var scaled = new Vec3(
             DetMath.ScaleB(offset.X, shift),
             DetMath.ScaleB(offset.Y, shift),
