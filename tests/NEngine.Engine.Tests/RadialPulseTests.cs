@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using NEngine.Host.CombatReplay;
 using NEngine.Host.Fitting;
+using NEngine.Rules.Eve.Combat;
 using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Admission;
 using Xunit;
@@ -242,6 +243,28 @@ public sealed class RadialPulseTests
             AssertHit(hits[2], 1L, Due + laterUs, applied, damageKey);
             session.Export(file.Path);
             file.Verify();
+        }
+        finally { await session.CloseAsync(); }
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Stationary_diagonal_hits_at_exact_radius_only(bool delayed)
+    {
+        var s = Math.ScaleB(1, 500);
+        ReplayCommand Fire(double r, long t) => delayed
+            ? DelayedPulse with { TimeUs = t, RadialPulseAfter = new(Vec3.Zero, Due - At, r, 1) }
+            : Pulse with { TimeUs = t, RadialPulse = new(r, 1) };
+        var input = Input(new(1, "red", Fire(Math.BitDecrement(33 * s), At)), new(1, "red", Fire(33 * s, At + 1)));
+        var setup = FormattableString.Invariant($"setup.place('edge',[{17 * s},{20 * s},{20 * s}],[0,0,0]);");
+        var session = CombatReplaySession.Open(Shared.Data, input with { DurationSeconds = 3, Setup = setup });
+        try
+        {
+            var events = session.Step("step", 0, 3, 30_000).Frames.SelectMany(f => f.Events).ToArray();
+            Assert.Equal(2, events.Count(e => e.Kind == "commandApplied"));
+            Assert.Equal((delayed ? Due : At) + 1,
+                Assert.Single(events, e => e.Kind == "radialPulseHit" && e.TargetId == "edge").TimeUs);
         }
         finally { await session.CloseAsync(); }
     }
