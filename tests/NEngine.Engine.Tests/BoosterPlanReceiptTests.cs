@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using NEngine.Dogma.Fit;
 using NEngine.Host.Fitting;
 using Xunit;
 
@@ -10,6 +11,29 @@ public sealed class BoosterPlanReceiptTests
     private const string Roll = "plan.rollBoosters";
     private const string Verify = "plan.verifyBoosterReceipt";
     private const string Version = "booster-plan-roll-v1";
+
+    [Fact]
+    public void TypedPilotPlanReproducesFrozenSeed42Dose()
+    {
+        var plan = new PilotPlan(Shared.Data);
+        var booster = new PilotPlanSlot(PilotPlanKind.Booster, 1, 9950);
+        var implant = new PilotPlanSlot(PilotPlanKind.Implant, 8, 27147);
+        var profile = new SkillProfile(new Dictionary<int, int> { [3405] = 1, [3411] = 2, [25530] = 5 }, 0);
+        foreach (var target in new PilotPlanSlot?[] { null, booster })
+        {
+            var roll = plan.RollBoosters([implant, booster], profile, target, 42, out var reason);
+            Assert.Null(reason);
+            var dose = Assert.Single(Assert.IsType<PilotPlanBoosterRoll>(roll).Doses);
+            Assert.Equal(booster, dose.Item);
+            Assert.Equal(2268, dose.DurationSeconds);
+            Assert.Equal(new[] { 2737, 2739, 2745, 2749 }, dose.Rolls.Select(r => r.EffectId));
+            Assert.Equal(new[] { 0.1945430686774966, 0.8869745543654887, 0.03611989034689611, 0.5502225774897727 },
+                dose.Rolls.Select(r => r.Sample));
+            Assert.All(dose.Rolls, r => Assert.Equal(0.15000000000000002, r.Probability));
+            Assert.Equal(new[] { false, false, true, false }, dose.Rolls.Select(r => r.Applied));
+            Assert.Equal(new[] { 2745 }, dose.AppliedEffectIds);
+        }
+    }
 
     [Fact]
     public async Task FrozenReferenceRollAndReceiptReplayAreExactOverStdio()

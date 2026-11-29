@@ -67,37 +67,12 @@ internal sealed class BoosterPlanRollService(StaticData data, PilotPlanAnalysis 
         if (targetSlot is not null && (targetSlot.Kind != PilotPlanKind.Booster || !draft.Rows.Contains(targetSlot)))
             throw RpcFault.InvalidParams("Target must match a captured booster kind, slot and typeId.");
 
-        var boosters = draft.BoosterEffects!;
-        if (boosters.Count == 0)
-        {
-            reason = "noBooster";
-            return null;
-        }
-        var unselected = boosters.ToDictionary(booster => booster.Item.TypeId, _ => Array.Empty<int>());
-        var full = projection.Analyze(draft.Rows, draft.Profile, null, unselected);
-        if (full.Coverage.AdmittedSlots != draft.Rows.Count)
-        {
-            reason = "planNotAdmitted";
-            return null;
-        }
-
-        var roster = targetSlot is null ? draft.Rows
-            : draft.Rows.Where(row => row.Kind == PilotPlanKind.Implant || row == targetSlot).ToArray();
-        var doses = new List<BoosterDose>();
-        var applied = new Dictionary<int, int[]>();
-        foreach (var booster in boosters)
-        {
-            if (target is not null && booster.Item != target) continue;
-            var dose = Assess(roster, draft.Profile, booster, unselected, seed);
-            if (dose is null)
-            {
-                reason = "projectionUnavailable";
-                return null;
-            }
-            doses.Add(dose);
-            applied.Add(booster.Item.TypeId, dose.Rolls.Where(roll => roll.Applied).Select(roll => roll.EffectId)
-                .ToArray());
-        }
+        var roll = projection.RollBoosters(draft.Rows, draft.Profile, targetSlot, (ulong)seed, out reason);
+        if (roll is null) return null;
+        var doses = roll.Doses.Select(dose => new BoosterDose(PlanSlotRequest.Project(dose.Item),
+            dose.DurationSeconds, dose.Rolls.Select(effect => new BoosterEffectRoll(effect.EffectId,
+                effect.Probability, effect.Sample, effect.Applied)).ToArray())).ToArray();
+        var applied = roll.Doses.ToDictionary(dose => dose.Item.TypeId, dose => dose.AppliedEffectIds);
 
         var frozen = PlanItems(draft, draft.Choices!);
         var resultItems = PlanItems(draft, applied);
@@ -106,35 +81,8 @@ internal sealed class BoosterPlanRollService(StaticData data, PilotPlanAnalysis 
         var payload = new BoosterPlanReceiptPayload(loadedData, BoosterPlanReceipt.RuleVersion,
             BoosterPlanReceipt.RandomVersion, FittingOutputJson.Element(frozenPlan), target, seed, draft.PlanHash,
             result.PlanHash, draft.ProfileHash, doses);
-        reason = null;
         var receipt = new BoosterPlanReceipt(payload, BoosterPlanReceipt.Hash(payload));
-        return new(receipt, PlanWire(draft, resultItems), full.PrerequisiteStatus);
-    }
-
-    private BoosterDose? Assess(IReadOnlyList<PilotPlanSlot> roster, SkillProfile profile,
-        PilotPlanAnalysis.BoosterEffects booster, IReadOnlyDictionary<int, int[]> unselected, long seed)
-    {
-        const int durationAttribute = 330;
-        if (booster.UnavailableReason is not null || booster.Effects.Count > 32
-            || !data.TryGetAttribute(durationAttribute, out var durationDefinition) || durationDefinition.UnitId != 101)
-            return null;
-
-        // The roll graph uses unselected targets, as in the frozen pilot-only reference.
-        var settled = projection.Analyze(roster, profile, booster.Item.Admit(), unselected);
-        var readings = settled.Selected!.Readings;
-        if (!readings.TryGetValue(durationAttribute, out var duration) || duration.Value is not > 0
-            || !double.IsFinite(duration.Value.Value))
-            return null;
-
-        var rolls = new List<BoosterEffectRoll>();
-        foreach (var effect in booster.Effects)
-        {
-            if (!readings.TryGetValue(effect.ChanceAttributeId, out var chance)
-                || chance.Value is not (>= 0 and <= 1))
-                return null;
-            rolls.Add(BoosterPlanReceipt.Sample(seed, booster.Item, effect.EffectId, chance.Value.Value));
-        }
-        return new(booster.Item, duration.Value.Value / 1000, rolls);
+        return new(receipt, PlanWire(draft, resultItems), roll.PrerequisiteStatus);
     }
 
     private static PilotPlanItemRequest[] PlanItems(PilotPlanAnalysis.AdmittedDraft draft,
