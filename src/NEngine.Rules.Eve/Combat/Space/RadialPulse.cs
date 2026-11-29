@@ -51,12 +51,31 @@ public static class RadialPulse
     internal static bool Includes(in Vec3 offset, double radius)
     {
         var scale = Math.Max(DetMath.Abs(offset.X), Math.Max(DetMath.Abs(offset.Y), DetMath.Abs(offset.Z)));
+        // A component greater than the radius is already a miss. This also rejects infinite
+        // offsets from subtracting finite positions before extracting the normalization exponent.
         if (scale > radius) return false;
         if (scale == 0) return true;
+
+        // Keep the ordinary length calculation and its rounding unchanged for existing replays.
         if (scale is > 1e-150 and < 1e150) return offset.Length() <= radius;
-        // Scale extreme inputs before squaring so a finite distance cannot overflow or vanish.
-        var scaled = new Vec3(offset.X / scale, offset.Y / scale, offset.Z / scale);
-        return scaled.Length() <= radius / scale;
+        return IncludesAtExtremeScale(offset, radius, scale);
+    }
+
+    private static bool IncludesAtExtremeScale(in Vec3 offset, double radius, double largest)
+    {
+        // Dividing by the largest component rounds each coordinate and the radius independently.
+        // At an inclusive boundary that error can move an exact contact outside the sphere.
+        // Normalize the largest component to [1, 2) with a binary exponent instead. This keeps
+        // the ordered sum of squares in range and preserves the significant bits of the inputs.
+        var shift = -Math.ILogB(largest);
+        var scaled = new Vec3(
+            DetMath.ScaleB(offset.X, shift),
+            DetMath.ScaleB(offset.Y, shift),
+            DetMath.ScaleB(offset.Z, shift));
+        // Compare in the normalized domain to avoid rounding the length back to a subnormal.
+        // A radius that overflows after scaling still includes every normalized offset.
+        var scaledRadius = DetMath.ScaleB(radius, shift);
+        return scaled.Length() <= scaledRadius;
     }
 }
 
