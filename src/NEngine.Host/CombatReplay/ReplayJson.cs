@@ -49,7 +49,8 @@ public static class ReplayJson
         Write(writer, element);
     }
 
-    private static void Write(Utf8JsonWriter writer, JsonElement element, bool sortObjects = true)
+    private static void Write(Utf8JsonWriter writer, JsonElement element, bool sortObjects = true,
+        string? propertyName = null)
     {
         switch (element.ValueKind)
         {
@@ -60,7 +61,7 @@ public static class ReplayJson
                     foreach (var property in element.EnumerateObject().OrderBy(p => p.Name, StringComparer.Ordinal))
                     {
                         writer.WritePropertyName(property.Name);
-                        Write(writer, property.Value);
+                        Write(writer, property.Value, true, property.Name);
                     }
                 }
                 else
@@ -68,7 +69,7 @@ public static class ReplayJson
                     foreach (var property in element.EnumerateObject())
                     {
                         writer.WritePropertyName(property.Name);
-                        Write(writer, property.Value, false);
+                        Write(writer, property.Value, false, property.Name);
                     }
                 }
                 writer.WriteEndObject();
@@ -79,9 +80,15 @@ public static class ReplayJson
                 writer.WriteEndArray();
                 break;
             case JsonValueKind.Number:
+                // Replay readers require integer tokens for seeds and authored command times.
+                // Even an exact double can emit a different integer spelling or an exponent.
+                if (IsReplayInteger(element, propertyName))
+                {
+                    element.WriteTo(writer);
+                    break;
+                }
                 var number = element.GetDouble();
-                // Exact integer metadata (notably ulong seeds) must not lose bits in double conversion.
-                // Representable integers still use the same shortest form as their double spelling.
+                // Other numbers retain the existing canonical equivalence with their double spelling.
                 if (element.TryGetInt64(out var signed) && new BigInteger(number) != signed)
                     writer.WriteNumberValue(signed);
                 else if (element.TryGetUInt64(out var unsigned) && new BigInteger(number) != unsigned)
@@ -91,4 +98,11 @@ public static class ReplayJson
             default: element.WriteTo(writer); break;
         }
     }
+
+    private static bool IsReplayInteger(JsonElement element, string? propertyName) => propertyName switch
+    {
+        "seed" => element.TryGetUInt64(out _),
+        "timeUs" => element.TryGetInt64(out _),
+        _ => false,
+    };
 }
