@@ -39,7 +39,10 @@ public sealed class McpStationTests
             Assert.Equal(-32602, error["structuredContent"]!["code"]!.GetValue<int>());
             if (spec?["checks"] is { } checks) Checks(id, error["structuredContent"]!, checks);
         }
-        var sessionId = Content(await client.Tool("scenario.open", input))["sessionId"]!.GetValue<string>();
+        var opened = Content(await client.Tool("scenario.open", input));
+        var seed = input["seed"]!.GetValue<ulong>();
+        Assert.Equal(seed, opened["manifest"]!["seed"]!.GetValue<ulong>());
+        var sessionId = opened["sessionId"]!.GetValue<string>();
         foreach (var step in test["steps"]!.AsArray())
         {
             var args = step!["arguments"]!.DeepClone(); args["sessionId"] = sessionId;
@@ -59,6 +62,9 @@ public sealed class McpStationTests
         }
         using var file = new ReplayTestFile("station replay ");
         Content(await client.Tool("scenario.export", new { sessionId, path = file.Path })); file.Verify();
+        var header = file.Read()[0];
+        Assert.Equal(seed, header["manifest"]!["seed"]!.GetValue<ulong>());
+        Assert.Equal(seed, header["input"]!["seed"]!.GetValue<ulong>());
         Content(await client.Tool("scenario.close", new { sessionId }));
     }
 
