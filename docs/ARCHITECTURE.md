@@ -1332,6 +1332,16 @@ lockSlotsUsed 是本船实际已占用槽数（含被隐藏的引用），用于
 导出规则：
 
 - 一次 `step` 返回多帧时，导出时按 tick 拆成多行。行的边界只由 tick 决定，和 step 的调用方式无关。
+- 规范化 JSON 按序数顺序排列对象键，保留数组顺序。数值通常用 IEEE double 的最短往返表示；
+  若一个可读为有符号或无符号 64 位整数的 token 转成 double 会改变整数值，则仍写为精确整数。
+- 对以下字段，只要 token 能读为指定类型的整数，就直接保留该 JSON 整数 token，不经 double：
+  - `seed`：无符号 64 位（包括 `manifest` 和 `input` 中的种子）。
+  - `timeUs`：有符号 64 位（包括 `input` 和 `record` 中的命令时间以及 `frame` 的时间）。
+  - `delayUs`：仅当 `command.action` 是 `displaceAfter` 且字段位于 `command.displacement`，
+    或动作是 `radialPulseAfter` 且字段位于 `command.radialPulseAfter` 时，保留其中直接的有符号
+    64 位整数 `delayUs`（适用于 `input` 和 `record` 中的命令）；其他同名字段走一般数值规则。
+  - 即使 double 能精确表示整数值，其最短表示也可能写成不同的整数或使用指数。例如
+    `seed: 72057594037927936` 和 `seed: 72057594037927940` 是不同的种子，导出时保留各自的整数 token。
 - 确定性承诺分两档：
   1. **无脚本会话**（R1 的范围，命令只来自 `input` 和 `manual`）：同一输入、同样的手动命令落在同样的 tick，无论分几次 step 跑，导出文件逐字节相同。
   2. **含脚本会话**：不承诺重新执行脚本得到相同文件。`cpuUsed`、`bucket` 是墙钟测量值，会随机器负载波动；脚本又可能根据 CPU 用量改变决定。这一点和第 7.1 节的现有规定一致。
@@ -1351,9 +1361,11 @@ lockSlotsUsed 是本船实际已占用槽数（含被隐藏的引用），用于
 3. 复现：
    - 用 header 里的 `input` 与已验证的规则集建立世界，逐 tick 只喂 `record.commands`，不运行脚本；
    - 世界哈希检查：每帧的 `hash` 和 footer 的 `finalHash` 必须全部一致；
-   - **输出内容检查**：重放时重新生成每个 tick 的 `Frame`（含 `events`、`activeEffects`），按规范化 JSON（键排序；数值一律用 IEEE double 的最短往返表示，Host 序列化时就这样写，不做舍入）与文件中的内容逐项比较，必须完全相同。
+   - **输出内容检查**：重放时重新生成每个 tick 的 `Frame`（含 `events`、`activeEffects`），
+     按上述规范化 JSON 的数值规则与文件逐项比较（不比较对象键的顺序），必须完全相同。
      - 世界哈希只能证明模拟状态一致；护盾值、命中位置、伤害事件这些输出由投影代码生成，可能单独出错，只有逐项比较能发现。
-     - `record` 里的命令也要一致；`scripts` 里的 CPU、日志、Memory 是录制时的诊断数据，不参与比较。
+     - `record` 里源自 `input` 的这两类定时命令按解析后的命令逐项核对；`timeUs` 和 `delayUs` 按整数值比较。
+       `scripts` 里的 CPU、日志、Memory 是录制时的诊断数据，不参与比较。
    - **manifest 检查**：用 `input` 与已验证的规则集重新生成 manifest，和文件里的 manifest 比较：
      - 引擎决定的字段必须完全相同：`schemaVersion`、`engineVersion`、`dataBuild`、`ruleSetId`、`tickUs`、实体的 `kind/typeId/groupId/radius/base/modules`、`missingFields`、`degraded`。
      - 用户提供的字段必须和 `input` 里的一致：`id`、`team`、`name`、`seed`、`teams`（名称、颜色）。
