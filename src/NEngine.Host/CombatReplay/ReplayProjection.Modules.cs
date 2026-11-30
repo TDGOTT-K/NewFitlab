@@ -114,6 +114,16 @@ internal sealed partial class ReplayProjection
                 cycle = drive.CycleUs;
                 start = cycling ? jump.StartedAtUs : null;
             }
+            else if (slot.HasEntity && runtime.Definition.ModuleOf(slot.Entity).Kind == ModuleKind.Smartbomb)
+            {
+                var module = fitted.Resolve(slot.Entity);
+                var paid = Api<NEngine.Rules.Eve.Combat.Space.SmartbombApi>(EveModule.Space).Read(slot.Entity);
+                repeat = false;
+                desired = cycling = paid.EndUs > runtime.World.TimeUs;
+                state = cycling ? "active" : module.Online ? "online" : "offline";
+                cycle = module.CycleUs;
+                start = cycling ? paid.StartUs : null;
+            }
             else if (slot.HasEntity)
             {
                 var module = fitted.Resolve(slot.Entity);

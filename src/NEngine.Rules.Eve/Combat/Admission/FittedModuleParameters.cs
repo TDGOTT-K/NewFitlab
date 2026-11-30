@@ -16,6 +16,8 @@ internal static class FittedModuleParameters
             ? 51 : 73) * 1000), Range = A(54), CapacitorCost = A(6) };
         return module.Kind switch
         {
+            ModuleKind.Smartbomb => source with { Range = A(99), Damage = A(114),
+                Profile = new(1, 0, 0, 0) },
             ModuleKind.StasisWeb => source with { WebPercent = A(20) },
             ModuleKind.TargetPainter => source with { PainterPercent = A(554) },
             ModuleKind.WarpDisruption => source with

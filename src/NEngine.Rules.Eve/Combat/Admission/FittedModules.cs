@@ -33,7 +33,8 @@ internal static class FittedModules
             foreach (var state in ship.State.Modules)
                 if (state.Path == path) target = state.TargetId;
             if (target is not null
-                && kind is ModuleKind.LocalRepair or ModuleKind.Injection or ModuleKind.MicroJumpDrive)
+                && kind is ModuleKind.LocalRepair or ModuleKind.Injection or ModuleKind.MicroJumpDrive
+                    or ModuleKind.Smartbomb)
                 return Invalid(ship.Id + "/" + path + "/target");
             if (!FittedModuleParameters.Cycle(A(kind is ModuleKind.Turret or ModuleKind.Missile ? 51 : 73),
                 out var cycle))

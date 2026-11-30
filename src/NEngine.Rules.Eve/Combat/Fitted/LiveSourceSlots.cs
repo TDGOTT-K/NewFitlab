@@ -27,6 +27,7 @@ internal static class LiveSourceAdmission
             ModuleKind.TrackingDisruption => [73, 6, 54, 767, 351, 349],
             ModuleKind.WarpDisruption => [73, 6, 54, 105],
             ModuleKind.MicroJumpDrive => [73, 6],
+            ModuleKind.Smartbomb => [73, 6, 99, 114],
             ModuleKind.StasisWeb => [73, 6, 54, 20],
             ModuleKind.TargetPainter => [73, 6, 54, 554],
             _ => throw new InvalidOperationException("Unadmitted source family."),

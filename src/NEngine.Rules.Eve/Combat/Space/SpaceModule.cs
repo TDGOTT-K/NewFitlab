@@ -72,7 +72,8 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
         }
         ScheduleTick(context, TickUs);
         if (definition.LiveControls)
-        { InitializeNavigation(context); InitializeWarp(context); InitializeMicroJumps(context); }
+        { InitializeNavigation(context); InitializeWarp(context); InitializeMicroJumps(context);
+            InitializeSmartbombs(context); }
     }
 
     public void Bind(ModuleContext context)
@@ -84,7 +85,8 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
         {
             capacitor = context.Api<CapacitorApi>(EveModules.Id(EveModule.Capacitor));
             warpPayment = CapacitorCommands.Bind(context);
-            if (microJumps is not null) thermal = context.Api<ThermalApi>(EveModules.Id(EveModule.Fitted));
+              if (microJumps is not null || smartbombs is not null)
+                  thermal = context.Api<ThermalApi>(EveModules.Id(EveModule.Fitted));
             if (scramblers.Length > 0) tackle = context.Api<Warp.WarpApi>(EveModules.Id(EveModule.Warp));
         }
         if (definition.StationLifecycle)
@@ -111,6 +113,9 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
         { ResolveDelayedPulse(item, context); return; }
         if (definition.LiveControls && item.Data.Code is >= 2 and <= 6)
         { Navigate(item, context); return; }
+        if (item.Data.Code == PaySmartbomb || (item.Data.Code is ReplayControls.Start or ReplayControls.Stop
+            && definition.ModuleOf(item.Data.Entity).Kind == ModuleKind.Smartbomb))
+        { HandleSmartbomb(item, context); return; }
         if (item.Data.Code is ReplayControls.Start or ReplayControls.Stop or PayMicroJump or CompleteMicroJump)
         { HandleMicroJump(item, context); return; }
         AdvanceShips(context);
@@ -132,6 +137,8 @@ internal sealed partial class SpaceModule(CombatDefinition definition) : ISimula
         var data = command.Data;
         if (data.Code == ReplayControls.Death)
         {
+            if (definition.ModuleOf(data.Subject).Kind == ModuleKind.Smartbomb)
+            { smartbombs!.Write(data.Subject, default); return; }
             var row = microJumps.Read(data.Subject);
             if (row.Spooling) EndMicroJump(data.Subject, fitted.Resolve(data.Subject), row, context);
             return;

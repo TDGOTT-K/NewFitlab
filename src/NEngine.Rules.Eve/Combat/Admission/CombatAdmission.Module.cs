@@ -156,6 +156,14 @@ public static partial class CombatAdmission
                 || m.ReloadCapacity != 0 || m.ReloadDurationUs != 0 || m.AutomaticReload || m.ReloadReserve != 0)
                 return CombatAdmissionError.Value;
         }
+        else if (m.Kind == ModuleKind.Smartbomb)
+        {
+            if (!allowUntargeted || m.FitPath is null || m.Target is not null || m.Range > 1e9
+                || m.Damage > 1e9 || !Positive(m.Range) || !Positive(m.Damage)
+                || m.Ammo != 0 || m.AmmoPerActivation != 0)
+                return CombatAdmissionError.Value;
+            profile = new(1, 0, 0, 0);
+        }
         else if (m.Target is not null || m.Kind != ModuleKind.MicroJumpDrive && !Positive(m.RepairAmount)
             || m.Ammo != 0 || m.AmmoPerActivation != 0)
             return CombatAdmissionError.Value;

@@ -17,6 +17,7 @@ public static class CombatMechanisms
             [6422] = "damp", [6424] = "disrupt", [39] = "scram", [6426] = "web", [6425] = "paint",
             [6188] = "remote-armor", [6186] = "remote-shield", [6184] = "transfer",
             [4921] = "large-micro-jump-drive", [5934] = "warp-scrambler-i",
+            [38] = "small-emp-smartbomb-i",
         };
 
     public static ModuleKind? Kind(int effect) => effect switch
@@ -26,7 +27,7 @@ public static class CombatMechanisms
         6197 => ModuleKind.Nos, 6470 => ModuleKind.Ecm, 6422 => ModuleKind.SensorDamp,
         6424 => ModuleKind.TrackingDisruption, 39 or 5934 => ModuleKind.WarpDisruption, 6426 => ModuleKind.StasisWeb,
         6425 => ModuleKind.TargetPainter, 6188 or 6186 => ModuleKind.RemoteRepair,
-        6184 => ModuleKind.RemoteCapacitor, 4921 => ModuleKind.MicroJumpDrive, _ => null,
+        6184 => ModuleKind.RemoteCapacitor, 4921 => ModuleKind.MicroJumpDrive, 38 => ModuleKind.Smartbomb, _ => null,
     };
 
     public static List<CombatMechanismDiagnostic> Check(CompiledFit fit, string ship,
@@ -98,6 +99,8 @@ public static class CombatMechanisms
             || kind == ModuleKind.Nos && A(1945) != 0
             || kind == ModuleKind.Turret && item.GroupId == 53
             || kind == ModuleKind.MicroJumpDrive && item is not { TypeId: 4383, Other: -1, Mutation: null }
+            || kind == ModuleKind.Smartbomb && (item is not { TypeId: 1563, Other: -1, Mutation: null }
+                || item.State == ModuleState.Overload)
             || effectId == 5934 && item is not { TypeId: 447, Other: -1, Mutation: null };
     }
 

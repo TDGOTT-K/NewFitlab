@@ -161,7 +161,7 @@ public readonly record struct LayerDefinition(double Capacity, double Hitpoints,
 public enum ModuleKind : byte
 {
     Turret, LocalRepair, Missile, Neutralizer, Nos, Injection, Ecm, SensorDamp, TrackingDisruption,
-    WarpDisruption, StasisWeb, TargetPainter, RemoteRepair, RemoteCapacitor, MicroJumpDrive,
+    WarpDisruption, StasisWeb, TargetPainter, RemoteRepair, RemoteCapacitor, MicroJumpDrive, Smartbomb,
 }
 
 /// <summary>

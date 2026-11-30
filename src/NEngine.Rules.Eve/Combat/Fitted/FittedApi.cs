@@ -31,7 +31,8 @@ public sealed partial class FittedApi
                 CycleUs = checked((long)(Source(entity,
                     module.Kind is ModuleKind.Turret or ModuleKind.Missile ? 51 : 73, module.CycleUs / 1000d) * 1000)),
                 CapacitorCost = Source(entity, 6, module.CapacitorCost),
-                Range = Source(entity, 54, module.Range),
+                Range = Source(entity, module.Kind == ModuleKind.Smartbomb ? 99 : 54, module.Range),
+                Damage = module.Kind == ModuleKind.Smartbomb ? Source(entity, 114, module.Damage) : module.Damage,
                 SignatureResolution = Source(entity, 620, module.SignatureResolution),
                 RepairAmount = module.Kind is ModuleKind.LocalRepair or ModuleKind.RemoteRepair
                     ? Source(entity, module.RepairLayer == RepairLayer.Armor ? 84 : 68, module.RepairAmount)

@@ -157,12 +157,16 @@ public static partial class CombatAdmission
         var compiledModules = new FittedModule[modules.Count];
         modules.CopyTo(compiledModules);
         var delayedPulseCount = delayedPulses?.Length ?? 0;
+        var fittedPulseCount = 0;
+        foreach (var module in compiledModules)
+            if (module.Kind == ModuleKind.Smartbomb) fittedPulseCount++;
         var combat = new CombatDefinition(input.Seed, shipDefinitions, bodies, shipEntities, droneEntities,
             compiledModules, (int)projectiles, drones,
             prepared || input.Commands is not null || input.DroneCommands is not null,
             input.ReloadCommands is not null,
             input.Station is not null, replayProjection, scriptControls, displacements,
-            pulseCommandsPerTick * Math.Max(0, hull - 1) + delayedPulseCount * hull, delayedPulses);
+            (pulseCommandsPerTick + fittedPulseCount) * Math.Max(0, hull - 1) + delayedPulseCount * hull,
+            delayedPulses);
         var factories = new List<IModuleFactory>
         {
             new CapacitorFactory(combat), new DefenseFactory(combat), new SpaceFactory(combat),

@@ -48,7 +48,8 @@ internal static class FittedInitial
                         targetable |= data.Effect(effect.EffectId).Category == EffectCategory.Target;
                     }
                     if ((!targetable && kind is null)
-                        || kind is ModuleKind.LocalRepair or ModuleKind.Injection or ModuleKind.MicroJumpDrive)
+                        || kind is ModuleKind.LocalRepair or ModuleKind.Injection
+                            or ModuleKind.MicroJumpDrive or ModuleKind.Smartbomb)
                         return Invalid(ship.Id + "/" + module.Path + "/target");
                 }
             }
