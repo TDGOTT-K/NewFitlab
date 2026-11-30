@@ -50,18 +50,19 @@ public static class ReplayJson
     }
 
     private static void Write(Utf8JsonWriter writer, JsonElement element, bool sortObjects = true,
-        string? propertyName = null)
+        string? propertyName = null, bool authoredDelayPayload = false, bool exactDelay = false)
     {
         switch (element.ValueKind)
         {
             case JsonValueKind.Object:
+                var delayPayload = AuthoredDelayPayload(element, propertyName);
                 writer.WriteStartObject();
                 if (sortObjects)
                 {
                     foreach (var property in element.EnumerateObject().OrderBy(p => p.Name, StringComparer.Ordinal))
                     {
                         writer.WritePropertyName(property.Name);
-                        Write(writer, property.Value, true, property.Name);
+                        WriteProperty(writer, property, true, delayPayload, authoredDelayPayload);
                     }
                 }
                 else
@@ -69,7 +70,7 @@ public static class ReplayJson
                     foreach (var property in element.EnumerateObject())
                     {
                         writer.WritePropertyName(property.Name);
-                        Write(writer, property.Value, false, property.Name);
+                        WriteProperty(writer, property, false, delayPayload, authoredDelayPayload);
                     }
                 }
                 writer.WriteEndObject();
@@ -80,9 +81,9 @@ public static class ReplayJson
                 writer.WriteEndArray();
                 break;
             case JsonValueKind.Number:
-                // Replay readers require integer tokens for seeds and authored command times.
+                // Replay readers require integer tokens for seeds, authored command times and delays.
                 // Even an exact double can emit a different integer spelling or an exponent.
-                if (IsReplayInteger(element, propertyName))
+                if (IsReplayInteger(element, propertyName, exactDelay))
                 {
                     element.WriteTo(writer);
                     break;
@@ -99,10 +100,32 @@ public static class ReplayJson
         }
     }
 
-    private static bool IsReplayInteger(JsonElement element, string? propertyName) => propertyName switch
+    private static void WriteProperty(Utf8JsonWriter writer, JsonProperty property, bool sortObjects,
+        string? delayPayload, bool authoredDelayPayload)
+    {
+        Write(writer, property.Value, sortObjects, property.Name, property.Name == delayPayload,
+            authoredDelayPayload && property.NameEquals("delayUs"));
+    }
+
+    private static string? AuthoredDelayPayload(JsonElement command, string? propertyName)
+    {
+        if (propertyName != "command" || !command.TryGetProperty("action", out var action)
+            || action.ValueKind != JsonValueKind.String)
+            return null;
+        return action.GetString() switch
+        {
+            ScenarioAuthoredCommands.Displace => "displacement",
+            ScenarioAuthoredCommands.DelayedPulse => "radialPulseAfter",
+            _ => null,
+        };
+    }
+
+    private static bool IsReplayInteger(JsonElement element, string? propertyName, bool exactDelay) =>
+        propertyName switch
     {
         "seed" => element.TryGetUInt64(out _),
         "timeUs" => element.TryGetInt64(out _),
+        "delayUs" when exactDelay => element.TryGetInt64(out _),
         _ => false,
     };
 }

@@ -1,6 +1,7 @@
 [
   {
     "id": "authored-displacement-completion",
+    "delayPayload": "displacement",
     "discovery": [],
     "input": {
       "seed":1044,"durationSeconds":3,"teams":[{"id":"red","name":"Red","color":"#c44"}],
@@ -540,6 +541,7 @@
   },
   {
     "id": "authored-delayed-pulse-resolution",
+    "delayPayload": "radialPulseAfter",
     "discovery": [],
     "input": {
       "seed":1002,"durationSeconds":3,

@@ -29,6 +29,8 @@ public sealed class McpStationTests
             return tool["structuredContent"]!;
         }
         var input = test["input"]!;
+        if (test["delayPayload"]?.GetValue<string>() is { } payload)
+            await CheckDelayBoundaries(input, payload);
         foreach (var invalid in test["invalidOpen"]!.AsArray())
         {
             var spec = invalid as JsonObject;
@@ -66,6 +68,30 @@ public sealed class McpStationTests
         Assert.Equal(seed, header["manifest"]!["seed"]!.GetValue<ulong>());
         Assert.Equal(seed, header["input"]!["seed"]!.GetValue<ulong>());
         Content(await client.Tool("scenario.close", new { sessionId }));
+
+        async Task CheckDelayBoundaries(JsonNode input, string payload)
+        {
+            var amended = input.DeepClone();
+            var delay = amended["commands"]![0]!["command"]![payload]!;
+            delay["delayUs"] = 9223372036854775808UL;
+            var invalid = await client.Tool("scenario.open", amended);
+            Assert.True(invalid["isError"]!.GetValue<bool>());
+            Assert.Equal(-32602, invalid["structuredContent"]!["code"]!.GetValue<int>());
+            foreach (var value in new[] { 72057594037927936L, 72057594037927940L, 4611686018427387904L })
+            {
+                delay["delayUs"] = value;
+                var session = Content(await client.Tool("scenario.open", amended))["sessionId"]!.GetValue<string>();
+                Content(await client.Tool("scenario.step", new { sessionId = session, ticks = 1, expectedRevision = 0,
+                    opId = Guid.NewGuid().ToString(), budgetMs = 30000 }));
+                using var replay = new ReplayTestFile("authored delay ");
+                Content(await client.Tool("scenario.export", new { sessionId = session, path = replay.Path }));
+                var lines = replay.Read();
+                foreach (var commands in new[] { lines[0]["input"]!["commands"], lines[2]["record"]!["commands"] })
+                    Assert.Equal(value, commands![0]!["command"]![payload]!["delayUs"]!.GetValue<long>());
+                replay.Verify();
+                Content(await client.Tool("scenario.close", new { sessionId = session }));
+            }
+        }
     }
 
     private static void Checks(string id, JsonNode result, JsonNode checks)

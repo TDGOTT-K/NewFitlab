@@ -253,6 +253,8 @@ public sealed class ReplayVerifierTests
         "{\"a\":{},\"z\":1,\"z\":[{\"a\":true,\"b\":2}]}")]
     [InlineData("{\"\\u0062\":null,\"a\":[{}, {\"z\":false,\"a\":0}]}",
         "{\"a\":[{},{\"a\":0,\"z\":false}],\"b\":null}")]
+    [InlineData("""{"displacement":{"delayUs":72057594037927936}}""",
+        """{"displacement":{"delayUs":72057594037927940}}""")]
     public void Count_enumeration_preserves_exact_record_bytes(string json, string canonical)
     {
         using var document = JsonDocument.Parse(json);
