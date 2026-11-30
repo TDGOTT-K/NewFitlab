@@ -134,6 +134,49 @@
     ]
   },
   {
+    "id": "authored-signed-time-us-boundaries",
+    "discovery": [],
+    "input": {
+      "seed":17,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+        "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+        "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+      }}],
+      "stations":[{"id":"jita","serviceDurationUs":5000000}],
+      "commands":[
+        {"tick":1,"owner":"red","command":{
+          "ship":"rifter","action":"dock","target":"jita","timeUs":-9223372036854775808
+        }},
+        {"tick":1,"owner":"red","command":{
+          "ship":"rifter","action":"dock","target":"jita","timeUs":-9223372036854775807
+        }},
+        {"tick":1,"owner":"red","command":{
+          "ship":"rifter","action":"dock","target":"jita","timeUs":9223372036854775807
+        }}
+      ]
+    },
+    "invalidOpen": [
+      [{"tick":1,"owner":"red","command":{
+        "ship":"rifter","action":"dock","target":"jita","timeUs":-9223372036854775809
+      }}],
+      [{"tick":1,"owner":"red","command":{
+        "ship":"rifter","action":"dock","target":"jita","timeUs":9223372036854775808
+      }}]
+    ],
+    "steps": [
+      {"tool":"scenario.step","arguments":{"expectedRevision":0,"ticks":1,"budgetMs":30000},
+       "checks":{
+         "tick":1,
+         "records/0/commands/0/command/timeUs":-9223372036854775808,
+         "records/0/commands/1/command/timeUs":-9223372036854775807,
+         "records/0/commands/2/command/timeUs":9223372036854775807,
+         "rejections/0/reason":"INVALID_TIME",
+         "rejections/1/reason":"INVALID_TIME",
+         "rejections/2/reason":"INVALID_TIME"
+       }}
+    ]
+  },
+  {
     "id": "uint64-seed-boundary",
     "discovery": [
       {"tool":"scenario.open","checks":{
