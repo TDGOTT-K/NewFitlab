@@ -1,0 +1,11 @@
+{
+  "id": "combat-fitted-smartbomb",
+  "seed": 1105,
+  "shipTypeId": 587,
+  "moduleTypeId": 1563,
+  "pilotEft": "[Rifter, Pilot]\n\nSmall EMP Smartbomb I\n",
+  "receiverEft": "[Rifter, Receiver]\n",
+  "positions": { "pilot": 0, "inside": 1000, "edge": 3000, "outside": 3001 },
+  "activateAtUs": 2000000,
+  "observeAtUs": [1000000, 2000000]
+}

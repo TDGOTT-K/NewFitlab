@@ -18,6 +18,7 @@ catch (EngineException error)
 using var seed = JsonDocument.Parse(File.ReadAllText(args[2]));
 var setup = seed.RootElement;
 if (setup.TryGetProperty("cycleLockProbe", out _)) { CycleLockCapture.Run(world, setup); return; }
+if (setup.TryGetProperty("smartbombProbe", out _)) { SmartbombCapture.Run(world, setup); return; }
 if (setup.TryGetProperty("microJumpProbe", out _))
 {
     Console.WriteLine(MicroJumpCapture.Run(world, setup));
