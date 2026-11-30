@@ -30,7 +30,7 @@ public sealed record PilotPlanResult(PilotPlanCoverage Coverage, string Prerequi
     IReadOnlyList<PilotPlanRequirement> Prerequisites, IReadOnlyList<FitIssue> Issues, PilotPlanSelection? Selected);
 
 /// <summary>Evaluates an admitted ordered pilot draft, with no hull or live consumption.</summary>
-public sealed class PilotPlan(StaticData data)
+public sealed partial class PilotPlan(StaticData data)
 {
     private readonly SkillRequirementMetadata metadata = new(data);
 

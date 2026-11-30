@@ -1,9 +1,8 @@
 using System.Buffers.Binary;
-using System.Globalization;
 using System.Security.Cryptography;
 using System.Text.Json;
+using NEngine.Dogma.Fit;
 using NEngine.Host.CombatReplay;
-using NEngine.Kernel.Admission;
 
 namespace NEngine.Host.Fitting;
 
@@ -28,9 +27,8 @@ internal sealed record BoosterPlanReceiptPayload(BoosterPlanData Data, string Ru
 internal sealed record BoosterPlanReceipt(BoosterPlanReceiptPayload Payload, string ReceiptHash)
 {
     internal const string Version = "booster-plan-roll-v1";
-    internal const string RuleVersion = "independent-booster-plan-v1";
-    internal const string RandomVersion = "sha256-canonical-v1";
-    private const string SampleRule = "eve-booster-consumption-v1";
+    internal const string RuleVersion = PilotPlan.BoosterRuleVersion;
+    internal const string RandomVersion = PilotPlan.BoosterRandomVersion;
 
     internal static bool IsDigest(string value)
         => value.Length == 64 && value.All(c => c is (>= '0' and <= '9') or (>= 'a' and <= 'f'));
@@ -63,17 +61,5 @@ internal sealed record BoosterPlanReceipt(BoosterPlanReceiptPayload Payload, str
         Span<byte> bytes = stackalloc byte[sizeof(long)];
         RandomNumberGenerator.Fill(bytes);
         return BinaryPrimitives.ReadInt64LittleEndian(bytes) & max;
-    }
-
-    internal static BoosterEffectRoll Sample(long seed, PlanSlotRequest item, int effectId, double probability)
-    {
-        var sample = SampleKeyCompiler.Compile([
-            new("version", Text: RandomVersion), new("seed", Unsigned: (ulong)seed),
-            new("source", Text: FormattableString.Invariant($"booster.boosters-{item.Slot}")),
-            new("ability", Text: item.TypeId.ToString(CultureInfo.InvariantCulture)),
-            new("rule", Text: FormattableString.Invariant($"{SampleRule}.{effectId}")),
-            new("target", Text: "pilot"),
-        ], "ordinal").Sample(0);
-        return new(effectId, probability, sample, sample < probability);
     }
 }
