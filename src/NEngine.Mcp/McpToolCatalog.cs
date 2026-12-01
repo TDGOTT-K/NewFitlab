@@ -5,6 +5,8 @@ namespace NEngine.Mcp;
 
 internal static partial class McpToolCatalog
 {
+    private const int MaxCompletedTick = 3600;
+
     private static readonly JsonObject[] tools =
     [
         Tool("fit.evaluate", "Evaluate a fit with fit-eval-v1.", FitSchema()),
@@ -90,7 +92,7 @@ internal static partial class McpToolCatalog
         Tool("scenario.frames", "Read completed frames and records for an inclusive tick range. "
             + "Require fromTick <= toTick <= the session's latest completed tick.", Required(
             ["sessionId", "fromTick", "toTick"], ("sessionId", String()),
-            ("fromTick", Integer(0, 3600)), ("toTick", Integer(0, 3600)))),
+            ("fromTick", CompletedTick()), ("toTick", CompletedTick()))),
         Tool("scenario.cancel", "Request an active step to stop at a tick boundary.", SessionSchema()),
         Tool("scenario.export", "Export a combat replay to a path.", Required(
             ["sessionId", "path"], ("sessionId", String()), ("path", new JsonObject
@@ -257,9 +259,11 @@ internal static partial class McpToolCatalog
         return result;
     }
 
+    private static JsonObject CompletedTick() => Integer(0, MaxCompletedTick);
+
     private static JsonObject DirectionalContactsSchema()
     {
-        var tick = Integer(0, int.MaxValue);
+        var tick = CompletedTick();
         tick["description"] = "Current published observation tick.";
         var observer = String();
         observer["description"] = "Owned ship ID in the observation.";
