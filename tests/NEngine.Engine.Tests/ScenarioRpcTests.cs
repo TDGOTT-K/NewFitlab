@@ -107,7 +107,7 @@ public sealed class ScenarioRpcTests
         {
             var reply = await client.Tool(observe, new { sessionId, owner = (string?)owner!["id"] });
             var payload = reply["structuredContent"]!;
-            Assert.True(JsonNode.DeepEquals((bool)owner["matches"]! ? step["structuredContent"]!["revision"]
+            Assert.True(JsonNode.DeepEquals((bool)owner!["matches"]! ? step["structuredContent"]!["revision"]
                 : fixture["ownerError"], payload["revision"] ?? payload), reply.ToJsonString());
         }
     }
