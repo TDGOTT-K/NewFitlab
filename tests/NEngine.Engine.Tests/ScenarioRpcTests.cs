@@ -66,6 +66,8 @@ public sealed class ScenarioRpcTests
             schema["properties"]!["direction"]!["required"]));
         Assert.All(schema["properties"]!["direction"]!["properties"]!.AsObject(),
             axis => Assert.True(JsonNode.DeepEquals(JsonNode.Parse("""{"type":"number"}"""), axis.Value)));
+        Assert.True(JsonNode.DeepEquals(JsonNode.Parse("""{"const":{"x":0,"y":0,"z":0}}"""),
+            schema["properties"]!["direction"]!["not"]));
         const string open = "scenario.open";
         var openSchema = Assert.Single(tools, t => t!["name"]!.GetValue<string>() == open)!["inputSchema"]!;
         const string offline = "allowOfflineUnsupported";
