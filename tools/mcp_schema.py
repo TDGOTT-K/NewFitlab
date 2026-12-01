@@ -1,20 +1,53 @@
 """Shared MCP stdio and JSON Schema validation helpers."""
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
+import sysconfig
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
+SCHEMA_LOCK = Path(__file__).with_name("mcp-schema-requirements.txt")
+SCHEMA_TARGET = "cpython-310-win-amd64"
+
+
+def schema_pip(command, *args):
+    subprocess.run([sys.executable, "-B", "-m", "pip", command, "--disable-pip-version-check",
+                    "--no-cache-dir", "--only-binary=:all:", "--require-hashes",
+                    "-r", str(SCHEMA_LOCK), *args], check=True)
+
+
+def schema_wheels(cache):
+    wheelhouse = cache / SCHEMA_TARGET / sha256(SCHEMA_LOCK.read_bytes()).hexdigest()
+    if not wheelhouse.is_dir():
+        wheelhouse.parent.mkdir(parents=True, exist_ok=True)
+        # Publish only a complete, hash-checked download; interrupted restores never become cache hits.
+        with TemporaryDirectory(prefix="restore-", dir=wheelhouse.parent) as staging:
+            wheels = Path(staging) / "wheels"
+            schema_pip("download", "--dest", str(wheels))
+            try:
+                wheels.rename(wheelhouse)
+            except FileExistsError:
+                # Another Windows restore won the race. The install verifies its wheels below.
+                if not wheelhouse.is_dir():
+                    raise
+    return wheelhouse
 
 
 def run_with_jsonschema(script, *args):
+    if f"{sys.implementation.cache_tag}-{sysconfig.get_platform()}" != SCHEMA_TARGET:
+        raise SystemExit("The locked MCP schema checker requires Windows x64 CPython 3.10.")
+
     # Keep runner Python unchanged and let the child release native modules before Windows removes the directory.
-    with TemporaryDirectory(prefix="scenario-open-schema-") as target:
-        subprocess.run([sys.executable, "-B", "-m", "pip", "install", "--disable-pip-version-check",
-                        "--no-cache-dir", "--no-compile", "--only-binary=:all:", "--target", target,
-                        "jsonschema==4.25.1"], check=True)
+    with TemporaryDirectory(prefix="scenario-open-schema-") as scratch:
+        runner_cache = os.environ.get("RUNNER_TOOL_CACHE")
+        cache = Path(runner_cache) / "newfitlab/mcp-schema-wheels" if runner_cache else Path(scratch)
+        wheels = schema_wheels(cache)
+        target = str(Path(scratch) / "site")
+        schema_pip("install", "--no-index", "--find-links", str(wheels), "--ignore-installed",
+                   "--no-compile", "--target", target)
         return subprocess.run([sys.executable, "-B", str(script), *args],
                               env=dict(os.environ, PYTHONPATH=target)).returncode
 
