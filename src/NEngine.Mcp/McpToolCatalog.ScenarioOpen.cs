@@ -1,0 +1,47 @@
+using System.Text.Json.Nodes;
+
+namespace NEngine.Mcp;
+
+internal static partial class McpToolCatalog
+{
+    private static JsonObject ScenarioOpenSchema()
+    {
+        const int maxDurationSeconds = 3600;
+        var team = Required(["id", "name", "color"], ("id", String()), ("name", String()),
+            ("color", String()));
+        var ship = Required(["id", "team", "name", "fit"], ("id", String()), ("team", String()),
+            ("name", String()), ("fit", FitSchema()));
+        var tick = Integer(1, maxDurationSeconds);
+        tick["description"] = "Authored command tick. Must be at most the scenario's durationSeconds.";
+        var command = Required(["tick", "owner", "command"], ("tick", tick),
+            ("owner", String()), ("command", AuthoredCommandSchema()));
+        var scripts = new JsonObject
+        {
+            ["type"] = "object",
+            ["maxProperties"] = 10,
+            ["description"] = "Each script owner key must match a team ID in teams.",
+            ["additionalProperties"] = BundleSchema(),
+        };
+        var initialQuantity = Integer(0, 100_000_000);
+        initialQuantity["description"] = "Starting ammunition is limited by fitted cargo capacity for the charge type.";
+        var stations = Array(Required(["id", "serviceDurationUs"], ("id", String()),
+            ("serviceDurationUs", Integer(1, 3_600_000_000)), ("chargeTypeId", Integer(0, int.MaxValue)),
+            ("initialQuantity", initialQuantity)));
+        stations["maxItems"] = 1;
+        var seed = Integer(0);
+        seed["maximum"] = (decimal)ulong.MaxValue;
+        var allowOfflineUnsupported = new JsonObject
+        {
+            ["type"] = "boolean",
+            ["default"] = false,
+            ["description"] = "Rejects effective unsupported combat effects by default. "
+                + "Set to true to try taking affected modules offline.",
+        };
+        return Required(["seed", "durationSeconds", "teams", "ships"],
+            ("seed", seed), ("durationSeconds", Integer(1, maxDurationSeconds)),
+            ("ruleSetId", Nullable(String())), ("allowOfflineUnsupported", allowOfflineUnsupported),
+            ("teams", Array(team)), ("ships", Array(ship)), ("commands", Nullable(Array(command))),
+            ("scripts", Nullable(scripts)), ("setup", Nullable(String())), ("stations", Nullable(stations)),
+            ("grids", ScenarioGridsSchema()));
+    }
+}
