@@ -14,7 +14,13 @@ refs = runpy.run_path(str(Path(__file__).resolve().parents[2] / "tools/ci_pr_ref
 
 class BudgetTests(unittest.TestCase):
     def test_queued_event_uses_tested_merge_base_and_keeps_ratchets(self):
-        with tempfile.TemporaryDirectory() as directory:
+        # The fixture and both quota helpers must run Git without runner-injected config.
+        fixture_env = {
+            name: value for name, value in os.environ.items()
+            if name not in ("GIT_CONFIG_COUNT", "GIT_CONFIG_PARAMETERS")
+            and not name.startswith(("GIT_CONFIG_KEY_", "GIT_CONFIG_VALUE_"))
+        }
+        with patch.dict(os.environ, fixture_env, clear=True), tempfile.TemporaryDirectory() as directory:
             def git(*args, input=None):
                 return subprocess.check_output(
                     ["git", "-C", directory, "-c", "user.name=Test", "-c", "user.email=test@example.com", *args],
