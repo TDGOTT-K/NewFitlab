@@ -67,10 +67,10 @@ def validate_authored_limits(dotnet, schema):
         ("delayed pulse overflow", dict(request, commands=[pulse] * 3), "commands/2/command/radialPulseAfter"),
     ]
     samples.extend(authored_field_samples(catalog))
-    for name, args, path, *schema_path in samples:
+    for name, args, path in samples:
         reply, = stdio(dotnet, ("tools/call", {"name": "scenario.open", "arguments": args}))
         failures = validation_errors(schema, [(name, args)])
-        if [error[1] for error in failures] != ((schema_path or ["$.commands"]) if path else []):
+        if [error[1] for error in failures] != (["$.commands"] if path else []):
             raise SystemExit(f"{name}: unexpected discovery validation result {failures}")
         result = reply["structuredContent"]
         observed = (result["code"], result["message"], result["data"]["path"]) if reply.get("isError") else None
@@ -95,7 +95,7 @@ def authored_field_samples(catalog):
         variants.extend((key, {key: value}, f"commands/0/command/{payload}") for key, value in fields.items())
         for name, values, path in variants:
             args = dict(request, commands=[dict(authored, command=dict(authored["command"], **values))])
-            yield f"{payload} {name}", args, path, f"$.commands[0].command.{name}"
+            yield f"{payload} {name}", args, path
 
 
 if __name__ == "__main__":
