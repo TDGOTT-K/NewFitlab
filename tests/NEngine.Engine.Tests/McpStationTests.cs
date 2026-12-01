@@ -5,7 +5,9 @@ namespace NEngine.Engine.Tests;
 
 public sealed class McpStationTests
 {
-    public static IEnumerable<object[]> Cases() => new[] { "mcp-command-contract-682.json", "docking-cycle-681.json" }
+    public static IEnumerable<object[]> Cases() => JsonNode.Parse(File.ReadAllText(
+            Path.Join(ScenarioStdioClient.Root, "cases", "mcp-station-catalogs.json")))!.AsArray()
+        .Select(file => file!.GetValue<string>())
         .SelectMany(file => JsonNode.Parse(File.ReadAllText(Path.Join(ScenarioStdioClient.Root, "cases", file)))!
             .AsArray())
         .Select(c => new object[] { c!["id"]!.GetValue<string>(), c.ToJsonString() });
