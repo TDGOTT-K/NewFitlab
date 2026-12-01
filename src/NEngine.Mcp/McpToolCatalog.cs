@@ -248,7 +248,6 @@ internal static partial class McpToolCatalog
 
     private static JsonObject WorldPointSchema()
         => Required(["x", "y", "z"], ("x", Number()), ("y", Number()), ("z", Number()));
-
     private static JsonObject ScenarioGridsSchema()
     {
         var id = String();
