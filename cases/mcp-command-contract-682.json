@@ -1,5 +1,49 @@
 [
   {
+    "id": "nonempty-ship-team-reference",
+    "discovery": [
+      {
+        "tool": "scenario.open",
+        "checks": {
+          "properties/ships/items/properties/team": {"type":"string","minLength":1},
+          "properties/ships/items/required": ["id","team","name","fit"]
+        }
+      }
+    ],
+    "input": {
+      "seed":1091,"durationSeconds":1,"teams":[{"id":" red team ","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":" red team ","name":"Rifter","fit":{
+        "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+        "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+      }}]
+    },
+    "invalidOpen": [
+      {
+        "arguments":{
+          "seed":1091,"durationSeconds":1,"teams":[{"id":" red team ","name":"Red","color":"#c44"}],
+          "ships":[{"id":"rifter","team":"","name":"Rifter","fit":{
+            "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+            "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+          }}]
+        },
+        "checks":{"data/code":"INVALID_INPUT","data/path":"rifter"}
+      },
+      {
+        "arguments":{
+          "seed":1091,"durationSeconds":1,"teams":[{"id":" red team ","name":"Red","color":"#c44"}],
+          "ships":[{"id":"rifter","team":"red team","name":"Rifter","fit":{
+            "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+            "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+          }}]
+        },
+        "checks":{"data/code":"INVALID_INPUT","data/path":"rifter"}
+      }
+    ],
+    "steps": [
+      {"tool":"scenario.step","arguments":{"expectedRevision":0,"ticks":1,"budgetMs":30000},"checks":{"tick":1}}
+    ]
+  },
+  {
     "id": "authored-displacement-completion",
     "delayPayload": "displacement",
     "discovery": [],

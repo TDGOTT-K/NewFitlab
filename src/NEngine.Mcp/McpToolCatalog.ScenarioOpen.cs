@@ -9,7 +9,9 @@ internal static partial class McpToolCatalog
         const int maxDurationSeconds = 3600;
         var team = Required(["id", "name", "color"], ("id", String()), ("name", String()),
             ("color", String()));
-        var ship = Required(["id", "team", "name", "fit"], ("id", String()), ("team", String()),
+        var shipTeam = String();
+        shipTeam["minLength"] = 1;
+        var ship = Required(["id", "team", "name", "fit"], ("id", String()), ("team", shipTeam),
             ("name", String()), ("fit", FitSchema()));
         var tick = Integer(1, maxDurationSeconds);
         tick["description"] = "Authored command tick. Must be at most the scenario's durationSeconds.";
