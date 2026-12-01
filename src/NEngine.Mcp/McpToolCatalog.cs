@@ -233,9 +233,14 @@ internal static partial class McpToolCatalog
         stations["maxItems"] = 1;
         var seed = Integer(0);
         seed["maximum"] = (decimal)ulong.MaxValue;
+        var ruleSet = String();
+        ruleSet["pattern"] = "^sha256:[0-9a-f]{64}(?![\\s\\S])";
+        var ruleSetId = Nullable(ruleSet);
+        ruleSetId["description"] = "Omit or use null to select the active rule set. "
+            + "A supplied ID must exactly match the active ID returned in manifest.ruleSetId.";
         return Required(["seed", "durationSeconds", "teams", "ships"],
             ("seed", seed), ("durationSeconds", Integer(1, maxDurationSeconds)),
-            ("ruleSetId", Nullable(String())), ("allowOfflineUnsupported", Boolean()),
+            ("ruleSetId", ruleSetId), ("allowOfflineUnsupported", Boolean()),
             ("teams", Array(team)), ("ships", Array(ship)), ("commands", Nullable(Array(command))),
             ("scripts", Nullable(scripts)), ("setup", Nullable(String())), ("stations", Nullable(stations)),
             ("grids", ScenarioGridsSchema()));
@@ -365,7 +370,7 @@ internal static partial class McpToolCatalog
     private static JsonObject String() => new() { ["type"] = "string" };
     private static JsonObject Uuid() => new() { ["type"] = "string", ["format"] = "uuid" };
     private static JsonObject Boolean() => new() { ["type"] = "boolean" };
-
+    private static JsonObject Number() => new() { ["type"] = "number" };
     private static JsonObject Integer(long? minimum = null, long? maximum = null)
     {
         var result = new JsonObject { ["type"] = "integer" };
@@ -374,11 +379,8 @@ internal static partial class McpToolCatalog
         return result;
     }
 
-    private static JsonObject Number() => new() { ["type"] = "number" };
-
     private static JsonObject Enum(params string[] values)
         => new() { ["type"] = "string", ["enum"] = Strings(values) };
-
     private static JsonArray Strings(params string[] values)
     {
         var result = new JsonArray();
@@ -388,7 +390,6 @@ internal static partial class McpToolCatalog
 
     private static JsonObject Nullable(JsonObject value) => new()
         { ["oneOf"] = new JsonArray(value, new JsonObject { ["type"] = "null" }) };
-
     private static JsonObject IntegerOrNull() => Nullable(Integer(1));
     private static JsonObject CatalogFilterId()
     {
