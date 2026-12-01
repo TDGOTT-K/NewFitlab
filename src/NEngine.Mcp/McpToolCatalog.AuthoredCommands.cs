@@ -79,6 +79,31 @@ internal static partial class McpToolCatalog
         command["properties"]!["radialPulse"] = pulse;
         command["properties"]!["radialPulseAfter"] = delayed;
         command["properties"]!["displacement"] = displacement;
+        command["if"] = AuthoredOnlyAction();
+        command["then"] = AuthoredNullFields();
         return command;
     }
+
+    private static JsonObject AuthoredOnlyAction() => new()
+    {
+        ["required"] = Strings("action"),
+        ["properties"] = new JsonObject
+        {
+            ["action"] = Enum("displaceAfter", "radialPulse", "radialPulseAfter"),
+        },
+    };
+
+    private static JsonObject AuthoredNullFields() => new()
+    {
+        ["description"] = "Displacement and pulse actions require these fields to be omitted or null.",
+        ["properties"] = new JsonObject
+        {
+            ["module"] = new JsonObject { ["type"] = "null" },
+            ["target"] = new JsonObject { ["type"] = "null" },
+            ["range"] = new JsonObject { ["type"] = "null" },
+            ["quantity"] = new JsonObject { ["type"] = "null" },
+            ["enabled"] = new JsonObject { ["type"] = "null" },
+            ["chargeTypeId"] = new JsonObject { ["type"] = "null" },
+        },
+    };
 }
