@@ -50,7 +50,7 @@ internal static partial class McpToolCatalog
         return Required(["seed", "durationSeconds", "teams", "ships"],
             ("seed", seed), ("durationSeconds", Integer(1, maxDurationSeconds)),
             ("ruleSetId", ruleSetId), ("allowOfflineUnsupported", allowOfflineUnsupported),
-            ("teams", Array(team)), ("ships", Array(ship)), ("commands", Nullable(Array(command))),
+            ("teams", Array(team)), ("ships", Array(ship)), ("commands", AuthoredCommandsSchema(command)),
             ("scripts", Nullable(scripts)), ("setup", setup), ("stations", Nullable(stations)),
             ("grids", ScenarioGridsSchema()));
     }
