@@ -59,6 +59,7 @@ public sealed class ScenarioRpcTests
         Assert.Equal(0, tick["minimum"]!.GetValue<int>());
         Assert.Equal(3600, tick["maximum"]!.GetValue<int>());
         Assert.True(JsonNode.DeepEquals(fixture["mcpRequired"], schema["required"]));
+        Assert.True(JsonNode.DeepEquals(fixture["mcpObserverId"], schema["properties"]!["observerId"]));
         Assert.True(JsonNode.DeepEquals(JsonNode.Parse("""["x","y","z"]"""),
             schema["properties"]!["direction"]!["required"]));
         Assert.All(schema["properties"]!["direction"]!["properties"]!.AsObject(),
