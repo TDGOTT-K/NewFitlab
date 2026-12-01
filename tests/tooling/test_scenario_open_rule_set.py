@@ -66,8 +66,8 @@ def validate_authored_limits(dotnet, schema):
         ("displacement overflow", dict(request, commands=[move] * 129), "commands/displacement"),
         ("delayed pulse overflow", dict(request, commands=[pulse] * 3), "commands/2/command/radialPulseAfter"),
     ]
-    replies = stdio(dotnet, *(("tools/call", {"name": "scenario.open", "arguments": args}) for _, args, _ in samples))
-    for (name, args, path), reply in zip(samples, replies):
+    for name, args, path in samples:
+        reply, = stdio(dotnet, ("tools/call", {"name": "scenario.open", "arguments": args}))
         failures = validation_errors(schema, [(name, args)])
         if (path is not None) != bool(failures) or any(error[1] != "$.commands" for error in failures):
             raise SystemExit(f"{name}: unexpected discovery validation result {failures}")
