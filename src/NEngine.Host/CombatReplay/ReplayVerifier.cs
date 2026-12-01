@@ -50,7 +50,7 @@ public static class ReplayVerifier
             // Re-admit recorded state without executing setup or scheduled commands.
             var session = CombatReplaySession.FromInitialState(data, input, initial, sourceHash, rules);
             Match(session.InitialState, header.GetProperty("initialState"), "header.initialState");
-            Match(session.Manifest, manifest, "header.manifest");
+            MatchManifest(session.Manifest, manifest);
             var structure = new ReplayStructure(session.Manifest);
             var frame = session.InitialFrame;
             var recordBytes = ReplayJson.Size(header)
@@ -286,6 +286,17 @@ public static class ReplayVerifier
             foreach (var property in element.EnumerateObject())
                 if (property.Value.ValueKind is JsonValueKind.Array or JsonValueKind.Object)
                     AdmissionJson(property.Value, path + "." + property.Name);
+    }
+
+    private static void MatchManifest(ReplayManifest expected, JsonElement actual)
+    {
+        const string path = "header.manifest";
+        // Scalar canonicalization can collapse distinct UInt64 seeds.
+        if (!actual.TryGetProperty("seed", out var seed) || seed.ValueKind != JsonValueKind.Number
+            || !seed.TryGetUInt64(out var value) || value != expected.Seed)
+            throw new ScenarioFault("REPLAY_MISMATCH", path + ".seed");
+
+        Match(expected, actual, path);
     }
 
     private static void Match<T>(T expected, JsonElement actual, string path, string code = "REPLAY_MISMATCH")
