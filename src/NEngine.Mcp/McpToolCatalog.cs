@@ -243,6 +243,7 @@ internal static partial class McpToolCatalog
         var tick = CompletedTick();
         tick["description"] = "Current published observation tick.";
         var observer = String();
+        observer["minLength"] = 1;
         observer["description"] = "Owned ship ID in the observation.";
         var direction = Required(["x", "y", "z"],
             ("x", Number()), ("y", Number()), ("z", Number()));
