@@ -259,7 +259,7 @@
     "discovery": [
       {"tool":"scenario.step","checks":{
         "required":["sessionId","opId","expectedRevision"],
-        "properties/budgetMs":{"type":"integer","minimum":1,"maximum":2147483647}
+        "properties/budgetMs":{"type":"integer","minimum":1,"maximum":2147483647,"default":2000}
       }}
     ],
     "input": {
