@@ -48,6 +48,22 @@
           }}]
         },
         "checks":{"data/code":"INVALID_INPUT","data/path":""}
+      },
+      {
+        "arguments":{
+          "seed":1091,"durationSeconds":1,"teams":[{"id":" red team ","name":"Red","color":"#c44"}],
+          "ships":[
+            {"id":"rifter","team":" red team ","name":"Rifter","fit":{
+              "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+              "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+            }},
+            {"id":"rifter","team":" red team ","name":"Rifter copy","fit":{
+              "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+              "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+            }}
+          ]
+        },
+        "checks":{"data/code":"INVALID_INPUT","data/path":"initialState/ships"}
       }
     ],
     "steps": [
