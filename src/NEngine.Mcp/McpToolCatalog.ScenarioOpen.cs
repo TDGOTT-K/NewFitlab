@@ -37,9 +37,14 @@ internal static partial class McpToolCatalog
             ["description"] = "Rejects effective unsupported combat effects by default. "
                 + "Set to true to try taking affected modules offline.",
         };
+        var ruleSet = String();
+        ruleSet["pattern"] = "^sha256:[0-9a-f]{64}(?![\\s\\S])";
+        var ruleSetId = Nullable(ruleSet);
+        ruleSetId["description"] = "Omit or use null to select the active rule set. "
+            + "A supplied ID must exactly match the active ID returned in manifest.ruleSetId.";
         return Required(["seed", "durationSeconds", "teams", "ships"],
             ("seed", seed), ("durationSeconds", Integer(1, maxDurationSeconds)),
-            ("ruleSetId", Nullable(String())), ("allowOfflineUnsupported", allowOfflineUnsupported),
+            ("ruleSetId", ruleSetId), ("allowOfflineUnsupported", allowOfflineUnsupported),
             ("teams", Array(team)), ("ships", Array(ship)), ("commands", Nullable(Array(command))),
             ("scripts", Nullable(scripts)), ("setup", Nullable(String())), ("stations", Nullable(stations)),
             ("grids", ScenarioGridsSchema()));
