@@ -42,11 +42,14 @@ internal static partial class McpToolCatalog
         var ruleSetId = Nullable(ruleSet);
         ruleSetId["description"] = "Omit or use null to select the active rule set. "
             + "A supplied ID must exactly match the active ID returned in manifest.ruleSetId.";
+        var setup = Nullable(String());
+        setup["description"] = "Optional one-shot JavaScript source. Runs before tick zero with the setup builder API"
+            + " to collect initial state. Omit it, pass null, or pass an empty string to keep the opening defaults.";
         return Required(["seed", "durationSeconds", "teams", "ships"],
             ("seed", seed), ("durationSeconds", Integer(1, maxDurationSeconds)),
             ("ruleSetId", ruleSetId), ("allowOfflineUnsupported", allowOfflineUnsupported),
             ("teams", Array(team)), ("ships", Array(ship)), ("commands", Nullable(Array(command))),
-            ("scripts", Nullable(scripts)), ("setup", Nullable(String())), ("stations", Nullable(stations)),
+            ("scripts", Nullable(scripts)), ("setup", setup), ("stations", Nullable(stations)),
             ("grids", ScenarioGridsSchema()));
     }
 }
