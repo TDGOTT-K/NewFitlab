@@ -158,7 +158,7 @@ try {
           -p:UseSharedCompilation=false
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       }
-      & python -B tools/scenario_open_schema.py --dotnet $exe --install-dependency
+      & python -B tests/tooling/test_scenario_open_rule_set.py --dotnet $exe --install-dependency
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       # FrozenBoundaryTests reads oracle/raw sources, so it stays with the local oracle suite.
       $ciFilter='FullyQualifiedName!~FrozenBoundaryTests'
