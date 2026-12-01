@@ -4,8 +4,8 @@ import json
 import os
 from pathlib import Path
 import subprocess
-
-from jsonschema import Draft202012Validator
+import sys
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -39,6 +39,8 @@ def discovery_schema(dotnet):
 
 
 def validation_errors(schema, samples):
+    from jsonschema import Draft202012Validator
+
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema)
     return [(fixture, error.json_path, error.message)
@@ -63,8 +65,21 @@ def validate(schema):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dotnet", type=Path, required=True)
+    parser.add_argument("--install-dependency", action="store_true", help="Use a temporary pinned jsonschema install")
     args = parser.parse_args()
-    validate(discovery_schema(args.dotnet.resolve()))
+    dotnet = args.dotnet.resolve()
+    if not args.install_dependency:
+        validate(discovery_schema(dotnet))
+        return
+
+    # Keep runner Python unchanged and let the child release native modules before Windows removes the directory.
+    with TemporaryDirectory(prefix="scenario-open-schema-") as target:
+        subprocess.run([sys.executable, "-B", "-m", "pip", "install", "--disable-pip-version-check",
+                        "--no-cache-dir", "--no-compile", "--only-binary=:all:", "--target", target,
+                        "jsonschema==4.25.1"], check=True)
+        result = subprocess.run([sys.executable, "-B", __file__, "--dotnet", str(dotnet)],
+                                env=dict(os.environ, PYTHONPATH=target))
+    raise SystemExit(result.returncode)
 
 
 if __name__ == "__main__":
