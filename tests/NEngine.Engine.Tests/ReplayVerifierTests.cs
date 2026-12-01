@@ -212,9 +212,18 @@ public sealed class ReplayVerifierTests
         Assert.Equal("18446744073709551615", System.Text.Encoding.UTF8.GetString(ReplayJson.Bytes(ulong.MaxValue)));
         var command = new RecordedCommand(7, "red", "manual", 3, new ReplayCommand("ship", "activate"));
         Assert.Equal(ReplayJson.Bytes(command).LongLength + 1, ReplayJson.Size(command));
-        using var largeSeed = Export(Guns() with { Seed = ulong.MaxValue });
-        Assert.Equal(ulong.MaxValue, largeSeed.Read()[0]["manifest"]!["seed"]!.GetValue<ulong>());
-        Assert.True(ReplayVerifier.Verify(Shared.Data, largeSeed.Path).Valid);
+    }
+
+    [Theory, InlineData(72057594037927936UL), InlineData(ulong.MaxValue)]
+    public void Manifest_seed_must_match_input_exactly(ulong seed)
+    {
+        using var file = Export(Guns() with { Seed = seed }); var lines = file.Read();
+        Assert.True(ReplayVerifier.Verify(Shared.Data, file.Path).Valid);
+        Assert.Equal(seed, lines[0]["manifest"]!["seed"]!.GetValue<ulong>());
+        lines[0]["manifest"]!["seed"] = 72057594037927940UL;
+        file.Write(lines);
+        Assert.Equal(new ReplayVerification(false, "REPLAY_MISMATCH", "header", "header.manifest.seed"),
+            ReplayVerifier.Verify(Shared.Data, file.Path));
     }
 
     [Theory, InlineData("null"), InlineData("[]")]
