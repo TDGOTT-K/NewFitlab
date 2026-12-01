@@ -46,7 +46,7 @@ public sealed class ScenarioRpcTests
     [Fact]
     public async Task Directional_contacts_are_discoverable_and_read_only_over_mcp()
     {
-        const string name = "scenario.directionalContacts";
+        const string name = "scenario.directionalContacts", observe = "scenario.observe";
         await using var client = new McpStdioClient();
         Result(await client.Query("initialize", new { protocolVersion = "2025-06-18" }));
         var tools = Result(await client.Query("tools/list", new { }))["tools"]!.AsArray();
@@ -54,6 +54,8 @@ public sealed class ScenarioRpcTests
         Assert.True(tool["annotations"]!["readOnlyHint"]!.GetValue<bool>());
         var fixture = DirectionalContacts;
         var schema = tool["inputSchema"]!;
+        foreach (var readTool in tools.Where(t => (string?)t!["name"] is name or observe))
+            Assert.True(JsonNode.DeepEquals(fixture["mcpOwner"], readTool!["inputSchema"]!["properties"]!["owner"]));
         var tick = schema["properties"]!["tick"]!;
         Assert.Equal("integer", tick["type"]!.GetValue<string>());
         Assert.Equal(0, tick["minimum"]!.GetValue<int>());
@@ -101,9 +103,13 @@ public sealed class ScenarioRpcTests
             var payload = reply["structuredContent"];
             Assert.True(JsonNode.DeepEquals(sample["result"] ?? sample["error"], payload), reply.ToJsonString());
         }
-        var observation = await client.Tool("scenario.observe", new { sessionId, owner = "red" });
-        Assert.Equal(step["structuredContent"]!["revision"]!.GetValue<int>(),
-            observation["structuredContent"]!["revision"]!.GetValue<int>());
+        foreach (var owner in fixture["observationOwners"]!.AsArray())
+        {
+            var reply = await client.Tool(observe, new { sessionId, owner = (string?)owner!["id"] });
+            var payload = reply["structuredContent"]!;
+            Assert.True(JsonNode.DeepEquals((bool)owner!["matches"]! ? step["structuredContent"]!["revision"]
+                : fixture["ownerError"], payload["revision"] ?? payload), reply.ToJsonString());
+        }
     }
 
     [Fact]

@@ -86,7 +86,7 @@ internal static partial class McpToolCatalog
                 { ["type"] = "integer", ["minimum"] = 1, ["maximum"] = int.MaxValue, ["default"] = 2000 }))),
         Tool("scenario.apply", "Queue a manual command or submit a script bundle.", ScenarioApplySchema()),
         Tool("scenario.observe", "Read an owner observation and committed Memory.", Required(
-            ["sessionId", "owner"], ("sessionId", String()), ("owner", String()))),
+            ["sessionId", "owner"], ("sessionId", String()), ("owner", ObservationOwnerSchema()))),
         Tool("scenario.directionalContacts", "Read matching contact IDs in current owner observation order.",
             DirectionalContactsSchema(), readOnly: true),
         Tool("scenario.frames", "Read completed frames and records for an inclusive tick range. "
@@ -256,7 +256,7 @@ internal static partial class McpToolCatalog
         cone["maximum"] = 360;
         cone["description"] = "Full cone angle in degrees. The cone edge is included.";
         return Required(["sessionId", "owner", "tick", "observerId", "direction", "rangeMetres", "coneDegrees"],
-            ("sessionId", String()), ("owner", String()), ("tick", tick), ("observerId", observer),
+            ("sessionId", String()), ("owner", ObservationOwnerSchema()), ("tick", tick), ("observerId", observer),
             ("direction", direction), ("rangeMetres", range), ("coneDegrees", cone));
     }
 
@@ -308,6 +308,14 @@ internal static partial class McpToolCatalog
         => new() { ["type"] = "object", ["required"] = Strings("main.js"), ["additionalProperties"] = String() };
 
     private static JsonObject SessionSchema() => Required(["sessionId"], ("sessionId", String()));
+
+    // Team IDs can contain spaces. Observation reads match the admitted ID verbatim.
+    private static JsonObject ObservationOwnerSchema() => new()
+    {
+        ["type"] = "string",
+        ["minLength"] = 1,
+        ["description"] = "Exact team ID in the scenario.",
+    };
 
     private static JsonObject Shape(params (string Name, JsonNode Value)[] fields)
         => CreateShape([], fields);
