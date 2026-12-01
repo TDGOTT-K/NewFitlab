@@ -66,16 +66,36 @@ def validate_authored_limits(dotnet, schema):
         ("displacement overflow", dict(request, commands=[move] * 129), "commands/displacement"),
         ("delayed pulse overflow", dict(request, commands=[pulse] * 3), "commands/2/command/radialPulseAfter"),
     ]
-    for name, args, path in samples:
+    samples.extend(authored_field_samples(catalog))
+    for name, args, path, *schema_path in samples:
         reply, = stdio(dotnet, ("tools/call", {"name": "scenario.open", "arguments": args}))
         failures = validation_errors(schema, [(name, args)])
-        if (path is not None) != bool(failures) or any(error[1] != "$.commands" for error in failures):
+        if [error[1] for error in failures] != ((schema_path or ["$.commands"]) if path else []):
             raise SystemExit(f"{name}: unexpected discovery validation result {failures}")
         result = reply["structuredContent"]
-        observed = (result["message"], result["data"]["path"]) if reply.get("isError") else None
-        if observed != (("INVALID_INPUT", path) if path else None):
+        observed = (result["code"], result["message"], result["data"]["path"]) if reply.get("isError") else None
+        if observed != ((-32602, "INVALID_INPUT", path) if path else None):
             raise SystemExit(f"{name}: unexpected Host admission result {observed}")
-    print("scenario.open authored command count boundaries and controls verified over stdio")
+    print("scenario.open authored command count and field restrictions verified over stdio")
+
+
+def authored_field_samples(catalog):
+    fields = dict(module="high:0", target="target", range=0, quantity=1, enabled=False, chargeTypeId=185)
+    special = {
+        "authored-displacement-completion": "displacement",
+        "authored-immediate-kinetic-pulse": "radialPulse",
+        "authored-delayed-pulse-resolution": "radialPulseAfter",
+    }
+    yield "normal module command", catalog["independent-auto-repeat-open-apply"], None
+    for fixture, payload in special.items():
+        request = catalog[fixture]
+        authored = request["commands"][0]
+        yield f"{payload} omitted fields", request, None
+        variants = [("explicit nulls", dict.fromkeys(fields), None)]
+        variants.extend((key, {key: value}, f"commands/0/command/{payload}") for key, value in fields.items())
+        for name, values, path in variants:
+            args = dict(request, commands=[dict(authored, command=dict(authored["command"], **values))])
+            yield f"{payload} {name}", args, path, f"$.commands[0].command.{name}"
 
 
 if __name__ == "__main__":
