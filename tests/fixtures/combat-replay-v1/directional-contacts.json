@@ -120,6 +120,13 @@
     },
     {
       "params": {
+        "owner": "red", "tick": 1, "observerId": "observer",
+        "direction": {"x": 3, "y": 3, "z": -0.5}, "rangeMetres": 5, "coneDegrees": 60
+      },
+      "result": ["cone-edge"]
+    },
+    {
+      "params": {
         "owner": "", "tick": 0, "observerId": "range-edge",
         "direction": {"x": -1, "y": 0, "z": 0}, "rangeMetres": 5, "coneDegrees": 90
       },
@@ -174,6 +181,16 @@
       "error": {
         "code": -32602,
         "message": "INVALID_INPUT",
+        "data": {"code": "INVALID_INPUT", "path": "direction", "message": "INVALID_INPUT: direction", "details": null}
+      }
+    },
+    {
+      "params": {
+        "owner": "red", "tick": 1, "observerId": "observer",
+        "direction": {"x": -0.0, "y": 0, "z": -0}, "rangeMetres": 5, "coneDegrees": 90
+      },
+      "error": {
+        "code": -32602, "message": "INVALID_INPUT",
         "data": {"code": "INVALID_INPUT", "path": "direction", "message": "INVALID_INPUT: direction", "details": null}
       }
     },
