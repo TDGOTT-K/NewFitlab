@@ -207,47 +207,9 @@ internal static partial class McpToolCatalog
             ("typeIds", ids), ("profile", profile));
     }
 
-    private static JsonObject ScenarioOpenSchema()
-    {
-        const int maxDurationSeconds = 3600;
-        var team = Required(["id", "name", "color"], ("id", String()), ("name", String()),
-            ("color", String()));
-        var ship = Required(["id", "team", "name", "fit"], ("id", String()), ("team", String()),
-            ("name", String()), ("fit", FitSchema()));
-        var tick = Integer(1, maxDurationSeconds);
-        tick["description"] = "Authored command tick. Must be at most the scenario's durationSeconds.";
-        var command = Required(["tick", "owner", "command"], ("tick", tick),
-            ("owner", String()), ("command", AuthoredCommandSchema()));
-        var scripts = new JsonObject
-        {
-            ["type"] = "object",
-            ["maxProperties"] = 10,
-            ["description"] = "Each script owner key must match a team ID in teams.",
-            ["additionalProperties"] = BundleSchema(),
-        };
-        var initialQuantity = Integer(0, 100_000_000);
-        initialQuantity["description"] = "Starting ammunition is limited by fitted cargo capacity for the charge type.";
-        var stations = Array(Required(["id", "serviceDurationUs"], ("id", String()),
-            ("serviceDurationUs", Integer(1, 3_600_000_000)), ("chargeTypeId", Integer(0, int.MaxValue)),
-            ("initialQuantity", initialQuantity)));
-        stations["maxItems"] = 1;
-        var seed = Integer(0);
-        seed["maximum"] = (decimal)ulong.MaxValue;
-        var ruleSet = String();
-        ruleSet["pattern"] = "^sha256:[0-9a-f]{64}(?![\\s\\S])";
-        var ruleSetId = Nullable(ruleSet);
-        ruleSetId["description"] = "Omit or use null to select the active rule set. "
-            + "A supplied ID must exactly match the active ID returned in manifest.ruleSetId.";
-        return Required(["seed", "durationSeconds", "teams", "ships"],
-            ("seed", seed), ("durationSeconds", Integer(1, maxDurationSeconds)),
-            ("ruleSetId", ruleSetId), ("allowOfflineUnsupported", Boolean()),
-            ("teams", Array(team)), ("ships", Array(ship)), ("commands", Nullable(Array(command))),
-            ("scripts", Nullable(scripts)), ("setup", Nullable(String())), ("stations", Nullable(stations)),
-            ("grids", ScenarioGridsSchema()));
-    }
-
     private static JsonObject WorldPointSchema()
         => Required(["x", "y", "z"], ("x", Number()), ("y", Number()), ("z", Number()));
+
     private static JsonObject ScenarioGridsSchema()
     {
         var id = String();
@@ -369,7 +331,7 @@ internal static partial class McpToolCatalog
     private static JsonObject String() => new() { ["type"] = "string" };
     private static JsonObject Uuid() => new() { ["type"] = "string", ["format"] = "uuid" };
     private static JsonObject Boolean() => new() { ["type"] = "boolean" };
-    private static JsonObject Number() => new() { ["type"] = "number" };
+
     private static JsonObject Integer(long? minimum = null, long? maximum = null)
     {
         var result = new JsonObject { ["type"] = "integer" };
@@ -378,8 +340,11 @@ internal static partial class McpToolCatalog
         return result;
     }
 
+    private static JsonObject Number() => new() { ["type"] = "number" };
+
     private static JsonObject Enum(params string[] values)
         => new() { ["type"] = "string", ["enum"] = Strings(values) };
+
     private static JsonArray Strings(params string[] values)
     {
         var result = new JsonArray();
@@ -389,6 +354,7 @@ internal static partial class McpToolCatalog
 
     private static JsonObject Nullable(JsonObject value) => new()
         { ["oneOf"] = new JsonArray(value, new JsonObject { ["type"] = "null" }) };
+
     private static JsonObject IntegerOrNull() => Nullable(Integer(1));
     private static JsonObject CatalogFilterId()
     {

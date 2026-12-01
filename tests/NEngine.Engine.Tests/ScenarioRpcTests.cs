@@ -65,6 +65,16 @@ public sealed class ScenarioRpcTests
             axis => Assert.True(JsonNode.DeepEquals(JsonNode.Parse("""{"type":"number"}"""), axis.Value)));
         const string open = "scenario.open";
         var openSchema = Assert.Single(tools, t => t!["name"]!.GetValue<string>() == open)!["inputSchema"]!;
+        const string offline = "allowOfflineUnsupported";
+        Assert.DoesNotContain(openSchema["required"]!.AsArray(), field => field!.GetValue<string>() == offline);
+        var offlineSchema = new JsonObject
+        {
+            ["type"] = "boolean",
+            ["default"] = false,
+            ["description"] = "Rejects effective unsupported combat effects by default. "
+                + "Set to true to try taking affected modules offline.",
+        };
+        Assert.True(JsonNode.DeepEquals(offlineSchema, openSchema["properties"]![offline]));
         Assert.DoesNotContain(openSchema["required"]!.AsArray(), field => field!.GetValue<string>() == "grids");
         var grids = Assert.IsType<JsonObject>(openSchema["properties"]!["grids"])["oneOf"]!.AsArray();
         Assert.Equal(new[] { "array", "null" }, grids.Select(option => option!["type"]!.GetValue<string>()));
@@ -77,6 +87,7 @@ public sealed class ScenarioRpcTests
             """);
         Assert.True(JsonNode.DeepEquals(point, grid["properties"]!["min"]));
         Assert.True(JsonNode.DeepEquals(point, grid["properties"]!["max"]));
+        Assert.False(fixture["input"]!.AsObject().ContainsKey(offline));
         var opened = await client.Tool(open, fixture["input"]!);
         var sessionId = opened["structuredContent"]!["sessionId"]!.GetValue<string>();
         var step = await client.Tool("scenario.step", new { sessionId, opId = Op(), expectedRevision = 0 });
