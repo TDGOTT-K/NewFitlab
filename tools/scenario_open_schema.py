@@ -4,16 +4,18 @@ import json
 import os
 from pathlib import Path
 import subprocess
-
-from jsonschema import Draft202012Validator
+import sys
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def fixtures():
-    catalog = "cases/mcp-command-contract-682.json"
-    for case in json.loads((ROOT / catalog).read_text(encoding="utf-8")):
-        yield f"{catalog}:{case['id']}", case["input"]
+    catalogs = json.loads((ROOT / "cases/mcp-station-catalogs.json").read_text(encoding="utf-8"))
+    for name in catalogs:
+        catalog = f"cases/{name}"
+        for case in json.loads((ROOT / catalog).read_text(encoding="utf-8")):
+            yield f"{catalog}:{case['id']}", case["input"]
     directional = "tests/fixtures/combat-replay-v1/directional-contacts.json"
     yield directional, json.loads((ROOT / directional).read_text(encoding="utf-8"))["input"]
 
@@ -36,22 +38,48 @@ def discovery_schema(dotnet):
     return schema
 
 
-def validate(schema):
+def validation_errors(schema, samples):
+    from jsonschema import Draft202012Validator
+
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema)
+    return [(fixture, error.json_path, error.message)
+            for fixture, request in samples for error in validator.iter_errors(request)]
+
+
+def validate(schema):
     samples = list(fixtures())
-    failures = [f"{fixture} {error.json_path}: {error.message}"
-                for fixture, request in samples for error in validator.iter_errors(request)]
+    failures = validation_errors(schema, samples)
     if failures:
-        raise SystemExit("\n".join(failures))
+        raise SystemExit("\n".join(f"{fixture} {path}: {message}" for fixture, path, message in failures))
     print(f"{len(samples)} scenario.open fixtures validate against MCP tools/list")
+
+    narrowed = dict(schema, allOf=[*schema.get("allOf", []), {"properties": {"durationSeconds": {"maximum": 14}}}])
+    failures = validation_errors(narrowed, samples)
+    paid = "cases/docking-cycle-681.json:paid-armor-stop-then-dock-681"
+    if (paid, "$.durationSeconds") not in [(fixture, path) for fixture, path, _ in failures]:
+        raise SystemExit(f"Negative control did not reject {paid} $.durationSeconds: {failures}")
+    print(f"Negative control rejects {paid} $.durationSeconds")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dotnet", type=Path, required=True)
+    parser.add_argument("--install-dependency", action="store_true", help="Use a temporary pinned jsonschema install")
     args = parser.parse_args()
-    validate(discovery_schema(args.dotnet.resolve()))
+    dotnet = args.dotnet.resolve()
+    if not args.install_dependency:
+        validate(discovery_schema(dotnet))
+        return
+
+    # Keep runner Python unchanged and let the child release native modules before Windows removes the directory.
+    with TemporaryDirectory(prefix="scenario-open-schema-") as target:
+        subprocess.run([sys.executable, "-B", "-m", "pip", "install", "--disable-pip-version-check",
+                        "--no-cache-dir", "--no-compile", "--only-binary=:all:", "--target", target,
+                        "jsonschema==4.25.1"], check=True)
+        result = subprocess.run([sys.executable, "-B", __file__, "--dotnet", str(dotnet)],
+                                env=dict(os.environ, PYTHONPATH=target))
+    raise SystemExit(result.returncode)
 
 
 if __name__ == "__main__":
