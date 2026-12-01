@@ -95,12 +95,7 @@ internal static partial class McpToolCatalog
             ("fromTick", CompletedTick()), ("toTick", CompletedTick()))),
         Tool("scenario.cancel", "Request an active step to stop at a tick boundary.", SessionSchema()),
         Tool("scenario.export", "Export a combat replay to a path.", Required(
-            ["sessionId", "path"], ("sessionId", String()), ("path", new JsonObject
-            {
-                ["type"] = "string",
-                // Use the Host's .NET whitespace set so validators agree across regex dialects.
-                ["pattern"] = @"[^\u0009-\u000D\u0020\u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]",
-            }))),
+            ["sessionId", "path"], ("sessionId", String()), ("path", ExportPathSchema()))),
         Tool("scenario.close", "Close a scenario and release its resources.", SessionSchema()),
     ];
 
@@ -134,6 +129,15 @@ internal static partial class McpToolCatalog
         schema["default"] = 1;
         return schema;
     }
+
+    private static JsonObject ExportPathSchema() => new()
+    {
+        ["type"] = "string",
+        // Use the Host's .NET whitespace set so validators agree across regex dialects.
+        ["pattern"] = @"[^\u0009-\u000D\u0020\u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]",
+        // JSON Schema patterns search the whole string, including across line boundaries.
+        ["not"] = new JsonObject { ["pattern"] = @"\u0000" },
+    };
 
     private static JsonObject AttributeExplanationSchema()
     {

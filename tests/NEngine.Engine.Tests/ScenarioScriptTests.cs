@@ -135,7 +135,9 @@ public sealed partial class ScenarioScriptTests
             .Select(tool => tool!["name"]!.GetValue<string>()).ToArray();
         Assert.Contains("fit.evaluate", names);
         Assert.Contains("scenario.open", names);
-        Assert.Contains("scenario.export", names);
+        var exportPath = listed["result"]!["tools"]!.AsArray().Single(tool =>
+            tool!["name"]!.GetValue<string>() == "scenario.export")!["inputSchema"]!["properties"]!["path"]!;
+        Assert.Equal(@"\u0000", exportPath["not"]!["pattern"]!.GetValue<string>());
         Assert.NotNull(listed["result"]!["tools"]!.AsArray().Single(tool =>
             tool!["name"]!.GetValue<string>() == "scenario.open")!["inputSchema"]!["properties"]!["scripts"]);
 
@@ -169,6 +171,11 @@ public sealed partial class ScenarioScriptTests
             ["ships"]!["Alpha"]!["target"]!.GetValue<string>());
 
         using var file = new ReplayTestFile();
+        var rejected = await client.Tool("scenario.export", new { sessionId, path = "invalid\0path" });
+        Assert.True(rejected["isError"]!.GetValue<bool>());
+        var error = rejected["structuredContent"]!["data"]!;
+        Assert.Equal("EXPORT_FAILED", error["code"]!.GetValue<string>());
+        Assert.Equal("path", error["path"]!.GetValue<string>());
         await client.Tool("scenario.export", new { sessionId, path = file.Path });
         Assert.Single(file.Read()[0]["bundles"]!.AsObject());
         var verification = ReplayTestFile.Cli(file.Path);
