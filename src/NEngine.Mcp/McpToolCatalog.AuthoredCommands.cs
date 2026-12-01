@@ -1,9 +1,42 @@
 using System.Text.Json.Nodes;
+using NEngine.Rules.Eve.Combat.Admission;
 
 namespace NEngine.Mcp;
 
 internal static partial class McpToolCatalog
 {
+    private static JsonObject AuthoredCommandsSchema(JsonObject item)
+    {
+        var commands = Array(item);
+        commands["description"] = "Each authored action limit applies independently across the scenario.";
+        commands["allOf"] = new JsonArray(
+            AuthoredActionLimit("displaceAfter", CombatAdmission.ScenarioDisplacementLimit),
+            AuthoredActionLimit("radialPulseAfter", CombatAdmission.ScenarioDelayedPulseLimit));
+        return Nullable(commands);
+    }
+
+    private static JsonObject AuthoredActionLimit(string action, int maximum) => new()
+    {
+        ["description"] = $"At most {maximum} authored {action} commands.",
+        ["contains"] = new JsonObject
+        {
+            ["required"] = Strings("command"),
+            ["properties"] = new JsonObject
+            {
+                ["command"] = new JsonObject
+                {
+                    ["required"] = Strings("action"),
+                    ["properties"] = new JsonObject
+                    {
+                        ["action"] = new JsonObject { ["const"] = action },
+                    },
+                },
+            },
+        },
+        ["minContains"] = 0,
+        ["maxContains"] = maximum,
+    };
+
     private static JsonObject AuthoredCommandSchema()
     {
         var radius = Number();

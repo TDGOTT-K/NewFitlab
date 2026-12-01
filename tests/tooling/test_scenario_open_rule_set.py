@@ -1,4 +1,4 @@
-"""Live scenario.open rule-set discovery and admission regression."""
+"""Live scenario.open discovery and admission regressions."""
 from pathlib import Path
 import re
 import sys
@@ -8,7 +8,7 @@ from mcp_schema import stdio, validation_errors
 from scenario_open_schema import fixtures, main
 
 
-def validate_rule_set_id(dotnet, schema):
+def validate_regressions(dotnet, schema):
     _, request = list(fixtures())[-1]
     request = {key: value for key, value in request.items() if key != "ruleSetId"}
 
@@ -45,7 +45,38 @@ def validate_rule_set_id(dotnet, schema):
                 -32008, "VERSION_MISMATCH", "ruleSetId"):
             raise SystemExit(f"Expected ruleSetId VERSION_MISMATCH: {error}")
     print("scenario.open ruleSetId discovery and admission verified over MCP stdio")
+    validate_authored_limits(dotnet, schema)
+
+
+def validate_authored_limits(dotnet, schema):
+    catalog = {name.rsplit(":", 1)[-1]: request for name, request in fixtures()}
+    request = dict(catalog["authored-delayed-pulse-resolution"])
+    pulse, = request.pop("commands")
+    move = catalog["authored-displacement-completion"]["commands"][0]
+    move = dict(move, command=dict(move["command"], ship=pulse["command"]["ship"]))
+    immediate, = catalog["authored-immediate-kinetic-pulse"]["commands"]
+    samples = [
+        ("omitted", request, None),
+        ("null", dict(request, commands=None), None),
+        ("empty", dict(request, commands=[]), None),
+        ("unrelated", dict(request, commands=[immediate] * 3), None),
+        ("displacement limit", dict(request, commands=[move] * 128), None),
+        ("delayed pulse limit", dict(request, commands=[pulse] * 2), None),
+        ("both limits", dict(request, commands=[move] * 128 + [pulse] * 2 + [immediate] * 3), None),
+        ("displacement overflow", dict(request, commands=[move] * 129), "commands/displacement"),
+        ("delayed pulse overflow", dict(request, commands=[pulse] * 3), "commands/2/command/radialPulseAfter"),
+    ]
+    for name, args, path in samples:
+        reply, = stdio(dotnet, ("tools/call", {"name": "scenario.open", "arguments": args}))
+        failures = validation_errors(schema, [(name, args)])
+        if (path is not None) != bool(failures) or any(error[1] != "$.commands" for error in failures):
+            raise SystemExit(f"{name}: unexpected discovery validation result {failures}")
+        result = reply["structuredContent"]
+        observed = (result["message"], result["data"]["path"]) if reply.get("isError") else None
+        if observed != (("INVALID_INPUT", path) if path else None):
+            raise SystemExit(f"{name}: unexpected Host admission result {observed}")
+    print("scenario.open authored command count boundaries and controls verified over stdio")
 
 
 if __name__ == "__main__":
-    main(validate_rule_set_id)
+    main(validate_regressions)
