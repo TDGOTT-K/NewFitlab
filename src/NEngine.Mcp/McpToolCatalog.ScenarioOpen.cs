@@ -26,7 +26,9 @@ internal static partial class McpToolCatalog
         };
         var initialQuantity = Integer(0, 100_000_000);
         initialQuantity["description"] = "Starting ammunition is limited by fitted cargo capacity for the charge type.";
-        var stations = Array(Required(["id", "serviceDurationUs"], ("id", String()),
+        var stationId = String();
+        stationId["minLength"] = 1;
+        var stations = Array(Required(["id", "serviceDurationUs"], ("id", stationId),
             ("serviceDurationUs", Integer(1, 3_600_000_000)), ("chargeTypeId", Integer(0, int.MaxValue)),
             ("initialQuantity", initialQuantity)));
         stations["maxItems"] = 1;
