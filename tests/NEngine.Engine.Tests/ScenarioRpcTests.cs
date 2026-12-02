@@ -51,11 +51,11 @@ public sealed class ScenarioRpcTests
         Result(await client.Query("initialize", new { protocolVersion = "2025-06-18" }));
         var tools = Result(await client.Query("tools/list", new { }))["tools"]!.AsArray();
         var tool = Assert.Single(tools, t => t!["name"]!.GetValue<string>() == name)!;
-        Assert.True(tool["annotations"]!["readOnlyHint"]!.GetValue<bool>());
         var fixture = DirectionalContacts;
         var schema = tool["inputSchema"]!;
-        foreach (var readTool in tools.Where(t => (string?)t!["name"] is name or observe))
-            Assert.True(JsonNode.DeepEquals(fixture["mcpOwner"], readTool!["inputSchema"]!["properties"]!["owner"]));
+        foreach (var readTool in new[] { tool, Assert.Single(tools, t => (string?)t!["name"] == observe)! })
+            Assert.True((bool?)readTool["annotations"]?["readOnlyHint"] == true
+                && JsonNode.DeepEquals(fixture["mcpOwner"], readTool["inputSchema"]!["properties"]!["owner"]));
         var tick = schema["properties"]!["tick"]!;
         Assert.Equal("integer", tick["type"]!.GetValue<string>());
         Assert.Equal(0, tick["minimum"]!.GetValue<int>());

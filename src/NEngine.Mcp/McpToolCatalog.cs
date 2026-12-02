@@ -86,7 +86,8 @@ internal static partial class McpToolCatalog
                 { ["type"] = "integer", ["minimum"] = 1, ["maximum"] = int.MaxValue, ["default"] = 2000 }))),
         Tool("scenario.apply", "Queue a manual command or submit a script bundle.", ScenarioApplySchema()),
         Tool("scenario.observe", "Read an owner observation and committed Memory.", Required(
-            ["sessionId", "owner"], ("sessionId", String()), ("owner", ObservationOwnerSchema()))),
+            ["sessionId", "owner"], ("sessionId", String()), ("owner", ObservationOwnerSchema())),
+            readOnly: true),
         Tool("scenario.directionalContacts", "Read matching contact IDs in current owner observation order.",
             DirectionalContactsSchema(), readOnly: true),
         Tool("scenario.frames", "Read completed frames and records for an inclusive tick range. "
