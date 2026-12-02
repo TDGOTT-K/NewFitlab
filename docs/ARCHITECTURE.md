@@ -1239,19 +1239,25 @@ header 保存这份完整数据包；复现只使用与该身份内容一致且�
 | `undocked` | 无；身份与 module 同 docked | 精确出站时刻与身份 |
 | `resupplied` | `chargeTypeId, quantity`（实际交付的整数弹药数量）；身份与 module 同 docked | 补给完成与实际交付数量 |
 
-C9 映射（#391）：`StationCombatSession.DrainEvents()` 一次消费既有 Kernel journal，返回
+C9 强类型 API 映射（#391）：`StationCombatSession.DrainEvents()` 一次消费既有 Kernel journal，返回
 `StationEventBatch.Events`（完整原始 `DomainEvent[]`）和 `Lifecycle`（上述三个 kind 的强类型载荷）。
 `StationDocked` / `StationUndocked` / `StationResupplied` 分别投影同名 `EveEvent`；新增枚举值只追加，
 原有 `StationResupplied`、通用 `CommandAccepted` / `CommandRejected` 及其字段保持不变。
 `Seq` 直接取 journal 的全局递增、从 0 开始的 `Sequence`（过滤后可以有间隔），`TimeUs` 直接取
 运行期 `DomainEvent.TimeUs`。`SourceId` 由事实的舰船 EntityId 经 Partition 映射为 World GlobalId；
-`TargetId` 为会话既有 Station GlobalId，外部文本身份使用 GlobalId 的 `gN` 格式；`Module` 为 null。
+`TargetId` 为会话既有 Station GlobalId。这两个 C9 GlobalId 的文本形式为 `gN`；`Module` 为 null。
 停靠/出站事实只在成功改变运行期停靠状态时发出，与通用接受事实同一微秒；拒绝不发成功生命周期事实。
 补给事实只在服务完成时发出，`ChargeTypeId` 来自不可变准入配装，`Quantity` 直接取既有完成事实的
 `Value`（准入数量上界 100000000，整数可精确表示），不取请求数量、不从库存总量或后续快照差值补算。
 drain 不改变世界哈希；World/Kernel 快照已保存缓冲事实和事件序号，恢复后同样投影，不另存推断状态。
 现有有界 C9 Host 边界现已由 #538 接入普通 ScenarioInput、CLI/MCP 和脚本准入；空间站配置保持单站、
 单弹药类型和既有服务计时器的范围，不扩展跨星系、库存转移或其他未实现生命周期。
+
+公开场景 `combat-replay-v1` 映射（#626）：`docked`、`undocked` 和 `resupplied` 的 `sourceId`
+使用场景舰船 ID，`targetId` 使用配置中的 `stations[].id` 原值（保留首尾空格），不使用 C9 的 `gN`。
+按 `event.targetId` 与帧里的 `stations[].id` 精确匹配即可找到空间站；站内 `ships` 也以场景舰船 ID 为键。
+例如 [station-quantity-unchanged](../cases/mcp-command-contract-682.json) 中，`sourceId` 为 `"rifter"`，
+`targetId` 为 `" jita "`，对应帧中 ID 同为 `" jita "` 的空间站。
 
 规则：
 
