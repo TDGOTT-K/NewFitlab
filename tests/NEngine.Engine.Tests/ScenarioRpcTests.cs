@@ -96,6 +96,23 @@ public sealed class ScenarioRpcTests
         var opened = await client.Tool(open, fixture["input"]!);
         var sessionId = opened["structuredContent"]!["sessionId"]!.GetValue<string>();
         var step = await client.Tool("scenario.step", new { sessionId, opId = Op(), expectedRevision = 0 });
+        foreach (var (method, args) in fixture["sessionMethods"]!.AsObject())
+        {
+            var input = Assert.Single(tools, t => (string?)t!["name"] == method)!["inputSchema"]!;
+            Assert.Contains(input["required"]!.AsArray(), field => (string?)field == "sessionId");
+            var idSchema = input["properties"]!["sessionId"]!;
+            Assert.True(JsonNode.DeepEquals(fixture["sessionSchema"], idSchema));
+            var pattern = new System.Text.RegularExpressions.Regex((string)idSchema["pattern"]!);
+            Assert.Matches(pattern, sessionId);
+            foreach (var (id, error) in fixture["sessionErrors"]!.AsObject())
+            {
+                args!["sessionId"] = id;
+                Assert.Equal(id == "missing", pattern.IsMatch(id));
+                var reply = await client.Tool(method, args);
+                Assert.True((bool?)reply["isError"] == true
+                    && JsonNode.DeepEquals(error, reply["structuredContent"]), reply.ToJsonString());
+            }
+        }
         foreach (var sample in fixture["queries"]!.AsArray())
         {
             var args = sample!["params"]!;
