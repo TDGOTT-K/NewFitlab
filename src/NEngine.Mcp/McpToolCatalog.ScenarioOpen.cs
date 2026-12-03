@@ -7,7 +7,9 @@ internal static partial class McpToolCatalog
     private static JsonObject ScenarioOpenSchema()
     {
         const int maxDurationSeconds = 3600;
-        var team = Required(["id", "name", "color"], ("id", String()), ("name", String()),
+        var teamId = String();
+        teamId["minLength"] = 1;
+        var team = Required(["id", "name", "color"], ("id", teamId), ("name", String()),
             ("color", String()));
         var shipId = String();
         shipId["minLength"] = 1;
