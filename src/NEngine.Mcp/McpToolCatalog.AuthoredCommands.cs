@@ -67,6 +67,7 @@ internal static partial class McpToolCatalog
         delayed["description"] = "Required payload for action=radialPulseAfter, a delayed scenario-authored pulse.";
 
         var offset = WorldPointSchema();
+        offset["not"] = new JsonObject { ["const"] = new JsonObject { ["x"] = 0, ["y"] = 0, ["z"] = 0 } };
         offset["description"] = "Finite, nonzero relative XYZ offset in metres.";
         var completion = Boolean();
         completion["default"] = false;
