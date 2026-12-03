@@ -19,13 +19,17 @@ internal static partial class McpToolCatalog
             ("name", String()), ("fit", FitSchema()));
         var tick = Integer(1, maxDurationSeconds);
         tick["description"] = "Authored command tick. Must be at most the scenario's durationSeconds.";
+        var commandOwner = String();
+        commandOwner["minLength"] = 1;
+        commandOwner["description"] = "Must exactly match a team ID in teams.";
         var command = Required(["tick", "owner", "command"], ("tick", tick),
-            ("owner", String()), ("command", AuthoredCommandSchema()));
+            ("owner", commandOwner), ("command", AuthoredCommandSchema()));
         var scripts = new JsonObject
         {
             ["type"] = "object",
             ["maxProperties"] = 10,
             ["description"] = "Each script owner key must match a team ID in teams.",
+            ["propertyNames"] = new JsonObject { ["minLength"] = 1 },
             ["additionalProperties"] = BundleSchema(),
         };
         var initialQuantity = Integer(0, 100_000_000);
