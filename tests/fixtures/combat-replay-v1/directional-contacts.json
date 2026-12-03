@@ -1,4 +1,28 @@
 {
+  "sessionSchema": {
+    "type": "string",
+    "pattern": "[^\\u0009-\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+  },
+  "sessionMethods": {
+    "scenario.step": {"opId": "00000000-0000-4000-8000-000000000001", "expectedRevision": 1},
+    "scenario.apply": {"opId": "00000000-0000-4000-8000-000000000002", "expectedRevision": 1,
+      "owner": "red", "commands": []},
+    "scenario.observe": {"owner": "red"},
+    "scenario.directionalContacts": {"owner": "red", "tick": 1, "observerId": "observer",
+      "direction": {"x": 1, "y": 0, "z": 0}, "rangeMetres": 5, "coneDegrees": 90},
+    "scenario.frames": {"fromTick": 0, "toTick": 1},
+    "scenario.cancel": {},
+    "scenario.export": {"path": "unused.json"},
+    "scenario.close": {}
+  },
+  "sessionErrors": {
+    "": {"code": -32602, "message": "sessionId is required."},
+    " \t\r\n": {"code": -32602, "message": "sessionId is required."},
+    "\u0085\u00A0\u2007\u2028\u202F\u3000": {"code": -32602, "message": "sessionId is required."},
+    "missing": {"code": -32005, "message": "SESSION_NOT_FOUND", "data": {
+      "code": "SESSION_NOT_FOUND", "path": "sessionId", "message": "SESSION_NOT_FOUND: sessionId", "details": null
+    }}
+  },
   "input": {
     "seed": 17,
     "durationSeconds": 5,
