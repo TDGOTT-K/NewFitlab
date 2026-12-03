@@ -80,23 +80,23 @@ internal static partial class McpToolCatalog
             SkillAdjustmentSchema()),
         Tool("scenario.open", "Admit and open a combat scenario.", ScenarioOpenSchema()),
         Tool("scenario.step", "Advance a scenario by up to the requested ticks.", Required(
-["sessionId", "opId", "expectedRevision"], ("sessionId", NonblankString()), ("opId", Uuid()),
+            ["sessionId", "opId", "expectedRevision"], ("sessionId", NonblankString()), ("opId", Uuid()),
             ("expectedRevision", Integer(0, long.MaxValue)), ("ticks", StepTicksSchema()),
             ("budgetMs", new JsonObject
                 { ["type"] = "integer", ["minimum"] = 1, ["maximum"] = int.MaxValue, ["default"] = 2000 }))),
         Tool("scenario.apply", "Queue a manual command or submit a script bundle.", ScenarioApplySchema()),
         Tool("scenario.observe", "Read an owner observation and committed Memory.", Required(
-["sessionId", "owner"], ("sessionId", NonblankString()), ("owner", ObservationOwnerSchema())),
+            ["sessionId", "owner"], ("sessionId", NonblankString()), ("owner", ObservationOwnerSchema())),
             readOnly: true),
         Tool("scenario.directionalContacts", "Read matching contact IDs in current owner observation order.",
             DirectionalContactsSchema(), readOnly: true),
         Tool("scenario.frames", "Read completed frames and records for an inclusive tick range. "
             + "Require fromTick <= toTick <= the session's latest completed tick.", Required(
-["sessionId", "fromTick", "toTick"], ("sessionId", NonblankString()),
+            ["sessionId", "fromTick", "toTick"], ("sessionId", NonblankString()),
             ("fromTick", CompletedTick()), ("toTick", CompletedTick()))),
         Tool("scenario.cancel", "Request an active step to stop at a tick boundary.", SessionSchema()),
         Tool("scenario.export", "Export a combat replay to a path.", Required(
-["sessionId", "path"], ("sessionId", NonblankString()), ("path", ExportPathSchema()))),
+            ["sessionId", "path"], ("sessionId", NonblankString()), ("path", ExportPathSchema()))),
         Tool("scenario.close", "Close a scenario and release its resources.", SessionSchema()),
     ];
 
@@ -236,7 +236,7 @@ internal static partial class McpToolCatalog
     private static JsonObject ScenarioApplySchema()
     {
         var result = Required(["sessionId", "opId", "expectedRevision", "owner"],
-("sessionId", NonblankString()), ("opId", Uuid()), ("expectedRevision", Integer(0, long.MaxValue)),
+            ("sessionId", NonblankString()), ("opId", Uuid()), ("expectedRevision", Integer(0, long.MaxValue)),
             ("owner", String()), ("commands", Array(ReplayCommandSchema())), ("source", BundleSchema()));
         result["oneOf"] = new JsonArray(new JsonObject { ["required"] = Strings("commands") },
             new JsonObject { ["required"] = Strings("source") });
@@ -267,7 +267,7 @@ internal static partial class McpToolCatalog
         cone["maximum"] = 360;
         cone["description"] = "Full cone angle in degrees. The cone edge is included.";
         return Required(["sessionId", "owner", "tick", "observerId", "direction", "rangeMetres", "coneDegrees"],
-("sessionId", NonblankString()), ("owner", ObservationOwnerSchema()), ("tick", tick),
+            ("sessionId", NonblankString()), ("owner", ObservationOwnerSchema()), ("tick", tick),
             ("observerId", observer),
             ("direction", direction), ("rangeMetres", range), ("coneDegrees", cone));
     }
@@ -319,7 +319,7 @@ internal static partial class McpToolCatalog
     private static JsonObject BundleSchema()
         => new() { ["type"] = "object", ["required"] = Strings("main.js"), ["additionalProperties"] = String() };
 
-private static JsonObject SessionSchema() => Required(["sessionId"], ("sessionId", NonblankString()));
+    private static JsonObject SessionSchema() => Required(["sessionId"], ("sessionId", NonblankString()));
 
     // Team IDs can contain spaces. Observation reads match the admitted ID verbatim.
     private static JsonObject ObservationOwnerSchema() => new()
