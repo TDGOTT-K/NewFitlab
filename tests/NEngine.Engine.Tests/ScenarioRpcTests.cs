@@ -188,6 +188,7 @@ public sealed class ScenarioRpcTests
             owner = "red", commands = new[] { new ReplayCommand("r1", "dock", Target: "jita") } }));
         var frames = Result(await client.Query("scenario.step", new { sessionId, opId = Op(),
             expectedRevision = station ? 1 : 0, ticks = 7, budgetMs = 30000 }))["frames"]!.AsArray();
+        Assert.Equal(7, frames.Count);
         Assert.Equal(station ? "docked" : null, (string?)frames[^1]!["stations"]?[0]?["ships"]?["r1"]);
         Result(await client.Query("scenario.close", new { sessionId }));
     }
