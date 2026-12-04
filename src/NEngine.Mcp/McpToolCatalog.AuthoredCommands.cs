@@ -82,8 +82,32 @@ internal static partial class McpToolCatalog
         command["properties"]!["displacement"] = displacement;
         command["if"] = AuthoredOnlyAction();
         command["then"] = AuthoredNullFields();
+        command["allOf"] = new JsonArray(
+            AuthoredPayloadPresence("radialPulse", "radialPulse"),
+            AuthoredPayloadPresence("radialPulseAfter", "radialPulseAfter"));
         return command;
     }
+
+    private static JsonObject AuthoredPayloadPresence(string action, string payload) => new()
+    {
+        ["if"] = new JsonObject
+        {
+            ["required"] = Strings("action"),
+            ["properties"] = new JsonObject
+            {
+                ["action"] = new JsonObject { ["const"] = action },
+            },
+        },
+        ["then"] = new JsonObject
+        {
+            ["required"] = Strings(payload),
+            ["properties"] = PayloadType(payload, "object"),
+        },
+        ["else"] = new JsonObject { ["properties"] = PayloadType(payload, "null") },
+    };
+
+    private static JsonObject PayloadType(string payload, string type) =>
+        new() { [payload] = new JsonObject { ["type"] = type } };
 
     private static JsonObject AuthoredOnlyAction() => new()
     {
