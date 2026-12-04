@@ -610,7 +610,24 @@
                 "module":{"type":"null"},"target":{"type":"null"},"range":{"type":"null"},
                 "quantity":{"type":"null"},"enabled":{"type":"null"},"chargeTypeId":{"type":"null"}
               }
-            }
+            },
+            "allOf":[
+              {
+                "if":{"required":["action"],"properties":{"action":{"const":"radialPulse"}}},
+                "then":{"required":["radialPulse"],"properties":{"radialPulse":{"type":"object"}}},
+                "else":{"properties":{"radialPulse":{"type":"null"}}}
+              },
+              {
+                "if":{"required":["action"],"properties":{"action":{"const":"radialPulseAfter"}}},
+                "then":{"required":["radialPulseAfter"],"properties":{"radialPulseAfter":{"type":"object"}}},
+                "else":{"properties":{"radialPulseAfter":{"type":"null"}}}
+              },
+              {
+                "if":{"required":["action"],"properties":{"action":{"const":"displaceAfter"}}},
+                "then":{"required":["displacement"],"properties":{"displacement":{"type":"object"}}},
+                "else":{"properties":{"displacement":{"type":"null"}}}
+              }
+            ]
           }
         }
       },

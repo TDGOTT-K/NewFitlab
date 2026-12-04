@@ -82,30 +82,33 @@ internal static partial class McpToolCatalog
         command["properties"]!["displacement"] = displacement;
         command["if"] = AuthoredOnlyAction();
         command["then"] = AuthoredNullFields();
-        command["allOf"] = new JsonArray(DisplacementPresence());
+        command["allOf"] = new JsonArray(
+            AuthoredPayloadPresence("radialPulse", "radialPulse"),
+            AuthoredPayloadPresence("radialPulseAfter", "radialPulseAfter"),
+            AuthoredPayloadPresence("displaceAfter", "displacement"));
         return command;
     }
 
-    private static JsonObject DisplacementPresence() => new()
+    private static JsonObject AuthoredPayloadPresence(string action, string payload) => new()
     {
         ["if"] = new JsonObject
         {
             ["required"] = Strings("action"),
             ["properties"] = new JsonObject
             {
-                ["action"] = new JsonObject { ["const"] = "displaceAfter" },
+                ["action"] = new JsonObject { ["const"] = action },
             },
         },
         ["then"] = new JsonObject
         {
-            ["required"] = Strings("displacement"),
-            ["properties"] = new JsonObject { ["displacement"] = new JsonObject { ["type"] = "object" } },
+            ["required"] = Strings(payload),
+            ["properties"] = PayloadType(payload, "object"),
         },
-        ["else"] = new JsonObject
-        {
-            ["properties"] = new JsonObject { ["displacement"] = new JsonObject { ["type"] = "null" } },
-        },
+        ["else"] = new JsonObject { ["properties"] = PayloadType(payload, "null") },
     };
+
+    private static JsonObject PayloadType(string payload, string type) =>
+        new() { [payload] = new JsonObject { ["type"] = type } };
 
     private static JsonObject AuthoredOnlyAction() => new()
     {

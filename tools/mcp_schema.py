@@ -83,4 +83,5 @@ def validation_errors(schema, samples):
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema)
     return [(fixture, error.json_path, error.message)
-            for fixture, request in samples for error in validator.iter_errors(request)]
+            for fixture, request in samples
+            for error in validator.iter_errors(json.loads(json.dumps(request), parse_float=Decimal))]

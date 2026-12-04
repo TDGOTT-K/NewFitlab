@@ -1,6 +1,4 @@
 """Live scenario.open discovery and admission regressions."""
-from decimal import Decimal
-import json
 from pathlib import Path
 import re
 import sys
@@ -88,8 +86,7 @@ def validate_authored_limits(dotnet, schema):
         observed = (result["code"], result["message"], result["data"]["path"]) if reply.get("isError") else None
         if observed != ((-32602, "INVALID_INPUT", path) if path else None):
             raise SystemExit(f"{name}: unexpected Host admission result {observed}")
-    print("scenario.open authored command count and field restrictions verified over stdio")
-    validate_displacement_presence(dotnet, schema, catalog)
+    print("scenario.open authored command count, fields and payload presence verified over stdio")
 
 
 def authored_field_samples(catalog):
@@ -99,39 +96,24 @@ def authored_field_samples(catalog):
         "authored-immediate-kinetic-pulse": "radialPulse",
         "authored-delayed-pulse-resolution": "radialPulseAfter",
     }
+    payloads = {payload: catalog[fixture]["commands"][0]["command"][payload] for fixture, payload in special.items()}
     yield "normal module command", catalog["independent-auto-repeat-open-apply"], None
     for fixture, payload in special.items():
         request = catalog[fixture]
         authored = request["commands"][0]
         yield f"{payload} omitted fields", request, None
-        variants = [("explicit nulls", dict.fromkeys(fields), None)]
+        inactive = {key: value for key, value in payloads.items() if key != payload}
+        variants = [("explicit nulls", dict.fromkeys([*fields, *inactive]), None)]
         variants.extend((key, {key: value}, f"commands/0/command/{payload}") for key, value in fields.items())
+        variants.extend((f"inactive {key}", {key: value}, f"commands/0/command/{key}")
+                        for key, value in inactive.items())
+        path = f"commands/0/command/{payload}"
+        variants.append(("null active payload", {payload: None}, path))
+        command = {key: value for key, value in authored["command"].items() if key != payload}
+        yield f"{payload} missing active payload", dict(request, commands=[dict(authored, command=command)]), path
         for name, values, path in variants:
             args = dict(request, commands=[dict(authored, command=dict(authored["command"], **values))])
             yield f"{payload} {name}", args, path
-
-
-def validate_displacement_presence(dotnet, schema, catalog):
-    request = catalog["authored-displacement-completion"]
-    move, *_, pulse = request["commands"]
-    payload = move["command"]["displacement"]
-    samples = []
-    for authored in (move, pulse):
-        command = {key: value for key, value in authored["command"].items() if key != "displacement"}
-        for fields in ({}, {"displacement": None}, {"displacement": payload}):
-            args = dict(request, commands=[dict(authored, command=dict(command, **fields))])
-            samples.append((args, (authored is move) == (fields.get("displacement") is not None)))
-    replies = stdio(dotnet, *(("tools/call", {"name": "scenario.open", "arguments": args}) for args, _ in samples))
-    for (args, accepted), reply in zip(samples, replies):
-        decimal_args = json.loads(json.dumps(args), parse_float=Decimal)
-        failures = validation_errors(schema, [(args["commands"][0]["command"], decimal_args)])
-        if bool(failures) == accepted or bool(reply.get("isError")) == accepted:
-            raise SystemExit(f"Displacement presence mismatch: {args['commands']}, {failures}, {reply}")
-        error = reply["structuredContent"]
-        if not accepted and (error["message"], error["data"]["path"]) != (
-                "INVALID_INPUT", "commands/0/command/displacement"):
-            raise SystemExit(f"Unexpected displacement rejection: {error}")
-    print("scenario.open displacement presence verified for six combinations over MCP stdio")
 
 
 if __name__ == "__main__":
