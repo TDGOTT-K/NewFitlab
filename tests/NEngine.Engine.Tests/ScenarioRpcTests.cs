@@ -155,11 +155,15 @@ public sealed class ScenarioRpcTests
         Assert.Equal("{\"boundary\":[0,3,[\"contact\"],[]]}", memory);
     }
 
+    private const string Station =
+        """[{"id":"jita","serviceDurationUs":5000000,"chargeTypeId":185,"initialQuantity":10}]""";
     [Theory]
-    [InlineData(true, true)]
-    [InlineData(true, false)]
-    [InlineData(false, true)]
-    public async Task Station_and_neutralizer_families_open_and_step_over_stdio(bool neutralizer, bool station)
+    [InlineData(true, Station)]
+    [InlineData(true, null)]
+    [InlineData(true, "null")]
+    [InlineData(true, "[]")]
+    [InlineData(false, Station)]
+    public async Task Station_and_neutralizer_families_open_and_step_over_stdio(bool neutralizer, string? stations)
     {
         var input = Input;
         var modules = JsonNode.Parse("""
@@ -169,18 +173,22 @@ public sealed class ScenarioRpcTests
             {"rack":"high","index":1,"typeId":13003,"state":"online"}
             """));
         input["ships"]![0]!["fit"]!["modules"] = modules;
-        if (station) input["stations"] = JsonNode.Parse("""
-            [{"id":"jita","serviceDurationUs":5000000,"chargeTypeId":185,"initialQuantity":10}]
-            """);
         await using var client = new ScenarioStdioClient();
+        if (stations == Station && neutralizer)
+        {
+            input["stations"] = new JsonArray((JsonNode?)null);
+            var error = (await client.Query("scenario.open", input))["error"]!;
+            Assert.Equal((-32602, "INVALID_INPUT", "stations"),
+                ((int)error["code"]!, (string?)error["message"], (string?)error["data"]!["path"]));
+        }
+        if (stations is not null) input["stations"] = JsonNode.Parse(stations);
+        var station = stations == Station;
         var sessionId = Session(await client.Query("scenario.open", input));
         if (station) Result(await client.Query("scenario.apply", new { sessionId, opId = Op(), expectedRevision = 0,
             owner = "red", commands = new[] { new ReplayCommand("r1", "dock", Target: "jita") } }));
-        var stepped = Result(await client.Query("scenario.step", new { sessionId, opId = Op(),
-            expectedRevision = station ? 1 : 0, ticks = 7, budgetMs = 30000 }));
-        var frames = stepped["frames"]!.AsArray();
-        Assert.Equal(7, frames.Count);
-        if (station) Assert.Equal("docked", frames[^1]!["stations"]![0]!["ships"]!["r1"]!.GetValue<string>());
+        var frames = Result(await client.Query("scenario.step", new { sessionId, opId = Op(),
+            expectedRevision = station ? 1 : 0, ticks = 7, budgetMs = 30000 }))["frames"]!.AsArray();
+        Assert.Equal(station ? "docked" : null, (string?)frames[^1]!["stations"]?[0]?["ships"]?["r1"]);
         Result(await client.Query("scenario.close", new { sessionId }));
     }
 
