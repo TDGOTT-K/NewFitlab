@@ -300,7 +300,7 @@
     "id": "authored-signed-time-us-boundaries",
     "discovery": [],
     "input": {
-      "seed":17,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+      "seed":17,"durationSeconds":2,"teams":[{"id":"red","name":"Red","color":"#c44"}],
       "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
         "schemaVersion":"fit-eval-v1","hullTypeId":587,
         "modules":[
@@ -340,6 +340,24 @@
          "rejections/0/reason":"INVALID_TIME",
          "rejections/1/reason":"INVALID_TIME",
          "rejections/2/reason":"INVALID_TIME"
+       }},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":1,"owner":"red","commands":[
+        {"ship":"rifter","action":"dock","target":"jita","timeUs":-9223372036854775809}
+       ]},"error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":1,"owner":"red","commands":[
+        {"ship":"rifter","action":"dock","target":"jita","timeUs":9223372036854775808}
+       ]},"error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":1,"owner":"red","commands":[
+        {"ship":"rifter","action":"dock","target":"jita","timeUs":-9223372036854775808},
+        {"ship":"rifter","action":"dock","target":"jita","timeUs":9223372036854775807}
+       ]},"checks":{"accepted":true,"revision":2,"effectiveTick":2}},
+      {"tool":"scenario.step","arguments":{"expectedRevision":2,"ticks":1,"budgetMs":30000},
+       "checks":{
+         "tick":2,
+         "records/0/commands/0/command/timeUs":-9223372036854775808,
+         "records/0/commands/1/command/timeUs":9223372036854775807,
+         "rejections/0/reason":"INVALID_TIME",
+         "rejections/1/reason":"INVALID_TIME"
        }}
     ]
   },
@@ -522,7 +540,8 @@
               "ship":{"type":"string"},"action":{"type":"string"},
               "module":{"oneOf":[{"type":"string"},{"type":"null"}]},
               "target":{"oneOf":[{"type":"string"},{"type":"null"}]},
-              "timeUs":{"oneOf":[{"type":"integer"},{"type":"null"}]},
+              "timeUs":{"oneOf":[
+                {"type":"integer","minimum":-9223372036854775808,"maximum":9223372036854775807},{"type":"null"}]},
               "range":{"oneOf":[{"type":"number"},{"type":"null"}]},
               "quantity":{"oneOf":[{"type":"integer","minimum":1,"maximum":100000000},{"type":"null"}]},
               "enabled":{"oneOf":[{"type":"boolean"},{"type":"null"}]},
@@ -604,7 +623,8 @@
               "ship":{"type":"string"},"action":{"type":"string"},
               "module":{"oneOf":[{"type":"string"},{"type":"null"}]},
               "target":{"oneOf":[{"type":"string"},{"type":"null"}]},
-              "timeUs":{"oneOf":[{"type":"integer"},{"type":"null"}]},
+              "timeUs":{"oneOf":[
+                {"type":"integer","minimum":-9223372036854775808,"maximum":9223372036854775807},{"type":"null"}]},
               "range":{"oneOf":[{"type":"number"},{"type":"null"}]},
               "quantity":{"oneOf":[{"type":"integer","minimum":1,"maximum":100000000},{"type":"null"}]},
               "enabled":{"oneOf":[{"type":"boolean"},{"type":"null"}]},
