@@ -233,17 +233,6 @@ internal static partial class McpToolCatalog
         return grids;
     }
 
-    private static JsonObject ScenarioApplySchema()
-    {
-        var result = Required(["sessionId", "opId", "expectedRevision", "owner"],
-            ("sessionId", NonblankString()), ("opId", Uuid()), ("expectedRevision", Integer(0, long.MaxValue)),
-            ("owner", NonemptyString()), ("commands", Array(ReplayCommandSchema(manual: true))),
-            ("source", BundleSchema()));
-        result["oneOf"] = new JsonArray(new JsonObject { ["required"] = Strings("commands") },
-            new JsonObject { ["required"] = Strings("source") });
-        return result;
-    }
-
     private static JsonObject CompletedTick() => Integer(0, MaxCompletedTick);
 
     private static JsonObject DirectionalContactsSchema()

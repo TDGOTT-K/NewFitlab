@@ -1,6 +1,7 @@
 """Live scenario.open discovery and admission regressions."""
 from decimal import Decimal
 from pathlib import Path
+import json
 import re
 import sys
 
@@ -10,6 +11,7 @@ from scenario_open_schema import fixtures, main, validate_ship_counts
 
 
 def validate_regressions(dotnet, schema):
+    validate_apply_payloads(dotnet)
     _, request = list(fixtures())[-1]
     request = {key: value for key, value in request.items() if key != "ruleSetId"}
 
@@ -136,6 +138,20 @@ def authored_field_samples(catalog):
         for name, values, path in variants:
             args = dict(request, commands=[dict(authored, command=dict(authored["command"], **values))])
             yield f"{payload} {name}", args, path
+
+
+def validate_apply_payloads(dotnet):
+    listed, = stdio(dotnet, ("tools/list", {}), parse_float=Decimal)
+    schema, = (tool["inputSchema"] for tool in listed["tools"] if tool["name"] == "scenario.apply")
+    cases = Path(__file__).resolve().parents[2] / "cases/mcp-command-contract-682.json"
+    case, = (case for case in json.loads(cases.read_text(encoding="utf-8"))
+             if case["id"] == "apply-nullable-inactive-payload")
+    for step in case["steps"]:
+        args = dict(step["arguments"], sessionId="fixture", opId="00000000-0000-4000-8000-000000000001")
+        failures = validation_errors(schema, [(case["id"], args)])
+        if bool(failures) != step.get("error", False):
+            raise SystemExit(f"scenario.apply discovery mismatch for {args}: {failures}")
+    print("scenario.apply discovery matches all seven stdio fixture shapes")
 
 
 if __name__ == "__main__":
