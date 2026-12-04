@@ -49,6 +49,9 @@ def validate_regressions(dotnet, schema):
         return reply["structuredContent"]["manifest"]["ruleSetId"]
 
     counts = validate_ship_counts(schema, request)
+    failures = validation_errors(schema, [("empty teams", dict(counts[1], teams=[]))])
+    if [(name, path) for name, path, _ in failures] != [("empty teams", "$.teams")]:
+        raise SystemExit(f"Expected empty teams to fail discovery: {failures}")
     empty, single, overflow = stdio(dotnet, *(open_call(counts[n]) for n in (0, 1, 101)))
     manifest_id(single)
     for reply in (empty, overflow):

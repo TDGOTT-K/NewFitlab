@@ -11,6 +11,8 @@ internal static partial class McpToolCatalog
         teamId["minLength"] = 1;
         var team = Required(["id", "name", "color"], ("id", teamId), ("name", String()),
             ("color", String()));
+        var teams = Array(team);
+        teams["minItems"] = 1;
         var shipId = String();
         shipId["minLength"] = 1;
         var shipTeam = String();
@@ -63,7 +65,7 @@ internal static partial class McpToolCatalog
         return Required(["seed", "durationSeconds", "teams", "ships"],
             ("seed", seed), ("durationSeconds", Integer(1, maxDurationSeconds)),
             ("ruleSetId", ruleSetId), ("allowOfflineUnsupported", allowOfflineUnsupported),
-            ("teams", Array(team)), ("ships", ships), ("commands", AuthoredCommandsSchema(command)),
+            ("teams", teams), ("ships", ships), ("commands", AuthoredCommandsSchema(command)),
             ("scripts", Nullable(scripts)), ("setup", setup), ("stations", Nullable(stations)),
             ("grids", ScenarioGridsSchema()));
     }
