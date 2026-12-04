@@ -26,6 +26,8 @@ public sealed class ScenarioRpcTests
     {
         var fixture = DirectionalContacts;
         await using var client = new ScenarioStdioClient();
+        var invalid = Input; invalid["grids"] = new JsonArray((JsonNode?)null);
+        Assert.True(JsonNode.DeepEquals(fixture["gridError"], (await client.Query("scenario.open", invalid))["error"]));
         var sessionId = Session(await client.Query("scenario.open", fixture["input"]!));
         Result(await client.Query("scenario.step", new { sessionId, opId = Op(), expectedRevision = 0 }));
         var range = new { sessionId, fromTick = 0, toTick = 1 };
