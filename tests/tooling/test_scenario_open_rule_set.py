@@ -1,4 +1,5 @@
 """Live scenario.open discovery and admission regressions."""
+from decimal import Decimal
 from pathlib import Path
 import re
 import sys
@@ -60,7 +61,7 @@ def validate_regressions(dotnet, schema):
 
 
 def validate_bundle_paths(dotnet, schema, request):
-    listed, = stdio(dotnet, ("tools/list", {}))
+    listed, = stdio(dotnet, ("tools/list", {}), parse_float=Decimal)
     apply, = (tool["inputSchema"] for tool in listed["tools"] if tool["name"] == "scenario.apply")
     owner = request["teams"][0]["id"]
     path = "Lib/Tools.js"
@@ -76,6 +77,7 @@ def validate_bundle_paths(dotnet, schema, request):
         for discovered, payload in ((schema, opening), (apply, replacing)):
             if bool(validation_errors(discovered, [(source, payload)])) == valid:
                 raise SystemExit(f"Unexpected script path discovery result for {payload}")
+    print("scenario.open scripts and scenario.apply source advertise the same relative path rules")
 
 
 def validate_authored_limits(dotnet, schema):
