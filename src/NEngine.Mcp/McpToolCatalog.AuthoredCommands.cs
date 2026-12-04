@@ -84,7 +84,8 @@ internal static partial class McpToolCatalog
         command["then"] = AuthoredNullFields();
         command["allOf"] = new JsonArray(
             AuthoredPayloadPresence("radialPulse", "radialPulse"),
-            AuthoredPayloadPresence("radialPulseAfter", "radialPulseAfter"));
+            AuthoredPayloadPresence("radialPulseAfter", "radialPulseAfter"),
+            AuthoredPayloadPresence("displaceAfter", "displacement"));
         return command;
     }
 

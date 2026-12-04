@@ -621,6 +621,11 @@
                 "if":{"required":["action"],"properties":{"action":{"const":"radialPulseAfter"}}},
                 "then":{"required":["radialPulseAfter"],"properties":{"radialPulseAfter":{"type":"object"}}},
                 "else":{"properties":{"radialPulseAfter":{"type":"null"}}}
+              },
+              {
+                "if":{"required":["action"],"properties":{"action":{"const":"displaceAfter"}}},
+                "then":{"required":["displacement"],"properties":{"displacement":{"type":"object"}}},
+                "else":{"properties":{"displacement":{"type":"null"}}}
               }
             ]
           }
