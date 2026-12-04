@@ -62,36 +62,20 @@ public sealed class ScenarioRpcTests
         Assert.Equal(3600, tick["maximum"]!.GetValue<int>());
         Assert.True(JsonNode.DeepEquals(fixture["mcpRequired"], schema["required"]));
         Assert.True(JsonNode.DeepEquals(fixture["mcpObserverId"], schema["properties"]!["observerId"]));
-        Assert.True(JsonNode.DeepEquals(JsonNode.Parse("""["x","y","z"]"""),
-            schema["properties"]!["direction"]!["required"]));
-        Assert.All(schema["properties"]!["direction"]!["properties"]!.AsObject(),
-            axis => Assert.True(JsonNode.DeepEquals(JsonNode.Parse("""{"type":"number"}"""), axis.Value)));
-        Assert.True(JsonNode.DeepEquals(JsonNode.Parse("""{"const":{"x":0,"y":0,"z":0}}"""),
-            schema["properties"]!["direction"]!["not"]));
+        Assert.True(JsonNode.DeepEquals(fixture["mcpDirection"], schema["properties"]!["direction"]));
         const string open = "scenario.open";
         var openSchema = Assert.Single(tools, t => t!["name"]!.GetValue<string>() == open)!["inputSchema"]!;
         const string offline = "allowOfflineUnsupported";
         Assert.DoesNotContain(openSchema["required"]!.AsArray(), field => field!.GetValue<string>() == offline);
-        var offlineSchema = new JsonObject
-        {
-            ["type"] = "boolean",
-            ["default"] = false,
-            ["description"] = "Rejects effective unsupported combat effects by default. "
-                + "Set to true to try taking affected modules offline.",
-        };
-        Assert.True(JsonNode.DeepEquals(offlineSchema, openSchema["properties"]![offline]));
+        Assert.True(JsonNode.DeepEquals(fixture["mcpOffline"], openSchema["properties"]![offline]));
         Assert.DoesNotContain(openSchema["required"]!.AsArray(), field => field!.GetValue<string>() == "grids");
         var grids = Assert.IsType<JsonObject>(openSchema["properties"]!["grids"])["oneOf"]!.AsArray();
         Assert.Equal(new[] { "array", "null" }, grids.Select(option => option!["type"]!.GetValue<string>()));
         var grid = grids[0]!["items"]!;
-        Assert.True(JsonNode.DeepEquals(JsonNode.Parse("""["id","min","max"]"""), grid["required"]));
-        Assert.Equal("string", grid["properties"]!["id"]!["type"]!.GetValue<string>());
-        var point = JsonNode.Parse("""
-            {"type":"object","properties":{"x":{"type":"number"},"y":{"type":"number"},"z":{"type":"number"}},
-             "required":["x","y","z"],"additionalProperties":false}
-            """);
-        Assert.True(JsonNode.DeepEquals(point, grid["properties"]!["min"]));
-        Assert.True(JsonNode.DeepEquals(point, grid["properties"]!["max"]));
+        Assert.True(JsonNode.DeepEquals(fixture["mcpGridRequired"], grid["required"]));
+        Assert.Equal("string", (string?)grid["properties"]!["id"]!["type"]);
+        foreach (var bound in new[] { "min", "max" })
+            Assert.True(JsonNode.DeepEquals(fixture["mcpGridPoint"], grid["properties"]![bound]));
         Assert.False(fixture["input"]!.AsObject().ContainsKey(offline));
         var opened = await client.Tool(open, fixture["input"]!);
         var sessionId = opened["structuredContent"]!["sessionId"]!.GetValue<string>();
@@ -128,6 +112,22 @@ public sealed class ScenarioRpcTests
             var payload = reply["structuredContent"]!;
             Assert.True(JsonNode.DeepEquals((bool)owner!["matches"]! ? step["structuredContent"]!["revision"]
                 : fixture["ownerError"], payload["revision"] ?? payload), reply.ToJsonString());
+        }
+        const string apply = "scenario.apply";
+        var properties = Assert.Single(tools, t => (string?)t!["name"] == apply)!["inputSchema"]!["properties"]!;
+        var commands = properties["commands"]!;
+        var command = (commands["oneOf"]?.AsArray().Single(s => (string?)s!["type"] == "array") ?? commands)
+            ["items"]!["properties"]!;
+        foreach (var field in new[] { properties["owner"], command["ship"], command["action"] })
+            Assert.True(JsonNode.DeepEquals(JsonNode.Parse("""{"type":"string","minLength":1}"""), field));
+        foreach (var (expected, payloads) in fixture["applyPayloads"]!.AsObject())
+        foreach (var payload in payloads!.AsArray())
+        {
+            payload!["sessionId"] = sessionId; payload["opId"] = Op(); payload["expectedRevision"] = 1;
+            var reply = await client.Tool(apply, payload);
+            Assert.Equal(expected == "-32602", (bool?)reply["isError"] ?? false);
+            Assert.Equal(expected, (reply["structuredContent"]!["code"] ?? reply["structuredContent"]!["revision"])
+                ?.ToJsonString());
         }
     }
 
