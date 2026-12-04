@@ -1,4 +1,5 @@
 """Live scenario.open discovery and admission regressions."""
+from decimal import Decimal
 from pathlib import Path
 import re
 import sys
@@ -56,6 +57,27 @@ def validate_regressions(dotnet, schema):
             raise SystemExit(f"Expected ruleSetId VERSION_MISMATCH: {error}")
     print("scenario.open ruleSetId discovery and admission verified over MCP stdio")
     validate_authored_limits(dotnet, schema)
+    validate_bundle_paths(dotnet, schema, request)
+
+
+def validate_bundle_paths(dotnet, schema, request):
+    listed, = stdio(dotnet, ("tools/list", {}), parse_float=Decimal)
+    apply, = (tool["inputSchema"] for tool in listed["tools"] if tool["name"] == "scenario.apply")
+    owner = request["teams"][0]["id"]
+    path = "Lib/Tools.js"
+    bundle = {"main.js": "module.exports.loop=()=>{};", path: "  module.exports = 1;\n"}
+    invalid = ("", "/x", "a\\b", "a//b", "a/", ".", "a/./b", "..", "a/../b", "a/..")
+    samples = [(True, bundle), (True, dict(bundle, **{"a/..\n": ""})),
+               (False, {path: ""}), (False, dict(bundle, **{path: None})),
+               *((False, dict(bundle, **{name: ""})) for name in invalid)]
+    for valid, source in samples:
+        opening = dict(request, scripts={owner: source})
+        replacing = dict(sessionId="s", opId="a1696132-84dc-4e61-ae06-05c65510f59f",
+                         expectedRevision=0, owner=owner, source=source)
+        for discovered, payload in ((schema, opening), (apply, replacing)):
+            if bool(validation_errors(discovered, [(source, payload)])) == valid:
+                raise SystemExit(f"Unexpected script path discovery result for {payload}")
+    print("scenario.open scripts and scenario.apply source advertise the same relative path rules")
 
 
 def validate_authored_limits(dotnet, schema):
