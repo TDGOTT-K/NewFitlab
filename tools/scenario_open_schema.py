@@ -34,6 +34,21 @@ def validate(schema):
     print(f"Negative control rejects {paid} $.durationSeconds")
 
 
+def validate_ship_counts(schema, fixture):
+    request = {key: fixture[key] for key in ("seed", "durationSeconds", "teams")}
+    ship = fixture["ships"][0]
+    ships = [dict(ship, id=f"ship-{i}", name=f"Ship {i}") for i in range(101)]
+    samples = {count: dict(request, ships=ships[:count]) for count in (0, 1, 100, 101)}
+    failures = validation_errors(schema, samples.items())
+    if [(count, path) for count, path, _ in failures] != [(0, "$.ships"), (101, "$.ships")]:
+        raise SystemExit(f"Unexpected scenario.open ship count validation: {failures}")
+    advertised = schema["properties"]["ships"]
+    if (advertised.get("minItems"), advertised.get("maxItems")) != (1, 100):
+        raise SystemExit("scenario.open must advertise minItems=1 and maxItems=100")
+    print("scenario.open discovery rejects 0 and 101 ships and accepts 1 and 100")
+    return samples
+
+
 def main(regression=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dotnet", type=Path, required=True)

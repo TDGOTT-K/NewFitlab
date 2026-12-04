@@ -5,7 +5,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 from mcp_schema import stdio, validation_errors
-from scenario_open_schema import fixtures, main
+from scenario_open_schema import fixtures, main, validate_ship_counts
 
 
 def validate_regressions(dotnet, schema):
@@ -19,6 +19,16 @@ def validate_regressions(dotnet, schema):
         if reply.get("isError"):
             raise SystemExit(f"scenario.open failed: {reply['structuredContent']}")
         return reply["structuredContent"]["manifest"]["ruleSetId"]
+
+    counts = validate_ship_counts(schema, request)
+    empty, single, overflow = stdio(dotnet, *(open_call(counts[n]) for n in (0, 1, 101)))
+    manifest_id(single)
+    for reply in (empty, overflow):
+        error = reply["structuredContent"]
+        if not reply.get("isError") or (error["code"], error["message"], error["data"]["path"]) != (
+                -32602, "INVALID_INPUT", "ships/durationSeconds"):
+            raise SystemExit(f"Expected Host ship count rejection: {error}")
+    print("Host rejects 0 and 101 ships and opens 1 ship without stepping")
 
     omitted, explicit_null = stdio(dotnet, open_call(request), open_call(dict(request, ruleSetId=None)))
     active = manifest_id(omitted)
