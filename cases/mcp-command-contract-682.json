@@ -898,6 +898,38 @@
     ]
   },
   {
+    "id": "apply-nullable-inactive-payload",
+    "discovery": [],
+    "input": {
+      "seed":17,"durationSeconds":1,"teams":[{"id":"red","name":"Red","color":"#c44"}],
+      "ships":[{"id":"rifter","team":"red","name":"Rifter","fit":{
+        "schemaVersion":"fit-eval-v1","hullTypeId":587,"modules":[],
+        "drones":[],"implants":[],"boosters":[],"skills":{"defaultLevel":5,"levels":{}}
+      }}]
+    },
+    "invalidOpen": [],
+    "steps": [
+      {"tool":"scenario.apply","arguments":{"expectedRevision":0,"owner":"red",
+         "commands":[{"ship":"rifter","action":"deactivate","module":"high:0"}]},
+       "checks":{"accepted":true,"revision":1}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":1,"owner":"red","commands":[],"source":null},
+       "checks":{"accepted":true,"revision":2}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":2,"owner":"red",
+         "source":{"main.js":"module.exports.loop=()=>{};"}},
+       "checks":{"accepted":true,"revision":3}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":3,"owner":"red","commands":null,
+         "source":{"main.js":"module.exports.loop=()=>{};"}},
+       "checks":{"accepted":true,"revision":4}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":4,"owner":"red","commands":[],
+         "source":{"main.js":"module.exports.loop=()=>{};"}},
+       "error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":4,"owner":"red","commands":null,"source":null},
+       "error":true,"checks":{"code":-32602}},
+      {"tool":"scenario.apply","arguments":{"expectedRevision":4,"owner":"red"},
+       "error":true,"checks":{"code":-32602}}
+    ]
+  },
+  {
     "id": "apply-revision-int64-boundary",
     "discovery": [
       {"tool":"scenario.apply","checks":{
