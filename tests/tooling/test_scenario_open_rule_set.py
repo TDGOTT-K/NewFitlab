@@ -7,13 +7,11 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 from mcp_schema import stdio, validation_errors
-from scenario_open_schema import fixtures, main, validate_ship_counts
+from scenario_open_schema import fixtures, main
 
 
 def validate_regressions(dotnet, schema):
-    validate_apply_payloads(dotnet)
-    _, request = list(fixtures())[-1]
-    request = {key: value for key, value in request.items() if key != "ruleSetId"}
+    request = {key: value for key, value in list(fixtures())[-1][1].items() if key != "ruleSetId"}
 
     def open_call(arguments):
         return "tools/call", {"name": "scenario.open", "arguments": arguments}
@@ -23,10 +21,14 @@ def validate_regressions(dotnet, schema):
             raise SystemExit(f"scenario.open failed: {reply['structuredContent']}")
         return reply["structuredContent"]["manifest"]["ruleSetId"]
 
-    counts = validate_ship_counts(schema, request)
-    failures = validation_errors(schema, [("empty teams", dict(counts[1], teams=[]))])
-    if [(name, path) for name, path, _ in failures] != [("empty teams", "$.teams")]:
-        raise SystemExit(f"Expected empty teams to fail discovery: {failures}")
+    base = {key: request[key] for key in ("seed", "durationSeconds", "teams")}
+    ships = [dict(request["ships"][0], id=f"ship-{i}", name=f"Ship {i}") for i in range(101)]
+    counts = {n: dict(base, ships=ships[:n]) for n in (0, 1, 100, 101)}
+    failures = validation_errors(schema, [*counts.items(), ("empty teams", dict(counts[1], teams=[]))])
+    if [(name, path) for name, path, _ in failures] != [(0, "$.ships"), (101, "$.ships"), ("empty teams", "$.teams")]:
+        raise SystemExit(f"Unexpected discovery result for ship-count or empty-team boundaries: {failures}")
+    if tuple(schema["properties"]["ships"].get(key) for key in ("minItems", "maxItems")) != (1, 100):
+        raise SystemExit("scenario.open must advertise minItems=1 and maxItems=100")
     empty, single, overflow = stdio(dotnet, *(open_call(counts[n]) for n in (0, 1, 101)))
     manifest_id(single)
     for reply in (empty, overflow):
@@ -34,7 +36,6 @@ def validate_regressions(dotnet, schema):
         if not reply.get("isError") or (error["code"], error["message"], error["data"]["path"]) != (
                 -32602, "INVALID_INPUT", "ships/durationSeconds"):
             raise SystemExit(f"Expected Host ship count rejection: {error}")
-    print("Host rejects 0 and 101 ships and opens 1 ship without stepping")
 
     omitted, explicit_null = stdio(dotnet, open_call(request), open_call(dict(request, ruleSetId=None)))
     active = manifest_id(omitted)
@@ -62,12 +63,13 @@ def validate_regressions(dotnet, schema):
             raise SystemExit(f"Expected ruleSetId VERSION_MISMATCH: {error}")
     print("scenario.open ruleSetId discovery and admission verified over MCP stdio")
     validate_authored_limits(dotnet, schema)
-    validate_bundle_paths(dotnet, schema, request)
+    validate_apply_and_bundle_paths(dotnet, schema, request)
 
 
-def validate_bundle_paths(dotnet, schema, request):
+def validate_apply_and_bundle_paths(dotnet, schema, request):
     listed, = stdio(dotnet, ("tools/list", {}), parse_float=Decimal)
     apply, = (tool["inputSchema"] for tool in listed["tools"] if tool["name"] == "scenario.apply")
+    validate_apply_payloads(apply)
     owner = request["teams"][0]["id"]
     path = "Lib/Tools.js"
     bundle = {"main.js": "module.exports.loop=()=>{};", path: "  module.exports = 1;\n"}
@@ -143,9 +145,7 @@ def authored_field_samples(catalog):
             yield f"{payload} {name}", args, path
 
 
-def validate_apply_payloads(dotnet):
-    listed, = stdio(dotnet, ("tools/list", {}), parse_float=Decimal)
-    schema, = (tool["inputSchema"] for tool in listed["tools"] if tool["name"] == "scenario.apply")
+def validate_apply_payloads(schema):
     cases = Path(__file__).resolve().parents[2] / "cases/mcp-command-contract-682.json"
     case, = (case for case in json.loads(cases.read_text(encoding="utf-8"))
              if case["id"] == "apply-nullable-inactive-payload")
