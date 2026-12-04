@@ -20,7 +20,6 @@ public sealed class ScenarioRpcTests
     private static string Session(JsonNode reply) => Result(reply)["sessionId"]!.GetValue<string>();
     private static void Error(JsonNode reply, int code)
     { Assert.Null(reply["result"]); Assert.Equal(code, reply["error"]!["code"]!.GetValue<int>()); }
-
     [Fact]
     public async Task Directional_contacts_filter_the_current_owner_observation_over_stdio()
     {
@@ -44,7 +43,6 @@ public sealed class ScenarioRpcTests
         Assert.Equal(1, Result(await client.Query("scenario.observe", new { sessionId, owner = "red" }))
             ["revision"]!.GetValue<int>());
     }
-
     [Fact]
     public async Task Directional_contacts_are_discoverable_and_read_only_over_mcp()
     {
