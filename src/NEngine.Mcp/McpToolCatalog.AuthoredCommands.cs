@@ -82,8 +82,30 @@ internal static partial class McpToolCatalog
         command["properties"]!["displacement"] = displacement;
         command["if"] = AuthoredOnlyAction();
         command["then"] = AuthoredNullFields();
+        command["allOf"] = new JsonArray(DisplacementPresence());
         return command;
     }
+
+    private static JsonObject DisplacementPresence() => new()
+    {
+        ["if"] = new JsonObject
+        {
+            ["required"] = Strings("action"),
+            ["properties"] = new JsonObject
+            {
+                ["action"] = new JsonObject { ["const"] = "displaceAfter" },
+            },
+        },
+        ["then"] = new JsonObject
+        {
+            ["required"] = Strings("displacement"),
+            ["properties"] = new JsonObject { ["displacement"] = new JsonObject { ["type"] = "object" } },
+        },
+        ["else"] = new JsonObject
+        {
+            ["properties"] = new JsonObject { ["displacement"] = new JsonObject { ["type"] = "null" } },
+        },
+    };
 
     private static JsonObject AuthoredOnlyAction() => new()
     {

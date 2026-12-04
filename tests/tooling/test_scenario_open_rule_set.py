@@ -1,4 +1,6 @@
 """Live scenario.open discovery and admission regressions."""
+from decimal import Decimal
+import json
 from pathlib import Path
 import re
 import sys
@@ -87,6 +89,7 @@ def validate_authored_limits(dotnet, schema):
         if observed != ((-32602, "INVALID_INPUT", path) if path else None):
             raise SystemExit(f"{name}: unexpected Host admission result {observed}")
     print("scenario.open authored command count and field restrictions verified over stdio")
+    validate_displacement_presence(dotnet, schema, catalog)
 
 
 def authored_field_samples(catalog):
@@ -106,6 +109,29 @@ def authored_field_samples(catalog):
         for name, values, path in variants:
             args = dict(request, commands=[dict(authored, command=dict(authored["command"], **values))])
             yield f"{payload} {name}", args, path
+
+
+def validate_displacement_presence(dotnet, schema, catalog):
+    request = catalog["authored-displacement-completion"]
+    move, *_, pulse = request["commands"]
+    payload = move["command"]["displacement"]
+    samples = []
+    for authored in (move, pulse):
+        command = {key: value for key, value in authored["command"].items() if key != "displacement"}
+        for fields in ({}, {"displacement": None}, {"displacement": payload}):
+            args = dict(request, commands=[dict(authored, command=dict(command, **fields))])
+            samples.append((args, (authored is move) == (fields.get("displacement") is not None)))
+    replies = stdio(dotnet, *(("tools/call", {"name": "scenario.open", "arguments": args}) for args, _ in samples))
+    for (args, accepted), reply in zip(samples, replies):
+        decimal_args = json.loads(json.dumps(args), parse_float=Decimal)
+        failures = validation_errors(schema, [(args["commands"][0]["command"], decimal_args)])
+        if bool(failures) == accepted or bool(reply.get("isError")) == accepted:
+            raise SystemExit(f"Displacement presence mismatch: {args['commands']}, {failures}, {reply}")
+        error = reply["structuredContent"]
+        if not accepted and (error["message"], error["data"]["path"]) != (
+                "INVALID_INPUT", "commands/0/command/displacement"):
+            raise SystemExit(f"Unexpected displacement rejection: {error}")
+    print("scenario.open displacement presence verified for six combinations over MCP stdio")
 
 
 if __name__ == "__main__":
