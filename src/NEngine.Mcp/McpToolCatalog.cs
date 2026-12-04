@@ -324,9 +324,6 @@ internal static partial class McpToolCatalog
         return command;
     }
 
-    private static JsonObject BundleSchema()
-        => new() { ["type"] = "object", ["required"] = Strings("main.js"), ["additionalProperties"] = String() };
-
     private static JsonObject SessionSchema() => Required(["sessionId"], ("sessionId", NonblankString()));
 
     // Team IDs can contain spaces. Observation reads match the admitted ID verbatim.
