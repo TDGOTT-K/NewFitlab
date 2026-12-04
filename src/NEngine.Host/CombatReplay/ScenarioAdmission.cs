@@ -24,18 +24,13 @@ internal static class ScenarioAdmission
             throw new ScenarioFault("INVALID_INPUT", "teams");
         if (!HasUniqueShipNames(input.Ships))
             throw new ScenarioFault("INVALID_INPUT", "ships/name", "Live names must be unique per owner");
-        var stations = input.Stations ?? [];
-        // Protocol owner endpoints share one external identity namespace.
-        if (stations.Count > 1 || stations.Any(s => string.IsNullOrEmpty(s.Id)
-            || stations.Count(x => x.Id == s.Id) != 1 || input.Ships.Any(ship => ship.Id == s.Id)))
-            throw new ScenarioFault("INVALID_INPUT", "stations");
+        var station = AdmitStation(input.Stations, input.Ships);
         foreach (var command in input.Commands ?? [])
             if (command.Tick < 1 || command.Tick > input.DurationSeconds || !teams.Contains(command.Owner))
                 throw new ScenarioFault("INVALID_INPUT", "commands");
         foreach (var ship in input.Ships)
             if (!teams.Contains(ship.Team)) throw new ScenarioFault("INVALID_INPUT", ship.Id);
         var ships = ScenarioFitProjection.Read(data, input, initial);
-        var station = stations.SingleOrDefault();
         var result = CombatAdmission.CompileFitted(data, new(input.Seed, input.DurationSeconds, ships,
             input.AllowOfflineUnsupported, rules.DisabledEffects,
             station is null ? null : new(station.ServiceDurationUs, station.ChargeTypeId, station.InitialQuantity),
@@ -55,6 +50,27 @@ internal static class ScenarioAdmission
             new(initial.Ships.Select(s =>
                 ScenarioFitProjection.State(admitted.InitialStates.Single(a => a.Id == s.Id))).ToArray()),
             setupSourceHash, admitted.Bodies);
+    }
+
+    private static ScenarioStation? AdmitStation(IReadOnlyList<ScenarioStation>? stations,
+        IReadOnlyList<ScenarioShip> ships)
+    {
+        // An absent collection configures no station; an explicit row must be an object.
+        if (stations is null or [])
+            return null;
+
+        // The sandbox admits exactly one station when the collection is nonempty.
+        if (stations is not [{ } station])
+            throw new ScenarioFault("INVALID_INPUT", "stations");
+
+        if (string.IsNullOrEmpty(station.Id))
+            throw new ScenarioFault("INVALID_INPUT", "stations");
+
+        // Protocol owner endpoints share one external identity namespace.
+        if (ships.Any(ship => ship.Id == station.Id))
+            throw new ScenarioFault("INVALID_INPUT", "stations");
+
+        return station;
     }
 
     internal static bool HasUniqueShipNames(IEnumerable<ScenarioShip> ships) =>
