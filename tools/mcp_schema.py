@@ -1,4 +1,5 @@
 """Shared MCP stdio and JSON Schema validation helpers."""
+from decimal import Decimal
 from hashlib import sha256
 import json
 import os
@@ -52,7 +53,7 @@ def run_with_jsonschema(script, *args):
                               env=dict(os.environ, PYTHONPATH=target)).returncode
 
 
-def stdio(dotnet, *calls):
+def stdio(dotnet, *calls, parse_float=float):
     cli = ROOT / "src/NEngine.Cli/bin/Release/net10.0/NEngine.Cli.dll"
     calls = (("initialize", {"protocolVersion": "2025-06-18"}), *calls)
     requests = "".join(json.dumps({"jsonrpc": "2.0", "id": i, "method": method, "params": params}) + "\n"
@@ -62,7 +63,8 @@ def stdio(dotnet, *calls):
                          capture_output=True, encoding="utf-8", timeout=30)
     if run.returncode:
         raise SystemExit(f"MCP CLI exited {run.returncode}: {run.stderr or run.stdout}")
-    replies = {reply["id"]: reply for reply in map(json.loads, run.stdout.splitlines())}
+    replies = {reply["id"]: reply for reply in
+               (json.loads(line, parse_float=parse_float) for line in run.stdout.splitlines())}
     for request_id, (method, _) in enumerate(calls, start=1):
         if "result" not in replies.get(request_id, {}):
             raise SystemExit(f"MCP {method} failed: {replies.get(request_id, run.stderr)}")
@@ -70,7 +72,7 @@ def stdio(dotnet, *calls):
 
 
 def discovery_schema(dotnet):
-    listed, = stdio(dotnet, ("tools/list", {}))
+    listed, = stdio(dotnet, ("tools/list", {}), parse_float=Decimal)
     schema, = (tool["inputSchema"] for tool in listed["tools"] if tool["name"] == "scenario.open")
     return schema
 
@@ -81,4 +83,5 @@ def validation_errors(schema, samples):
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema)
     return [(fixture, error.json_path, error.message)
-            for fixture, request in samples for error in validator.iter_errors(request)]
+            for fixture, request in samples
+            for error in validator.iter_errors(json.loads(json.dumps(request), parse_float=Decimal))]
