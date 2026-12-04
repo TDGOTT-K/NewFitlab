@@ -154,7 +154,6 @@ public sealed class ScenarioRpcTests
         var memory = (string?)Result(await client.Query("scenario.observe", new { sessionId, owner }))["memory"];
         Assert.Equal("{\"boundary\":[0,3,[\"contact\"],[]]}", memory);
     }
-
     private const string Station =
         """[{"id":"jita","serviceDurationUs":5000000,"chargeTypeId":185,"initialQuantity":10}]""";
     [Theory]
