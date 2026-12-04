@@ -129,6 +129,21 @@ public sealed class ScenarioRpcTests
             Assert.True(JsonNode.DeepEquals((bool)owner!["matches"]! ? step["structuredContent"]!["revision"]
                 : fixture["ownerError"], payload["revision"] ?? payload), reply.ToJsonString());
         }
+        const string apply = "scenario.apply";
+        var properties = Assert.Single(tools, t => (string?)t!["name"] == apply)!["inputSchema"]!["properties"]!;
+        var commands = properties["commands"]!;
+        var command = (commands["oneOf"]?.AsArray().Single(s => (string?)s!["type"] == "array") ?? commands)
+            ["items"]!["properties"]!;
+        foreach (var field in new[] { properties["owner"], command["ship"], command["action"] })
+            Assert.True(JsonNode.DeepEquals(JsonNode.Parse("""{"type":"string","minLength":1}"""), field));
+        foreach (var (expected, payloads) in fixture["applyPayloads"]!.AsObject())
+        foreach (var payload in payloads!.AsArray())
+        {
+            payload!["sessionId"] = sessionId; payload["opId"] = Op(); payload["expectedRevision"] = 1;
+            var reply = await client.Tool(apply, payload);
+            Assert.Equal(expected, (reply["structuredContent"]!["code"] ?? reply["structuredContent"]!["revision"])
+                ?.ToJsonString());
+        }
     }
 
     [Fact]

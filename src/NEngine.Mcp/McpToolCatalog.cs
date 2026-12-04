@@ -237,7 +237,8 @@ internal static partial class McpToolCatalog
     {
         var result = Required(["sessionId", "opId", "expectedRevision", "owner"],
             ("sessionId", NonblankString()), ("opId", Uuid()), ("expectedRevision", Integer(0, long.MaxValue)),
-            ("owner", String()), ("commands", Array(ReplayCommandSchema())), ("source", BundleSchema()));
+            ("owner", NonemptyString()), ("commands", Array(ReplayCommandSchema(manual: true))),
+            ("source", BundleSchema()));
         result["oneOf"] = new JsonArray(new JsonObject { ["required"] = Strings("commands") },
             new JsonObject { ["required"] = Strings("source") });
         return result;
@@ -303,17 +304,24 @@ internal static partial class McpToolCatalog
         return result;
     }
 
-    private static JsonObject ReplayCommandSchema()
+    private static JsonObject ReplayCommandSchema(bool manual = false)
     {
         var charge = Nullable(Integer(1, int.MaxValue));
         charge["description"] = "Required for action=reload: CURRENT admitted charge type only. "
             + "No charge switching, injector/drone/group reload or new family admission. "
             + "Rules retains cycle/reload/full-magazine/reserve eligibility and inventory ownership.";
-        return Required(["ship", "action"],
+        var command = Required(["ship", "action"],
             ("ship", String()), ("action", String()), ("module", Nullable(String())),
             ("target", Nullable(String())), ("timeUs", Nullable(Integer(long.MinValue, long.MaxValue))),
             ("range", Nullable(Number())), ("quantity", Nullable(Integer(1, 100_000_000))),
             ("enabled", Nullable(Boolean())), ("chargeTypeId", charge));
+        // scenario.apply checks these identifiers before queueing; keep the authored schema unchanged.
+        if (manual)
+        {
+            command["properties"]!["ship"] = NonemptyString();
+            command["properties"]!["action"] = NonemptyString();
+        }
+        return command;
     }
 
     private static JsonObject BundleSchema()
@@ -322,12 +330,12 @@ internal static partial class McpToolCatalog
     private static JsonObject SessionSchema() => Required(["sessionId"], ("sessionId", NonblankString()));
 
     // Team IDs can contain spaces. Observation reads match the admitted ID verbatim.
-    private static JsonObject ObservationOwnerSchema() => new()
+    private static JsonObject ObservationOwnerSchema()
     {
-        ["type"] = "string",
-        ["minLength"] = 1,
-        ["description"] = "Exact team ID in the scenario.",
-    };
+        var schema = NonemptyString();
+        schema["description"] = "Exact team ID in the scenario.";
+        return schema;
+    }
 
     private static JsonObject Shape(params (string Name, JsonNode Value)[] fields)
         => CreateShape([], fields);
@@ -354,6 +362,7 @@ internal static partial class McpToolCatalog
     }
 
     private static JsonObject String() => new() { ["type"] = "string" };
+    private static JsonObject NonemptyString() => new() { ["type"] = "string", ["minLength"] = 1 };
     private static JsonObject Uuid() => new() { ["type"] = "string", ["format"] = "uuid" };
     private static JsonObject Boolean() => new() { ["type"] = "boolean" };
 
