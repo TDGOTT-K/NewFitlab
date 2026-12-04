@@ -1,15 +1,41 @@
 """Live scenario.open discovery and admission regressions."""
 from decimal import Decimal
+import json
 from pathlib import Path
 import re
+from subprocess import CompletedProcess
 import sys
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 from mcp_schema import stdio, validation_errors
-from scenario_open_schema import fixtures, main, validate_ship_counts
+from scenario_open_schema import fixtures, main, read_fixture, validate_ship_counts
+
+
+def validate_fixture_numbers():
+    schema = {"type": "number", "maximum": Decimal("1000.5")}
+    for token, rejected in (("1000.5", False), ("1000.50000000000001", True), ("1000.5000000000002", True)):
+        with patch.object(Path, "read_text", return_value=f'{{"x": {token}}}'):
+            request = read_fixture("unused.json")
+        if bool(validation_errors(schema, [(token, request["x"])])) != rejected:
+            raise SystemExit(f"Unexpected discovery maximum result for {token}")
+        replies = '{"id":1,"result":{}}\n{"id":2,"result":{}}\n'
+        with patch("mcp_schema.subprocess.run", return_value=CompletedProcess([], 0, replies)) as run:
+            stdio(Path("dotnet"), ("tools/call", {"name": "scenario.open", "arguments": request}))
+        call = run.call_args.kwargs["input"].splitlines()[1]
+        sent = json.loads(call, parse_float=Decimal)["params"]["arguments"]["x"]
+        if sent != Decimal(token):
+            raise SystemExit(f"Fixture number changed or became a string on the wire: {token} -> {sent!r}")
+
+    integers = [(token, Decimal(token)) for token in ("1.0", "1.00000000000000001")]
+    failures = validation_errors({"type": "integer"}, [*integers, ("bool", True), ("int", 1)])
+    if [name for name, _, _ in failures] != ["1.00000000000000001", "bool"]:
+        raise SystemExit(f"Unexpected integer validation result: {failures}")
+    print("Fixture numbers preserve decimal precision in discovery and MCP requests")
 
 
 def validate_regressions(dotnet, schema):
+    validate_fixture_numbers()
     _, request = list(fixtures())[-1]
     request = {key: value for key, value in request.items() if key != "ruleSetId"}
 
