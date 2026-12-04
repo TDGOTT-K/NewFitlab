@@ -617,10 +617,11 @@
       {
         "tool":"scenario.apply",
         "checks":{
+          "properties/owner":{"type":"string","minLength":1},
           "properties/commands/items":{
             "type":"object","required":["ship","action"],"additionalProperties":false,
             "properties":{
-              "ship":{"type":"string"},"action":{"type":"string"},
+              "ship":{"type":"string","minLength":1},"action":{"type":"string","minLength":1},
               "module":{"oneOf":[{"type":"string"},{"type":"null"}]},
               "target":{"oneOf":[{"type":"string"},{"type":"null"}]},
               "timeUs":{"oneOf":[

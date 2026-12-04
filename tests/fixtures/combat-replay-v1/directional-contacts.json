@@ -28,6 +28,35 @@
       "code": "SESSION_NOT_FOUND", "path": "sessionId", "message": "SESSION_NOT_FOUND: sessionId", "details": null
     }}
   },
+  "applyPayloads": {
+    "-32602": [
+      {"owner": "", "commands": [{"ship": "observer", "action": "stop"}]},
+      {"owner": "red", "commands": [{"ship": "", "action": "stop"}]},
+      {"owner": "red", "commands": [{"ship": "observer", "action": ""}]},
+      {"owner": "", "source": {"main.js": "module.exports.loop=()=>{};"}}
+    ],
+    "2": [{"owner": "red", "commands": [{"ship": "observer", "action": "stop"}]}]
+  },
+  "mcpOffline": {
+    "type": "boolean",
+    "default": false,
+    "description": "Rejects effective unsupported combat effects by default. Set to true to try taking affected modules offline."
+  },
+  "mcpGridRequired": ["id", "min", "max"],
+  "mcpGridPoint": {
+    "type": "object",
+    "properties": {"x": {"type": "number"}, "y": {"type": "number"}, "z": {"type": "number"}},
+    "required": ["x", "y", "z"],
+    "additionalProperties": false
+  },
+  "mcpDirection": {
+    "type": "object",
+    "properties": {"x": {"type": "number"}, "y": {"type": "number"}, "z": {"type": "number"}},
+    "required": ["x", "y", "z"],
+    "additionalProperties": false,
+    "not": {"const": {"x": 0, "y": 0, "z": 0}},
+    "description": "Finite nonzero world-coordinate vector. Magnitude is ignored."
+  },
   "input": {
     "seed": 17,
     "durationSeconds": 5,
