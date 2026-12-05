@@ -91,6 +91,9 @@ internal sealed partial class ScenarioScript : IDisposable
             path=parts.join('/');
             if (!Object.hasOwn(bundle,path)) path += '.js';
             if (!Object.hasOwn(bundle,path)) throw new Error('Unknown module: '+name);
+            return load(path);
+          };
+          const load = path => {
             if (cache[path]) return cache[path].exports;
             const module={exports:{},loading:true}; cache[path]=module;
             new Function('module','exports','require',bundle[path])(module,module.exports,n => resolve(n,path));
@@ -200,7 +203,8 @@ internal sealed partial class ScenarioScript : IDisposable
           Object.defineProperty(globalThis,'__scenario',{value:Object.freeze({
             install:(sources,seed) => {bundle=freeze(sources); random=seed || 1;},
             run:() => {try {
-              const main=resolve('main');
+              // Admission requires this literal entry; only script imports use name resolution.
+              const main=load('main.js');
               if (typeof main.loop!=='function') throw new Error('main must export loop');
               main.loop();
             } catch(e) {

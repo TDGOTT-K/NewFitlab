@@ -37,9 +37,11 @@ public sealed partial class ScenarioScriptTests
         var fit = CombatReplaySessionTests.Fit("[Rifter, source-admission]\n");
         var ships = teams.Select(t => new ScenarioShip(t.Id, t.Id, "Same", fit))
             .Append(new("owner9-extra", "owner9", "Other", fit)).ToArray();
-        const string ids = "Memory.ids=Object.values(Game.ships).map(s=>s.id).sort();";
+        const string ids = "Memory.ids=Object.values(Game.ships).map(require('main').id).sort();";
+        static IReadOnlyDictionary<string, string> CollidingBundle(string entry) => new Dictionary<string, string>
+            { ["main.js"] = entry, ["main"] = "exports.id=s=>s.id;exports.loop=()=>{Memory.wrongEntry=true;};" };
         var timeout = forceTimeout ? "Object.values(Game.ships)[0].approach('owner10');while(true){}" : "";
-        var source = Bundle("module.exports.loop=()=>{Memory.before=(Memory.before||0)+1;" + ids
+        var source = CollidingBundle("module.exports.loop=()=>{Memory.before=(Memory.before||0)+1;" + ids
             + $"if(Game.time==={(initial == 0 ? 0 : 1)}){{{timeout}}}" + "};");
         var input = new ScenarioInput(17, 4, teams, ships, Scripts: initial == 0 ? null :
             teams.Take(initial).ToDictionary(t => t.Id, _ => source));
@@ -147,7 +149,7 @@ public sealed partial class ScenarioScriptTests
         Assert.Equal("source", rejected["error"]!["data"]!["path"]!.GetValue<string>());
         Assert.Equal("At most 10 owners", rejected["error"]!["data"]!["details"]!.GetValue<string>());
         Same(before, await Observe("owner9")); await Export(); Same(header, file.Read()[0]); file.Verify();
-        var latest = Bundle("module.exports.loop=()=>{Memory.latest=1;" + ids + timeout + "};");
+        var latest = CollidingBundle("module.exports.loop=()=>{Memory.latest=1;" + ids + timeout + "};");
         foreach (var bundle in new[] { Bundle("module.exports.loop=()=>{Memory.first=1;};"), latest })
         {
             var op = Guid.NewGuid().ToString();
