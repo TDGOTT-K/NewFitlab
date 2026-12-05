@@ -1,5 +1,6 @@
 """Validate successful scenario.open fixtures against live MCP discovery (requires jsonschema)."""
 import argparse
+from decimal import Decimal
 import json
 from pathlib import Path
 import sys
@@ -9,14 +10,18 @@ from mcp_schema import discovery_schema, run_with_jsonschema, validation_errors
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def read_fixture(path):
+    return json.loads((ROOT / path).read_text(encoding="utf-8"), parse_float=Decimal)
+
+
 def fixtures():
-    catalogs = json.loads((ROOT / "cases/mcp-station-catalogs.json").read_text(encoding="utf-8"))
+    catalogs = read_fixture("cases/mcp-station-catalogs.json")
     for name in catalogs:
         catalog = f"cases/{name}"
-        for case in json.loads((ROOT / catalog).read_text(encoding="utf-8")):
+        for case in read_fixture(catalog):
             yield f"{catalog}:{case['id']}", case["input"]
     directional = "tests/fixtures/combat-replay-v1/directional-contacts.json"
-    yield directional, json.loads((ROOT / directional).read_text(encoding="utf-8"))["input"]
+    yield directional, read_fixture(directional)["input"]
 
 
 def validate(schema):

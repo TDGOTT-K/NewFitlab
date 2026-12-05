@@ -53,10 +53,23 @@ def run_with_jsonschema(script, *args):
                               env=dict(os.environ, PYTHONPATH=target)).returncode
 
 
+def encode_request(value):
+    """Encode JSON-shaped RPC data without coercing Decimal to float or string."""
+    if isinstance(value, Decimal):
+        if not value.is_finite():
+            raise ValueError("Non-finite Decimal is not a JSON number")
+        return str(value)
+    if isinstance(value, dict):
+        return "{" + ", ".join(json.dumps(key) + ": " + encode_request(item) for key, item in value.items()) + "}"
+    if isinstance(value, (list, tuple)):
+        return "[" + ", ".join(map(encode_request, value)) + "]"
+    return json.dumps(value, allow_nan=False)
+
+
 def stdio(dotnet, *calls, parse_float=float):
     cli = ROOT / "src/NEngine.Cli/bin/Release/net10.0/NEngine.Cli.dll"
     calls = (("initialize", {"protocolVersion": "2025-06-18"}), *calls)
-    requests = "".join(json.dumps({"jsonrpc": "2.0", "id": i, "method": method, "params": params}) + "\n"
+    requests = "".join(encode_request({"jsonrpc": "2.0", "id": i, "method": method, "params": params}) + "\n"
                        for i, (method, params) in enumerate(calls, start=1))
     run = subprocess.run([str(dotnet), str(cli), "mcp", "--stdio"], cwd=ROOT,
                          env=dict(os.environ, DOTNET_ROOT=str(dotnet.parent)), input=requests,
@@ -78,10 +91,18 @@ def discovery_schema(dotnet):
 
 
 def validation_errors(schema, samples):
-    from jsonschema import Draft202012Validator
+    from jsonschema import Draft202012Validator, validators
+
+    types = Draft202012Validator.TYPE_CHECKER
+
+    def is_integer(checker, value):
+        # JSON Schema treats numbers with zero fractional part as integers, regardless of spelling.
+        if isinstance(value, Decimal):
+            return value.is_finite() and value == value.to_integral_value()
+        return types.is_type(value, "integer")
 
     Draft202012Validator.check_schema(schema)
-    validator = Draft202012Validator(schema)
+    validator = validators.extend(Draft202012Validator, type_checker=types.redefine("integer", is_integer))(schema)
     return [(fixture, error.json_path, error.message)
             for fixture, request in samples
-            for error in validator.iter_errors(json.loads(json.dumps(request), parse_float=Decimal))]
+            for error in validator.iter_errors(request)]
