@@ -42,6 +42,19 @@ public sealed partial class ScenarioScriptTests
     { Assert.Null(reply["error"]); return reply["result"]!; }
 
     [Fact]
+    public void Proto_named_module_is_loaded_and_compiled_as_bundle_data()
+    {
+        const string bundle = """
+            {"main.js":"exports.loop=()=>{Memory.value=require('__proto__');};","__proto__":"module.exports=42;"}
+            """;
+        Assert.True(ScriptBundle.IsValid(bundle));
+        Assert.False(ScriptBundle.IsValid(bundle.Replace("module.exports=42;", "bad(")));
+        using var script = new ScenarioScript(bundle, 17, 0.01);
+        var tick = JsonNode.Parse(script.Tick("""{"time":0,"owner":"red","ships":[]}""").Serialized!)!;
+        Assert.Equal("{\"value\":42}", tick["memory"]!.GetValue<string>());
+    }
+
+    [Fact]
     public void Cpu_fields_use_invariant_numbers_under_comma_decimal_culture()
     {
         var previous = System.Globalization.CultureInfo.CurrentCulture;

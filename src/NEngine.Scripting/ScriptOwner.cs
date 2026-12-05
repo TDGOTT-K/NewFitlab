@@ -47,7 +47,12 @@ internal sealed class ScriptOwner : IDisposable
 
     internal double GetUsed() => Stopwatch.GetElapsedTime(_started).TotalMilliseconds * _parameters.Speed;
 
-    internal void Prepare(string source) => _engine.Execute(source);
+    // Invoke trusted setup code with data arguments, without embedding data in JavaScript source.
+    internal void Prepare(string source, params object[] arguments)
+    {
+        var setup = (ScriptObject)_engine.Evaluate(source);
+        setup.Invoke(false, arguments);
+    }
 
     // Capture the trusted bootstrap function once; tick inputs remain primitive values, not host objects.
     internal void PrepareEntry(string source) => _entry = (ScriptObject)_engine.Evaluate(source);

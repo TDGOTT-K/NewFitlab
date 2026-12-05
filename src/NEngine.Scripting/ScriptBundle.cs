@@ -10,10 +10,16 @@ internal static class ScriptBundle
         using var validator = new ScriptOwner("", new());
         try
         {
-            validator.Prepare($"for (const source of Object.values({bundleJson})) "
-                + "new Function('module','exports','require',source);");
+            validator.Prepare(Compile, bundleJson);
             return true;
         }
         catch (ScriptEngineException) { return false; }
     }
+
+    private const string Compile = """
+        json => {
+          for (const source of Object.values(JSON.parse(json)))
+            new Function('module','exports','require',source);
+        }
+        """;
 }
