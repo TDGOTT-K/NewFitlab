@@ -95,6 +95,7 @@ def validate_apply_and_bundle_paths(dotnet, schema, request):
     listed, = stdio(dotnet, ("tools/list", {}), parse_float=Decimal)
     apply, = (tool["inputSchema"] for tool in listed["tools"] if tool["name"] == "scenario.apply")
     validate_apply_payloads(apply)
+    validate_apply_time_us(apply)
     owner = request["teams"][0]["id"]
     path = "Lib/Tools.js"
     bundle = {"main.js": "module.exports.loop=()=>{};", path: "  module.exports = 1;\n"}
@@ -170,16 +171,33 @@ def authored_field_samples(catalog):
             yield f"{payload} {name}", args, path
 
 
-def validate_apply_payloads(schema):
-    cases = Path(__file__).resolve().parents[2] / "cases/mcp-command-contract-682.json"
-    case, = (case for case in json.loads(cases.read_text(encoding="utf-8"))
-             if case["id"] == "apply-nullable-inactive-payload")
+def apply_payloads():
+    cases = read_fixture("cases/mcp-command-contract-682.json")
+    case, = (case for case in cases if case["id"] == "apply-nullable-inactive-payload")
     for step in case["steps"]:
         args = dict(step["arguments"], sessionId="fixture", opId="00000000-0000-4000-8000-000000000001")
-        failures = validation_errors(schema, [(case["id"], args)])
-        if bool(failures) != step.get("error", False):
+        yield args, step.get("error", False)
+
+
+def validate_apply_payloads(schema):
+    for args, rejected in apply_payloads():
+        failures = validation_errors(schema, [("apply-nullable-inactive-payload", args)])
+        if bool(failures) != rejected:
             raise SystemExit(f"scenario.apply discovery mismatch for {args}: {failures}")
     print("scenario.apply discovery matches all seven stdio fixture shapes")
+
+
+def validate_apply_time_us(schema):
+    for token, paths in (("1", []), ("1.00000000000000001", ["$.commands[0].timeUs"])):
+        catalog = ('[{"id":"apply-nullable-inactive-payload","steps":[{"arguments":'
+                   '{"expectedRevision":0,"owner":"red","commands":'
+                   '[{"ship":"rifter","action":"deactivate","module":"high:0","timeUs":' + token + '}]}}]}]')
+        with patch.object(Path, "read_text", return_value=catalog):
+            (args, _), = apply_payloads()
+        failures = validation_errors(schema, [(token, args)])
+        if [path for _, path, _ in failures] != paths:
+            raise SystemExit(f"Unexpected scenario.apply timeUs discovery result for {token}: {failures}")
+    print("scenario.apply fixture timeUs accepts the integer and rejects the adjacent fraction")
 
 
 if __name__ == "__main__":
