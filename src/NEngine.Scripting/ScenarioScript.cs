@@ -10,7 +10,7 @@ internal sealed partial class ScenarioScript : IDisposable
     {
         runtime = new("", new(Speed: speed), "__scenario.run()", "__scenario.finish()");
         runtime.PrepareEntry(Bootstrap, "__contactCone", ContactCone.Includes);
-        runtime.Prepare($"__scenario.install({bundleJson}, {seed});");
+        runtime.Prepare("(json, seed) => __scenario.install(JSON.parse(json), seed)", bundleJson, seed);
     }
 
     internal ScriptTick Tick(string observationJson, bool captureDiagnostics = false)
