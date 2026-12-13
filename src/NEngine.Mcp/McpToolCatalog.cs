@@ -16,6 +16,8 @@ internal static partial class McpToolCatalog
             TurretApplicationSchema()),
         Tool("fit.sentryApplication", "Selected stationary sentry mean before resistances; explicit effective stack.",
             SentryApplicationSchema()),
+        Tool("fit.mobileDroneApplication", "Selected mobile-drone static graph assumptions; NOT pursuit or combat.",
+            MobileDroneApplicationSchema()),
         Tool("fit.capacitorUsage", "Initial-cycle own activation consumption; NOT net balance or stability.",
             Required(["schemaVersion", "fit"],
                 ("schemaVersion", new JsonObject { ["const"] = "capacitor-usage-v1" }), ("fit", FitSchema()))),
