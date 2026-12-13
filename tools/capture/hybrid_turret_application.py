@@ -8,9 +8,53 @@ import hashlib
 import json
 from pathlib import Path
 
-from turret_application import PYFA_SHA, REVISION, ROOT, bootstrap, fitted, projection
+from turret_application import PYFA_SHA, REVISION, ROOT, bootstrap, projection
 
 FIXTURE = ROOT / "tests/fixtures/turret-application-v2/hybrid-pyfa.json"
+
+
+def fitted(name, hull, weapon, level, state, charge, enhanced):
+    import eos.db
+    from eos.const import FittingModuleState
+    from eos.saveddata.character import Character
+    from eos.saveddata.fit import Fit
+    from eos.saveddata.module import Module
+    from eos.saveddata.ship import Ship
+    fit = Fit(Ship(eos.db.getItem(hull)), name)
+    fit.character = Character(name, level)
+    states = {"active": FittingModuleState.ACTIVE, "overload": FittingModuleState.OVERHEATED,
+              "online": FittingModuleState.ONLINE}
+    lines = [("high", weapon, state, charge)]
+    if enhanced:
+        lines += [("low", "Magnetic Field Stabilizer II", "online", None),
+                  ("low", "Tracking Enhancer II", "online", None),
+                  ("med", "Tracking Computer II", "active", "Tracking Speed Script"),
+                  ("rig", "Small Hybrid Burst Aerator I", "online", None)]
+    request = {"schemaVersion": "fit-eval-v1", "hullTypeId": fit.ship.item.ID, "modules": [],
+               "drones": [], "implants": [], "boosters": [], "skills": {"defaultLevel": level, "levels": {}}}
+    counters = {}
+    for rack, item, module_state, ammo in lines:
+        module = Module(eos.db.getItem(item))
+        module.state = states[module_state]
+        if ammo:
+            module.charge = eos.db.getItem(ammo)
+            if not module.isValidCharge(module.charge):
+                raise ValueError("Invalid native charge")
+        if not module.isValidState(module.state):
+            raise ValueError("Invalid native state")
+        fit.modules.append(module)
+        if module not in fit.modules:
+            raise ValueError("Native module admission failed")
+        row = {"rack": rack, "index": counters.get(rack, 0), "typeId": module.item.ID, "state": module_state}
+        if ammo:
+            row["chargeTypeId"] = module.charge.ID
+        request["modules"].append(row)
+        counters[rack] = row["index"] + 1
+    fit.factorReload = False
+    fit.calculateModifiedAttributes()
+    for module in fit.modules:
+        module.forceReload = False
+    return request, fit.modules[0]
 
 
 def capture(args):
@@ -34,8 +78,7 @@ def capture(args):
                   ("zero-angular", 0, 0, 40))
     for hull, weapon, level, state, charge, enhanced in configurations:
         name = f"hybrid-{hull}-{weapon}-{level}-{state}-{charge}-{enhanced}"
-        fit, module = fitted(name, level, state, charge, enhanced, hull=hull, weapon=weapon,
-                             stabilizer="Magnetic Field Stabilizer II", rig="Small Hybrid Burst Aerator I")
+        fit, module = fitted(name, hull, weapon, level, state, charge, enhanced)
         attributes = {key: module.getModifiedItemAttr(attr) for key, attr in
                       (("trackingRadPerSecond", "trackingSpeed"), ("signatureResolutionMeters", "optimalSigRadius"),
                        ("optimalMeters", "maxRange"), ("falloffMeters", "falloff"),
