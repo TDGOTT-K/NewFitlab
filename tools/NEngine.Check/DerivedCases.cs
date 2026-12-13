@@ -10,14 +10,16 @@ namespace NEngine.Check;
 internal static partial class DerivedCases
 {
     internal static readonly string[] Groups = ["capacitor-usage", "capacitor-average", "capacitor-discrete",
-        "capacitor-curve", "turret-application", "missile-application", "fighter-application", "drone-control-range"];
+        "capacitor-curve", "turret-application", "missile-application", "fighter-application", "drone-control-range",
+        "sentry-application"];
 
     internal static IEnumerable<DerivedVerdict> Run(string root, string? only, StaticData data)
     {
         var server = new FittingRpcServer(new FittingSession(data));
         foreach (var verdict in Usage(root, only, data, server).Concat(Capacitor(root, only, data, server))
             .Concat(Curve(root, only, data, server)).Concat(Turret(root, only, data, server))
-            .Concat(DroneControlRange(root, only, data, server))) yield return verdict;
+            .Concat(DroneControlRange(root, only, data, server))
+            .Concat(Sentry(root, only, data, server))) yield return verdict;
         // No fitted missile/fighter reference fixtures exist in this main lineage. Zero rows, zero pass credit.
     }
 
@@ -58,6 +60,40 @@ internal static partial class DerivedCases
             comparison.Number(key, (double)sample["stats"]![key]!, (double?)actual["stats"]?[key], exact: true);
             yield return comparison.Finish(id, group);
         }
+    }
+
+    private static IEnumerable<DerivedVerdict> Sentry(string root, string? only, StaticData data,
+        FittingRpcServer server)
+    {
+        const string group = "sentry-application";
+        var capture = Capture(root, "sentry-application-v1/pyfa.json",
+            "unchanged-pyfa-native-sentry-application", data);
+        foreach (var sample in capture["samples"]!.AsArray())
+        {
+            var id = $"derived/{group}/{sample!["id"]!.GetValue<string>()}";
+            if (only is not null && only != id) continue;
+            var actual = Call(server, "fit.sentryApplication", sample["request"]!);
+            var comparison = CompareDrone(sample, actual);
+            yield return comparison.Finish(id, group);
+        }
+    }
+
+    private static DerivedComparison CompareDrone(JsonNode sample, JsonNode actual)
+    {
+        var comparison = new DerivedComparison();
+        var request = sample["request"]!;
+        var drone = request["fit"]!["drones"]!.AsArray().Single()!;
+        var source = actual["source"];
+        comparison.Require((string?)actual["status"] == "available", "Expected an available drone stack");
+        comparison.Require((string?)actual["dronePath"] == (string?)request["dronePath"]
+            && (int?)source?["droneTypeId"] == (int)drone["typeId"]!, "Selected drone mismatch");
+        comparison.Require((int?)source?["count"] == (int)drone["count"]!
+            && (int?)source?["requestedActiveCount"] == (int)drone["active"]!
+            && (double?)source?["effectiveActiveCount"] == (int)drone["active"]!, "Drone allocation mismatch");
+        foreach (var key in new[] { "attributes", "geometry", "rangeFactor", "trackingFactor",
+            "hitProbability", "meanDamageMultiplier", "perUnit", "selectedStack" })
+            comparison.Numbers(sample[key]!, actual[key], key);
+        return comparison;
     }
 
     private static IEnumerable<DerivedVerdict> Turret(string root, string? only, StaticData data,

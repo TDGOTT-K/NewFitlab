@@ -542,6 +542,17 @@ sustainable or whole-ship DPS, or runtime outcome. No missiles/drones/fighters/d
 lock/payment/reload/exhaustion, target fit/resistances, EWAR or heat evolution. Default fit.evaluate,
 its unsupported list, old schemas, stats and runtime turret arithmetic remain unchanged.
 
+#### 8.1.0c 岗哨无人机对指定目标的输出 `sentry-application-v1`
+
+#922 的 `fit.sentryApplication` 接收 `{schemaVersion, fit, dronePath, target}`，契约见
+`Fitting/sentry-application-v1.schema.json`。用 `drone:N` 选定一组普通或 T2 岗哨无人机。
+输入目标信号半径、两舰表面距离、目标横向速度和物理半径（米、米/秒）。假定母舰静止、岗哨位于
+母舰中心，且满足锁定与无人机控制距离要求。几何与命中采用 Pyfa 的静态图表约定。
+
+输出区分请求激活数与按配装顺序、最终数量和带宽上限分配的有效数。分别给出单机和有效机组的
+未折算伤害与命中折算期望值，均为抗性前的初始周期，不模拟移动或战斗。不可用时返回状态和原因，
+伤害为 null；配装问题随结果保留。普通 `fit.evaluate` 的无人机汇总仍不含命中折算。
+
 #### 8.1.0 自身电容耗用 `capacitor-usage-v1`
 
 #866 新增独立 `fit.capacitorUsage`，参数为 `{schemaVersion:"capacitor-usage-v1",fit:<fit-eval-v1请求>}`。
@@ -1416,6 +1427,8 @@ Turret compares retained fitted attributes/probability/mean/damage, not syntheti
 Missile/fighter groups currently have zero rows: this main contains no fitted reference fixtures for them.
 The drone-control-range group compares fit.evaluate metres exactly against Pyfa's fitted
 `extraAttributes['droneControlRange']` captured by `tools/capture/drone_control_range.py`, once per fit.
+The sentry-application group compares each captured Pyfa target condition through fit.sentryApplication:
+fitted attributes, geometry, range and tracking factors, hit probability, mean multiplier, per-unit and stack damage.
 No unmerged weapon-family fixtures are imported, and reference bytes/tolerances/bitwise records/12.1 are unchanged.
 ## 10. 现有代码怎么处理
 

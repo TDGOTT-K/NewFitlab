@@ -1,0 +1,6362 @@
+{
+  "generator": "unchanged-pyfa-native-sentry-application",
+  "revision": "075d5c4585b48de6401cb52f74c679c6f994cf19",
+  "sourceArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
+  "dataBuild": 3503375,
+  "dataSourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "sources": {
+    "graphs/data/fitDamageStats/calc/application.py": "388c7f6559181ed72ac8fecd47f051af480f1877706498a4b1920a34f04c97d5",
+    "eos/saveddata/drone.py": "2979bb5f8e19b4f85ee6e25387c6fce31d3d83fc0e135b50d5c13424bd041735",
+    "eos/calc.py": "bb8ef6c32681e538c3c09b640c3541d67cba9fc73fc361bf1e0daa70e9ec7652",
+    "service/const.py": "df405d4193c4e9789f7d8b694eea2c6eed73fba5fe8bb5f72d887b132ab2d0ce"
+  },
+  "nativeFunctions": [
+    "getDroneMult",
+    "_calcTurretChanceToHit",
+    "_calcAngularSpeed",
+    "_calcTrackingFactor",
+    "_calcTurretMult"
+  ],
+  "inMemorySettingsAdapter": {
+    "ignoreDCR": true,
+    "ignoreLockRange": true,
+    "mobileDroneMode": "auto"
+  },
+  "samples": [
+    {
+      "id": "sentry-23525-5-False-1-near-zero-transverse",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23525,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 400,
+          "rangeMeters": 500,
+          "transverseSpeedMetersPerSecond": 0,
+          "radiusMeters": 250
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0275,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 60156.25,
+        "falloffMeters": 10000.0,
+        "damageMultiplier": 4.359375,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 64.0,
+          "thermal": 0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 715.0,
+        "centreDistanceMeters": 1000.0,
+        "angularSpeedRadPerSecond": 0.0
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 1.0,
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 279.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 279.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 69.75,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 69.75
+        },
+        "expectedShot": {
+          "em": 283.19895,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 283.19895
+        },
+        "expectedHpPerSecond": {
+          "em": 70.7997375,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 70.7997375
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 279.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 279.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 69.75,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 69.75
+        },
+        "expectedShot": {
+          "em": 283.19895,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 283.19895
+        },
+        "expectedHpPerSecond": {
+          "em": 70.7997375,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 70.7997375
+        }
+      }
+    },
+    {
+      "id": "sentry-23525-5-False-1-far",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23525,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 400,
+          "rangeMeters": 150000,
+          "transverseSpeedMetersPerSecond": 100,
+          "radiusMeters": 250
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0275,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 60156.25,
+        "falloffMeters": 10000.0,
+        "damageMultiplier": 4.359375,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 64.0,
+          "thermal": 0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 150215.0,
+        "centreDistanceMeters": 150500.0,
+        "angularSpeedRadPerSecond": 0.000664451827242525
+      },
+      "rangeFactor": 3.8434925087804366e-25,
+      "trackingFactor": 0.999595424847658,
+      "hitProbability": 3.841937527213171e-25,
+      "meanDamageMultiplier": 1.1525812581639514e-24,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 279.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 279.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 69.75,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 69.75
+        },
+        "expectedShot": {
+          "em": 3.2157017102774247e-22,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 3.2157017102774247e-22
+        },
+        "expectedHpPerSecond": {
+          "em": 8.039254275693562e-23,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 8.039254275693562e-23
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 279.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 279.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 69.75,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 69.75
+        },
+        "expectedShot": {
+          "em": 3.2157017102774247e-22,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 3.2157017102774247e-22
+        },
+        "expectedHpPerSecond": {
+          "em": 8.039254275693562e-23,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 8.039254275693562e-23
+        }
+      }
+    },
+    {
+      "id": "sentry-23525-5-False-1-high-transverse",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23525,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 5000,
+          "transverseSpeedMetersPerSecond": 1200,
+          "radiusMeters": 35
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0275,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 60156.25,
+        "falloffMeters": 10000.0,
+        "damageMultiplier": 4.359375,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 64.0,
+          "thermal": 0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 5215.0,
+        "centreDistanceMeters": 5285.0,
+        "angularSpeedRadPerSecond": 0.22705771050141912
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 0.0,
+      "hitProbability": 0.0,
+      "meanDamageMultiplier": 0.0,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 279.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 279.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 69.75,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 69.75
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 279.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 279.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 69.75,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 69.75
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      }
+    },
+    {
+      "id": "sentry-23525-5-False-1-small-signature",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23525,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 5,
+          "rangeMeters": 30000,
+          "transverseSpeedMetersPerSecond": 200,
+          "radiusMeters": 10
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0275,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 60156.25,
+        "falloffMeters": 10000.0,
+        "damageMultiplier": 4.359375,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 64.0,
+          "thermal": 0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 30215.0,
+        "centreDistanceMeters": 30260.0,
+        "angularSpeedRadPerSecond": 0.006609385327164574
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 5.157867887408653e-112,
+      "hitProbability": 5.157867887408653e-112,
+      "meanDamageMultiplier": 1.547360366222596e-111,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 279.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 279.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 69.75,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 69.75
+        },
+        "expectedShot": {
+          "em": 4.317135421761043e-109,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 4.317135421761043e-109
+        },
+        "expectedHpPerSecond": {
+          "em": 1.0792838554402608e-109,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 1.0792838554402608e-109
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 279.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 279.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 69.75,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 69.75
+        },
+        "expectedShot": {
+          "em": 4.317135421761043e-109,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 4.317135421761043e-109
+        },
+        "expectedHpPerSecond": {
+          "em": 1.0792838554402608e-109,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 1.0792838554402608e-109
+        }
+      }
+    },
+    {
+      "id": "sentry-23525-5-False-1-large-signature",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23525,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 1000,
+          "rangeMeters": 30000,
+          "transverseSpeedMetersPerSecond": 200,
+          "radiusMeters": 500
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0275,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 60156.25,
+        "falloffMeters": 10000.0,
+        "damageMultiplier": 4.359375,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 64.0,
+          "thermal": 0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 30215.0,
+        "centreDistanceMeters": 30750.0,
+        "angularSpeedRadPerSecond": 0.0065040650406504065
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 0.9938155171394435,
+      "hitProbability": 0.9938155171394435,
+      "meanDamageMultiplier": 1.005854244451897,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 279.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 279.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 69.75,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 69.75
+        },
+        "expectedShot": {
+          "em": 280.63333420207925,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 280.63333420207925
+        },
+        "expectedHpPerSecond": {
+          "em": 70.15833355051981,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 70.15833355051981
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 279.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 279.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 69.75,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 69.75
+        },
+        "expectedShot": {
+          "em": 280.63333420207925,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 280.63333420207925
+        },
+        "expectedHpPerSecond": {
+          "em": 70.15833355051981,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 70.15833355051981
+        }
+      }
+    },
+    {
+      "id": "sentry-23559-5-False-1-near-zero-transverse",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23559,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 400,
+          "rangeMeters": 500,
+          "transverseSpeedMetersPerSecond": 0,
+          "radiusMeters": 250
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.01375,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 85937.5,
+        "falloffMeters": 35000.0,
+        "damageMultiplier": 3.9374999999999996,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 64.0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 715.0,
+        "centreDistanceMeters": 1000.0,
+        "angularSpeedRadPerSecond": 0.0
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 1.0,
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 251.99999999999997,
+          "explosive": 0.0,
+          "total": 251.99999999999997
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 62.99999999999999,
+          "explosive": 0.0,
+          "total": 62.99999999999999
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 255.79259999999996,
+          "explosive": 0.0,
+          "total": 255.79259999999996
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 63.94814999999999,
+          "explosive": 0.0,
+          "total": 63.94814999999999
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 251.99999999999997,
+          "explosive": 0.0,
+          "total": 251.99999999999997
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 62.99999999999999,
+          "explosive": 0.0,
+          "total": 62.99999999999999
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 255.79259999999996,
+          "explosive": 0.0,
+          "total": 255.79259999999996
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 63.94814999999999,
+          "explosive": 0.0,
+          "total": 63.94814999999999
+        }
+      }
+    },
+    {
+      "id": "sentry-23559-5-False-1-far",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23559,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 400,
+          "rangeMeters": 150000,
+          "transverseSpeedMetersPerSecond": 100,
+          "radiusMeters": 250
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.01375,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 85937.5,
+        "falloffMeters": 35000.0,
+        "damageMultiplier": 3.9374999999999996,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 64.0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 150215.0,
+        "centreDistanceMeters": 150500.0,
+        "angularSpeedRadPerSecond": 0.000664451827242525
+      },
+      "rangeFactor": 0.096539806811942,
+      "trackingFactor": 0.9983826812120968,
+      "hitProbability": 0.09638367116860451,
+      "meanDamageMultiplier": 0.07692290490658506,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 251.99999999999997,
+          "explosive": 0.0,
+          "total": 251.99999999999997
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 62.99999999999999,
+          "explosive": 0.0,
+          "total": 62.99999999999999
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 19.38457203645943,
+          "explosive": 0.0,
+          "total": 19.38457203645943
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 4.846143009114858,
+          "explosive": 0.0,
+          "total": 4.846143009114858
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 251.99999999999997,
+          "explosive": 0.0,
+          "total": 251.99999999999997
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 62.99999999999999,
+          "explosive": 0.0,
+          "total": 62.99999999999999
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 19.38457203645943,
+          "explosive": 0.0,
+          "total": 19.38457203645943
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 4.846143009114858,
+          "explosive": 0.0,
+          "total": 4.846143009114858
+        }
+      }
+    },
+    {
+      "id": "sentry-23559-5-False-1-high-transverse",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23559,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 5000,
+          "transverseSpeedMetersPerSecond": 1200,
+          "radiusMeters": 35
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.01375,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 85937.5,
+        "falloffMeters": 35000.0,
+        "damageMultiplier": 3.9374999999999996,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 64.0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 5215.0,
+        "centreDistanceMeters": 5285.0,
+        "angularSpeedRadPerSecond": 0.22705771050141912
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 0.0,
+      "hitProbability": 0.0,
+      "meanDamageMultiplier": 0.0,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 251.99999999999997,
+          "explosive": 0.0,
+          "total": 251.99999999999997
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 62.99999999999999,
+          "explosive": 0.0,
+          "total": 62.99999999999999
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 251.99999999999997,
+          "explosive": 0.0,
+          "total": 251.99999999999997
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 62.99999999999999,
+          "explosive": 0.0,
+          "total": 62.99999999999999
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      }
+    },
+    {
+      "id": "sentry-23559-5-False-1-small-signature",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23559,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 5,
+          "rangeMeters": 30000,
+          "transverseSpeedMetersPerSecond": 200,
+          "radiusMeters": 10
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.01375,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 85937.5,
+        "falloffMeters": 35000.0,
+        "damageMultiplier": 3.9374999999999996,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 64.0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 30215.0,
+        "centreDistanceMeters": 30260.0,
+        "angularSpeedRadPerSecond": 0.006609385327164574
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 0.0,
+      "hitProbability": 0.0,
+      "meanDamageMultiplier": 0.0,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 251.99999999999997,
+          "explosive": 0.0,
+          "total": 251.99999999999997
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 62.99999999999999,
+          "explosive": 0.0,
+          "total": 62.99999999999999
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 251.99999999999997,
+          "explosive": 0.0,
+          "total": 251.99999999999997
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 62.99999999999999,
+          "explosive": 0.0,
+          "total": 62.99999999999999
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      }
+    },
+    {
+      "id": "sentry-23559-5-False-1-large-signature",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23559,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 1000,
+          "rangeMeters": 30000,
+          "transverseSpeedMetersPerSecond": 200,
+          "radiusMeters": 500
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.01375,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 85937.5,
+        "falloffMeters": 35000.0,
+        "damageMultiplier": 3.9374999999999996,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 64.0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 30215.0,
+        "centreDistanceMeters": 30750.0,
+        "angularSpeedRadPerSecond": 0.0065040650406504065
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 0.9754906108180325,
+      "hitProbability": 0.9754906108180325,
+      "meanDamageMultiplier": 0.978831365197905,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 251.99999999999997,
+          "explosive": 0.0,
+          "total": 251.99999999999997
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 62.99999999999999,
+          "explosive": 0.0,
+          "total": 62.99999999999999
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 246.66550402987204,
+          "explosive": 0.0,
+          "total": 246.66550402987204
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 61.66637600746801,
+          "explosive": 0.0,
+          "total": 61.66637600746801
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 251.99999999999997,
+          "explosive": 0.0,
+          "total": 251.99999999999997
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 62.99999999999999,
+          "explosive": 0.0,
+          "total": 62.99999999999999
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 246.66550402987204,
+          "explosive": 0.0,
+          "total": 246.66550402987204
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 61.66637600746801,
+          "explosive": 0.0,
+          "total": 61.66637600746801
+        }
+      }
+    },
+    {
+      "id": "sentry-23561-5-False-1-near-zero-transverse",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23561,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 400,
+          "rangeMeters": 500,
+          "transverseSpeedMetersPerSecond": 0,
+          "radiusMeters": 250
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0385,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 25781.25,
+        "falloffMeters": 25000.0,
+        "damageMultiplier": 4.640625,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 64.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 715.0,
+        "centreDistanceMeters": 1000.0,
+        "angularSpeedRadPerSecond": 0.0
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 1.0,
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 297.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 297.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 74.25,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 74.25
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 301.46985,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 301.46985
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 75.3674625,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 75.3674625
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 297.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 297.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 74.25,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 74.25
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 301.46985,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 301.46985
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 75.3674625,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 75.3674625
+        }
+      }
+    },
+    {
+      "id": "sentry-23561-5-False-1-far",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23561,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 400,
+          "rangeMeters": 150000,
+          "transverseSpeedMetersPerSecond": 100,
+          "radiusMeters": 250
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0385,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 25781.25,
+        "falloffMeters": 25000.0,
+        "damageMultiplier": 4.640625,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 64.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 150215.0,
+        "centreDistanceMeters": 150500.0,
+        "angularSpeedRadPerSecond": 0.000664451827242525
+      },
+      "rangeFactor": 3.485611399429531e-08,
+      "trackingFactor": 0.9997935636502278,
+      "hitProbability": 3.484891842535508e-08,
+      "meanDamageMultiplier": 1.0454675527606524e-07,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 297.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 297.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 74.25,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 74.25
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 3.105038631699138e-05,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 3.105038631699138e-05
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 7.762596579247845e-06,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 7.762596579247845e-06
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 297.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 297.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 74.25,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 74.25
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 3.105038631699138e-05,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 3.105038631699138e-05
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 7.762596579247845e-06,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 7.762596579247845e-06
+        }
+      }
+    },
+    {
+      "id": "sentry-23561-5-False-1-high-transverse",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23561,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 5000,
+          "transverseSpeedMetersPerSecond": 1200,
+          "radiusMeters": 35
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0385,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 25781.25,
+        "falloffMeters": 25000.0,
+        "damageMultiplier": 4.640625,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 64.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 5215.0,
+        "centreDistanceMeters": 5285.0,
+        "angularSpeedRadPerSecond": 0.22705771050141912
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 0.0,
+      "hitProbability": 0.0,
+      "meanDamageMultiplier": 0.0,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 297.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 297.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 74.25,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 74.25
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 297.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 297.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 74.25,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 74.25
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      }
+    },
+    {
+      "id": "sentry-23561-5-False-1-small-signature",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23561,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 5,
+          "rangeMeters": 30000,
+          "transverseSpeedMetersPerSecond": 200,
+          "radiusMeters": 10
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0385,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 25781.25,
+        "falloffMeters": 25000.0,
+        "damageMultiplier": 4.640625,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 64.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 30215.0,
+        "centreDistanceMeters": 30260.0,
+        "angularSpeedRadPerSecond": 0.006609385327164574
+      },
+      "rangeFactor": 0.9784343627385765,
+      "trackingFactor": 1.66206524575379e-57,
+      "hitProbability": 1.6262217495590453e-57,
+      "meanDamageMultiplier": 4.878665248677136e-57,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 297.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 297.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 74.25,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 74.25
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 1.4489635788571094e-54,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 1.4489635788571094e-54
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 3.6224089471427736e-55,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 3.6224089471427736e-55
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 297.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 297.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 74.25,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 74.25
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 1.4489635788571094e-54,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 1.4489635788571094e-54
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 3.6224089471427736e-55,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 3.6224089471427736e-55
+        }
+      }
+    },
+    {
+      "id": "sentry-23561-5-False-1-large-signature",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23561,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 1000,
+          "rangeMeters": 30000,
+          "transverseSpeedMetersPerSecond": 200,
+          "radiusMeters": 500
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0385,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 25781.25,
+        "falloffMeters": 25000.0,
+        "damageMultiplier": 4.640625,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 64.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 30215.0,
+        "centreDistanceMeters": 30750.0,
+        "angularSpeedRadPerSecond": 0.0065040650406504065
+      },
+      "rangeFactor": 0.9784343627385765,
+      "trackingFactor": 0.9968398578804712,
+      "hitProbability": 0.9753423710976921,
+      "meanDamageMultiplier": 0.9786141322671031,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 297.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 297.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 74.25,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 74.25
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 290.64839728332964,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 290.64839728332964
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 72.66209932083241,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 72.66209932083241
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 297.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 297.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 74.25,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 74.25
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 290.64839728332964,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 290.64839728332964
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 72.66209932083241,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 72.66209932083241
+        }
+      }
+    },
+    {
+      "id": "sentry-23563-5-False-1-near-zero-transverse",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23563,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 400,
+          "rangeMeters": 500,
+          "transverseSpeedMetersPerSecond": 0,
+          "radiusMeters": 250
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.01925,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 51562.5,
+        "falloffMeters": 45000.0,
+        "damageMultiplier": 4.078125,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 0,
+          "explosive": 64.0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 715.0,
+        "centreDistanceMeters": 1000.0,
+        "angularSpeedRadPerSecond": 0.0
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 1.0,
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 261.0,
+          "total": 261.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 65.25,
+          "total": 65.25
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 264.92805,
+          "total": 264.92805
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 66.2320125,
+          "total": 66.2320125
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 261.0,
+          "total": 261.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 65.25,
+          "total": 65.25
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 264.92805,
+          "total": 264.92805
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 66.2320125,
+          "total": 66.2320125
+        }
+      }
+    },
+    {
+      "id": "sentry-23563-5-False-1-far",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23563,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 400,
+          "rangeMeters": 150000,
+          "transverseSpeedMetersPerSecond": 100,
+          "radiusMeters": 250
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.01925,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 51562.5,
+        "falloffMeters": 45000.0,
+        "damageMultiplier": 4.078125,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 0,
+          "explosive": 64.0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 150215.0,
+        "centreDistanceMeters": 150500.0,
+        "angularSpeedRadPerSecond": 0.000664451827242525
+      },
+      "rangeFactor": 0.035745814726215935,
+      "trackingFactor": 0.9991745102615217,
+      "hitProbability": 0.0357163069229659,
+      "meanDamageMultiplier": 0.04318881768236104,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 261.0,
+          "total": 261.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 65.25,
+          "total": 65.25
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 11.27228141509623,
+          "total": 11.27228141509623
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 2.8180703537740577,
+          "total": 2.8180703537740577
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 261.0,
+          "total": 261.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 65.25,
+          "total": 65.25
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 11.27228141509623,
+          "total": 11.27228141509623
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 2.8180703537740577,
+          "total": 2.8180703537740577
+        }
+      }
+    },
+    {
+      "id": "sentry-23563-5-False-1-high-transverse",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23563,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 5000,
+          "transverseSpeedMetersPerSecond": 1200,
+          "radiusMeters": 35
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.01925,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 51562.5,
+        "falloffMeters": 45000.0,
+        "damageMultiplier": 4.078125,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 0,
+          "explosive": 64.0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 5215.0,
+        "centreDistanceMeters": 5285.0,
+        "angularSpeedRadPerSecond": 0.22705771050141912
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 0.0,
+      "hitProbability": 0.0,
+      "meanDamageMultiplier": 0.0,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 261.0,
+          "total": 261.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 65.25,
+          "total": 65.25
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 261.0,
+          "total": 261.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 65.25,
+          "total": 65.25
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      }
+    },
+    {
+      "id": "sentry-23563-5-False-1-small-signature",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23563,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 5,
+          "rangeMeters": 30000,
+          "transverseSpeedMetersPerSecond": 200,
+          "radiusMeters": 10
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.01925,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 51562.5,
+        "falloffMeters": 45000.0,
+        "damageMultiplier": 4.078125,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 0,
+          "explosive": 64.0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 30215.0,
+        "centreDistanceMeters": 30260.0,
+        "angularSpeedRadPerSecond": 0.006609385327164574
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 7.631190119843185e-228,
+      "hitProbability": 7.631190119843185e-228,
+      "meanDamageMultiplier": 2.2893570359529554e-227,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 261.0,
+          "total": 261.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 65.25,
+          "total": 65.25
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 5.975221863837213e-225,
+          "total": 5.975221863837213e-225
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 1.4938054659593033e-225,
+          "total": 1.4938054659593033e-225
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 261.0,
+          "total": 261.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 65.25,
+          "total": 65.25
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 5.975221863837213e-225,
+          "total": 5.975221863837213e-225
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 1.4938054659593033e-225,
+          "total": 1.4938054659593033e-225
+        }
+      }
+    },
+    {
+      "id": "sentry-23563-5-False-1-large-signature",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23563,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 1000,
+          "rangeMeters": 30000,
+          "transverseSpeedMetersPerSecond": 200,
+          "radiusMeters": 500
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.01925,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 51562.5,
+        "falloffMeters": 45000.0,
+        "damageMultiplier": 4.078125,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 0,
+          "explosive": 64.0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 30215.0,
+        "centreDistanceMeters": 30750.0,
+        "angularSpeedRadPerSecond": 0.0065040650406504065
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 0.9874192243758941,
+      "hitProbability": 0.9874192243758941,
+      "meanDamageMultiplier": 0.9963837822777343,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 261.0,
+          "total": 261.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 65.25,
+          "total": 65.25
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 260.0561671744886,
+          "total": 260.0561671744886
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 65.01404179362216,
+          "total": 65.01404179362216
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 261.0,
+          "total": 261.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 65.25,
+          "total": 65.25
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 260.0561671744886,
+          "total": 260.0561671744886
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 65.01404179362216,
+          "total": 65.01404179362216
+        }
+      }
+    },
+    {
+      "id": "sentry-28209-5-False-1-near-zero-transverse",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28209,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 400,
+          "rangeMeters": 500,
+          "transverseSpeedMetersPerSecond": 0,
+          "radiusMeters": 250
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0165,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 103125.0,
+        "falloffMeters": 42000.0,
+        "damageMultiplier": 4.33125,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 64.0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 715.0,
+        "centreDistanceMeters": 1000.0,
+        "angularSpeedRadPerSecond": 0.0
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 1.0,
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 277.2,
+          "explosive": 0.0,
+          "total": 277.2
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 69.3,
+          "explosive": 0.0,
+          "total": 69.3
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 281.37185999999997,
+          "explosive": 0.0,
+          "total": 281.37185999999997
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 70.34296499999999,
+          "explosive": 0.0,
+          "total": 70.34296499999999
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 277.2,
+          "explosive": 0.0,
+          "total": 277.2
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 69.3,
+          "explosive": 0.0,
+          "total": 69.3
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 281.37185999999997,
+          "explosive": 0.0,
+          "total": 281.37185999999997
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 70.34296499999999,
+          "explosive": 0.0,
+          "total": 70.34296499999999
+        }
+      }
+    },
+    {
+      "id": "sentry-28209-5-False-1-far",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28209,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 400,
+          "rangeMeters": 150000,
+          "transverseSpeedMetersPerSecond": 100,
+          "radiusMeters": 250
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0165,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 103125.0,
+        "falloffMeters": 42000.0,
+        "damageMultiplier": 4.33125,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 64.0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 150215.0,
+        "centreDistanceMeters": 150500.0,
+        "angularSpeedRadPerSecond": 0.000664451827242525
+      },
+      "rangeFactor": 0.41839337598718623,
+      "trackingFactor": 0.9988765842407413,
+      "hitProbability": 0.4179233462750328,
+      "meanDamageMultiplier": 0.31716240135562657,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 277.2,
+          "explosive": 0.0,
+          "total": 277.2
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 69.3,
+          "explosive": 0.0,
+          "total": 69.3
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 87.91741765577969,
+          "explosive": 0.0,
+          "total": 87.91741765577969
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 21.97935441394492,
+          "explosive": 0.0,
+          "total": 21.97935441394492
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 277.2,
+          "explosive": 0.0,
+          "total": 277.2
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 69.3,
+          "explosive": 0.0,
+          "total": 69.3
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 87.91741765577969,
+          "explosive": 0.0,
+          "total": 87.91741765577969
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 21.97935441394492,
+          "explosive": 0.0,
+          "total": 21.97935441394492
+        }
+      }
+    },
+    {
+      "id": "sentry-28209-5-False-1-high-transverse",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28209,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 5000,
+          "transverseSpeedMetersPerSecond": 1200,
+          "radiusMeters": 35
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0165,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 103125.0,
+        "falloffMeters": 42000.0,
+        "damageMultiplier": 4.33125,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 64.0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 5215.0,
+        "centreDistanceMeters": 5285.0,
+        "angularSpeedRadPerSecond": 0.22705771050141912
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 0.0,
+      "hitProbability": 0.0,
+      "meanDamageMultiplier": 0.0,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 277.2,
+          "explosive": 0.0,
+          "total": 277.2
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 69.3,
+          "explosive": 0.0,
+          "total": 69.3
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 277.2,
+          "explosive": 0.0,
+          "total": 277.2
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 69.3,
+          "explosive": 0.0,
+          "total": 69.3
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      }
+    },
+    {
+      "id": "sentry-28209-5-False-1-small-signature",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28209,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 5,
+          "rangeMeters": 30000,
+          "transverseSpeedMetersPerSecond": 200,
+          "radiusMeters": 10
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0165,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 103125.0,
+        "falloffMeters": 42000.0,
+        "damageMultiplier": 4.33125,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 64.0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 30215.0,
+        "centreDistanceMeters": 30260.0,
+        "angularSpeedRadPerSecond": 0.006609385327164574
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 7.3785804477902e-310,
+      "hitProbability": 7.3785804477902e-310,
+      "meanDamageMultiplier": 2.21357413433706e-309,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 277.2,
+          "explosive": 0.0,
+          "total": 277.2
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 69.3,
+          "explosive": 0.0,
+          "total": 69.3
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 6.136027500382324e-307,
+          "explosive": 0.0,
+          "total": 6.136027500382324e-307
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 1.534006875095581e-307,
+          "explosive": 0.0,
+          "total": 1.534006875095581e-307
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 277.2,
+          "explosive": 0.0,
+          "total": 277.2
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 69.3,
+          "explosive": 0.0,
+          "total": 69.3
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 6.136027500382324e-307,
+          "explosive": 0.0,
+          "total": 6.136027500382324e-307
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 1.534006875095581e-307,
+          "explosive": 0.0,
+          "total": 1.534006875095581e-307
+        }
+      }
+    },
+    {
+      "id": "sentry-28209-5-False-1-large-signature",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28209,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 1000,
+          "rangeMeters": 30000,
+          "transverseSpeedMetersPerSecond": 200,
+          "radiusMeters": 500
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0165,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 103125.0,
+        "falloffMeters": 42000.0,
+        "damageMultiplier": 4.33125,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 64.0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 30215.0,
+        "centreDistanceMeters": 30750.0,
+        "angularSpeedRadPerSecond": 0.0065040650406504065
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 0.9829151685507436,
+      "hitProbability": 0.9829151685507436,
+      "meanDamageMultiplier": 0.9897395468734327,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 277.2,
+          "explosive": 0.0,
+          "total": 277.2
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 69.3,
+          "explosive": 0.0,
+          "total": 69.3
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 274.3558023933155,
+          "explosive": 0.0,
+          "total": 274.3558023933155
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 68.58895059832888,
+          "explosive": 0.0,
+          "total": 68.58895059832888
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 277.2,
+          "explosive": 0.0,
+          "total": 277.2
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 69.3,
+          "explosive": 0.0,
+          "total": 69.3
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 274.3558023933155,
+          "explosive": 0.0,
+          "total": 274.3558023933155
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 68.58895059832888,
+          "explosive": 0.0,
+          "total": 68.58895059832888
+        }
+      }
+    },
+    {
+      "id": "sentry-28211-5-False-1-near-zero-transverse",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28211,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 400,
+          "rangeMeters": 500,
+          "transverseSpeedMetersPerSecond": 0,
+          "radiusMeters": 250
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0462,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 30937.5,
+        "falloffMeters": 30000.0,
+        "damageMultiplier": 5.1046875,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 64.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 715.0,
+        "centreDistanceMeters": 1000.0,
+        "angularSpeedRadPerSecond": 0.0
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 1.0,
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 326.7,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 326.7
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 81.675,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 81.675
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 331.616835,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 331.616835
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 82.90420875,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 82.90420875
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 326.7,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 326.7
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 81.675,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 81.675
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 331.616835,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 331.616835
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 82.90420875,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 82.90420875
+        }
+      }
+    },
+    {
+      "id": "sentry-28211-5-False-1-far",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28211,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 400,
+          "rangeMeters": 150000,
+          "transverseSpeedMetersPerSecond": 100,
+          "radiusMeters": 250
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0462,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 30937.5,
+        "falloffMeters": 30000.0,
+        "damageMultiplier": 5.1046875,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 64.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 150215.0,
+        "centreDistanceMeters": 150500.0,
+        "angularSpeedRadPerSecond": 0.000664451827242525
+      },
+      "rangeFactor": 1.743186748195975e-05,
+      "trackingFactor": 0.9998566369019931,
+      "hitProbability": 1.742936839543349e-05,
+      "meanDamageMultiplier": 5.228810518630048e-05,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 326.7,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 326.7
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 81.675,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 81.675
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.017082523964364365,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.017082523964364365
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.004270630991091091,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.004270630991091091
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 326.7,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 326.7
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 81.675,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 81.675
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.017082523964364365,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.017082523964364365
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.004270630991091091,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.004270630991091091
+        }
+      }
+    },
+    {
+      "id": "sentry-28211-5-False-1-high-transverse",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28211,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 5000,
+          "transverseSpeedMetersPerSecond": 1200,
+          "radiusMeters": 35
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0462,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 30937.5,
+        "falloffMeters": 30000.0,
+        "damageMultiplier": 5.1046875,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 64.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 5215.0,
+        "centreDistanceMeters": 5285.0,
+        "angularSpeedRadPerSecond": 0.22705771050141912
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 0.0,
+      "hitProbability": 0.0,
+      "meanDamageMultiplier": 0.0,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 326.7,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 326.7
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 81.675,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 81.675
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 326.7,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 326.7
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 81.675,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 81.675
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      }
+    },
+    {
+      "id": "sentry-28211-5-False-1-small-signature",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28211,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 5,
+          "rangeMeters": 30000,
+          "transverseSpeedMetersPerSecond": 200,
+          "radiusMeters": 10
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0462,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 30937.5,
+        "falloffMeters": 30000.0,
+        "damageMultiplier": 5.1046875,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 64.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 30215.0,
+        "centreDistanceMeters": 30260.0,
+        "angularSpeedRadPerSecond": 0.006609385327164574
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 3.714449788022563e-40,
+      "hitProbability": 3.714449788022563e-40,
+      "meanDamageMultiplier": 1.1143349364067688e-39,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 326.7,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 326.7
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 81.675,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 81.675
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 3.6405322372409136e-37,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 3.6405322372409136e-37
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 9.101330593102284e-38,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 9.101330593102284e-38
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 326.7,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 326.7
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 81.675,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 81.675
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 3.6405322372409136e-37,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 3.6405322372409136e-37
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 9.101330593102284e-38,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 9.101330593102284e-38
+        }
+      }
+    },
+    {
+      "id": "sentry-28211-5-False-1-large-signature",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28211,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 1000,
+          "rangeMeters": 30000,
+          "transverseSpeedMetersPerSecond": 200,
+          "radiusMeters": 500
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0462,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 30937.5,
+        "falloffMeters": 30000.0,
+        "damageMultiplier": 5.1046875,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 64.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 30215.0,
+        "centreDistanceMeters": 30750.0,
+        "angularSpeedRadPerSecond": 0.0065040650406504065
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 0.9978043958773619,
+      "hitProbability": 0.9978043958773619,
+      "meanDamageMultiplier": 1.0117809601960008,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 326.7,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 326.7
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 81.675,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 81.675
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 330.54883969603344,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 330.54883969603344
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 82.63720992400836,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 82.63720992400836
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 326.7,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 326.7
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 81.675,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 81.675
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 330.54883969603344,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 330.54883969603344
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 82.63720992400836,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 82.63720992400836
+        }
+      }
+    },
+    {
+      "id": "sentry-28213-5-False-1-near-zero-transverse",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28213,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 400,
+          "rangeMeters": 500,
+          "transverseSpeedMetersPerSecond": 0,
+          "radiusMeters": 250
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.033,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 72187.5,
+        "falloffMeters": 12000.0,
+        "damageMultiplier": 4.7953125000000005,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 64.0,
+          "thermal": 0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 715.0,
+        "centreDistanceMeters": 1000.0,
+        "angularSpeedRadPerSecond": 0.0
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 1.0,
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 306.90000000000003,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 306.90000000000003
+        },
+        "unconditionedHpPerSecond": {
+          "em": 76.72500000000001,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 76.72500000000001
+        },
+        "expectedShot": {
+          "em": 311.51884500000006,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 311.51884500000006
+        },
+        "expectedHpPerSecond": {
+          "em": 77.87971125000001,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 77.87971125000001
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 306.90000000000003,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 306.90000000000003
+        },
+        "unconditionedHpPerSecond": {
+          "em": 76.72500000000001,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 76.72500000000001
+        },
+        "expectedShot": {
+          "em": 311.51884500000006,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 311.51884500000006
+        },
+        "expectedHpPerSecond": {
+          "em": 77.87971125000001,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 77.87971125000001
+        }
+      }
+    },
+    {
+      "id": "sentry-28213-5-False-1-far",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28213,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 400,
+          "rangeMeters": 150000,
+          "transverseSpeedMetersPerSecond": 100,
+          "radiusMeters": 250
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.033,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 72187.5,
+        "falloffMeters": 12000.0,
+        "damageMultiplier": 4.7953125000000005,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 64.0,
+          "thermal": 0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 150215.0,
+        "centreDistanceMeters": 150500.0,
+        "angularSpeedRadPerSecond": 0.000664451827242525
+      },
+      "rangeFactor": 1.8728927865975565e-13,
+      "trackingFactor": 0.999719027664185,
+      "hitProbability": 1.872366555536575e-13,
+      "meanDamageMultiplier": 5.617099666609724e-13,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 306.90000000000003,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 306.90000000000003
+        },
+        "unconditionedHpPerSecond": {
+          "em": 76.72500000000001,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 76.72500000000001
+        },
+        "expectedShot": {
+          "em": 1.7238878876825246e-10,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 1.7238878876825246e-10
+        },
+        "expectedHpPerSecond": {
+          "em": 4.3097197192063114e-11,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 4.3097197192063114e-11
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 306.90000000000003,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 306.90000000000003
+        },
+        "unconditionedHpPerSecond": {
+          "em": 76.72500000000001,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 76.72500000000001
+        },
+        "expectedShot": {
+          "em": 1.7238878876825246e-10,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 1.7238878876825246e-10
+        },
+        "expectedHpPerSecond": {
+          "em": 4.3097197192063114e-11,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 4.3097197192063114e-11
+        }
+      }
+    },
+    {
+      "id": "sentry-28213-5-False-1-high-transverse",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28213,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 5000,
+          "transverseSpeedMetersPerSecond": 1200,
+          "radiusMeters": 35
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.033,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 72187.5,
+        "falloffMeters": 12000.0,
+        "damageMultiplier": 4.7953125000000005,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 64.0,
+          "thermal": 0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 5215.0,
+        "centreDistanceMeters": 5285.0,
+        "angularSpeedRadPerSecond": 0.22705771050141912
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 0.0,
+      "hitProbability": 0.0,
+      "meanDamageMultiplier": 0.0,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 306.90000000000003,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 306.90000000000003
+        },
+        "unconditionedHpPerSecond": {
+          "em": 76.72500000000001,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 76.72500000000001
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 306.90000000000003,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 306.90000000000003
+        },
+        "unconditionedHpPerSecond": {
+          "em": 76.72500000000001,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 76.72500000000001
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      }
+    },
+    {
+      "id": "sentry-28213-5-False-1-small-signature",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28213,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 5,
+          "rangeMeters": 30000,
+          "transverseSpeedMetersPerSecond": 200,
+          "radiusMeters": 10
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.033,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 72187.5,
+        "falloffMeters": 12000.0,
+        "damageMultiplier": 4.7953125000000005,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 64.0,
+          "thermal": 0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 30215.0,
+        "centreDistanceMeters": 30260.0,
+        "angularSpeedRadPerSecond": 0.006609385327164574
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 5.211865555327789e-78,
+      "hitProbability": 5.211865555327789e-78,
+      "meanDamageMultiplier": 1.5635596665983367e-77,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 306.90000000000003,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 306.90000000000003
+        },
+        "unconditionedHpPerSecond": {
+          "em": 76.72500000000001,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 76.72500000000001
+        },
+        "expectedShot": {
+          "em": 4.798564616790296e-75,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 4.798564616790296e-75
+        },
+        "expectedHpPerSecond": {
+          "em": 1.199641154197574e-75,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 1.199641154197574e-75
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 306.90000000000003,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 306.90000000000003
+        },
+        "unconditionedHpPerSecond": {
+          "em": 76.72500000000001,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 76.72500000000001
+        },
+        "expectedShot": {
+          "em": 4.798564616790296e-75,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 4.798564616790296e-75
+        },
+        "expectedHpPerSecond": {
+          "em": 1.199641154197574e-75,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 1.199641154197574e-75
+        }
+      }
+    },
+    {
+      "id": "sentry-28213-5-False-1-large-signature",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28213,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 1000,
+          "rangeMeters": 30000,
+          "transverseSpeedMetersPerSecond": 200,
+          "radiusMeters": 500
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.033,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 72187.5,
+        "falloffMeters": 12000.0,
+        "damageMultiplier": 4.7953125000000005,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 64.0,
+          "thermal": 0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 30215.0,
+        "centreDistanceMeters": 30750.0,
+        "angularSpeedRadPerSecond": 0.0065040650406504065
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 0.9957011513458321,
+      "hitProbability": 0.9957011513458321,
+      "meanDamageMultiplier": 1.0086539555551655,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 306.90000000000003,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 306.90000000000003
+        },
+        "unconditionedHpPerSecond": {
+          "em": 76.72500000000001,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 76.72500000000001
+        },
+        "expectedShot": {
+          "em": 309.5558989598803,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 309.5558989598803
+        },
+        "expectedHpPerSecond": {
+          "em": 77.38897473997008,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 77.38897473997008
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 306.90000000000003,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 306.90000000000003
+        },
+        "unconditionedHpPerSecond": {
+          "em": 76.72500000000001,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 76.72500000000001
+        },
+        "expectedShot": {
+          "em": 309.5558989598803,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 309.5558989598803
+        },
+        "expectedHpPerSecond": {
+          "em": 77.38897473997008,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 77.38897473997008
+        }
+      }
+    },
+    {
+      "id": "sentry-28215-5-False-1-near-zero-transverse",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28215,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 400,
+          "rangeMeters": 500,
+          "transverseSpeedMetersPerSecond": 0,
+          "radiusMeters": 250
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0231,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 61875.0,
+        "falloffMeters": 54000.0,
+        "damageMultiplier": 4.4859374999999995,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 0,
+          "explosive": 64.0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 715.0,
+        "centreDistanceMeters": 1000.0,
+        "angularSpeedRadPerSecond": 0.0
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 1.0,
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 287.09999999999997,
+          "total": 287.09999999999997
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 71.77499999999999,
+          "total": 71.77499999999999
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 291.42085499999996,
+          "total": 291.42085499999996
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 72.85521374999999,
+          "total": 72.85521374999999
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 287.09999999999997,
+          "total": 287.09999999999997
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 71.77499999999999,
+          "total": 71.77499999999999
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 291.42085499999996,
+          "total": 291.42085499999996
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 72.85521374999999,
+          "total": 72.85521374999999
+        }
+      }
+    },
+    {
+      "id": "sentry-28215-5-False-1-far",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28215,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 400,
+          "rangeMeters": 150000,
+          "transverseSpeedMetersPerSecond": 100,
+          "radiusMeters": 250
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0231,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 61875.0,
+        "falloffMeters": 54000.0,
+        "damageMultiplier": 4.4859374999999995,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 0,
+          "explosive": 64.0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 150215.0,
+        "centreDistanceMeters": 150500.0,
+        "angularSpeedRadPerSecond": 0.000664451827242525
+      },
+      "rangeFactor": 0.1564470505108213,
+      "trackingFactor": 0.9994266709140539,
+      "hitProbability": 0.15635735486635297,
+      "meanDamageMultiplier": 0.11388891509491426,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 287.09999999999997,
+          "total": 287.09999999999997
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 71.77499999999999,
+          "total": 71.77499999999999
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 32.697507523749884,
+          "total": 32.697507523749884
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 8.174376880937471,
+          "total": 8.174376880937471
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 287.09999999999997,
+          "total": 287.09999999999997
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 71.77499999999999,
+          "total": 71.77499999999999
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 32.697507523749884,
+          "total": 32.697507523749884
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 8.174376880937471,
+          "total": 8.174376880937471
+        }
+      }
+    },
+    {
+      "id": "sentry-28215-5-False-1-high-transverse",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28215,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 5000,
+          "transverseSpeedMetersPerSecond": 1200,
+          "radiusMeters": 35
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0231,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 61875.0,
+        "falloffMeters": 54000.0,
+        "damageMultiplier": 4.4859374999999995,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 0,
+          "explosive": 64.0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 5215.0,
+        "centreDistanceMeters": 5285.0,
+        "angularSpeedRadPerSecond": 0.22705771050141912
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 0.0,
+      "hitProbability": 0.0,
+      "meanDamageMultiplier": 0.0,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 287.09999999999997,
+          "total": 287.09999999999997
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 71.77499999999999,
+          "total": 71.77499999999999
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 287.09999999999997,
+          "total": 287.09999999999997
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 71.77499999999999,
+          "total": 71.77499999999999
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      }
+    },
+    {
+      "id": "sentry-28215-5-False-1-small-signature",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28215,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 5,
+          "rangeMeters": 30000,
+          "transverseSpeedMetersPerSecond": 200,
+          "radiusMeters": 10
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0231,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 61875.0,
+        "falloffMeters": 54000.0,
+        "damageMultiplier": 4.4859374999999995,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 0,
+          "explosive": 64.0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 30215.0,
+        "centreDistanceMeters": 30260.0,
+        "angularSpeedRadPerSecond": 0.006609385327164574
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 1.9036099568111277e-158,
+      "hitProbability": 1.9036099568111277e-158,
+      "meanDamageMultiplier": 5.710829870433383e-158,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 287.09999999999997,
+          "total": 287.09999999999997
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 71.77499999999999,
+          "total": 71.77499999999999
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 1.639579255801424e-155,
+          "total": 1.639579255801424e-155
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 4.09894813950356e-156,
+          "total": 4.09894813950356e-156
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 287.09999999999997,
+          "total": 287.09999999999997
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 71.77499999999999,
+          "total": 71.77499999999999
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 1.639579255801424e-155,
+          "total": 1.639579255801424e-155
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 4.09894813950356e-156,
+          "total": 4.09894813950356e-156
+        }
+      }
+    },
+    {
+      "id": "sentry-28215-5-False-1-large-signature",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28215,
+              "count": 1,
+              "active": 1
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 1000,
+          "rangeMeters": 30000,
+          "transverseSpeedMetersPerSecond": 200,
+          "radiusMeters": 500
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.0231,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 61875.0,
+        "falloffMeters": 54000.0,
+        "damageMultiplier": 4.4859374999999995,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 0,
+          "kinetic": 0,
+          "explosive": 64.0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 30215.0,
+        "centreDistanceMeters": 30750.0,
+        "angularSpeedRadPerSecond": 0.0065040650406504065
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 0.9912464652602694,
+      "hitProbability": 0.9912464652602694,
+      "meanDamageMultiplier": 1.002045545423021,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 287.09999999999997,
+          "total": 287.09999999999997
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 71.77499999999999,
+          "total": 71.77499999999999
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 287.6872760909493,
+          "total": 287.6872760909493
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 71.92181902273732,
+          "total": 71.92181902273732
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 287.09999999999997,
+          "total": 287.09999999999997
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 71.77499999999999,
+          "total": 71.77499999999999
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 287.6872760909493,
+          "total": 287.6872760909493
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 71.92181902273732,
+          "total": 71.92181902273732
+        }
+      }
+    },
+    {
+      "id": "sentry-23561-0-False-5-near-zero-transverse",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23561,
+              "count": 5,
+              "active": 5
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 0,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 400,
+          "rangeMeters": 500,
+          "transverseSpeedMetersPerSecond": 0,
+          "radiusMeters": 250
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.028,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 15000.0,
+        "falloffMeters": 25000.0,
+        "damageMultiplier": 1.65,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 64.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 715.0,
+        "centreDistanceMeters": 1000.0,
+        "angularSpeedRadPerSecond": 0.0
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 1.0,
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 528.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 528.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 132.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 132.0
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 535.9464,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 535.9464
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 133.9866,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 133.9866
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 105.60000000000001,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 105.60000000000001
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 26.400000000000002,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 26.400000000000002
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 107.18928000000001,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 107.18928000000001
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 26.797320000000003,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 26.797320000000003
+        }
+      }
+    },
+    {
+      "id": "sentry-23561-0-False-5-far",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23561,
+              "count": 5,
+              "active": 5
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 0,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 400,
+          "rangeMeters": 150000,
+          "transverseSpeedMetersPerSecond": 100,
+          "radiusMeters": 250
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.028,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 15000.0,
+        "falloffMeters": 25000.0,
+        "damageMultiplier": 1.65,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 64.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 150215.0,
+        "centreDistanceMeters": 150500.0,
+        "angularSpeedRadPerSecond": 0.000664451827242525
+      },
+      "rangeFactor": 1.563087882275589e-09,
+      "trackingFactor": 0.9996097421556714,
+      "hitProbability": 1.5624778749681561e-09,
+      "meanDamageMultiplier": 4.687433624904469e-09,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 528.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 528.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 132.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 132.0
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 2.4749649539495593e-06,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 2.4749649539495593e-06
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 6.187412384873898e-07,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 6.187412384873898e-07
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 105.60000000000001,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 105.60000000000001
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 26.400000000000002,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 26.400000000000002
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 4.949929907899119e-07,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 4.949929907899119e-07
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 1.2374824769747798e-07,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 1.2374824769747798e-07
+        }
+      }
+    },
+    {
+      "id": "sentry-23561-0-False-5-high-transverse",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23561,
+              "count": 5,
+              "active": 5
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 0,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 5000,
+          "transverseSpeedMetersPerSecond": 1200,
+          "radiusMeters": 35
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.028,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 15000.0,
+        "falloffMeters": 25000.0,
+        "damageMultiplier": 1.65,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 64.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 5215.0,
+        "centreDistanceMeters": 5285.0,
+        "angularSpeedRadPerSecond": 0.22705771050141912
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 0.0,
+      "hitProbability": 0.0,
+      "meanDamageMultiplier": 0.0,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 528.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 528.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 132.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 132.0
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 105.60000000000001,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 105.60000000000001
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 26.400000000000002,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 26.400000000000002
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      }
+    },
+    {
+      "id": "sentry-23561-0-False-5-small-signature",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23561,
+              "count": 5,
+              "active": 5
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 0,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 5,
+          "rangeMeters": 30000,
+          "transverseSpeedMetersPerSecond": 200,
+          "radiusMeters": 10
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.028,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 15000.0,
+        "falloffMeters": 25000.0,
+        "damageMultiplier": 1.65,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 64.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 30215.0,
+        "centreDistanceMeters": 30260.0,
+        "angularSpeedRadPerSecond": 0.006609385327164574
+      },
+      "rangeFactor": 0.7735712270807948,
+      "trackingFactor": 4.482680173254611e-108,
+      "hitProbability": 3.46767240223532e-108,
+      "meanDamageMultiplier": 1.040301720670596e-107,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 528.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 528.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 132.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 132.0
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 5.492793085140747e-105,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 5.492793085140747e-105
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 1.3731982712851867e-105,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 1.3731982712851867e-105
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 105.60000000000001,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 105.60000000000001
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 26.400000000000002,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 26.400000000000002
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 1.0985586170281495e-105,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 1.0985586170281495e-105
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 2.746396542570374e-106,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 2.746396542570374e-106
+        }
+      }
+    },
+    {
+      "id": "sentry-23561-0-False-5-large-signature",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 23561,
+              "count": 5,
+              "active": 5
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 0,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 1000,
+          "rangeMeters": 30000,
+          "transverseSpeedMetersPerSecond": 200,
+          "radiusMeters": 500
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.028,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 15000.0,
+        "falloffMeters": 25000.0,
+        "damageMultiplier": 1.65,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 64.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 30215.0,
+        "centreDistanceMeters": 30750.0,
+        "angularSpeedRadPerSecond": 0.0065040650406504065
+      },
+      "rangeFactor": 0.7735712270807948,
+      "trackingFactor": 0.9940337650968558,
+      "hitProbability": 0.7689559194257173,
+      "meanDamageMultiplier": 0.6974850035285265,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 528.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 528.0
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 132.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 132.0
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 368.272081863062,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 368.272081863062
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 92.0680204657655,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 92.0680204657655
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 105.60000000000001,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 105.60000000000001
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 26.400000000000002,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 26.400000000000002
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 73.6544163726124,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 73.6544163726124
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 18.4136040931531,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 18.4136040931531
+        }
+      }
+    },
+    {
+      "id": "sentry-28211-5-True-5-near-zero-transverse",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 4405,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 4405,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 24438,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "med",
+              "index": 1,
+              "typeId": 24438,
+              "state": "active",
+              "chargeTypeId": 28999
+            }
+          ],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28211,
+              "count": 5,
+              "active": 5
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 400,
+          "rangeMeters": 500,
+          "transverseSpeedMetersPerSecond": 0,
+          "radiusMeters": 250
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.06006,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 35578.125,
+        "falloffMeters": 39000.0,
+        "damageMultiplier": 7.247096069939582,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 64.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 715.0,
+        "centreDistanceMeters": 1000.0,
+        "angularSpeedRadPerSecond": 0.0
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 1.0,
+      "hitProbability": 1.0,
+      "meanDamageMultiplier": 1.01505,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 2319.070742380666,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 2319.070742380666
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 579.7676855951665,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 579.7676855951665
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 2353.972757053495,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 2353.972757053495
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 588.4931892633738,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 588.4931892633738
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 463.81414847613325,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 463.81414847613325
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 115.95353711903331,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 115.95353711903331
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 470.79455141069906,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 470.79455141069906
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 117.69863785267476,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 117.69863785267476
+        }
+      }
+    },
+    {
+      "id": "sentry-28211-5-True-5-far",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 4405,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 4405,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 24438,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "med",
+              "index": 1,
+              "typeId": 24438,
+              "state": "active",
+              "chargeTypeId": 28999
+            }
+          ],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28211,
+              "count": 5,
+              "active": 5
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 400,
+          "rangeMeters": 150000,
+          "transverseSpeedMetersPerSecond": 100,
+          "radiusMeters": 250
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.06006,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 35578.125,
+        "falloffMeters": 39000.0,
+        "damageMultiplier": 7.247096069939582,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 64.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 150215.0,
+        "centreDistanceMeters": 150500.0,
+        "angularSpeedRadPerSecond": 0.000664451827242525
+      },
+      "rangeFactor": 0.002506493462993725,
+      "trackingFactor": 0.9999151672816476,
+      "hitProbability": 0.0025062808303397267,
+      "meanDamageMultiplier": 0.00751884249101918,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 2319.070742380666,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 2319.070742380666
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 579.7676855951665,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 579.7676855951665
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 17.436727637491146,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 17.436727637491146
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 4.359181909372786,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 4.359181909372786
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 463.81414847613325,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 463.81414847613325
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 115.95353711903331,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 115.95353711903331
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 3.4873455274982295,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 3.4873455274982295
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.8718363818745574,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.8718363818745574
+        }
+      }
+    },
+    {
+      "id": "sentry-28211-5-True-5-high-transverse",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 4405,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 4405,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 24438,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "med",
+              "index": 1,
+              "typeId": 24438,
+              "state": "active",
+              "chargeTypeId": 28999
+            }
+          ],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28211,
+              "count": 5,
+              "active": 5
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 40,
+          "rangeMeters": 5000,
+          "transverseSpeedMetersPerSecond": 1200,
+          "radiusMeters": 35
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.06006,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 35578.125,
+        "falloffMeters": 39000.0,
+        "damageMultiplier": 7.247096069939582,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 64.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 5215.0,
+        "centreDistanceMeters": 5285.0,
+        "angularSpeedRadPerSecond": 0.22705771050141912
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 0.0,
+      "hitProbability": 0.0,
+      "meanDamageMultiplier": 0.0,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 2319.070742380666,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 2319.070742380666
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 579.7676855951665,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 579.7676855951665
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 463.81414847613325,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 463.81414847613325
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 115.95353711903331,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 115.95353711903331
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 0.0,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 0.0
+        }
+      }
+    },
+    {
+      "id": "sentry-28211-5-True-5-small-signature",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 4405,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 4405,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 24438,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "med",
+              "index": 1,
+              "typeId": 24438,
+              "state": "active",
+              "chargeTypeId": 28999
+            }
+          ],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28211,
+              "count": 5,
+              "active": 5
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 5,
+          "rangeMeters": 30000,
+          "transverseSpeedMetersPerSecond": 200,
+          "radiusMeters": 10
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.06006,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 35578.125,
+        "falloffMeters": 39000.0,
+        "damageMultiplier": 7.247096069939582,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 64.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 30215.0,
+        "centreDistanceMeters": 30260.0,
+        "angularSpeedRadPerSecond": 0.006609385327164574
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 4.6620467309324144e-24,
+      "hitProbability": 4.6620467309324144e-24,
+      "meanDamageMultiplier": 1.3986140192797242e-23,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 2319.070742380666,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 2319.070742380666
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 579.7676855951665,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 579.7676855951665
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 3.243484851995037e-20,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 3.243484851995037e-20
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 8.108712129987593e-21,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 8.108712129987593e-21
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 463.81414847613325,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 463.81414847613325
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 115.95353711903331,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 115.95353711903331
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 6.486969703990075e-21,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 6.486969703990075e-21
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 1.6217424259975187e-21,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 1.6217424259975187e-21
+        }
+      }
+    },
+    {
+      "id": "sentry-28211-5-True-5-large-signature",
+      "request": {
+        "schemaVersion": "sentry-application-v1",
+        "fit": {
+          "schemaVersion": "fit-eval-v1",
+          "hullTypeId": 645,
+          "modules": [
+            {
+              "rack": "low",
+              "index": 0,
+              "typeId": 4405,
+              "state": "online"
+            },
+            {
+              "rack": "low",
+              "index": 1,
+              "typeId": 4405,
+              "state": "online"
+            },
+            {
+              "rack": "med",
+              "index": 0,
+              "typeId": 24438,
+              "state": "active",
+              "chargeTypeId": 29001
+            },
+            {
+              "rack": "med",
+              "index": 1,
+              "typeId": 24438,
+              "state": "active",
+              "chargeTypeId": 28999
+            }
+          ],
+          "drones": [
+            {
+              "index": 0,
+              "typeId": 28211,
+              "count": 5,
+              "active": 5
+            }
+          ],
+          "implants": [],
+          "boosters": [],
+          "skills": {
+            "defaultLevel": 5,
+            "levels": {
+              "3436": 5
+            }
+          }
+        },
+        "dronePath": "drone:0",
+        "target": {
+          "signatureRadiusMeters": 1000,
+          "rangeMeters": 30000,
+          "transverseSpeedMetersPerSecond": 200,
+          "radiusMeters": 500
+        }
+      },
+      "attributes": {
+        "trackingRadPerSecond": 0.06006,
+        "signatureResolutionMeters": 400.0,
+        "optimalMeters": 35578.125,
+        "falloffMeters": 39000.0,
+        "damageMultiplier": 7.247096069939582,
+        "droneRadiusMeters": 35.0,
+        "maxVelocityMetersPerSecond": 1.25e-05,
+        "bandwidthMbitPerSecond": 25.0,
+        "cycleSeconds": 4.0,
+        "carrierRadiusMeters": 250.0,
+        "maxActiveDrones": 5.0,
+        "hullBandwidthMbitPerSecond": 125.0,
+        "rawDamage": {
+          "em": 0,
+          "thermal": 64.0,
+          "kinetic": 0,
+          "explosive": 0,
+          "total": 64.0
+        }
+      },
+      "geometry": {
+        "droneSurfaceRangeMeters": 30215.0,
+        "centreDistanceMeters": 30750.0,
+        "angularSpeedRadPerSecond": 0.0065040650406504065
+      },
+      "rangeFactor": 1.0,
+      "trackingFactor": 0.9987002430526214,
+      "hitProbability": 0.9987002430526214,
+      "meanDamageMultiplier": 1.013114206832467,
+      "selectedStack": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 2319.070742380666,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 2319.070742380666
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 579.7676855951665,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 579.7676855951665
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 2349.483515755369,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 2349.483515755369
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 587.3708789388422,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 587.3708789388422
+        }
+      },
+      "perUnit": {
+        "unconditionedShot": {
+          "em": 0.0,
+          "thermal": 463.81414847613325,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 463.81414847613325
+        },
+        "unconditionedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 115.95353711903331,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 115.95353711903331
+        },
+        "expectedShot": {
+          "em": 0.0,
+          "thermal": 469.8967031510738,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 469.8967031510738
+        },
+        "expectedHpPerSecond": {
+          "em": 0.0,
+          "thermal": 117.47417578776844,
+          "kinetic": 0.0,
+          "explosive": 0.0,
+          "total": 117.47417578776844
+        }
+      }
+    }
+  ]
+}
