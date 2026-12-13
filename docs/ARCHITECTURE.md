@@ -542,6 +542,11 @@ sustainable or whole-ship DPS, or runtime outcome. No missiles/drones/fighters/d
 lock/payment/reload/exhaustion, target fit/resistances, EWAR or heat evolution. Default fit.evaluate,
 its unsupported list, old schemas, stats and runtime turret arithmetic remain unchanged.
 
+#908 adds `turret-application-v2` on the same endpoint with scope `selectedConventionalTurretBeforeResistances`.
+V2 also admits published category7/group74 conventional hybrid turrets (railguns and blasters) with turretFitted42,
+sole default effect34 and compatible published category8 charges in groups85/373/377. The same fitted turret
+classification, active/overload requirement, target units and statistical model apply. V1 remains projectile-only.
+
 #### 8.1.0c 岗哨无人机对指定目标的输出 `sentry-application-v1`
 
 #922 的 `fit.sentryApplication` 接收 `{schemaVersion, fit, dronePath, target}`，契约见

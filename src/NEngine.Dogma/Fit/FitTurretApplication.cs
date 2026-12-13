@@ -20,15 +20,20 @@ public sealed record TurretFinalAttributes(double TrackingRadPerSecond, double S
 public sealed record TurretApplicationSource(int ModuleTypeId, int? ChargeTypeId, ModuleState State, int? EffectId);
 public enum TurretApplicationStatus : byte
     { Available, UnsupportedFamily, Inactive, Unloaded, NotAdmitted, Unavailable }
+public enum TurretApplicationFamilies : byte { Projectile, ProjectileAndHybrid }
 public sealed record FitTurretApplicationResult(TurretApplicationStatus Status, string? UnavailableReason,
     TurretApplicationSource? Source, TurretFinalAttributes? Attributes, double? HitProbability,
     double? MeanDamageMultiplier, TurretDamage? ExpectedShot, TurretDamage? ExpectedHpPerSecond);
 
-/// <summary>Selected projectile initial-cycle statistical projection; no runtime or target geometry.</summary>
+/// <summary>Selected conventional turret initial-cycle mean; no runtime or target geometry.</summary>
 public static class FitTurretApplication
 {
     public static FitTurretApplicationResult Compute(CompiledFit compiled, FitResult result,
         string modulePath, TurretTarget target)
+        => Compute(compiled, result, modulePath, target, TurretApplicationFamilies.Projectile);
+
+    public static FitTurretApplicationResult Compute(CompiledFit compiled, FitResult result,
+        string modulePath, TurretTarget target, TurretApplicationFamilies families)
     {
         FitItem? module = null;
         foreach (var item in compiled.Items)
@@ -45,14 +50,17 @@ public static class FitTurretApplication
         foreach (var effect in data.TypeEffects(type))
             if (effect.IsDefault) { defaultEffect = effect.EffectId; defaultCount++; }
         source = new(module.TypeId, charge?.TypeId, module.State, defaultCount == 1 ? defaultEffect : null);
-        if (!type.Published || type.CategoryId != 7 || type.GroupId != 55
+        var hybrid = type.GroupId == 74 && families == TurretApplicationFamilies.ProjectileAndHybrid;
+        if (!type.Published || type.CategoryId != 7 || (type.GroupId != 55 && !hybrid)
             || module.OutputKind != WeaponOutputKind.Turret || !HasEffect(data, type, 42, false)
             || defaultCount != 1 || !HasEffect(data, type, 34, true))
             return Missing(TurretApplicationStatus.UnsupportedFamily, "unsupportedModuleFamily");
         if (module.State < ModuleState.Active) return Missing(TurretApplicationStatus.Inactive, "sourceInactive");
         if (charge is null) return Missing(TurretApplicationStatus.Unloaded, "noAdmittedLoadedCharge");
         var chargeType = data.Type(charge.TypeId);
-        if (!chargeType.Published || chargeType.CategoryId != 8 || chargeType.GroupId is not (83 or 372 or 376)
+        var supportedCharge = hybrid ? chargeType.GroupId is 85 or 373 or 377
+            : chargeType.GroupId is 83 or 372 or 376;
+        if (!chargeType.Published || chargeType.CategoryId != 8 || !supportedCharge
             || !FitCharges.DeclaredCompatible(data, type, chargeType))
             return Missing(TurretApplicationStatus.UnsupportedFamily, "unsupportedChargeFamily");
         // An unsupported static modifier anywhere in the fit may affect this selected source.

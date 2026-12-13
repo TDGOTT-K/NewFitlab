@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:newfitlab:turret-application-v2",
+  "title": "Selected conventional projectile/hybrid initial-cycle mean before resistances, NOT runtime damage",
+  "$defs": {
+    "request": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schemaVersion", "fit", "modulePath", "target"],
+      "properties": {
+        "schemaVersion": {"const": "turret-application-v2"},
+        "fit": {"$ref": "urn:newfitlab:fit-eval-v1#/$defs/request"},
+        "modulePath": {"$ref": "urn:newfitlab:turret-application-v1#/$defs/modulePath"},
+        "target": {"$ref": "urn:newfitlab:turret-application-v1#/$defs/target"}
+      }
+    },
+    "response": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schemaVersion", "engineVersion", "dataBuild", "dataSourceSha256", "scope", "cyclePolicy",
+        "rangeConvention", "angularConvention", "referenceRevision", "assumptions", "units", "modulePath", "target",
+        "status", "unavailableReason", "source", "attributes", "hitProbability", "meanDamageMultiplier",
+        "expectedShot", "expectedHpPerSecond", "issues"],
+      "properties": {
+        "schemaVersion": {"const": "turret-application-v2"},
+        "engineVersion": {"$ref": "urn:newfitlab:turret-application-v1#/$defs/response/properties/engineVersion"},
+        "dataBuild": {"$ref": "urn:newfitlab:turret-application-v1#/$defs/response/properties/dataBuild"},
+        "dataSourceSha256": {
+          "$ref": "urn:newfitlab:turret-application-v1#/$defs/response/properties/dataSourceSha256"},
+        "scope": {"const": "selectedConventionalTurretBeforeResistances"},
+        "cyclePolicy": {"$ref": "urn:newfitlab:turret-application-v1#/$defs/response/properties/cyclePolicy"},
+        "rangeConvention": {"$ref": "urn:newfitlab:turret-application-v1#/$defs/response/properties/rangeConvention"},
+        "angularConvention": {"$ref": "urn:newfitlab:turret-application-v1#/$defs/response/properties/angularConvention"},
+        "referenceRevision": {"const": "075d5c4585b48de6401cb52f74c679c6f994cf19"},
+        "assumptions": {"$ref": "urn:newfitlab:turret-application-v1#/$defs/response/properties/assumptions"},
+        "units": {"$ref": "urn:newfitlab:turret-application-v1#/$defs/response/properties/units"},
+        "modulePath": {"$ref": "urn:newfitlab:turret-application-v1#/$defs/modulePath"},
+        "target": {"$ref": "urn:newfitlab:turret-application-v1#/$defs/target"},
+        "status": {"$ref": "urn:newfitlab:turret-application-v1#/$defs/response/properties/status"},
+        "unavailableReason": {
+          "$ref": "urn:newfitlab:turret-application-v1#/$defs/response/properties/unavailableReason"},
+        "source": {"$ref": "urn:newfitlab:turret-application-v1#/$defs/source"},
+        "attributes": {"$ref": "urn:newfitlab:turret-application-v1#/$defs/attributes"},
+        "hitProbability": {"$ref": "urn:newfitlab:turret-application-v1#/$defs/response/properties/hitProbability"},
+        "meanDamageMultiplier": {"$ref": "urn:newfitlab:turret-application-v1#/$defs/nullableNumber"},
+        "expectedShot": {"$ref": "urn:newfitlab:turret-application-v1#/$defs/damage"},
+        "expectedHpPerSecond": {"$ref": "urn:newfitlab:turret-application-v1#/$defs/damage"},
+        "issues": {"$ref": "urn:newfitlab:turret-application-v1#/$defs/response/properties/issues"}
+      },
+      "allOf": [{"$ref": "urn:newfitlab:turret-application-v1#/$defs/response/allOf/0"}]
+    }
+  }
+}
