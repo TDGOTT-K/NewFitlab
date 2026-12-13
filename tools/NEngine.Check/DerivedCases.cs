@@ -12,7 +12,7 @@ internal static partial class DerivedCases
 {
     internal static readonly string[] Groups = ["capacitor-usage", "capacitor-average", "capacitor-discrete",
         "capacitor-curve", "turret-application", "missile-application", "fighter-application", "drone-control-range",
-        "sentry-application"];
+        "sentry-application", "mobile-drone-application"];
 
     internal static IEnumerable<DerivedVerdict> Run(string root, string? only, StaticData data)
     {
@@ -20,8 +20,10 @@ internal static partial class DerivedCases
         foreach (var verdict in Usage(root, only, data, server).Concat(Capacitor(root, only, data, server))
             .Concat(Curve(root, only, data, server)).Concat(Turret(root, only, data, server))
             .Concat(DroneControlRange(root, only, data, server))
-            .Concat(Sentry(root, only, data, server))
-            .Concat(FighterPrimaryLimit(root, only, data, server))) yield return verdict;
+            .Concat(Drone(root, only, data, server, "sentry-application", "fit.sentryApplication"))
+            .Concat(Drone(root, only, data, server, "mobile-drone-application", "fit.mobileDroneApplication"))
+            .Concat(FighterPrimaryLimit(root, only, data, server)))
+            yield return verdict;
     }
 
     private static JsonNode Capture(string root, string relative, string generator, StaticData data)
@@ -116,18 +118,22 @@ internal static partial class DerivedCases
         }
     }
 
-    private static IEnumerable<DerivedVerdict> Sentry(string root, string? only, StaticData data,
-        FittingRpcServer server)
+    private static IEnumerable<DerivedVerdict> Drone(string root, string? only, StaticData data,
+        FittingRpcServer server, string group, string method)
     {
-        const string group = "sentry-application";
-        var capture = Capture(root, "sentry-application-v1/pyfa.json",
-            "unchanged-pyfa-native-sentry-application", data);
+        var capture = Capture(root, $"{group}-v1/pyfa.json", $"unchanged-pyfa-native-{group}", data);
         foreach (var sample in capture["samples"]!.AsArray())
         {
             var id = $"derived/{group}/{sample!["id"]!.GetValue<string>()}";
             if (only is not null && only != id) continue;
-            var actual = Call(server, "fit.sentryApplication", sample["request"]!);
+            var actual = Call(server, method, sample["request"]!);
             var comparison = CompareDrone(sample, actual);
+            if (method == "fit.mobileDroneApplication")
+            {
+                comparison.Require((string?)actual["branch"] == (string)sample["branch"]!, "Graph branch mismatch");
+                comparison.Require((string?)actual["graphMode"] == (string)sample["request"]!["graphMode"]!,
+                    "Graph mode mismatch");
+            }
             yield return comparison.Finish(id, group);
         }
     }
@@ -146,7 +152,13 @@ internal static partial class DerivedCases
             && (double?)source?["effectiveActiveCount"] == (int)drone["active"]!, "Drone allocation mismatch");
         foreach (var key in new[] { "attributes", "geometry", "rangeFactor", "trackingFactor",
             "hitProbability", "meanDamageMultiplier", "perUnit", "selectedStack" })
-            comparison.Numbers(sample[key]!, actual[key], key);
+        {
+            if (sample[key] is { } expected) comparison.Numbers(expected, actual[key], key);
+            else comparison.Require((string?)sample["branch"] == "catchUpAssumption"
+                && key is ("geometry" or "rangeFactor" or "trackingFactor")
+                && sample.AsObject().ContainsKey(key) && actual.AsObject().ContainsKey(key) && actual[key] is null,
+                $"Missing reference or unexpected catch-up value: {key}");
+        }
         return comparison;
     }
 
