@@ -35,27 +35,40 @@ public static class FitMissileApplication
     /// <summary>Reads one admitted module and one evaluation. Target has already passed boundary admission.</summary>
     public static FitMissileApplicationResult Compute(CompiledFit compiled, FitResult result, FitItem source,
         MissileApplicationTarget target)
-        => Compute(compiled, result, source, target, rockets: false);
+        => Compute(compiled, result, source, target, rockets: false, heavy: false);
 
     /// <summary>V2 adds conventional rockets; V1 and the shared application arithmetic are unchanged.</summary>
     public static FitMissileApplicationResult ComputeWithRockets(CompiledFit compiled, FitResult result, FitItem source,
         MissileApplicationTarget target)
-        => Compute(compiled, result, source, target, rockets: true);
+        => Compute(compiled, result, source, target, rockets: true, heavy: false);
+
+    /// <summary>V3 adds conventional heavy missiles with native-supported ordinary/faction/advanced charges.</summary>
+    public static FitMissileApplicationResult ComputeWithHeavyMissiles(CompiledFit compiled, FitResult result,
+        FitItem source, MissileApplicationTarget target)
+        => Compute(compiled, result, source, target, rockets: true, heavy: true);
 
     private static FitMissileApplicationResult Compute(CompiledFit compiled, FitResult result, FitItem source,
-        MissileApplicationTarget target, bool rockets)
+        MissileApplicationTarget target, bool rockets, bool heavy)
     {
         FitMissileApplicationResult Unavailable(MissileApplicationReason reason)
             => new(MissileApplicationStatus.Unavailable, reason, null);
         FitMissileApplicationResult Unsupported()
             => new(MissileApplicationStatus.Unsupported, MissileApplicationReason.UnsupportedSourceFamily, null);
-        // V1: light launchers 509, ordinary/faction light charges 384. V2 adds only declared rockets.
-        if ((source.GroupId != 509 && !(rockets && RocketLauncher(compiled.Data, source)))
+        // Each version extends only explicitly declared families; the light-only V1 admission stays unchanged.
+        if ((source.GroupId != 509 && !(rockets && ConventionalLauncher(compiled.Data, source, 507))
+                && !(heavy && ConventionalLauncher(compiled.Data, source, 510)))
             || !compiled.Data.Type(source.TypeId).Published) return Unsupported();
         if (source.State < ModuleState.Active) return Unavailable(MissileApplicationReason.InactiveSource);
         if (source.Other < 0) return Unavailable(MissileApplicationReason.UnloadedSource);
         var charge = compiled.Items[source.Other];
-        if ((source.GroupId == 509 ? charge.GroupId != 384 : !RocketCharge(compiled.Data, source, charge))
+        var supportedCharge = source.GroupId switch
+        {
+            509 => charge.GroupId == 384,
+            507 => ConventionalCharge(compiled.Data, source, charge, 387, 648),
+            510 => ConventionalCharge(compiled.Data, source, charge, 385, 655),
+            _ => false,
+        };
+        if (!supportedCharge
             || !compiled.Data.Type(charge.TypeId).Published
             || source.OutputKind != WeaponOutputKind.Missile) return Unsupported();
         foreach (var issue in result.Issues)
@@ -90,19 +103,20 @@ public static class FitMissileApplication
 
     private static bool Positive(double value) => double.IsFinite(value) && value > 0;
 
-    private static bool RocketLauncher(StaticData data, FitItem source)
+    private static bool ConventionalLauncher(StaticData data, FitItem source, int group)
     {
         ref readonly var type = ref data.Type(source.TypeId);
-        return type.CategoryId == 7 && type.GroupId == 507 && DefaultEffect(data, type, 101)
+        return type.CategoryId == 7 && type.GroupId == group && DefaultEffect(data, type, 101)
             && data.Effect(101) is { Category: EffectCategory.Active, DurationAttributeId: 51,
                 DischargeAttributeId: 6, RangeAttributeId: -1, FalloffAttributeId: -1 };
     }
 
-    private static bool RocketCharge(StaticData data, FitItem source, FitItem charge)
+    private static bool ConventionalCharge(StaticData data, FitItem source, FitItem charge, int ordinary, int advanced)
     {
         ref readonly var launcher = ref data.Type(source.TypeId);
         ref readonly var type = ref data.Type(charge.TypeId);
-        return type.CategoryId == 8 && type.GroupId is 387 or 648 && DefaultEffect(data, type, 9)
+        return type.CategoryId == 8 && (type.GroupId == ordinary || type.GroupId == advanced)
+            && DefaultEffect(data, type, 9)
             && data.Effect(9) is { Category: EffectCategory.Target, DurationAttributeId: -1,
                 DischargeAttributeId: -1, RangeAttributeId: -1, FalloffAttributeId: -1 }
             && data.TryGetTypeAttribute(type, 137, out var launcherGroup) && launcherGroup == launcher.GroupId

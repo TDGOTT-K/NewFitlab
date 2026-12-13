@@ -630,7 +630,7 @@ cycleSeconds（s/launch）及 appliedDamagePerSecond（HP/s）；后者只是所
 严格 schema 位于 `Fitting/missile-application-v1.schema.json`，不改旧参考、容差或 ne check 通过数。
 
 #912 在同一方法上新增显式 opt-in `missile-application-v2`，请求形状不变；v1 仍只支持上述轻型导弹，
-其 schema、scope 和数值不变。MCP 发现同时列出两个版本，不推断或默认升级。
+其 schema、scope 和数值不变。MCP 发现显式列出支持的版本，不推断或默认升级。
 v2 的 scope=`selectedConventionalMissileSource`，只增已发布 group507/category7 火箭发射器，
 default101/useMissiles（active、duration51、discharge6，无 range/falloff 绑定），以及其声明兼容的
 已发布 category8/group387 常规/势力或 group648 Rage/Javelin 火箭（default9、target，launcherGroup137=507）。
@@ -641,7 +641,17 @@ default101/useMissiles（active、duration51、discharge6，无 range/falloff �
 执行其 verified `application.py::_calcMissileFactor` 原函数，而不是另写参考公式或图表射程推断。
 六例覆盖普通/势力/Rage/Javelin、All0/All5 舰体技能、伤害/应用修饰与过载，每例五个显式目标条件。
 生成的 `tests/fixtures/missile-application-v2/pyfa.json` 绑定原生源/SDE/输入指纹，提供30项独立拟合应用控制；
-它们不增加 ne check 语料通过数，也不重采已有轻型导弹参考。ARCH12.1 与 #147 数学保持不变。
+不重采已有轻型导弹参考。ARCH12.1 与 #147 数学保持不变。
+
+#914 新增显式 opt-in `missile-application-v3`（`Fitting/missile-application-v3.schema.json`）。
+沿用 v2 的请求、响应字段、单位、scope、成功命中且未计抗性和忽略装填的初周期约定。v1 仍仅支持轻型导弹，
+v2 仍仅支持轻型导弹和火箭；两者的 schema、scope 和数值不变。
+v3 只增已发布 category7/group510 常规重型导弹发射器，要求与火箭相同的 default101 绑定和编译 Missile 分类。
+弹药限已发布 category8/group385 普通/势力或 group655 Fury/Precision，default9 为 target，
+无 duration/discharge/range/falloff 绑定，launcherGroup137=510；仍要求明确的 chargeGroup1..5 和声明的
+chargeSize 兼容。即使可装填也不支持自动索敌弹药。重型攻击、快速发射器、巡航、鱼雷、炸弹等仍排除。
+`tools/capture/heavy_missile_application.py` 复用同一只读 Pyfa 流程，六套 Caracal 配装覆盖四类弹药、
+All0/All5、舰体与技能加成、伤害和应用修饰、过载，各含五组目标签名与绝对速率。普通 fit.evaluate 和战斗不变。
 
 #### 8.1.1 角色技能适配 `character-skills-v1`
 
@@ -1437,7 +1447,9 @@ Average compares only genuinely captured fitted capacity/recharge, NOT uncapture
 Discrete retains the existing native schedule/outcome comparisons and the narrow #895 option-B 3824/3825
 time boundary as an explicit reference gap; existing exact engine-schedule regressions remain mandatory.
 Turret compares retained fitted attributes/probability/mean/damage, not synthetic scalar controls.
-Missile/fighter groups currently have zero rows: this main contains no fitted reference fixtures for them.
+Missile compares the fitted rocket (v2) and heavy (v3) captures via fit.missileApplication. Each sample ID
+has one verdict covering all its targets: explosion attributes, cycle, base volley, factor, applied volley and rate.
+Analytic light-missile controls earn no credit. The fighter group has no fitted references and remains empty.
 The drone-control-range group compares fit.evaluate metres exactly against Pyfa's fitted
 `extraAttributes['droneControlRange']` captured by `tools/capture/drone_control_range.py`, once per fit.
 The sentry-application group compares each captured Pyfa target condition through fit.sentryApplication:
