@@ -46,7 +46,8 @@ internal static partial class DerivedCases
         FittingRpcServer server)
     {
         const string group = "missile-application";
-        foreach (var version in new[] { MissileApplication.RocketVersion, MissileApplication.HeavyVersion })
+        foreach (var version in new[] { MissileApplication.RocketVersion, MissileApplication.HeavyVersion,
+            MissileApplication.HeavyAssaultVersion })
         {
             var path = Path.Combine(root, "tests/fixtures", version, "pyfa.json");
             var capture = JsonNode.Parse(File.ReadAllText(path))!;
