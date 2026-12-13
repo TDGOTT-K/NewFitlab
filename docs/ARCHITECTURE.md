@@ -558,6 +558,19 @@ classification, active/overload requirement, target units and statistical model 
 未折算伤害与命中折算期望值，均为抗性前的初始周期，不模拟移动或战斗。不可用时返回状态和原因，
 伤害为 null；配装问题随结果保留。普通 `fit.evaluate` 的无人机汇总仍不含命中折算。
 
+#### 8.1.0d 移动无人机对指定目标的输出 `mobile-drone-application-v1`
+
+#933 的 `fit.mobileDroneApplication` 接收 `{schemaVersion, fit, dronePath, graphMode, attacker, target}`，
+契约见 `Fitting/mobile-drone-application-v1.schema.json`。用 `drone:N` 选择一组普通或 T2 轻、中、重型
+战斗无人机。双方速度以米/秒计，目标位于母舰正 X 方向，速度方向从正 X 向正 Y 计角（0–360 度）。
+目标信号半径、物理半径、两舰表面距离以米计。
+
+沿用 Pyfa 静态图表约定。`followTarget` 或 `auto` 下无人机最终速度不低于目标速度时，
+`catchUpAssumption` 假定命中概率为 1，几何、距离和跟踪系数为 null。其余情况（含 `followAttacker`）
+走 `carrierCentreTracking`，用无人机最终速度限制跟随母舰的速度，按相对横向速度与中心距离求角速度。
+和岗哨一样区分单机与有效机组，假定满足锁定和控制距离要求，结果为抗性前、初始周期期望，
+不模拟追赶、环绕或战斗。不可用时保留状态、原因及配装问题，不给出伤害值。
+
 #### 8.1.0 自身电容耗用 `capacitor-usage-v1`
 
 #866 新增独立 `fit.capacitorUsage`，参数为 `{schemaVersion:"capacitor-usage-v1",fit:<fit-eval-v1请求>}`。
@@ -1434,6 +1447,8 @@ The drone-control-range group compares fit.evaluate metres exactly against Pyfa'
 `extraAttributes['droneControlRange']` captured by `tools/capture/drone_control_range.py`, once per fit.
 The sentry-application group compares each captured Pyfa target condition through fit.sentryApplication:
 fitted attributes, geometry, range and tracking factors, hit probability, mean multiplier, per-unit and stack damage.
+The mobile-drone-application group also checks the graph mode and Pyfa branch. On the catch-up branch the
+three unused fields must be null; only native numeric comparisons earn credit.
 No unmerged weapon-family fixtures are imported, and reference bytes/tolerances/bitwise records/12.1 are unchanged.
 ## 10. 现有代码怎么处理
 
