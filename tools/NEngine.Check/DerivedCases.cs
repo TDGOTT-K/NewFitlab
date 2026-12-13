@@ -112,10 +112,11 @@ internal static partial class DerivedCases
         FittingRpcServer server)
     {
         foreach (var (file, generator) in new[] {
-            ("pyfa.json", "unchanged-pyfa-native-turret-application"),
-            ("artillery-pyfa.json", "unchanged-pyfa-native-artillery-turret-application") })
+            ("turret-application-v1/pyfa.json", "unchanged-pyfa-native-turret-application"),
+            ("turret-application-v1/artillery-pyfa.json", "unchanged-pyfa-native-artillery-turret-application"),
+            ("turret-application-v2/hybrid-pyfa.json", "unchanged-pyfa-native-hybrid-turret-application") })
         {
-            var capture = Capture(root, "turret-application-v1/" + file, generator, data);
+            var capture = Capture(root, file, generator, data);
             foreach (var sample in capture["samples"]!.AsArray())
             {
                 var id = "derived/turret-application/" + sample!["id"]!.GetValue<string>();

@@ -49,6 +49,8 @@ public sealed class DerivedComparisonTests
     [InlineData("derived/capacitor-discrete/propulsion-online")]
     [InlineData("derived/capacitor-discrete/shield-online")]
     [InlineData("derived/turret-application/artillery-0-active-Quake S-False-far")]
+    [InlineData("derived/turret-application/hybrid-Merlin-125mm Railgun II-5-active-Spike S-True-far")]
+    [InlineData("derived/turret-application/hybrid-Incursus-Light Neutron Blaster II-5-overload-Null S-True-near")]
     [InlineData("derived/sentry-application/sentry-23525-5-False-1-near-zero-transverse")]
     [InlineData("derived/mobile-drone-application/mobile-1201-5-False-1-dominix-auto-slower-far")]
     [InlineData("derived/mobile-drone-application/mobile-1201-5-False-1-dominix-auto-faster")]
