@@ -20,11 +20,13 @@ public sealed class MissileApplication(FittingSession session)
     public const string Version = "missile-application-v1";
     public const string RocketVersion = "missile-application-v2";
     public const string HeavyVersion = "missile-application-v3";
+    public const string HeavyAssaultVersion = "missile-application-v4";
 
     public MissileApplicationResponse Project(MissileApplicationRequest request)
     {
-        if (request.SchemaVersion is not (Version or RocketVersion or HeavyVersion))
-            throw RpcFault.InvalidParams($"Expected schemaVersion {Version}, {RocketVersion} or {HeavyVersion}.");
+        if (request.SchemaVersion is not (Version or RocketVersion or HeavyVersion or HeavyAssaultVersion))
+            throw RpcFault.InvalidParams(
+                $"Expected schemaVersion {Version}, {RocketVersion}, {HeavyVersion} or {HeavyAssaultVersion}.");
         var target = request.Target;
         if (!double.IsFinite(target.SignatureRadiusMeters) || target.SignatureRadiusMeters <= 0
             || !double.IsFinite(target.SpeedMetersPerSecond) || target.SpeedMetersPerSecond < 0)
@@ -41,6 +43,8 @@ public sealed class MissileApplication(FittingSession session)
         var conditions = new MissileApplicationTarget(target.SignatureRadiusMeters, target.SpeedMetersPerSecond);
         var application = request.SchemaVersion switch
         {
+            HeavyAssaultVersion => FitMissileApplication.ComputeWithHeavyAssaultMissiles(
+                compiled, result, source, conditions),
             HeavyVersion => FitMissileApplication.ComputeWithHeavyMissiles(compiled, result, source, conditions),
             RocketVersion => FitMissileApplication.ComputeWithRockets(compiled, result, source, conditions),
             _ => FitMissileApplication.Compute(compiled, result, source, conditions),
