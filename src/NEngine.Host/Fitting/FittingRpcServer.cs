@@ -18,6 +18,7 @@ public sealed class FittingRpcServer
     private readonly PilotPlanAnalysis pilotPlan;
     private readonly BoosterPlanRollService boosterRolls;
     private readonly CapacitorUsage capacitorUsage;
+    private readonly FighterPrimary fighterPrimary;
     private readonly CapacitorAverage capacitorAverage;
     private readonly CapacitorDiscrete capacitorDiscrete;
     private readonly CapacitorDiscreteCurve capacitorDiscreteCurve;
@@ -46,6 +47,7 @@ public sealed class FittingRpcServer
         pilotPlan = new(session.Data);
         boosterRolls = new(session.Data, pilotPlan);
         capacitorUsage = new(session);
+        fighterPrimary = new(session);
         capacitorAverage = new(session);
         capacitorDiscrete = new(session);
         capacitorDiscreteCurve = new(session);
@@ -169,6 +171,8 @@ public sealed class FittingRpcServer
             CharacterSkillContract.Read<SentryApplicationRequest>(parameters)),
         "fit.capacitorUsage" => capacitorUsage.Project(
             CharacterSkillContract.Read<CapacitorUsageRequest>(parameters)),
+        "fit.fighterPrimary" => fighterPrimary.Project(
+            CharacterSkillContract.Read<FighterPrimaryRequest>(parameters)),
         "fit.capacitorAverage" => capacitorAverage.Project(
             CharacterSkillContract.Read<CapacitorAverageRequest>(parameters)),
         "fit.capacitorDiscrete" => DiscreteCapacitor(parameters),

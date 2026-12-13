@@ -19,6 +19,11 @@ internal static partial class McpToolCatalog
         Tool("fit.capacitorUsage", "Initial-cycle own activation consumption; NOT net balance or stability.",
             Required(["schemaVersion", "fit"],
                 ("schemaVersion", new JsonObject { ["const"] = "capacitor-usage-v1" }), ("fit", FitSchema()))),
+        Tool("fit.fighterPrimary", "Initial-cycle light Attack-M capability for the group at fighterIndex. "
+            + "Use active=0 and count from 1 to the fitted maximum. No launch, ability state or target application.",
+            Required(["schemaVersion", "fit", "fighterIndex"],
+                ("schemaVersion", new JsonObject { ["const"] = FighterPrimary.Version }),
+                ("fit", FitSchema()), ("fighterIndex", Integer(0, int.MaxValue)))),
         Tool("fit.capacitorAverage", "Constant own-load equilibrium; NOT discrete stability or depletion time.",
             Required(["schemaVersion", "fit"],
                 ("schemaVersion", new JsonObject { ["const"] = "capacitor-average-v1" }), ("fit", FitSchema()))),

@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using NEngine.Data;
+using NEngine.Dogma.Fit;
 using NEngine.Host;
 using NEngine.Host.Fitting;
 
@@ -19,8 +20,8 @@ internal static partial class DerivedCases
         foreach (var verdict in Usage(root, only, data, server).Concat(Capacitor(root, only, data, server))
             .Concat(Curve(root, only, data, server)).Concat(Turret(root, only, data, server))
             .Concat(DroneControlRange(root, only, data, server))
-            .Concat(Sentry(root, only, data, server))) yield return verdict;
-        // No fitted missile/fighter reference fixtures exist in this main lineage. Zero rows, zero pass credit.
+            .Concat(Sentry(root, only, data, server))
+            .Concat(FighterPrimaryLimit(root, only, data, server))) yield return verdict;
     }
 
     private static JsonNode Capture(string root, string relative, string generator, StaticData data)
@@ -33,11 +34,64 @@ internal static partial class DerivedCases
         return capture;
     }
 
+    private static JsonNode Reply(FittingRpcServer server, string method, object request)
+        => JsonNode.Parse(server.ProcessLine(JsonSerializer.Serialize(
+            new { jsonrpc = "2.0", id = 1, method, @params = request }, FitEvalContract.Json))!)!;
+
     private static JsonNode Call(FittingRpcServer server, string method, object request)
     {
-        var reply = JsonNode.Parse(server.ProcessLine(JsonSerializer.Serialize(
-            new { jsonrpc = "2.0", id = 1, method, @params = request }, FitEvalContract.Json))!)!;
+        var reply = Reply(server, method, request);
         return reply["result"] ?? throw new InvalidDataException(method + ": " + reply["error"]);
+    }
+
+    // Only the owner-bound fitted maximum is a native number here. Neither the rejected bay stack
+    // nor the observed quantity supplies a damage, cycle or DPS reference.
+    private static IEnumerable<DerivedVerdict> FighterPrimaryLimit(string root, string? only, StaticData data,
+        FittingRpcServer server)
+    {
+        const string group = "fighter-application", method = "fit.fighterPrimary";
+        const string id = "derived/fighter-application/kb-45649-primary-limit";
+        if (only is not null && only != id) yield break;
+        var path = Path.Combine(root, "cases/ref/pyfa/fighter-projection/kb-45649-pyfa.json");
+        var capture = JsonNode.Parse(File.ReadAllText(path))!;
+        var generator = capture["generator"]!;
+        var sample = CaseFiles.ReadCase(Path.Combine(root, "cases/fits/kb-45649.json"));
+        if ((string?)capture["case"] != sample.Id || (string?)generator["tool"] != "pyfa"
+            || (string?)generator["data"] != data.Build.ToString(System.Globalization.CultureInfo.InvariantCulture)
+            || (string?)capture["sdeSha256"] != data.SourceSha256 || (string?)capture["pyfaArchiveSha256"]
+                != "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944")
+            throw new InvalidDataException("Derived reference provenance mismatch: " + path);
+        var parsed = Eft.Parse(data, sample.Eft, sample.Skills);
+        if (parsed.Fit is null || parsed.Errors.Count != 0) throw new InvalidDataException(sample.Id);
+        var fit = CaseFiles.WithStates(parsed.Fit, sample.States, sample.DroneActive);
+        var native = capture["ownerBoundProjection"]!.AsArray().Single(f => (string?)f!["path"] == "drone:0")!;
+        var selected = fit.Drones.Single(d => d.Index == 0);
+        var observed = (int)native["quantity"]!;
+        if ((bool?)native["ownerBound"] != true || (int?)native["typeId"] != selected.TypeId
+            || (int?)native["recordedQuantity"] != selected.Count || observed >= selected.Count)
+            throw new InvalidDataException("Fighter input mismatch: " + sample.Id);
+
+        FighterPrimaryRequest Request(int count) => new(FighterPrimary.Version,
+            new(FitEvalContract.Version, fit.HullTypeId,
+                fit.Modules.Select(m => new FitModuleRequest(m.Rack, m.Index, m.TypeId, m.State,
+                    m.ChargeTypeId)).ToArray(),
+                fit.Drones.Select(d => new FitDroneRequest(d.Index, d.TypeId,
+                    d.Index == selected.Index ? count : d.Count, d.Active)).ToArray(),
+                fit.Implants, fit.Boosters, fit.Skills,
+                fit.Cargo.Select(c => new FitCargoRequest(c.TypeId, c.Quantity)).ToArray()), selected.Index);
+
+        var comparison = new DerivedComparison();
+        var recorded = Reply(server, method, Request(selected.Count));
+        comparison.Require((int?)recorded["error"]?["code"] == -32602 && recorded["result"] is null,
+            "The recorded fighter stack must be rejected, never clamped");
+        var actual = Call(server, method, Request(observed));
+        var source = actual["source"];
+        comparison.Require((string?)actual["status"] == "available" && (string?)source?["path"] == "drone:0"
+            && (int?)source?["typeId"] == selected.TypeId && (int?)source?["memberCount"] == observed,
+            "Selected light fighter mismatch");
+        comparison.Number("maximumMembers", (int)native["maxQuantity"]!, (double?)source?["maximumMembers"],
+            exact: true);
+        yield return comparison.Finish(id, group);
     }
 
     private static IEnumerable<DerivedVerdict> DroneControlRange(string root, string? only, StaticData data,

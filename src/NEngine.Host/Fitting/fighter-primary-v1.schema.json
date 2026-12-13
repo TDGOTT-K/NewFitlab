@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:newfitlab:fighter-primary-v1",
+  "title": "Fitted light Attack-M capability, not launch, ability state or applied damage",
+  "$defs": {
+    "request": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schemaVersion", "fit", "fighterIndex"],
+      "properties": {
+        "schemaVersion": {"const": "fighter-primary-v1"},
+        "fit": {"$ref": "urn:newfitlab:fit-eval-v1#/$defs/request"},
+        "fighterIndex": {"type": "integer", "minimum": 0, "maximum": 2147483647}
+      },
+      "description": "One selected light Attack-M group with Active0; Count1..final2215 is potential, not launch/bay admission."
+    },
+    "nonnegative": {"type": "number", "minimum": 0},
+    "damage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["em", "thermal", "kinetic", "explosive"],
+      "properties": {
+        "em": {"$ref": "#/$defs/nonnegative"}, "thermal": {"$ref": "#/$defs/nonnegative"},
+        "kinetic": {"$ref": "#/$defs/nonnegative"}, "explosive": {"$ref": "#/$defs/nonnegative"}
+      }
+    },
+    "source": {
+      "type": ["object", "null"], "additionalProperties": false,
+      "required": ["path", "typeId", "effectId", "memberCount", "maximumMembers", "perMemberDamage",
+        "perMemberVolleyHp", "cycleSeconds", "nominalVolleyHp", "nominalDpsHpPerSecond"],
+      "properties": {
+        "path": {"type": "string", "pattern": "^drone:[0-9]+$"},
+        "typeId": {"type": "integer", "minimum": 1}, "effectId": {"const": 6465},
+        "memberCount": {"type": "integer", "minimum": 1, "maximum": 2147483647,
+          "description": "Explicit count of the selected group, at most maximumMembers."},
+        "maximumMembers": {"type": "integer", "minimum": 1, "maximum": 2147483647,
+          "description": "Fitted value of attribute 2215."},
+        "perMemberDamage": {"$ref": "#/$defs/damage"},
+        "perMemberVolleyHp": {"type": "number", "exclusiveMinimum": 0},
+        "cycleSeconds": {"type": "number", "exclusiveMinimum": 0},
+        "nominalVolleyHp": {"type": "number", "exclusiveMinimum": 0},
+        "nominalDpsHpPerSecond": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "response": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schemaVersion", "engineVersion", "dataBuild", "dataSourceSha256", "fighterIndex", "status",
+        "reason", "scope", "units", "sourceAttributeIds", "source", "issues", "exclusions"],
+      "properties": {
+        "schemaVersion": {"const": "fighter-primary-v1"}, "engineVersion": {"type": "string"},
+        "dataBuild": {"type": "integer"},
+        "dataSourceSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "fighterIndex": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+        "status": {"enum": ["available", "unsupported", "unavailable"]},
+        "reason": {"enum": [null, "unsupportedFighterFamily", "unsupportedPrimaryEffect", "unsupportedEffectMetadata",
+          "unsupportedUnits", "missingFinalAttribute", "invalidFinalAttribute", "unresolvedFit"]},
+        "scope": {"const": "selectedFittedAttackMCapabilityBeforeAbilitySelection"},
+        "units": {
+          "type": "object", "additionalProperties": false, "required": ["damage", "cycle", "rate", "members"],
+          "properties": {"damage": {"const": "HP"}, "cycle": {"const": "s"},
+            "rate": {"const": "HP/s"}, "members": {"const": "count"}}
+        },
+        "sourceAttributeIds": {
+          "const": [2215, 2226, 2227, 2228, 2229, 2230, 2233],
+          "description": "Fitted member limit, multiplier, EM/thermal/kinetic/explosive HP and cycle in ms."
+        },
+        "source": {"$ref": "#/$defs/source"},
+        "issues": {"type": "array", "items": {"$ref": "urn:newfitlab:fit-eval-v1#/$defs/issue"}},
+        "exclusions": {"const": ["launchAndTubeAdmission", "bayStackProjection", "abilityActivation", "otherAbilities",
+          "reloadAndSustainability", "targetApplication", "runtimeDelivery", "fullFighterDamage"]}
+      },
+      "allOf": [{
+        "if": {"properties": {"status": {"const": "available"}}},
+        "then": {"properties": {"reason": {"type": "null"}, "source": {"type": "object"}}},
+        "else": {"properties": {"reason": {"type": "string", "minLength": 1}, "source": {"type": "null"}}}
+      }, {
+        "if": {"properties": {"status": {"const": "unsupported"}}},
+        "then": {"properties": {"reason": {"enum": ["unsupportedFighterFamily", "unsupportedPrimaryEffect",
+          "unsupportedEffectMetadata", "unsupportedUnits"]}}}
+      }, {
+        "if": {"properties": {"status": {"const": "unavailable"}}},
+        "then": {"properties": {"reason": {"enum": ["missingFinalAttribute", "invalidFinalAttribute", "unresolvedFit"]}}}
+      }]
+    }
+  }
+}
