@@ -50,6 +50,8 @@ public sealed class DerivedComparisonTests
     [InlineData("derived/capacitor-discrete/shield-online")]
     [InlineData("derived/turret-application/artillery-0-active-Quake S-False-far")]
     [InlineData("derived/sentry-application/sentry-23525-5-False-1-near-zero-transverse")]
+    [InlineData("derived/missile-application/rocket-rage")]
+    [InlineData("derived/missile-application/heavy-precision")]
     public void GroupedCheckerExecutesSelectedNativeReference(string id)
     {
         var verdict = Assert.Single(DerivedCases.Run(ScenarioStdioClient.Root, id, Shared.Data));

@@ -48,7 +48,7 @@ def cases():
                "states": {"high:0": state, **({"med:0": "active"} if boosted else {})}}
 
 
-def support(sde):
+def support(sde, launcher=507, ordinary=387, advanced=648, counts=(16, 16, 8)):
     with zipfile.ZipFile(sde) as archive:
         tables = {name: {r["_key"]: r for r in map(json.loads, archive.open(name + ".jsonl"))}
                   for name in ("types", "groups", "typeDogma", "dogmaEffects")}
@@ -59,7 +59,7 @@ def support(sde):
     assert metadata(launcher_effect) == {"dischargeAttributeID": 6, "durationAttributeID": 51}
     assert charge_effect["effectCategoryID"] == 2 and metadata(charge_effect) == {}
     declared = {}
-    for group, category, effect in ((507, 7, 101), (387, 8, 9), (648, 8, 9)):
+    for group, category, effect in ((launcher, 7, 101), (ordinary, 8, 9), (advanced, 8, 9)):
         assert tables["groups"][group]["categoryID"] == category
         rows = []
         for tid, t in types.items():
@@ -68,15 +68,15 @@ def support(sde):
             row = dogma[tid]
             assert [e["effectID"] for e in row["dogmaEffects"] if e["isDefault"]] == [effect]
             attrs = {a["attributeID"]: a["value"] for a in row["dogmaAttributes"]}
-            if group == 507:
+            if group == launcher:
                 assert any(e["effectID"] == 40 for e in row["dogmaEffects"])
-                assert attrs[604] == 387
+                assert attrs[604] == ordinary
             else:
-                assert attrs[137] == 507 and all(attrs[a] > 0 for a in (653, 654, 1353))
+                assert attrs[137] == launcher and all(attrs[a] > 0 for a in (653, 654, 1353))
             rows.append({"typeId": tid, "name": t["name"]["en"], "defaultEffect": effect,
                          "compatibility": {str(a): attrs[a] for a in (128, 137, 604, 605, 606, 609, 610)
                                            if a in attrs}})
-        assert len(rows) == {507: 16, 387: 16, 648: 8}[group]
+        assert len(rows) == dict(zip((launcher, ordinary, advanced), counts))[group]
         declared[str(group)] = rows
     return {"families": declared, "launcherEffect": launcher_effect, "chargeEffect": charge_effect}
 
@@ -92,7 +92,7 @@ def native_scalar(source):
     return namespace[function.name]
 
 
-def capture(args):
+def capture(args, configurations=None, declarations=None, collector=None):
     pyfa_source_audit.verify(args.pyfa)
     sys.path.insert(0, str(Path(__file__).parent / "pyfa"))
     path = Path(__file__).parent / "pyfa/capture.py"
@@ -111,16 +111,17 @@ def capture(args):
                             "sourceArchiveSha256": pyfa_source_audit.PYFA_SHA,
                             "dataBuild": lock["buildNumber"], "dataSourceSha256": lock["sha256"],
                             "sources": {p: digest((args.pyfa / p).read_bytes()) for p in source_files},
-                            "collectorSha256": digest(Path(__file__).read_bytes()),
+                            "collectorSha256": digest((collector or Path(__file__)).read_bytes()),
                             "parserSha256": digest(path.read_bytes())},
               "scope": "selectedConventionalMissileSource", "assumption": "successfulImpactBeforeResistances",
-              "cyclePolicy": "initialCycleIgnoreReload", "support": support(args.sde), "samples": []}
+              "cyclePolicy": "initialCycleIgnoreReload",
+              "support": (declarations or support)(args.sde), "samples": []}
     sde_attrs, known = native.load_sde(args.sde)
     with zipfile.ZipFile(args.sde) as archive:
         sde_defaults = {r["_key"]: r.get("defaultValue")
                         for r in map(json.loads, archive.open("dogmaAttributes.jsonl"))}
     pyfa_defaults = {a.ID: a.defaultValue for a in eos.db.get_gamedata_session().query(AttributeInfo).all()}
-    for case in cases():
+    for case in (cases() if configurations is None else configurations):
         fit, paths, input_types = native.parse_fit(case, args.sde)
         differences = native.mismatch(input_types, sde_attrs, known, (pyfa_defaults, sde_defaults))
         assert not differences, (case["id"], differences)
