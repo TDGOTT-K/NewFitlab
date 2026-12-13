@@ -53,6 +53,7 @@ internal sealed class FitStatMetadata(StaticData data)
             ["sensor.gravimetric"] = Direct("points", 211),
             ["drone.bay_m3"] = Direct("m3", 283),
             ["drone.bandwidth_total_mbit_s"] = Direct("Mbit/s", 1271),
+            ["drone.control_range_m"] = Direct("m", 458),
             ["warp.speed_au_s"] = Info("AU/s", 144, ["derived", "compound"], 1281, 600),
             ["cargo.capacity_m3"] = Direct("m3", 38),
             ["repair.armor_hp_s"] = Rate("HP/s", 84, 73),

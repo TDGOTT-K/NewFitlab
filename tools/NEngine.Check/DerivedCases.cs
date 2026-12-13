@@ -10,13 +10,14 @@ namespace NEngine.Check;
 internal static partial class DerivedCases
 {
     internal static readonly string[] Groups = ["capacitor-usage", "capacitor-average", "capacitor-discrete",
-        "capacitor-curve", "turret-application", "missile-application", "fighter-application"];
+        "capacitor-curve", "turret-application", "missile-application", "fighter-application", "drone-control-range"];
 
     internal static IEnumerable<DerivedVerdict> Run(string root, string? only, StaticData data)
     {
         var server = new FittingRpcServer(new FittingSession(data));
         foreach (var verdict in Usage(root, only, data, server).Concat(Capacitor(root, only, data, server))
-            .Concat(Curve(root, only, data, server)).Concat(Turret(root, only, data, server))) yield return verdict;
+            .Concat(Curve(root, only, data, server)).Concat(Turret(root, only, data, server))
+            .Concat(DroneControlRange(root, only, data, server))) yield return verdict;
         // No fitted missile/fighter reference fixtures exist in this main lineage. Zero rows, zero pass credit.
     }
 
@@ -35,6 +36,28 @@ internal static partial class DerivedCases
         var reply = JsonNode.Parse(server.ProcessLine(JsonSerializer.Serialize(
             new { jsonrpc = "2.0", id = 1, method, @params = request }, FitEvalContract.Json))!)!;
         return reply["result"] ?? throw new InvalidDataException(method + ": " + reply["error"]);
+    }
+
+    private static IEnumerable<DerivedVerdict> DroneControlRange(string root, string? only, StaticData data,
+        FittingRpcServer server)
+    {
+        const string group = "drone-control-range", key = "drone.control_range_m";
+        var path = Path.Combine(root, "tests/fixtures", group, "pyfa.json");
+        var capture = JsonNode.Parse(File.ReadAllText(path))!;
+        var source = capture["generator"]!;
+        if ((string?)source["tool"] != "pyfa" || (string?)source["revision"] != TurretApplication.ReferenceRevision
+            || (int?)source["dataBuild"] != data.Build || (string?)source["dataSourceSha256"] != data.SourceSha256
+            || (string?)capture["nativeExtraAttribute"] != "droneControlRange" || (int?)capture["unitId"] != 1)
+            throw new InvalidDataException("Derived reference provenance mismatch: " + path);
+        foreach (var sample in capture["samples"]!.AsArray())
+        {
+            var id = $"derived/{group}/{sample!["id"]!.GetValue<string>()}";
+            if (only is not null && only != id) continue;
+            var actual = Call(server, "fit.evaluate", sample["fit"]!);
+            var comparison = new DerivedComparison();
+            comparison.Number(key, (double)sample["stats"]![key]!, (double?)actual["stats"]?[key], exact: true);
+            yield return comparison.Finish(id, group);
+        }
     }
 
     private static IEnumerable<DerivedVerdict> Turret(string root, string? only, StaticData data,

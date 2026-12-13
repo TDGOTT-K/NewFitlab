@@ -23,6 +23,7 @@
   "sensor.gravimetric": ["points", 120, [211], ["direct"]],
   "drone.bay_m3": ["m3", 9, [283], ["direct"]],
   "drone.bandwidth_total_mbit_s": ["Mbit/s", 128, [1271], ["direct"]],
+  "drone.control_range_m": ["m", 1, [458], ["direct"]],
   "warp.speed_au_s": ["AU/s", 144, [1281, 600], ["derived", "compound"]],
   "cargo.capacity_m3": ["m3", 9, [38], ["direct"]],
   "repair.armor_hp_s": ["HP/s", null, [84, 73], ["derived", "scaled", "compound"]],

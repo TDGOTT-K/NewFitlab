@@ -7,13 +7,13 @@ namespace NEngine.Dogma.Fit;
 /// <summary>Derived stats: pure functions of final attributes. Names and definitions follow cases/README.md.</summary>
 internal static class FitStats
 {
-    private const int CategoryShip = 6;
+    private const int CategoryShip = 6, CategoryStructure = 65;
     private const int Cpu = 50, Power = 30, CpuOutput = 48, PowerOutput = 11, UpgradeCost = 1153,
         UpgradeCapacity = 1132, ShieldHp = 263, ArmorHp = 265, HullHp = 9, CapCapacity = 482, Recharge = 55,
         MaxVelocity = 37, Agility = 70, Mass = 4, Signature = 552, LockRange = 76, ScanRes = 564, MaxLocked = 192,
         Radar = 208, Ladar = 209, Magnetometric = 210, Gravimetric = 211, ShieldRecharge = 479,
         BaseWarpSpeed = 1281, WarpSpeedMultiplier = 600,
-        DroneCapacity = 283, DroneBandwidth = 1271, CargoCapacity = 38;
+        DroneCapacity = 283, DroneBandwidth = 1271, DroneControlDistance = 458, CargoCapacity = 38;
 
     private static readonly (string Layer, int Hp, int[] Resonances)[] Layers =
     [
@@ -54,6 +54,10 @@ internal static class FitStats
             ["drone.bay_m3"] = Ship(DroneCapacity),
             ["drone.bandwidth_total_mbit_s"] = Ship(DroneBandwidth),
         };
+        // Pyfa Ship/Citadel extraAttributes.droneControlRange corresponds to final character 458, not a sum.
+        if (fit.Items[FitItems.Hull].CategoryId is CategoryShip or CategoryStructure
+            && items["char"].TryGetValue(DroneControlDistance, out var controlRange))
+            stats["drone.control_range_m"] = controlRange;
         // Ship fitting statistics exclude structure storage.
         if (fit.Items[FitItems.Hull].CategoryId == CategoryShip)
         {

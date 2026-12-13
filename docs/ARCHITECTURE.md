@@ -489,6 +489,12 @@ speed.max 采用 Speed10（原始37引用 Acceleration11，但数值是速度）
 整个 statInfo 缺失、缺失键、unit=null、缺语言标签、显式空标签是不同元数据状态，
 都不改变原有数字/缺失/Unsupported 语义，也不添加统计量或 GUI 计算公式。
 
+#923 在 `fit.evaluate` 的 `stats` 中加入 `drone.control_range_m`（米）。Dogma 直接读取角色最终属性
+458 `droneControlDistance`，包含技能、装备、改装件与舰体修正。适用于已准入的舰船和建筑（类别 6、65），
+包括没有无人机舱的舰船。来源缺失或出错时省略数值与元数据，保留问题；真实的零仍输出。
+可选 `statInfo` 标明 m、单位 1 和直接来源 458。该值只表示配装的潜在控制距离，不判断能否放出或指挥
+无人机，也不代表锁定距离、飞行距离或铁骑控制范围。
+
 错误遵守 JSON-RPC：解析失败 -32700，无效请求 -32600，未知方法 -32601，无效参数 -32602，
 非有限求值 -32000。错误为 `{jsonrpc:"2.0",id,error:{code,message}}`，没有 result。
 未知版本、未知字段、缺少必填字段、null 必填值、数字枚举、未知类型 ID 和越界技能等级拒绝。
@@ -1408,6 +1414,8 @@ Discrete retains the existing native schedule/outcome comparisons and the narrow
 time boundary as an explicit reference gap; existing exact engine-schedule regressions remain mandatory.
 Turret compares retained fitted attributes/probability/mean/damage, not synthetic scalar controls.
 Missile/fighter groups currently have zero rows: this main contains no fitted reference fixtures for them.
+The drone-control-range group compares fit.evaluate metres exactly against Pyfa's fitted
+`extraAttributes['droneControlRange']` captured by `tools/capture/drone_control_range.py`, once per fit.
 No unmerged weapon-family fixtures are imported, and reference bytes/tolerances/bitwise records/12.1 are unchanged.
 ## 10. 现有代码怎么处理
 
