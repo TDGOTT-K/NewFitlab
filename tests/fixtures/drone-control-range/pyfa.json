@@ -1,0 +1,569 @@
+{
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "revision": "075d5c4585b48de6401cb52f74c679c6f994cf19",
+    "sourceArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944",
+    "dataBuild": 3503375,
+    "dataSourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+    "collectorSha256": "7f7e7c99d925a6988eea09b79e7e888ebd9c02b6d0f06006e55aec081141a452",
+    "parserSha256": "2643de0fd740430441e14afd64bd8b96404c137d1a0d64c3dacb04fee11b2705",
+    "sources": {
+      "eos/saveddata/ship.py": "31a8417f553037c1de42ef0b7eef104af998d79bf8d59f2cc9ec098e90658a6a",
+      "eos/saveddata/citadel.py": "55c5a1378690bfc5eb35767a55c782bd5307f0e3c6a412c609da6db19e4179d8",
+      "eos/saveddata/fit.py": "666f954eb0a3028d61d1b5941c5813a63c53b9bf3018f9d453948b2369bb1d36",
+      "eos/effects.py": "b7b730ce7ce2646ef0dfc570ca0326725de87da1c645012c85ceab0d2143a153",
+      "graphs/calc.py": "b129e3b1b0dba0d129ce1d3b8ebc5abc69ec85b52cd9c134ee9b82067eff5614",
+      "graphs/data/fitDamageStats/calc/application.py": "388c7f6559181ed72ac8fecd47f051af480f1877706498a4b1920a34f04c97d5"
+    }
+  },
+  "nativeExtraAttribute": "droneControlRange",
+  "sourceAttributeId": 458,
+  "unitId": 1,
+  "declarations": {
+    "attribute": {
+      "_key": 458,
+      "attributeCategoryID": 10,
+      "dataType": 4,
+      "defaultValue": 20000.0,
+      "description": "",
+      "displayName": {
+        "de": "Maximale Kontrollreichweite für Drohnen",
+        "en": "Maximum Drone Control Distance",
+        "es": "Distancia de control máx. de drones",
+        "fr": "Distance maximale de contrôle des drones",
+        "ja": "ドローン制御最大距離",
+        "ko": "최대 드론 통제 거리",
+        "ru": "Максимальная дистанция управления дронами",
+        "zh": "无人机最大控制距离"
+      },
+      "displayWhenZero": false,
+      "highIsGood": true,
+      "iconID": 0,
+      "name": "droneControlDistance",
+      "published": true,
+      "stackable": true,
+      "unitID": 1
+    },
+    "effects": {
+      "504": {
+        "_key": 504,
+        "disallowAutoRepeat": false,
+        "effectCategoryID": 0,
+        "electronicChance": false,
+        "guid": "",
+        "iconID": 0,
+        "isAssistance": false,
+        "isOffensive": false,
+        "isWarpSafe": false,
+        "modifierInfo": [
+          {
+            "domain": "charID",
+            "func": "ItemModifier",
+            "modifiedAttributeID": 458,
+            "modifyingAttributeID": 459,
+            "operation": 2
+          }
+        ],
+        "name": "scoutDroneOperationDroneRangeBonusModAddDroneControlDistanceChar",
+        "propulsionChance": false,
+        "published": false,
+        "rangeChance": false
+      },
+      "1084": {
+        "_key": 1084,
+        "disallowAutoRepeat": false,
+        "effectCategoryID": 0,
+        "electronicChance": false,
+        "guid": "",
+        "iconID": 0,
+        "isAssistance": false,
+        "isOffensive": false,
+        "isWarpSafe": false,
+        "modifierInfo": [
+          {
+            "domain": "charID",
+            "func": "ItemModifier",
+            "modifiedAttributeID": 458,
+            "modifyingAttributeID": 692,
+            "operation": 2
+          }
+        ],
+        "name": "eliteBonusHeavyGunshipDroneControlRange1",
+        "propulsionChance": false,
+        "published": false,
+        "rangeChance": false
+      },
+      "2000": {
+        "_key": 2000,
+        "disallowAutoRepeat": false,
+        "effectCategoryID": 4,
+        "electronicChance": false,
+        "guid": "",
+        "iconID": 0,
+        "isAssistance": false,
+        "isOffensive": false,
+        "isWarpSafe": false,
+        "modifierInfo": [
+          {
+            "domain": "charID",
+            "func": "ItemModifier",
+            "modifiedAttributeID": 458,
+            "modifyingAttributeID": 459,
+            "operation": 2
+          }
+        ],
+        "name": "droneRangeBonusAdd",
+        "propulsionChance": false,
+        "published": false,
+        "rangeChance": false
+      },
+      "8102": {
+        "_key": 8102,
+        "disallowAutoRepeat": false,
+        "effectCategoryID": 0,
+        "electronicChance": false,
+        "isAssistance": false,
+        "isOffensive": false,
+        "isWarpSafe": false,
+        "modifierInfo": [
+          {
+            "domain": "charID",
+            "func": "OwnerRequiredSkillModifier",
+            "modifiedAttributeID": 263,
+            "modifyingAttributeID": 2298,
+            "operation": 6,
+            "skillTypeID": 3436
+          },
+          {
+            "domain": "charID",
+            "func": "OwnerRequiredSkillModifier",
+            "modifiedAttributeID": 265,
+            "modifyingAttributeID": 2298,
+            "operation": 6,
+            "skillTypeID": 3436
+          },
+          {
+            "domain": "charID",
+            "func": "OwnerRequiredSkillModifier",
+            "modifiedAttributeID": 9,
+            "modifyingAttributeID": 2298,
+            "operation": 6,
+            "skillTypeID": 3436
+          },
+          {
+            "domain": "charID",
+            "func": "ItemModifier",
+            "modifiedAttributeID": 458,
+            "modifyingAttributeID": 2298,
+            "operation": 6
+          }
+        ],
+        "name": "shipBonusRole1DroneHitpointsDroneControlRange",
+        "propulsionChance": false,
+        "published": false,
+        "rangeChance": false
+      }
+    }
+  },
+  "samples": [
+    {
+      "id": "drone-range-baseline",
+      "input": {
+        "id": "drone-range-baseline",
+        "eft": "[Rifter, drone-range-baseline]\n",
+        "skills": {
+          "default": 0,
+          "levels": {}
+        },
+        "states": {},
+        "droneActive": {}
+      },
+      "inputSha256": "25965eb316b1e94a737e504fad70a1727de94b16de66d68de9579d27c250f063",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 587,
+        "modules": [],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 0,
+          "levels": {}
+        }
+      },
+      "sourceValues": {
+        "ship": {}
+      },
+      "stats": {
+        "drone.control_range_m": 20000.0
+      }
+    },
+    {
+      "id": "drone-range-skills",
+      "input": {
+        "id": "drone-range-skills",
+        "eft": "[Vexor, drone-range-skills]\n",
+        "skills": {
+          "default": 5,
+          "levels": {}
+        },
+        "states": {},
+        "droneActive": {}
+      },
+      "inputSha256": "2f3bed80a8af8cb4621726201d06eb757c3baf98962797296f67b0250ab4e0a0",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 626,
+        "modules": [],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "sourceValues": {
+        "ship": {}
+      },
+      "stats": {
+        "drone.control_range_m": 60000.0
+      }
+    },
+    {
+      "id": "drone-range-explicit-skills",
+      "input": {
+        "id": "drone-range-explicit-skills",
+        "eft": "[Vexor, drone-range-explicit-skills]\n",
+        "skills": {
+          "default": 0,
+          "levels": {
+            "3437": 3,
+            "23566": 2
+          }
+        },
+        "states": {},
+        "droneActive": {}
+      },
+      "inputSha256": "c3bc0eb1c1ab2e4f716191e8a358a1ac81f5c4eee41d831a9b8e41235161d09f",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 626,
+        "modules": [],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 0,
+          "levels": {
+            "3437": 3,
+            "23566": 2
+          }
+        }
+      },
+      "sourceValues": {
+        "ship": {}
+      },
+      "stats": {
+        "drone.control_range_m": 41000.0
+      }
+    },
+    {
+      "id": "drone-range-online",
+      "input": {
+        "id": "drone-range-online",
+        "eft": "[Vexor, drone-range-online]\nDrone Link Augmentor II",
+        "skills": {
+          "default": 5,
+          "levels": {}
+        },
+        "states": {
+          "high:0": "online"
+        },
+        "droneActive": {}
+      },
+      "inputSha256": "3a4e6962a1e9f4c93cd857ae32706fb2873fda57b187285b8f2b1074290d2cd3",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 626,
+        "modules": [
+          {
+            "rack": "high",
+            "index": 0,
+            "typeId": 24427,
+            "state": "online",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "sourceValues": {
+        "ship": {},
+        "high:0": {
+          "459": 24000.0
+        }
+      },
+      "stats": {
+        "drone.control_range_m": 84000.0
+      }
+    },
+    {
+      "id": "drone-range-offline",
+      "input": {
+        "id": "drone-range-offline",
+        "eft": "[Vexor, drone-range-offline]\nDrone Link Augmentor II",
+        "skills": {
+          "default": 5,
+          "levels": {}
+        },
+        "states": {
+          "high:0": "offline"
+        },
+        "droneActive": {}
+      },
+      "inputSha256": "65a3ed7bd428a329e7ecd75d6272a5effd098acd9a026e0575db4245105aa0e1",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 626,
+        "modules": [
+          {
+            "rack": "high",
+            "index": 0,
+            "typeId": 24427,
+            "state": "offline",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "sourceValues": {
+        "ship": {},
+        "high:0": {
+          "459": 24000.0
+        }
+      },
+      "stats": {
+        "drone.control_range_m": 60000.0
+      }
+    },
+    {
+      "id": "drone-range-rig",
+      "input": {
+        "id": "drone-range-rig",
+        "eft": "[Vexor, drone-range-rig]\nMedium Drone Control Range Augmentor II",
+        "skills": {
+          "default": 5,
+          "levels": {}
+        },
+        "states": {},
+        "droneActive": {}
+      },
+      "inputSha256": "2d3c818383e904988943968702b21657a494c603d279677d73fbbdcf3b1f196c",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 626,
+        "modules": [
+          {
+            "rack": "rig",
+            "index": 0,
+            "typeId": 32031,
+            "state": "online",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "sourceValues": {
+        "ship": {},
+        "rig:0": {
+          "459": 20000.0
+        }
+      },
+      "stats": {
+        "drone.control_range_m": 80000.0
+      }
+    },
+    {
+      "id": "drone-range-hull-skill",
+      "input": {
+        "id": "drone-range-hull-skill",
+        "eft": "[Ishtar, drone-range-hull-skill]\n",
+        "skills": {
+          "default": 5,
+          "levels": {}
+        },
+        "states": {},
+        "droneActive": {}
+      },
+      "inputSha256": "a92cc9dd8ab5faa2bb6795c8ee68cee0916115a8b82bc4b700c0844f0622a71c",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 12005,
+        "modules": [],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "sourceValues": {
+        "ship": {
+          "692": 5000.0
+        }
+      },
+      "stats": {
+        "drone.control_range_m": 85000.0
+      }
+    },
+    {
+      "id": "drone-range-hull-role",
+      "input": {
+        "id": "drone-range-hull-role",
+        "eft": "[Griffin Navy Issue, drone-range-hull-role]\nDrone Link Augmentor II\nSmall Drone Control Range Augmentor II",
+        "skills": {
+          "default": 5,
+          "levels": {}
+        },
+        "states": {},
+        "droneActive": {}
+      },
+      "inputSha256": "10ebcc49fe4bfdd3a95fe19d303e18ca4b473c6be247a6a1c80b570938aef65f",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 37455,
+        "modules": [
+          {
+            "rack": "high",
+            "index": 0,
+            "typeId": 24427,
+            "state": "online",
+            "chargeTypeId": null
+          },
+          {
+            "rack": "rig",
+            "index": 0,
+            "typeId": 32029,
+            "state": "online",
+            "chargeTypeId": null
+          }
+        ],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "sourceValues": {
+        "ship": {
+          "2298": -50.0
+        },
+        "high:0": {
+          "459": 24000.0
+        },
+        "rig:0": {
+          "459": 20000.0
+        }
+      },
+      "stats": {
+        "drone.control_range_m": 52000.0
+      }
+    },
+    {
+      "id": "drone-range-drone",
+      "input": {
+        "id": "drone-range-drone",
+        "eft": "[Astero, drone-range-drone]\nHobgoblin II x1",
+        "skills": {
+          "default": 5,
+          "levels": {}
+        },
+        "states": {},
+        "droneActive": {
+          "drone:0": 1
+        }
+      },
+      "inputSha256": "abaa0e6f8a9db9bf47833ba3c2562485dd349bcad77bafdc277704ba9b6d1737",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 33468,
+        "modules": [],
+        "drones": [
+          {
+            "index": 0,
+            "typeId": 2456,
+            "count": 1,
+            "active": 1
+          }
+        ],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "sourceValues": {
+        "ship": {},
+        "drone:0": {}
+      },
+      "stats": {
+        "drone.control_range_m": 60000.0
+      }
+    },
+    {
+      "id": "drone-range-structure",
+      "input": {
+        "id": "drone-range-structure",
+        "eft": "[Astrahus, drone-range-structure]\n",
+        "skills": {
+          "default": 5,
+          "levels": {}
+        },
+        "states": {},
+        "droneActive": {}
+      },
+      "inputSha256": "dee812548cefb29f51305e89dd823864d6132bab10a99c8989a887c959f2025e",
+      "fit": {
+        "schemaVersion": "fit-eval-v1",
+        "hullTypeId": 35832,
+        "modules": [],
+        "drones": [],
+        "implants": [],
+        "boosters": [],
+        "skills": {
+          "defaultLevel": 5,
+          "levels": {}
+        }
+      },
+      "sourceValues": {
+        "ship": {}
+      },
+      "stats": {
+        "drone.control_range_m": 20000.0
+      }
+    }
+  ]
+}
