@@ -22,6 +22,7 @@ public sealed class FittingRpcServer
     private readonly CapacitorDiscrete capacitorDiscrete;
     private readonly CapacitorDiscreteCurve capacitorDiscreteCurve;
     private readonly TurretApplication turretApplication;
+    private readonly SentryApplication sentryApplication;
     private readonly MissileApplication missileApplication;
     private readonly FittingCatalog catalog;
     private readonly CharacterSkills skills;
@@ -49,6 +50,7 @@ public sealed class FittingRpcServer
         capacitorDiscrete = new(session);
         capacitorDiscreteCurve = new(session);
         turretApplication = new(session);
+        sentryApplication = new(session);
         missileApplication = new(session);
         skillPoints = new(session.Data);
         skillAdjustment = new(session.Data);
@@ -163,6 +165,8 @@ public sealed class FittingRpcServer
         "plan.analyze" => pilotPlan.Analyze(parameters),
         "fit.turretApplication" => TurretApplicationJson.Serialize(turretApplication.Project(
             CharacterSkillContract.Read<TurretApplicationRequest>(parameters))),
+        "fit.sentryApplication" => sentryApplication.Project(
+            CharacterSkillContract.Read<SentryApplicationRequest>(parameters)),
         "fit.capacitorUsage" => capacitorUsage.Project(
             CharacterSkillContract.Read<CapacitorUsageRequest>(parameters)),
         "fit.capacitorAverage" => capacitorAverage.Project(
