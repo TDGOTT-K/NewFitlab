@@ -14,13 +14,22 @@ internal sealed class ScriptObservation(ReplayProjection projection, ReplayWorld
 {
     internal ScriptSnapshot Build(string owner, ReplayFrame frame)
     {
+        var ships = Ships(owner, frame);
+        var stations = Stations();
+        var objects = ships.Concat(stations ?? []);
+        var events = Events(owner, frame.Events, objects);
+        return new(frame.Tick, owner, Array.AsReadOnly(ships), events, stations);
+    }
+
+    private IReadOnlyDictionary<string, object?>[] Ships(string owner, ReplayFrame frame)
+    {
         var hulls = world.Visible(owner).ToHashSet(StringComparer.Ordinal);
         var visible = frame.Entities.Where(e => projection.Info(e.Id).Kind == "ship" ? hulls.Contains(e.Id)
             : e.State == "alive" && world.CanSee(owner, Point(e.Pos))).ToArray();
         var ids = visible.Select(e => e.Id).ToHashSet(StringComparer.Ordinal);
         var own = visible.Where(e => projection.Info(e.Id) is { Kind: "ship" } i && i.Team == owner).ToArray();
         string? Target(string? id) => id is not null && ids.Contains(id) ? id : null;
-        var ships = visible.Select((e, index) =>
+        return visible.Select((e, index) =>
         {
             var info = projection.Info(e.Id);
             var mine = info.Team == owner;
@@ -74,17 +83,39 @@ internal sealed class ScriptObservation(ReplayProjection projection, ReplayWorld
             }
             return new ReadOnlyDictionary<string, object?>(fields);
         }).ToArray();
-        // Event details are omniscient mechanism payloads. Expose only visible endpoints, never raw HP/cap,
-        // hidden IDs, spawn metadata, module state or the global sequence (which counts hidden events).
-        var events = frame.Events.Where(e => (e.SourceId is not null || e.TargetId is not null)
+    }
+
+    private IReadOnlyList<IReadOnlyDictionary<string, object?>>? Stations() => world.HasStation
+        ? [new Dictionary<string, object?> { ["id"] = world.StationName,
+            ["name"] = world.StationName, ["kind"] = "station", ["state"] = "alive" }]
+        : null;
+
+    private static object Events(string owner, IReadOnlyList<ReplayEvent> events,
+        IEnumerable<IReadOnlyDictionary<string, object?>> objects)
+    {
+        // Derive endpoints from the complete permitted object projection, including separate Station objects.
+        var ids = new HashSet<string>(StringComparer.Ordinal);
+        var own = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var item in objects)
+        {
+            var id = (string)item["id"]!;
+            ids.Add(id);
+            // Stations have no owner field and do not qualify as owned ship sources.
+            if ((string)item["kind"]! == "ship" && (string)item["owner"]! == owner)
+            {
+                own.Add(id);
+            }
+        }
+
+        // A public station endpoint does not make another owner's service activity public.
+        // Both endpoints must be permitted, and non-destruction facts still require an owned ship source.
+        var visible = events.Where(e => (e.SourceId is not null || e.TargetId is not null)
             && (e.SourceId is null || ids.Contains(e.SourceId)) && (e.TargetId is null || ids.Contains(e.TargetId))
-            && (e.Kind == "destroyed" || own.Any(s => s.Id == e.SourceId)))
-            .Select(e => new { e.TimeUs, e.Kind, e.SourceId, e.TargetId }).ToArray();
-        IReadOnlyList<IReadOnlyDictionary<string, object?>>? stations = world.HasStation
-            ? [new Dictionary<string, object?> { ["id"] = world.StationName,
-                ["name"] = world.StationName, ["kind"] = "station", ["state"] = "alive" }]
-            : null;
-        return new(frame.Tick, owner, Array.AsReadOnly(ships), Array.AsReadOnly(events), stations);
+            && (e.Kind == "destroyed" || e.SourceId is not null && own.Contains(e.SourceId)));
+
+        // Details and sequence are omniscient. Keep only the existing four public fields; no HP/cap,
+        // service quantities, charge types, hidden IDs, spawn metadata or global event counters.
+        return Array.AsReadOnly(visible.Select(e => new { e.TimeUs, e.Kind, e.SourceId, e.TargetId }).ToArray());
     }
 
     private static object Vector(IReadOnlyList<double> p) => new { x = p[0], y = p[1], z = p[2] };
