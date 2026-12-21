@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:newfitlab:fit-eval-v1",
+  "title": "NewFitlab static fitting v1",
+  "description": "Payloads of fit.evaluate; JSON-RPC envelopes are documented in ARCHITECTURE section 8.1.",
+  "oneOf": [{ "$ref": "#/$defs/request" }, { "$ref": "#/$defs/response" }],
+  "$defs": {
+    "typeId": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
+    "state": { "enum": ["offline", "online", "active", "overload"] },
+    "nativeCount": {
+      "description": "Explicit native SDE declaration; null on absence, never attribute defaults or inferred values.",
+      "type": ["number", "null"]
+    },
+    "slots": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["high", "med", "low", "rig", "sub"],
+      "properties": {
+        "high": { "$ref": "#/$defs/nativeCount" },
+        "med": { "$ref": "#/$defs/nativeCount" },
+        "low": { "$ref": "#/$defs/nativeCount" },
+        "rig": { "$ref": "#/$defs/nativeCount" },
+        "sub": { "$ref": "#/$defs/nativeCount" }
+      }
+    },
+    "hardpoints": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["turret", "launcher"],
+      "properties": {
+        "turret": { "$ref": "#/$defs/nativeCount" },
+        "launcher": { "$ref": "#/$defs/nativeCount" }
+      }
+    },
+    "states": {
+      "type": ["array", "null"],
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/state" }
+    },
+    "typeSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["typeId", "name", "groupId", "categoryId", "published"],
+      "properties": {
+        "typeId": { "$ref": "#/$defs/typeId" },
+        "name": { "type": "string" },
+        "groupId": { "type": "integer" },
+        "categoryId": { "type": "integer" },
+        "published": { "type": "boolean" }
+      }
+    },
+    "catalogType": {
+      "description": "Additive catalog.type result; native layout only, no subsystem contributions.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "groupName", "rack", "attributes", "requiredSkills",
+        "slots", "hardpoints", "states", "acceptedStates", "unsupported"],
+      "properties": {
+        "type": { "$ref": "#/$defs/typeSummary" },
+        "groupName": { "type": "string" },
+        "rack": { "enum": ["low", "med", "high", "rig", "sub", null] },
+        "attributes": { "$ref": "#/$defs/attributes" },
+        "requiredSkills": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["skillTypeId", "level"],
+            "properties": {
+              "skillTypeId": { "$ref": "#/$defs/typeId" },
+              "level": { "$ref": "#/$defs/level" }
+            }
+          }
+        },
+        "slots": { "$ref": "#/$defs/slots" },
+        "hardpoints": { "$ref": "#/$defs/hardpoints" },
+        "states": {
+          "$ref": "#/$defs/states",
+          "description": "Effect capabilities, not rejection rules. Effect16 is online; Target/Area need active."
+        },
+        "acceptedStates": {
+          "$ref": "#/$defs/states",
+          "description": "Actual enum-member state admission; all four for modules, null for non-modules."
+        },
+        "unsupported": {
+          "type": "array", "uniqueItems": true,
+          "items": { "const": "subsystem.contributions" }
+        }
+      }
+    },
+    "integer": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 },
+    "level": { "type": "integer", "minimum": 0, "maximum": 5 },
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rack", "index", "typeId", "state"],
+      "properties": {
+        "rack": { "enum": ["low", "med", "high", "rig", "sub"] },
+        "index": { "$ref": "#/$defs/integer" },
+        "typeId": { "$ref": "#/$defs/typeId", "description": "Module category 7, subsystem 32, or structure module 66." },
+        "state": { "$ref": "#/$defs/state" },
+        "chargeTypeId": {
+          "description": "Loaded category-8 charge, or null.",
+          "oneOf": [{ "$ref": "#/$defs/typeId" }, { "type": "null" }]
+        }
+      }
+    },
+    "drone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "typeId", "count"],
+      "properties": {
+        "index": { "$ref": "#/$defs/integer" },
+        "typeId": { "$ref": "#/$defs/typeId", "description": "Drone category 18 or unsupported fighter category 87." },
+        "count": { "$ref": "#/$defs/integer" },
+        "active": { "$ref": "#/$defs/integer", "default": 0 }
+      }
+    },
+    "cargo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["typeId", "quantity"],
+      "properties": {
+        "typeId": { "$ref": "#/$defs/typeId" },
+        "quantity": { "type": "integer", "minimum": 1, "maximum": 2147483647 }
+      }
+    },
+    "skills": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["defaultLevel", "levels"],
+      "properties": {
+        "defaultLevel": { "$ref": "#/$defs/level" },
+        "levels": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[0-9]+$" },
+          "additionalProperties": { "$ref": "#/$defs/level" }
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "hullTypeId", "modules", "drones", "implants", "boosters", "skills"],
+      "properties": {
+        "schemaVersion": { "const": "fit-eval-v1" },
+        "hullTypeId": { "$ref": "#/$defs/typeId", "description": "Ship category 6 or structure category 65." },
+        "modules": { "type": "array", "items": { "$ref": "#/$defs/module" } },
+        "drones": { "type": "array", "items": { "$ref": "#/$defs/drone" } },
+        "implants": {
+          "description": "Category 20 without an explicit boosterness attribute.",
+          "type": "array", "items": { "$ref": "#/$defs/typeId" }
+        },
+        "boosters": {
+          "description": "Category 20 with an explicit boosterness attribute.",
+          "type": "array", "items": { "$ref": "#/$defs/typeId" }
+        },
+        "skills": { "$ref": "#/$defs/skills" },
+        "cargo": {
+          "description": "Optional ordered cargo stacks, duplicates preserved; passed to FitInput.Cargo and has no static effect.",
+          "type": ["array", "null"],
+          "items": { "$ref": "#/$defs/cargo" }
+        }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["severity", "code", "path", "message"],
+      "properties": {
+        "severity": { "enum": ["warning", "error"] },
+        "code": { "type": "string" },
+        "path": { "type": ["string", "null"] },
+        "message": { "type": "string" }
+      }
+    },
+    "attributes": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[0-9]+$" },
+      "additionalProperties": { "type": "number" }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "engineVersion", "dataBuild", "items", "stats", "issues", "unsupported"],
+      "properties": {
+        "schemaVersion": { "const": "fit-eval-v1" },
+        "engineVersion": { "type": "string" },
+        "dataBuild": { "type": "integer" },
+        "items": { "type": "object", "additionalProperties": { "$ref": "#/$defs/attributes" } },
+        "stats": { "type": "object", "additionalProperties": { "type": "number" } },
+        "issues": { "type": "array", "items": { "$ref": "#/$defs/issue" } },
+        "unsupported": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["cap.stability", "damage.applied", "fighters"] }
+        }
+      }
+    }
+  }
+}

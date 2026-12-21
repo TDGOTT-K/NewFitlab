@@ -12,7 +12,11 @@ public sealed record CatalogChargesRequest(int ModuleTypeId, bool PublishedOnly 
 public sealed record CatalogTypeSummary(int TypeId, string Name, int GroupId, int CategoryId, bool Published);
 public sealed record CatalogPage(int Total, int Offset, IReadOnlyList<CatalogTypeSummary> Types);
 public sealed record CatalogTypeInfo(CatalogTypeSummary Type, string GroupName, Rack? Rack,
-    IReadOnlyDictionary<int, double> Attributes, IReadOnlyList<SkillRequirement> RequiredSkills);
+    IReadOnlyDictionary<int, double> Attributes, IReadOnlyList<SkillRequirement> RequiredSkills,
+    CatalogSlots? Slots, CatalogHardpoints? Hardpoints, IReadOnlyList<ModuleState>? States,
+    IReadOnlyList<ModuleState>? AcceptedStates, IReadOnlyList<string> Unsupported);
+public sealed record CatalogSlots(double? High, double? Med, double? Low, double? Rig, double? Sub);
+public sealed record CatalogHardpoints(double? Turret, double? Launcher);
 public sealed record CatalogGroup(int GroupId, string Name, bool Published);
 public sealed record CatalogCategory(int CategoryId, IReadOnlyList<CatalogGroup> Groups);
 public sealed record EngineInfo(string SchemaVersion, string EngineVersion, int DataBuild, string DataSourceSha256,
@@ -41,8 +45,17 @@ public sealed class FittingCatalog(StaticData data)
         Invariant.Check(found, "Imported type references an existing SDE group.");
         var attributes = new Dictionary<int, double>();
         foreach (var attribute in data.TypeAttributes(type)) attributes.Add(attribute.AttributeId, attribute.Value);
+        var hull = FitInputRoles.Matches(data, type, ItemKind.Hull);
+        var module = FitInputRoles.Matches(data, type, ItemKind.Module);
+        var slots = hull ? new CatalogSlots(FitHullLayout.Slots(data, type, Rack.High),
+            FitHullLayout.Slots(data, type, Rack.Med), FitHullLayout.Slots(data, type, Rack.Low),
+            FitHullLayout.Slots(data, type, Rack.Rig), FitHullLayout.Slots(data, type, Rack.Sub)) : null;
+        var hardpoints = hull ? new CatalogHardpoints(FitHullLayout.Turrets(data, type),
+            FitHullLayout.Launchers(data, type)) : null;
         return new(Summary(data, type), data.Name(group.NameStart, group.NameLength),
-            FitModuleRacks.Declared(data, type), attributes, data.RequiredSkills(type).ToArray());
+            FitModuleRacks.Declared(data, type), attributes, data.RequiredSkills(type).ToArray(), slots, hardpoints,
+            module ? FitModuleStates.Declared(data, type) : null, module ? FitModuleStates.Accepted() : null,
+            hull || type.CategoryId == 32 ? ["subsystem.contributions"] : []);
     }
 
     public CatalogPage Charges(CatalogChargesRequest request)

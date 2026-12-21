@@ -328,7 +328,7 @@ EOF 正常退出；通知不响应；非空 batch 在一行内处理，全部为
 |---|---|---|
 | `fit.evaluate` | 下述完整配装对象 | 下述属性、统计量、问题和版本 |
 | `catalog.search` | `query=""`, `prefix=true`, 可选 `groupId` / `categoryId`, `publishedOnly=true`, `offset=0`, `limit=50` | `{total,offset,types:[TypeSummary]}` |
-| `catalog.type` | `typeId` | `{type:TypeSummary,groupName,rack,attributes,requiredSkills}` |
+| `catalog.type` | `typeId` | `{type,groupName,rack,attributes,requiredSkills,slots,hardpoints,states,acceptedStates,unsupported}` |
 | `catalog.charges` | `moduleTypeId`, `publishedOnly=true`, `offset=0`, `limit=50` | 同 search 的分页形状 |
 | `engine.info` | 省略或 `{}` | `{schemaVersion,engineVersion,dataBuild,dataSourceSha256,unsupported,categories}` |
 
@@ -340,6 +340,26 @@ attributes 是类型原生属性（原生单位），requiredSkills 为直接 SD
 不推断间接需求。charges 只列出 category 8 且符合显式 chargeGroup1..5 的类型，
 双方声明 chargeSize 时要求相同。无 chargeGroup 声明返回空列表，不把未知兼容当成支持；
 这与 Dogma 的有界不匹配检查共享声明读取，不增加容量等规则。
+协调器在 #376 决定保留 `schemaVersion="fit-eval-v1"`，`catalog.type` 只加响应字段；
+既有请求、字段和准入语义不变。客户端应忽略未知响应字段。新字段含义：
+
+- 舰体（同 fit.evaluate 的 category 6/65）返回 `slots:{high,med,low,rig,sub}`，
+  直接读取原生属性 14/13/12/1137/1367；`hardpoints:{turret,launcher}` 读取 102/101。
+  属性 ID 与 Dogma 容量准入共享；缺少显式 SDE 声明时成员为 null，不使用属性默认值、
+  不取整、不推断。非舰体的 slots/hardpoints 为 null。
+- 舰体和子系统的 `unsupported` 含 `subsystem.contributions`：布局仅为裸舰体，
+  不累加 T3 子系统的槽位或硬点贡献，不表示装好子系统后的容量；其他类型返回空数组。
+- 模块（同 fit.evaluate 的 category 7/32/66）返回 `states`，顺序 offline/online/active/overload。
+  offline/online 始终列出；active 需要 Active/Target/Area 类效果，overload 需要 Overload 类效果。
+  效果 16 虽属 Active 类，仅代表 online，不提供 active 能力。阈值读取与 Dogma 效果启用共用，
+  不维护类型规则表；Target/Area 的声明不承诺静态目标效果或战斗运行期已支持。
+- `acceptedStates` 是实际状态准入集合，与 Dogma 枚举成员准入共用，当前模块均为全部四态。
+  被动模块的 states 无 active、没有过载效果的 states 无 overload，但请求这些合法状态仍按
+  既有语义接受；states 是效果能力而非拒绝规则，不得将其误作 acceptedStates。
+  非模块的 states/acceptedStates 为 null；缺少效果不凭名称或组推断能力。
+
+权威 schema 的 `$defs/catalogType` 描述此响应；`tests/fixtures/fit-eval-v1` 保留同步 schema
+和 catalog 黄金响应，并以实际 Dogma/fit.evaluate 求值交叉检查状态与原生容量。
 categories 为 `{categoryId,groups:[{groupId,name,published}]}`，按分类、组 ID 排序，含未发布组；
 现有二进制库没有分类名，故仅返回分类 ID，不编造名称。
 

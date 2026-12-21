@@ -8,6 +8,7 @@ namespace NEngine.Dogma.Fit;
 internal sealed class FitHardpoints
 {
     internal const int SubsystemHardpointEffect = 3773;
+    internal const int TurretAttribute = 102, LauncherAttribute = 101;
     private readonly int hull;
     private readonly double turretCapacity, launcherCapacity;
     private int turrets, launchers;
@@ -27,8 +28,8 @@ internal sealed class FitHardpoints
     public static FitHardpoints Resolve(StaticData data, FitInput fit, bool[] subsystems)
     {
         ref readonly var type = ref data.Type(fit.HullTypeId);
-        var turret = Base(data, type, 102);
-        var launcher = Base(data, type, 101);
+        var turret = Base(data, type, TurretAttribute);
+        var launcher = Base(data, type, LauncherAttribute);
         for (var i = 0; i < fit.Modules.Count; i++)
         {
             if (!subsystems[i]) continue;
