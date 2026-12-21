@@ -10,7 +10,7 @@ using Xunit;
 
 namespace NEngine.Engine.Tests;
 
-[Collection<MissileAllocationCollection>]
+[Collection<AllocationMeasurementCollection>]
 public sealed class MissileCombatTests
 {
     private static string Root => Path.GetFullPath("../../../../..", AppContext.BaseDirectory);
@@ -168,40 +168,17 @@ public sealed class MissileCombatTests
         Assert.Equal(3, api.Read(weapon).Flying);
         var snapshot = sim.Capture();
         sim.AdvanceTo(20000000); // warm tables, queue, command buffers and all event branches
-        // Background GC can report positive deltas even for an empty interval (dotnet/runtime #134724).
-        // Isolate this process-wide region; failure to enter/retain it is a test failure, never a skipped sample.
-        Assert.True(GC.TryStartNoGCRegion(16 * 1024 * 1024));
-        long allocated, after;
-        try
+        using (var allocation = new AllocationMeasurement())
         {
-            allocated = GC.GetAllocatedBytesForCurrentThread();
             sim.AdvanceTo(100000000);
-            after = GC.GetAllocatedBytesForCurrentThread();
+            Assert.Equal(0, allocation.AllocatedBytes);
         }
-        finally { GC.EndNoGCRegion(); }
-        Assert.Equal(allocated, after);
         Assert.Equal(197, api.Read(weapon).Expiries);
         Assert.Equal(0, api.Read(weapon).Impacts);
         var hash = sim.StateHash();
         sim.Restore(snapshot);
         sim.AdvanceTo(100000000);
         Assert.Equal(hash, sim.StateHash());
-    }
-
-    [Fact]
-    public void No_gc_region_keeps_real_allocations_visible()
-    {
-        Assert.True(GC.TryStartNoGCRegion(16 * 1024 * 1024));
-        long delta;
-        try
-        {
-            var before = GC.GetAllocatedBytesForCurrentThread();
-            var value = new byte[37];
-            delta = GC.GetAllocatedBytesForCurrentThread() - before;
-            GC.KeepAlive(value);
-        }
-        finally { GC.EndNoGCRegion(); }
-        Assert.Equal(64, delta);
     }
 
     [Fact]
@@ -228,6 +205,3 @@ public sealed class MissileCombatTests
         finally { File.Delete(file); Directory.Delete(directory); }
     }
 }
-
-[CollectionDefinition(DisableParallelization = true)]
-public sealed class MissileAllocationCollection;

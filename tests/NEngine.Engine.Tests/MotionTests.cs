@@ -9,7 +9,7 @@ using Xunit;
 
 namespace NEngine.Engine.Tests;
 
-[Collection<MotionAllocationCollection>]
+[Collection<AllocationMeasurementCollection>]
 public sealed class MotionTests
 {
     private static readonly EntityId Ship = new(0, 0);
@@ -200,4 +200,4 @@ public sealed class MotionTests
 }
 
 [CollectionDefinition(DisableParallelization = true)]
-public sealed class MotionAllocationCollection;
+public sealed class AllocationMeasurementCollection;
