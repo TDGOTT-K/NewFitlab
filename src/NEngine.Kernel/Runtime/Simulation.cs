@@ -46,6 +46,7 @@ public sealed class Simulation
     public AdmittedSimulation Definition { get; }
     public long TimeUs { get; private set; }
     public PhaseId Phase { get; private set; } = new(-1);
+    /// <summary>Diagnostic count of handled queue events since this instance was built; not world state.</summary>
     public long ProcessedEvents { get; private set; }
     internal EntityRegistry Entities { get; }
     internal ModuleContext Context(ModuleId id) => contexts[id.Value];
@@ -136,6 +137,7 @@ public sealed class Simulation
                     Settle();
                 } while (queue.Count > 0 && queue.Peek().Data.TimeUs == TimeUs && queue.Peek().Data.Phase == Phase);
             }
+            RequireDrainedScratch();
             atBoundary = true;
             started = true;
         }
@@ -223,6 +225,8 @@ public sealed class Simulation
         commands.Clear();
         applying.Clear();
         Array.Clear(dirty);
+        for (var m = 0; m < contexts.Length; m++)
+            for (var s = 0; s < contexts[m].Scratch.Count; s++) contexts[m].Scratch[s].Clear();
         Phase = new PhaseId(-1);
         atBoundary = true;
     }
@@ -252,6 +256,13 @@ public sealed class Simulation
             for (var t = 0; t < contexts[m].Tables.Count; t++) contexts[m].Tables[t].WriteState(writer);
         }
         return writer.Finish();
+    }
+
+    private void RequireDrainedScratch()
+    {
+        for (var m = 0; m < contexts.Length; m++)
+            for (var s = 0; s < contexts[m].Scratch.Count; s++)
+                if (!contexts[m].Scratch[s].IsEmpty) throw new KernelFaultException(KernelFault.BoundaryScratch);
     }
 
     private void RequireBoundary()

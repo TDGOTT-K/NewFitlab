@@ -1,55 +1,61 @@
+using System.Collections.Immutable;
 using NEngine.Rules.Eve.Combat;
+using NEngine.Rules.Eve.Combat.Targeting;
 
 namespace NEngine.Admission.Combat;
 
 public static partial class CombatAdmission
 {
-    private static CombatAdmissionError Ship(CombatShipInput s, int ordinal, Dictionary<string, int> shipIndex,
-        ulong seed, List<FittedModule> modules, out ShipDefinition? definition, out string location)
+    private static ShipDefinition Ship(AdmissionReader read, CombatShipInput s, int ordinal,
+        Dictionary<string, int> shipIndex)
     {
-        definition = null;
-        location = $"ships[{s.Id}]";
-        if (string.IsNullOrEmpty(s.Team)) return CombatAdmissionError.Identity;
-        // Motion is not migrated (T201); moving ships would silently diverge from the oracle.
-        if (s.Velocity != Vec3.Zero) return CombatAdmissionError.UnsupportedMotion;
-        if (!Finite(s.Position) || !Positive(s.SignatureRadius) || !NonNegative(s.LockRange)
-            || !Positive(s.DamageTakenMultiplier) || !NonNegative(s.CapacitorCapacity)
-            || !Positive(s.CapacitorRechargeSeconds) || s.Capacitor < 0 || s.Capacitor > s.CapacitorCapacity
-            || !Positive(s.ShieldRechargeSeconds) || !Layer(s.Shield) || !Layer(s.Armor) || !Layer(s.Hull)
-            || s.Hull.Hitpoints <= 0)
-            return CombatAdmissionError.Value;
-        if (s.LockedTargets.Count > Rules.Eve.Combat.Targeting.LockRow.Slots) return CombatAdmissionError.Target;
-        var locks = new int[s.LockedTargets.Count];
-        for (var i = 0; i < locks.Length; i++)
-            if (!shipIndex.TryGetValue(s.LockedTargets[i], out locks[i]) || locks[i] == ordinal)
-                return CombatAdmissionError.Target;
-        var fitted = new CombatModuleInput[s.Modules.Count];
-        for (var i = 0; i < fitted.Length; i++) fitted[i] = s.Modules[i];
-        Array.Sort(fitted, (a, b) => string.CompareOrdinal(a.Id, b.Id));
-        for (var i = 0; i < fitted.Length; i++)
-        {
-            location = $"ships[{s.Id}].modules[{fitted[i].Id}]";
-            if (string.IsNullOrEmpty(fitted[i].Id) || (i > 0 && fitted[i].Id == fitted[i - 1].Id))
-                return CombatAdmissionError.Identity;
-            var error = Module(fitted[i], s.Id, ordinal, shipIndex, seed, out var module);
-            if (error != CombatAdmissionError.None) return error;
-            modules.Add(module);
-        }
-        location = "";
-        definition = new ShipDefinition(s.Id, s.Team, s.Position, s.Velocity, s.SignatureRadius, s.LockRange,
-            s.DamageTakenMultiplier, new(s.CapacitorCapacity, s.CapacitorRechargeSeconds), s.Capacitor,
-            new(s.Shield.Capacity, s.ShieldRechargeSeconds), LayerOf(s.Shield), LayerOf(s.Armor), LayerOf(s.Hull),
-            locks);
-        return CombatAdmissionError.None;
+        read.Scope($"ships[{s.Id}]");
+        read.Require(!string.IsNullOrEmpty(s.Team), CombatAdmissionError.Identity, "team");
+        // Motion is not migrated (T201): a moving ship would silently diverge from the oracle.
+        read.Require(s.Velocity == Vec3.Zero, CombatAdmissionError.Unsupported, "velocity");
+        var position = read.Point(s.Position, "position");
+        var capacitor = Recharge(read, s.CapacitorCapacity, s.CapacitorRechargeSeconds, "capacitor");
+        var shield = Layer(read, s.Shield, "shield");
+        var armor = Layer(read, s.Armor, "armor");
+        var hull = Layer(read, s.Hull, "hull");
+        read.Require(hull.Hitpoints > 0, CombatAdmissionError.Value, "hull.hitpoints");
+        var definition = new ShipDefinition(s.Id, s.Team, position, s.Velocity,
+            read.Positive(s.SignatureRadius, "signatureRadius"), read.Number(s.LockRange, "lockRange"),
+            read.Positive(s.DamageTakenMultiplier, "damageTakenMultiplier"), capacitor,
+            read.Number(s.Capacitor, "capacitor.amount", 0, capacitor.Capacity),
+            Recharge(read, shield.Capacity, s.ShieldRechargeSeconds, "shield"), shield, armor, hull,
+            Locks(read, s, ordinal, shipIndex));
+        return definition;
     }
 
-    private static bool Layer(CombatLayerInput l) => NonNegative(l.Capacity) && l.Hitpoints >= 0
-        && l.Hitpoints <= l.Capacity && NonNegativeVector(l.Resonances);
+    /// <summary>Frozen RechargeMath.Check: capacity in [0, 1e9]; a positive capacity needs positive seconds.</summary>
+    private static RechargeDefinition Recharge(AdmissionReader read, double capacity, double seconds, string field)
+    {
+        read.Number(capacity, field + ".capacity");
+        read.Number(seconds, field + ".rechargeSeconds");
+        read.Require(capacity == 0 || seconds > 0, CombatAdmissionError.Value, field + ".rechargeSeconds");
+        return new(capacity, seconds);
+    }
 
-    private static LayerDefinition LayerOf(CombatLayerInput l) => new(l.Capacity, l.Hitpoints, l.Resonances);
-    private static bool Positive(double x) => double.IsFinite(x) && x > 0;
-    private static bool NonNegative(double x) => double.IsFinite(x) && x >= 0;
-    private static bool Finite(Vec3 v) => double.IsFinite(v.X) && double.IsFinite(v.Y) && double.IsFinite(v.Z);
-    private static bool NonNegativeVector(DamageVector v) =>
-        NonNegative(v.Em) && NonNegative(v.Explosive) && NonNegative(v.Kinetic) && NonNegative(v.Thermal);
+    private static LayerDefinition Layer(AdmissionReader read, CombatLayerInput layer, string field)
+    {
+        var capacity = read.Number(layer.Capacity, field + ".capacity");
+        return new(capacity, read.Number(layer.Hitpoints, field + ".hitpoints", 0, capacity),
+            read.Resonances(layer.Resonances, field + ".resonances"));
+    }
+
+    private static ImmutableArray<int> Locks(AdmissionReader read, CombatShipInput s, int ordinal,
+        Dictionary<string, int> shipIndex)
+    {
+        read.Require(s.LockedTargets.Count <= LockRow.Slots, CombatAdmissionError.Target, "lockedTargets");
+        var locks = ImmutableArray.CreateBuilder<int>(s.LockedTargets.Count);
+        for (var i = 0; i < s.LockedTargets.Count && !read.Failed; i++)
+        {
+            var known = shipIndex.TryGetValue(s.LockedTargets[i], out var target);
+            read.Require(known && target != ordinal && !locks.Contains(target), CombatAdmissionError.Target,
+                $"lockedTargets[{i}]");
+            locks.Add(target);
+        }
+        return locks.ToImmutable();
+    }
 }

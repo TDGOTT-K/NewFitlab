@@ -9,7 +9,8 @@ namespace NEngine.Analyzers;
 /// <summary>
 /// Hot-path rules (AGENTS.md §1-2). Only runs in projects that set NEngineHotPath=true.
 /// NE0001 no try/catch, NE0002 no mutable static fields, NE0003 no foreach over hash collections,
-/// NE0004 no string equality against literals (use enums), NE0005 no ToArray/ToList copies.
+/// NE0004 no string equality against literals (use enums), NE0005 no ToArray/ToList copies,
+/// NE0006 no loop bounded by a [WorldSized] member outside module construction or [ColdPath] code.
 /// </summary>
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
 public sealed class HotPathAnalyzer : DiagnosticAnalyzer
@@ -41,8 +42,14 @@ public sealed class HotPathAnalyzer : DiagnosticAnalyzer
         "'{0}' copies a collection; compiled data is immutable and tables own state",
         Category, DiagnosticSeverity.Error, isEnabledByDefault: true);
 
+    public static readonly DiagnosticDescriptor NoWorldScan = new(
+        "NE0006", "Boundary work scans the whole world",
+        "Loop over world-sized '{0}' inside a boundary; touch only entities that have work (queue or buffer)",
+        Category, DiagnosticSeverity.Error, isEnabledByDefault: true);
+
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>
-        ImmutableArray.Create(NoTryCatch, NoMutableStatic, NoHashIteration, NoStringStatus, NoDefensiveCopy);
+        ImmutableArray.Create(NoTryCatch, NoMutableStatic, NoHashIteration, NoStringStatus, NoDefensiveCopy,
+            NoWorldScan);
 
     public override void Initialize(AnalysisContext context)
     {
@@ -57,6 +64,8 @@ public sealed class HotPathAnalyzer : DiagnosticAnalyzer
         context.RegisterSyntaxNodeAction(AnalyzeEquality, SyntaxKind.EqualsExpression, SyntaxKind.NotEqualsExpression);
         context.RegisterSyntaxNodeAction(AnalyzeStringSwitch, SyntaxKind.SwitchStatement);
         context.RegisterSyntaxNodeAction(AnalyzeInvocation, SyntaxKind.InvocationExpression);
+        context.RegisterSyntaxNodeAction(WorldScan.AnalyzeFor, SyntaxKind.ForStatement);
+        context.RegisterSyntaxNodeAction(WorldScan.AnalyzeForEach, SyntaxKind.ForEachStatement);
     }
 
     private static void AnalyzeField(SymbolAnalysisContext c)

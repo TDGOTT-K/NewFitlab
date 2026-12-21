@@ -10,6 +10,7 @@ public sealed class ModuleContext
     private readonly List<object> views = [];
     private readonly Dictionary<Type, object> apis = [];
     internal readonly List<ITableState> Tables = [];
+    internal readonly List<IBoundaryScratch> Scratch = [];
     private bool registering = true;
 
     internal ModuleContext(Simulation simulation, ModuleId id)
@@ -30,6 +31,18 @@ public sealed class ModuleContext
         views.Add(table.View);
         Tables.Add(table.State);
         return table;
+    }
+
+    /// <summary>
+    /// Scratch that exists only while one boundary runs (for example hits collected until a batch phase).
+    /// It must be drained before the boundary closes; the kernel enforces that and empties it on restore.
+    /// </summary>
+    public BoundaryBuffer<T> CreateBoundaryBuffer<T>(int capacity) where T : unmanaged
+    {
+        if (!registering) throw new KernelFaultException(KernelFault.Registration);
+        var buffer = new BoundaryBuffer<T>(capacity);
+        Scratch.Add(new BoundaryScratch<T>(buffer));
+        return buffer;
     }
 
     public ITableView<T> ReadTable<T>(ModuleId owner, int table) where T : unmanaged =>

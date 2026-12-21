@@ -39,10 +39,11 @@ internal sealed class SpaceModule(CombatDefinition definition) : ISimulationModu
     public void Initialize(ModuleContext context)
     {
         var rows = context.CreateTable(new SpaceCodec());
-        for (var i = 0; i < definition.Ships.Length; i++)
+        for (var i = 0; i < definition.ShipCount; i++)
         {
-            var ship = definition.Ships[i];
-            rows.Write(definition.Ship(i), new SpaceRow(ship.Position, ship.Velocity));
+            var entity = definition.Ship(i);
+            var ship = definition.ShipOf(entity);
+            rows.Write(entity, new SpaceRow(ship.Position, ship.Velocity));
         }
         context.Publish(new SpaceApi(context.ReadTable<SpaceRow>(context.Id, 0)));
     }

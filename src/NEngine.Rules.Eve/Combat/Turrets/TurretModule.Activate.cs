@@ -75,7 +75,7 @@ internal sealed partial class TurretModule
         var victim = space.Read(target);
         var angular = TurretMath.Angular(source.Position, source.Velocity, victim.Position, victim.Velocity,
             out var distance);
-        var chance = TurretMath.Chance(distance, angular, definition.Ships[target.Index].SignatureRadius,
+        var chance = TurretMath.Chance(distance, angular, definition.ShipOf(target).SignatureRadius,
             module.Range, module.Tracking, module.SignatureResolution, module.Falloff);
         return TurretMath.Roll(chance, module.HitSample!.Sample(activations), module.Damage);
     }

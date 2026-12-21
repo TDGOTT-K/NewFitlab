@@ -1,5 +1,3 @@
-using NEngine.Kernel.Runtime;
-
 namespace NEngine.Rules.Eve.Combat;
 
 /// <summary>
@@ -20,14 +18,4 @@ public readonly record struct DamageVector(double Em, double Explosive, double K
 
     public static DamageVector operator +(in DamageVector a, in DamageVector b) =>
         new(a.Em + b.Em, a.Explosive + b.Explosive, a.Kinetic + b.Kinetic, a.Thermal + b.Thermal);
-
-    /// <summary>Frozen <c>DamageVector.From(amount, profile)</c>; admission already normalized the profile.</summary>
-    public static DamageVector From(double amount, in DamageVector normalizedProfile) =>
-        normalizedProfile.Scale(amount);
-
-    /// <summary>Packs a scalar and this vector into a command; receivers unpack with <see cref="Of"/>.</summary>
-    public CommandData ToCommand(EntityId source, EntityId target, EntityId subject, int code, long token,
-        double value) => new(source, target, subject, code, token, value, Em, Explosive, Kinetic, Thermal);
-
-    public static DamageVector Of(in CommandData data) => new(data.A, data.B, data.C, data.D);
 }

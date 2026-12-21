@@ -63,11 +63,11 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
     public void Initialize(ModuleContext context)
     {
         rows = context.CreateTable(new TurretCodec());
-        for (var m = 0; m < definition.Modules.Length; m++)
+        for (var m = 0; m < definition.ModuleCount; m++)
         {
-            ref readonly var module = ref definition.Modules[m];
-            if (module.Kind != ModuleKind.Turret) continue;
             var entity = definition.Module(m);
+            ref readonly var module = ref definition.ModuleOf(entity);
+            if (module.Kind != ModuleKind.Turret) continue;
             rows.Write(entity, new TurretRow(module.Active, module.Target, 0, ModuleCycle.NoTime, 0,
                 module.Ammo, module.ReloadReserve, 0, ModuleCycle.NoTime, 0));
             if (module.Active)

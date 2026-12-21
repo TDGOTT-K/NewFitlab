@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat.Defense;
 using NEngine.Rules.Eve.Combat.Space;
@@ -16,8 +17,10 @@ public readonly record struct LockRow(int T0, int T1, int T2, int T3)
 
     public bool Contains(int target) => T0 == target || T1 == target || T2 == target || T3 == target;
 
-    public static LockRow From(int[] targets) => new(At(targets, 0), At(targets, 1), At(targets, 2), At(targets, 3));
-    private static int At(int[] targets, int i) => i < targets.Length ? targets[i] : -1;
+    public static LockRow From(ImmutableArray<int> targets) =>
+        new(At(targets, 0), At(targets, 1), At(targets, 2), At(targets, 3));
+
+    private static int At(ImmutableArray<int> targets, int i) => i < targets.Length ? targets[i] : -1;
 }
 
 internal sealed class LockCodec : IRowCodec<LockRow>
@@ -58,7 +61,7 @@ public sealed class TargetingApi
     {
         if (!defense.InSpace(target)) return EveReason.TargetDestroyed;
         if (!defense.InSpace(ship)) return EveReason.EntityNotInSpace;
-        if (space.Distance(ship, target) > definition.Ships[ship.Index].LockRange) return EveReason.OutOfRange;
+        if (space.Distance(ship, target) > definition.ShipOf(ship).LockRange) return EveReason.OutOfRange;
         return rows.Read(ship).Contains(target.Index) ? EveReason.None : EveReason.TargetNotLocked;
     }
 }
@@ -76,8 +79,11 @@ internal sealed class TargetingModule(CombatDefinition definition) : ISimulation
     public void Initialize(ModuleContext context)
     {
         var rows = context.CreateTable(new LockCodec());
-        for (var i = 0; i < definition.Ships.Length; i++)
-            rows.Write(definition.Ship(i), LockRow.From(definition.Ships[i].LockedTargets));
+        for (var i = 0; i < definition.ShipCount; i++)
+        {
+            var ship = definition.Ship(i);
+            rows.Write(ship, LockRow.From(definition.ShipOf(ship).LockedTargets));
+        }
         api = new TargetingApi(definition, context.ReadTable<LockRow>(context.Id, 0));
         context.Publish(api);
     }

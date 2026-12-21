@@ -48,7 +48,6 @@ public static class SampleKeyCompiler
         writer.WriteEndObject();
         writer.Flush();
         if (buffer.WrittenCount > 2048) throw new ArgumentException("Sample identity exceeds 2048 encoded bytes.");
-        return new CompiledSampleKey(buffer.WrittenSpan[..prefixLength].ToArray(),
-            buffer.WrittenSpan[suffixStart..].ToArray());
+        return new CompiledSampleKey([.. buffer.WrittenSpan[..prefixLength]], [.. buffer.WrittenSpan[suffixStart..]]);
     }
 }

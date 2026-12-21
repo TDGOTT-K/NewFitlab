@@ -21,6 +21,8 @@ public enum KernelFault : byte
     SnapshotMismatch,
     Registration,
     EventCausality,
+    /// <summary>A module left boundary-scoped scratch non-empty when its boundary closed.</summary>
+    BoundaryScratch,
 }
 
 /// <summary>A broken compiled contract or exhausted deterministic resource budget; never swallowed.</summary>

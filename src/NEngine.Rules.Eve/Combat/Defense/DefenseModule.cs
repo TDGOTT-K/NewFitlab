@@ -1,5 +1,3 @@
-using System;
-using NEngine.Kernel.Diagnostics;
 using NEngine.Kernel.Runtime;
 
 namespace NEngine.Rules.Eve.Combat.Defense;
@@ -38,27 +36,22 @@ public sealed class DefenseApi
     public LayerHitpoints Hitpoints(EntityId ship, long nowUs)
     {
         var row = rows.Read(ship);
-        var recharge = definition.Ships[ship.Index].ShieldRecharge;
+        var recharge = definition.ShipOf(ship).ShieldRecharge;
         var shield = Recharge.At(recharge.Capacity, recharge.RechargeSeconds, row.ShieldAnchor, row.ShieldAnchorUs,
             nowUs);
         return new(shield, row.Armor, row.Hull);
     }
 
-    public double Capacity(EntityId ship, RepairLayer layer)
-    {
-        var s = definition.Ships[ship.Index];
-        return layer switch
-        {
-            RepairLayer.Shield => s.Shield.Capacity,
-            RepairLayer.Armor => s.Armor.Capacity,
-            _ => s.Hull.Capacity,
-        };
-    }
+    public double Capacity(EntityId ship, RepairLayer layer) => definition.ShipOf(ship).Layer(layer).Capacity;
 
-    /// <summary>One hit: amount before resistances, the attacker's normalized damage profile, cause sequence.</summary>
+    /// <summary>One hit: amount before resistances, the weapon's damage profile, cause sequence.</summary>
     public static CommandData Damage(EntityId source, EntityId target, EntityId weapon, long cause, double amount,
-        in DamageVector profile) =>
-        profile.ToCommand(source, target, weapon, (int)DefenseCommand.Damage, cause, amount);
+        in DamageProfile profile)
+    {
+        var w = profile.Weights;
+        return new(source, target, weapon, (int)DefenseCommand.Damage, cause, amount, w.Em, w.Explosive, w.Kinetic,
+            w.Thermal);
+    }
 
     /// <summary>Adds an already-clamped amount to one layer (the repairer computed it from this API).</summary>
     public static CommandData Repair(EntityId source, EntityId target, EntityId module, RepairLayer layer,
@@ -67,8 +60,10 @@ public sealed class DefenseApi
 
 /// <summary>
 /// Owns ship layers. Cross-entity exemplar: weapons never touch hitpoints. They send Damage commands; this
-/// module buffers them and resolves the whole boundary at once in <see cref="EvePhase.DamageBatch"/>,
-/// grouped by target, against one pre-damage state (frozen Boundary.cs:385, no attacker-first advantage).
+/// module collects them in a kernel <see cref="BoundaryBuffer{T}"/> and resolves the whole boundary at once in
+/// <see cref="EvePhase.DamageBatch"/>, grouped by target, against one pre-damage state (frozen Boundary.cs:385,
+/// no attacker-first advantage). The buffer is boundary-scoped: the kernel checks it is drained when the
+/// boundary closes and empties it on restore, so an aborted batch cannot leak hits into a restored run.
 /// </summary>
 public sealed class DefenseFactory(CombatDefinition definition) : IModuleFactory
 {
@@ -78,32 +73,20 @@ public sealed class DefenseFactory(CombatDefinition definition) : IModuleFactory
 
 internal sealed partial class DefenseModule(CombatDefinition definition) : ISimulationModule
 {
-    private readonly struct Hit(EntityId source, EntityId target, long cause, double amount, DamageVector profile,
-        int arrival)
-    {
-        public readonly EntityId Source = source;
-        public readonly EntityId Target = target;
-        public readonly long Cause = cause;
-        public readonly double Amount = amount;
-        public readonly DamageVector Profile = profile;
-        public readonly int Arrival = arrival;
-    }
-
-    // Boundary scratch: filled during activation, drained in DamageBatch of the same boundary, so it is
-    // always empty when the kernel captures or hashes state. One hit per weapon per boundary at most.
-    private readonly Hit[] hits = new Hit[Math.Max(1, definition.Modules.Length)];
-    private readonly Hit[] group = new Hit[Math.Max(1, definition.Modules.Length)];
-    private int hitCount;
     private TableWriter<DefenseRow> rows = null!;
+    private BoundaryBuffer<Hit> hits = null!;
     private DefenseApi api = null!;
 
     public void Initialize(ModuleContext context)
     {
         rows = context.CreateTable(new DefenseCodec());
-        for (var i = 0; i < definition.Ships.Length; i++)
+        // At most one hit per weapon per boundary: every turret fires once per cycle.
+        hits = context.CreateBoundaryBuffer<Hit>(definition.ModuleCount);
+        for (var i = 0; i < definition.ShipCount; i++)
         {
-            var s = definition.Ships[i];
-            rows.Write(definition.Ship(i), new DefenseRow(s.Shield.Hitpoints, 0, s.Armor.Hitpoints, s.Hull.Hitpoints));
+            var ship = definition.Ship(i);
+            var s = definition.ShipOf(ship);
+            rows.Write(ship, new DefenseRow(s.Shield.Hitpoints, 0, s.Armor.Hitpoints, s.Hull.Hitpoints));
         }
         api = new DefenseApi(definition, context.ReadTable<DefenseRow>(context.Id, 0));
         context.Publish(api);
@@ -119,11 +102,11 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
             AddHitpoints(data.Target, (RepairLayer)data.Token, data.Value, context.TimeUs);
             return;
         }
-        if (hitCount == 0)
+        if (hits.IsEmpty)
             context.Schedule(new(context.TimeUs, EvePhases.Id(EvePhase.DamageBatch), 0, context.Id, 0,
                 EntityId.None, 0, 0));
-        hits[hitCount] = new Hit(data.Source, data.Target, data.Token, data.Value, DamageVector.Of(data), hitCount);
-        hitCount++;
+        hits.Add(new Hit(data.Source, data.Target, data.Token, data.Value,
+            new DamageVector(data.A, data.B, data.C, data.D), hits.Count));
     }
 
     public void Settle(ModuleContext context) { }
@@ -138,9 +121,8 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
         {
             RepairLayer.Shield => row with { ShieldAnchor = now.Shield + applied, ShieldAnchorUs = nowUs },
             RepairLayer.Armor => row with { Armor = now.Armor + applied },
-            _ => row with { Hull = now.Hull + applied },
+            RepairLayer.Hull => row with { Hull = now.Hull + applied },
+            _ => throw new System.ArgumentOutOfRangeException(nameof(layer)),
         });
     }
-
-    internal void AssertDrained() => Invariant.Check(hitCount == 0, "damage scratch is empty at a boundary");
 }

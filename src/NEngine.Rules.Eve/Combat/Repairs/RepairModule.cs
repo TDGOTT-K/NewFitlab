@@ -54,11 +54,11 @@ internal sealed partial class RepairModule(CombatDefinition definition) : ISimul
     public void Initialize(ModuleContext context)
     {
         rows = context.CreateTable(new RepairCodec());
-        for (var m = 0; m < definition.Modules.Length; m++)
+        for (var m = 0; m < definition.ModuleCount; m++)
         {
-            ref readonly var module = ref definition.Modules[m];
-            if (module.Kind != ModuleKind.LocalRepair) continue;
             var entity = definition.Module(m);
+            ref readonly var module = ref definition.ModuleOf(entity);
+            if (module.Kind != ModuleKind.LocalRepair) continue;
             rows.Write(entity, new RepairRow(module.Active, 0, ModuleCycle.NoTime, 0, -1, ModuleCycle.NoTime, 0));
             if (module.Active)
                 context.Schedule(ModuleCycle.Activation(context.Id, entity, 0, (int)RepairEvent.Activate));
