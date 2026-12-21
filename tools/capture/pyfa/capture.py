@@ -14,6 +14,7 @@ import zipfile
 
 from sde_data import DEFAULT_SDE, LOCK, convert, verify_sde
 from effect_handlers import generate
+from pyfa_source import verify_source
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_PYFA = ROOT / ".tools/Pyfa-2.68.0"
@@ -21,6 +22,7 @@ DB = ROOT / ".tools/pyfa-venv/eve.db"
 
 
 def bootstrap(source, build, sde):
+    verify_source(source)
     version = (source / "version.yml").read_text(encoding="utf-8").strip().split()[-1]
     if version != "v2.68.0":
         raise ValueError(f"Expected Pyfa v2.68.0, got {version}")

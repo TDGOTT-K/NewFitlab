@@ -67,6 +67,8 @@
   `eve.db`；保持 v2.68.0 代码和数据库后处理不变，不使用其自带的旧版计算数据。
   可用 setup 的 `-Sde` 和 capture 的 `--sde` 指定同一份锁定 zip；默认位于 `.cache/sde/`。
   已有 Pyfa checkout 可分别用 `-Pyfa`/`--pyfa` 指定；采集拒绝其他版本或旧数据数据库。
+  `tools/capture/pyfa/source-lock.json` 固定 Pyfa 提交与压缩包哈希；执行前校验 Python 源码树，
+  已有 checkout 和默认下载均不得修改 Pyfa 代码。
   全量采集同时重新生成 `handlers.json`；`generator.data` 为 3503375。
   空 EFT 或缺少变异数据的案例失败，不生成参考；eos 原始错误日志保存在
   `.tools/pyfa-venv/capture-eos.log`，保留 Pyfa 对未实现效果使用空处理器的行为。

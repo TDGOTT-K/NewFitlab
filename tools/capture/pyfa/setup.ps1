@@ -11,7 +11,11 @@ if (!$Pyfa) {
     if (!(Test-Path -LiteralPath $Pyfa)) {
         New-Item -ItemType Directory -Force (Join-Path $root '.tools') | Out-Null
         $sourceZip = Join-Path $root '.tools/pyfa-v2.68.0.zip'
-        Invoke-WebRequest 'https://github.com/pyfa-org/Pyfa/archive/refs/tags/v2.68.0.zip' -OutFile $sourceZip
+        $sourceLock = Get-Content (Join-Path $PSScriptRoot 'source-lock.json') -Raw | ConvertFrom-Json
+        Invoke-WebRequest $sourceLock.url -OutFile $sourceZip
+        if ((Get-FileHash -LiteralPath $sourceZip -Algorithm SHA256).Hash.ToLower() -ne $sourceLock.archiveSha256) {
+            throw 'Pyfa archive sha256 does not match tools/capture/pyfa/source-lock.json'
+        }
         Expand-Archive -LiteralPath $sourceZip -DestinationPath (Join-Path $root '.tools')
     }
 }
