@@ -20,7 +20,14 @@ public sealed class DroneStatsTests
             { Drones = [fit.Drones[0] with { Active = admitted }] }).Evaluate();
         Assert.Single(result.Issues, i => i.Code == code);
         Assert.DoesNotContain(legal.Issues, i => i.Code is "DRONE_ACTIVE_LIMIT" or "DRONE_BANDWIDTH_OVERLOAD");
-        Assert.Equal(legal.Stats, result.Stats);
+        var cost = result.Items["drone:0"][1272];
+        Assert.Equal(skill - admitted, result.Stats["drone.active_remaining"]);
+        Assert.Equal(result.Stats["drone.bandwidth_total_mbit_s"] - admitted * cost,
+            result.Stats["drone.bandwidth_remaining_mbit_s"]);
+        var expected = legal.Stats.ToDictionary();
+        expected["drone.active_requested"] = requested;
+        expected["drone.bandwidth_requested_mbit_s"] = requested * cost;
+        Assert.Equal(expected, result.Stats);
     }
 
     [Fact]
@@ -34,6 +41,7 @@ public sealed class DroneStatsTests
             compiled.Items.Where(i => i.Kind == ItemKind.Drone).Select(i => i.OutputKind));
         var result = compiled.Evaluate();
         Assert.Contains(result.Issues, i => i.Code == "DRONE_ACTIVE_LIMIT");
+        Assert.Equal(7, result.Stats["drone.active_requested"]);
         Assert.Equal(0, result.Stats["dps.drone"]);
         Assert.Equal(0, result.Stats["volley.total"]);
     }
@@ -48,6 +56,7 @@ public sealed class DroneStatsTests
             { Drones = [fit.Drones[0] with { Active = active }] }).Evaluate();
         Assert.Single(result.Issues, i => i.Code == "DRONE_ACTIVE_COUNT" && i.Severity == IssueSeverity.Error);
         Assert.DoesNotContain("drone:0", result.Items.Keys);
+        Assert.Equal(0, result.Stats["drone.active_requested"]);
         Assert.Equal(0, result.Stats["dps.total"]);
     }
 }

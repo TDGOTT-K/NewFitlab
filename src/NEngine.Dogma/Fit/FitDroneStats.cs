@@ -5,20 +5,22 @@ namespace NEngine.Dogma.Fit;
 
 internal static class FitDroneStats
 {
-    public static void Output(CompiledFit fit, IReadOnlyDictionary<string, Dictionary<int, double>> items,
-        List<FitIssue> issues, out double dps, out double volley)
+    public static void Add(CompiledFit fit, IReadOnlyDictionary<string, Dictionary<int, double>> items,
+        List<FitIssue> issues, Dictionary<string, double> stats)
     {
-        const int MaxActive = 352, Bandwidth = 1271, BandwidthUsed = 1272;
+        const int MaxActive = 352, BandwidthUsed = 1272;
         var maxActive = items["char"][MaxActive];
-        var bandwidth = items["ship"].GetValueOrDefault(Bandwidth);
+        var bandwidth = stats["drone.bandwidth_total_mbit_s"];
         var capacity = new FitDroneCapacity(maxActive, bandwidth);
         double requestedCount = 0, requestedBandwidth = 0;
-        dps = 0;
-        volley = 0;
+        double dps = 0, volley = 0;
+        var hasDrones = false;
         foreach (var drone in fit.Items)
         {
             // Only admitted Drone-category items use this launch capacity; fighters have separate mechanics.
-            if (drone.OutputKind != WeaponOutputKind.Drone || drone.ActiveDrones == 0) continue;
+            if (drone.OutputKind != WeaponOutputKind.Drone) continue;
+            hasDrones = true;
+            if (drone.ActiveDrones == 0) continue;
             var attributes = items[drone.Path!];
             var cost = attributes[BandwidthUsed];
             requestedCount += drone.ActiveDrones;
@@ -33,6 +35,18 @@ internal static class FitDroneStats
             volley += damage;
             dps += damage / (attributes[51] / 1000);
         }
+        stats["dps.drone"] = dps;
+        stats["volley.drone"] = volley;
+
+        // A hull without bandwidth or fitted conventional drones has no launch budget to display.
+        if (!hasDrones && bandwidth == 0) return;
+        stats["drone.active_limit"] = maxActive;
+        stats["drone.active_requested"] = requestedCount;
+        stats["drone.bandwidth_requested_mbit_s"] = requestedBandwidth;
+        // Partial groups can leave usable capacity for cheaper groups later in fitting order.
+        stats["drone.active_remaining"] = capacity.RemainingCount;
+        stats["drone.bandwidth_remaining_mbit_s"] = capacity.RemainingBandwidth;
+
         if (requestedCount > maxActive)
             issues.Add(new(IssueSeverity.Warning, "DRONE_ACTIVE_LIMIT", "char",
                 FormattableString.Invariant($"requested {requestedCount} active drones, limit {maxActive}")));

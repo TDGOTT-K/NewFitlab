@@ -93,11 +93,9 @@ internal static class FitStats
         MissileOutput(fit, items, out dps, out volley);
         stats["dps.missile"] = dps;
         stats["volley.missile"] = volley;
-        FitDroneStats.Output(fit, items, issues, out dps, out volley);
-        stats["dps.drone"] = dps;
-        stats["volley.drone"] = volley;
-        stats["dps.total"] = stats["dps.turret"] + stats["dps.missile"] + dps;
-        stats["volley.total"] = stats["volley.turret"] + stats["volley.missile"] + volley;
+        FitDroneStats.Add(fit, items, issues, stats);
+        stats["dps.total"] = stats["dps.turret"] + stats["dps.missile"] + stats["dps.drone"];
+        stats["volley.total"] = stats["volley.turret"] + stats["volley.missile"] + stats["volley.drone"];
         FitRepairStats.Add(fit, items, stats);
         return stats;
     }

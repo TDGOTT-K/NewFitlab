@@ -53,6 +53,14 @@ internal sealed class FitStatMetadata(StaticData data)
             ["sensor.gravimetric"] = Direct("points", 211),
             ["drone.bay_m3"] = Direct("m3", 283),
             ["drone.bandwidth_total_mbit_s"] = Direct("Mbit/s", 1271),
+            ["drone.active_limit"] = Info("count", null, ["direct", "dimensionless"], 352),
+            // Requested counts come from admitted fit groups, not from the pilot's limit.
+            ["drone.active_requested"] = Info("count", null, ["derived", "dimensionless"]),
+            ["drone.bandwidth_requested_mbit_s"] = Info("Mbit/s", 128, ["derived"], 1272),
+            // Both limits and each drone's cost constrain how many actually launch.
+            ["drone.active_remaining"] = Info("count", null, ["derived", "compound", "dimensionless"],
+                352, 1271, 1272),
+            ["drone.bandwidth_remaining_mbit_s"] = Info("Mbit/s", 128, ["derived", "compound"], 352, 1271, 1272),
             ["drone.control_range_m"] = Direct("m", 458),
             ["warp.speed_au_s"] = Info("AU/s", 144, ["derived", "compound"], 1281, 600),
             ["cargo.capacity_m3"] = Direct("m3", 38),

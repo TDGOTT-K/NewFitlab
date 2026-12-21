@@ -35,6 +35,13 @@ public sealed class FitStatMetadataTests
         var metadata = typed.StatInfo!;
         Assert.Equal(typed.Stats.Keys.Order(), metadata.Keys.Order());
         var expected = Fixture("stat-info.json");
+        expected["drone.active_limit"] = JsonNode.Parse("""["count", null, [352], ["direct", "dimensionless"]]""");
+        expected["drone.active_requested"] = JsonNode.Parse("""["count", null, [], ["derived", "dimensionless"]]""");
+        expected["drone.bandwidth_requested_mbit_s"] = JsonNode.Parse("""["Mbit/s", 128, [1272], ["derived"]]""");
+        expected["drone.active_remaining"] = JsonNode.Parse(
+            """["count", null, [352, 1271, 1272], ["derived", "compound", "dimensionless"]]""");
+        expected["drone.bandwidth_remaining_mbit_s"] = JsonNode.Parse(
+            """["Mbit/s", 128, [352, 1271, 1272], ["derived", "compound"]]""");
         foreach (var (key, info) in metadata)
         {
             var row = expected[key]!;
@@ -58,6 +65,27 @@ public sealed class FitStatMetadataTests
         result.AsObject().Remove("statInfo");
         Assert.True(JsonNode.DeepEquals(legacy, result));
         Assert.Equal(0, typed.Stats["dps.total"]); // A real zero still has HP/s metadata, not Unsupported.
+    }
+
+    [Theory] [InlineData(1, 0)] [InlineData(2, 5)]
+    public async Task UtilityDronesReserveBandwidthBeforeLaterDamageGroups(int utility, int remaining)
+    {
+        var fit = Eft.Parse(Shared.Data, "[Tristan, mixed]\nHornet EC-300 x2\nHammerhead II x2\nHobgoblin II x1",
+            SkillProfile.AllFive).Fit!;
+        var request = new FitEvalRequest(FitEvalContract.Version, fit.HullTypeId, [],
+            [new(0, fit.Drones[0].TypeId, 2, utility), new(1, fit.Drones[1].TypeId, 2, 2),
+                new(2, fit.Drones[2].TypeId, 1)], [], [], fit.Skills, IncludeStatInfo: true);
+        await using var host = new ScenarioStdioClient();
+        await using var mcp = new McpStdioClient();
+        await mcp.Query("initialize", new { protocolVersion = "2025-06-18" });
+        var result = (await host.Query("fit.evaluate", request))["result"]!;
+        Assert.True(JsonNode.DeepEquals(result, (await mcp.Tool("fit.evaluate", request))["structuredContent"]));
+        var stats = result.Deserialize<FitEvalResponse>(FitEvalContract.Json)!.Stats;
+        Assert.Equal((5d, 25d), (stats["drone.active_limit"], stats["drone.bandwidth_total_mbit_s"]));
+        Assert.Equal(utility + 2, stats["drone.active_requested"]);
+        Assert.Equal(utility * 5 + 20, stats["drone.bandwidth_requested_mbit_s"]);
+        Assert.Equal(2, stats["drone.active_remaining"]);
+        Assert.Equal(remaining, stats["drone.bandwidth_remaining_mbit_s"]);
     }
 
     [Fact]

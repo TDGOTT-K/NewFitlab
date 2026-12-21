@@ -460,6 +460,8 @@ Pyfa 原样源码归档及解压树均经校验，legacy CLI 从冻结提交重�
 | `dps.drone` / `volley.drone` | 仅已放出的常规战斗无人机（含岗哨）：各组可放出数量 × 最终 64 × 最终 114/116/117/118 之和为齐射；各组齐射 ÷ 最终 51/1000 秒为 DPS。不含追踪、飞行、应用或铁骑；非伤害无人机也占用放出数量和带宽 |
 | `drone.bay_m3` | 最终舰体 283 `droneCapacity`：常规无人机舱总容量（m³），含当前状态启用的配装修饰；不是已占用体积、无人机数量或铁骑舱容量。无无人机舱为 0，与无人机是否放出无关 |
 | `drone.bandwidth_total_mbit_s` | 最终舰体 1271 `droneBandwidth`：常规无人机总带宽容量（Mbit/s），含当前状态启用的配装修饰；不是请求或已接受放出无人机的带宽用量、最大放出数量或铁骑容量。无带宽为 0，与无人机是否放出无关 |
+| `drone.active_limit` / `drone.active_requested` / `drone.active_remaining` | 角色最终属性 352 给出的放出上限、请求放出的总数、按配装顺序实际分配后剩余的名额。有带宽或已装入常规无人机组时显示这三项及下列两项。辅助无人机参与分配，收回的无人机、被拒组和铁骑不参与。 |
+| `drone.bandwidth_requested_mbit_s` / `drone.bandwidth_remaining_mbit_s` | 各组请求放出数乘以该组最终属性 1272 后求和、实际分配后剩余的带宽（Mbit/s）。请求量保留超限部分；余量只扣除实际获分配的无人机用量。 |
 | `drone.control_range_m` | 角色最终属性 458 `droneControlDistance`（米），对照 Pyfa `extraAttributes['droneControlRange']`。舰船和建筑均可显示，包括没有无人机舱的舰船。来源缺失或出错时省略。只表示潜在控制距离，不表示可放出或指挥无人机。 |
 | `cargo.capacity_m3` | 最终舰体 38 `capacity`：普通货舱总容量（m³），含技能、舰体与当前状态启用的扩容装备和改装件修饰；不是占用量或剩余空间。仅舰船（category 6），不含无人机舱、专用舱、舰队机库、舰船维护舱或建筑存储；不表示库存准入或操作支持 |
 | `hold.<kind>_m3` | 专用舱最终总容量（m³），仅舰船基础属性显式为正时输出；无该舱则无键。种类及属性见下表 |
