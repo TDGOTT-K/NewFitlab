@@ -7,7 +7,7 @@ using NEngine.Host.Fitting;
 
 namespace NEngine.Check;
 
-/// <summary>Only reference files present on main; no synthetic controls or unmerged feature discovery.</summary>
+/// <summary>Explicit fitted references only. Synthetic controls do not earn pass credit.</summary>
 internal static partial class DerivedCases
 {
     internal static readonly string[] Groups = ["capacitor-usage", "capacitor-average", "capacitor-discrete",
@@ -19,11 +19,15 @@ internal static partial class DerivedCases
         var server = new FittingRpcServer(new FittingSession(data));
         foreach (var verdict in Usage(root, only, data, server).Concat(Capacitor(root, only, data, server))
             .Concat(Curve(root, only, data, server)).Concat(Turret(root, only, data, server))
-            .Concat(DroneControlRange(root, only, data, server))
+            .Concat(Missile(root, only, data, server)).Concat(DroneControlRange(root, only, data, server))
             .Concat(Drone(root, only, data, server, "sentry-application", "fit.sentryApplication"))
             .Concat(Drone(root, only, data, server, "mobile-drone-application", "fit.mobileDroneApplication"))
             .Concat(FighterPrimaryLimit(root, only, data, server)))
             yield return verdict;
+<<<<<<< HEAD
+=======
+        // No fitted fighter reference fixtures. Zero rows, zero pass credit.
+>>>>>>> 20b152b3b83eb03424af356b99c9a8743a6fb52c
     }
 
     private static JsonNode Capture(string root, string relative, string generator, StaticData data)
@@ -46,6 +50,7 @@ internal static partial class DerivedCases
         return reply["result"] ?? throw new InvalidDataException(method + ": " + reply["error"]);
     }
 
+<<<<<<< HEAD
     // Only the owner-bound fitted maximum is a native number here. Neither the rejected bay stack
     // nor the observed quantity supplies a damage, cycle or DPS reference.
     private static IEnumerable<DerivedVerdict> FighterPrimaryLimit(string root, string? only, StaticData data,
@@ -94,6 +99,59 @@ internal static partial class DerivedCases
         comparison.Number("maximumMembers", (int)native["maxQuantity"]!, (double?)source?["maximumMembers"],
             exact: true);
         yield return comparison.Finish(id, group);
+=======
+    private static IEnumerable<DerivedVerdict> Missile(string root, string? only, StaticData data,
+        FittingRpcServer server)
+    {
+        const string group = "missile-application";
+        foreach (var version in new[] { MissileApplication.RocketVersion, MissileApplication.HeavyVersion })
+        {
+            var path = Path.Combine(root, "tests/fixtures", version, "pyfa.json");
+            var capture = JsonNode.Parse(File.ReadAllText(path))!;
+            var generator = capture["generator"]!;
+            if ((string?)generator["tool"] != "pyfa"
+                || (string?)generator["revision"] != TurretApplication.ReferenceRevision
+                || (string?)generator["sourceArchiveSha256"]
+                    != "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944"
+                || (int?)generator["dataBuild"] != data.Build
+                || (string?)generator["dataSourceSha256"] != data.SourceSha256)
+                throw new InvalidDataException("Derived reference provenance mismatch: " + path);
+            foreach (var sample in capture["samples"]!.AsArray())
+            {
+                var id = $"derived/{group}/{sample!["id"]!.GetValue<string>()}";
+                if (only is not null && only != id) continue;
+                var fit = sample["fit"]!.Deserialize<FitEvalRequest>(FitEvalContract.Json)!;
+                var module = sample["source"]!["modulePath"]!.GetValue<string>();
+                var charge = sample["finalCharge"]!;
+                var comparison = new DerivedComparison();
+                foreach (var expected in sample["targets"]!.AsArray())
+                {
+                    var target = expected!["target"]!
+                        .Deserialize<MissileApplicationTargetRequest>(FitEvalContract.Json)!;
+                    var actual = Call(server, "fit.missileApplication",
+                        new MissileApplicationRequest(version, fit, module, target));
+                    var prefix = $"{target.SignatureRadiusMeters}m/{target.SpeedMetersPerSecond}mps/";
+                    comparison.Require((string?)actual["status"] == "available", prefix + "expected available");
+                    comparison.Require(JsonNode.DeepEquals(actual["source"], sample["source"]),
+                        prefix + "selected source mismatch");
+                    comparison.Require(JsonNode.DeepEquals(actual["target"], expected["target"]),
+                        prefix + "target mismatch");
+                    foreach (var key in new[] { "scope", "assumption", "cyclePolicy" })
+                        comparison.Require(JsonNode.DeepEquals(actual[key], capture[key]), prefix + key + " mismatch");
+                    var values = actual["values"];
+                    foreach (var (attr, key) in new[] { ("654", "explosionRadiusMeters"),
+                        ("653", "explosionVelocityMetersPerSecond"), ("1353", "damageReductionFactor") })
+                        comparison.Numbers(charge[attr]!, values?[key], prefix + key);
+                    foreach (var key in new[] { "cycleSeconds", "baseVolley" })
+                        comparison.Numbers(sample[key]!, values?[key], prefix + key);
+                    foreach (var key in new[] { "applicationFactor", "appliedVolley", "appliedDamagePerSecond" })
+                        comparison.Numbers(expected[key]!, values?[key], prefix + key);
+                }
+                // Each native sample has one fitted source and several target conditions, not several fits.
+                yield return comparison.Finish(id, group);
+            }
+        }
+>>>>>>> 20b152b3b83eb03424af356b99c9a8743a6fb52c
     }
 
     private static IEnumerable<DerivedVerdict> DroneControlRange(string root, string? only, StaticData data,
