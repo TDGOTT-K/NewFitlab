@@ -1,0 +1,937 @@
+{
+  "generator": {
+    "tool": "legacy",
+    "version": "53ac75391ce1673a2fb591e676a351d10ef51c26",
+    "data": "3503375",
+    "coreDllSha256": "5a679f37e29135c9be83afb9c9932fde56157bcdf46385c770328647de32beaf",
+    "sourceSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+    "adapter": "tools/capture/legacy-combat/WarpTravelCapture.cs",
+    "scenarioSha256": "7d436b38db3043eacf1140915959f0aa51ad93b0998301fd552fc6e907397b07",
+    "evidenceSha256": "2e23a64f215d51841a7c6e6af751cdc9715d6860b4628ac7ceb4c6c6c1cde83f"
+  },
+  "rawSha256": "8044e40daacc1e0591771061f83d3cf5114914094064463d29018132d5a6896c",
+  "config": {
+    "id": "warp-audit-disruption-entry",
+    "group": "pending native warp audit",
+    "sourceNotes": "53ac WarpDisruptorTests cold 3242 controls; existing local endpoint policy. No asserted outcome.",
+    "observeAtUs": [
+      0,
+      1000000,
+      2000000,
+      4000000,
+      7000000,
+      8000000,
+      9000000,
+      10000000,
+      20000000,
+      40000000
+    ],
+    "locks": {
+      "alpha": [],
+      "tackler": []
+    },
+    "warpEntry": {
+      "speedFraction": 0.75,
+      "maximumAngleDegrees": 5,
+      "destinations": [],
+      "localDestinations": [
+        {
+          "id": "local",
+          "position": {
+            "x": 500000,
+            "y": 0,
+            "z": 0
+          },
+          "allowPartialTravel": false
+        }
+      ]
+    },
+    "commands": [
+      {
+        "timeUs": 0,
+        "ship": "alpha",
+        "kind": "RequestWarp",
+        "destination": "local"
+      },
+      {
+        "timeUs": 0,
+        "ship": "tackler",
+        "kind": "LockTarget",
+        "target": "alpha"
+      },
+      {
+        "timeUs": 1000000,
+        "ship": "tackler",
+        "kind": "ActivateAbility",
+        "ability": "eft-3",
+        "target": "alpha"
+      },
+      {
+        "timeUs": 8000000,
+        "ship": "tackler",
+        "kind": "DeactivateAbility",
+        "ability": "eft-3",
+        "target": "alpha"
+      }
+    ],
+    "pilots": [
+      {
+        "id": "alpha",
+        "x": 0,
+        "shield": 1,
+        "armor": 1,
+        "eft": "[Rifter, disruption entry audit]\n"
+      },
+      {
+        "id": "tackler",
+        "x": 1000,
+        "shield": 1,
+        "armor": 1,
+        "onlineOnly": [
+          "eft-3"
+        ],
+        "eft": "[Rifter, disruption source audit]\n\nWarp Disruptor I\n"
+      }
+    ]
+  },
+  "scope": "native_local_endpoint_audit_no_warpTo_mapping_or_continuous_trajectory",
+  "policy": {
+    "speedFraction": 0.75,
+    "maximumAngleDegrees": 5,
+    "destinations": [],
+    "localDestinations": [
+      {
+        "id": "local",
+        "position": {
+          "x": 500000,
+          "y": 0,
+          "z": 0
+        },
+        "allowPartialTravel": false
+      }
+    ],
+    "ruleVersion": "scripted-native-warp-entry-experiment-v4",
+    "interceptionPolicy": null
+  },
+  "snapshots": [
+    {
+      "timeUs": 0,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 312.5,
+          "spatialPresence": "local"
+        },
+        {
+          "id": "tackler",
+          "position": {
+            "x": 1000,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 312.5,
+          "spatialPresence": "local"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": [
+            {
+              "requestId": "warp-request:1",
+              "speedFraction": 0,
+              "directionCosine": 0,
+              "warpStatus": 0,
+              "waitingFor": "SPEED_TOO_LOW",
+              "interdiction": {
+                "immunity": {
+                  "key": "ship/1538",
+                  "attributeId": 1538,
+                  "name": "warpBubbleImmune",
+                  "unitId": null,
+                  "baseValue": 0,
+                  "origin": "declared_dogma_default",
+                  "value": 0,
+                  "dependencies": [],
+                  "steps": []
+                },
+                "coveringFieldIds": [],
+                "coveringEmitterIds": [],
+                "coveringProbeIds": [],
+                "blocked": false,
+                "ruleVersion": "fixed-center-sphere-local-departure-experiment-v1"
+              }
+            }
+          ]
+        },
+        {
+          "team": "tackler",
+          "state": []
+        }
+      ]
+    },
+    {
+      "timeUs": 1000000,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 86.0931592663844,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 160.6081609625532,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 312.5,
+          "spatialPresence": "local"
+        },
+        {
+          "id": "tackler",
+          "position": {
+            "x": 1000,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 293.75,
+          "spatialPresence": "local"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": [
+            {
+              "requestId": "warp-request:1",
+              "speedFraction": 0.3520178870412125,
+              "directionCosine": 0.9999999999999998,
+              "warpStatus": 1,
+              "waitingFor": "NATIVE_WARP_STATUS",
+              "interdiction": {
+                "immunity": {
+                  "key": "ship/1538",
+                  "attributeId": 1538,
+                  "name": "warpBubbleImmune",
+                  "unitId": null,
+                  "baseValue": 0,
+                  "origin": "declared_dogma_default",
+                  "value": 0,
+                  "dependencies": [],
+                  "steps": []
+                },
+                "coveringFieldIds": [],
+                "coveringEmitterIds": [],
+                "coveringProbeIds": [],
+                "blocked": false,
+                "ruleVersion": "fixed-center-sphere-local-departure-experiment-v1"
+              }
+            }
+          ]
+        },
+        {
+          "team": "tackler",
+          "state": []
+        }
+      ]
+    },
+    {
+      "timeUs": 2000000,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 302.4881474816667,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 264.67937646149346,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 312.5,
+          "spatialPresence": "local"
+        },
+        {
+          "id": "tackler",
+          "position": {
+            "x": 1000,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 294.70952105063304,
+          "spatialPresence": "local"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": [
+            {
+              "requestId": "warp-request:1",
+              "speedFraction": 0.5801191812854651,
+              "directionCosine": 1,
+              "warpStatus": 1,
+              "waitingFor": "NATIVE_WARP_STATUS",
+              "interdiction": {
+                "immunity": {
+                  "key": "ship/1538",
+                  "attributeId": 1538,
+                  "name": "warpBubbleImmune",
+                  "unitId": null,
+                  "baseValue": 0,
+                  "origin": "declared_dogma_default",
+                  "value": 0,
+                  "dependencies": [],
+                  "steps": []
+                },
+                "coveringFieldIds": [],
+                "coveringEmitterIds": [],
+                "coveringProbeIds": [],
+                "blocked": false,
+                "ruleVersion": "fixed-center-sphere-local-departure-experiment-v1"
+              }
+            }
+          ]
+        },
+        {
+          "team": "tackler",
+          "state": []
+        }
+      ]
+    },
+    {
+      "timeUs": 4000000,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 958.8558714206988,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 375.8131697469979,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 312.5,
+          "spatialPresence": "local"
+        },
+        {
+          "id": "tackler",
+          "position": {
+            "x": 1000,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 296.48576323323545,
+          "spatialPresence": "local"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": [
+            {
+              "requestId": "warp-request:1",
+              "speedFraction": 0.8237000980756118,
+              "directionCosine": 1,
+              "warpStatus": 1,
+              "waitingFor": "NATIVE_WARP_STATUS",
+              "interdiction": {
+                "immunity": {
+                  "key": "ship/1538",
+                  "attributeId": 1538,
+                  "name": "warpBubbleImmune",
+                  "unitId": null,
+                  "baseValue": 0,
+                  "origin": "declared_dogma_default",
+                  "value": 0,
+                  "dependencies": [],
+                  "steps": []
+                },
+                "coveringFieldIds": [],
+                "coveringEmitterIds": [],
+                "coveringProbeIds": [],
+                "blocked": false,
+                "ruleVersion": "fixed-center-sphere-local-departure-experiment-v1"
+              }
+            }
+          ]
+        },
+        {
+          "team": "tackler",
+          "state": []
+        }
+      ]
+    },
+    {
+      "timeUs": 7000000,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 2192.6600010730413,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 434.3651284871734,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 312.5,
+          "spatialPresence": "local"
+        },
+        {
+          "id": "tackler",
+          "position": {
+            "x": 1000,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 281.01342665928627,
+          "spatialPresence": "local"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": [
+            {
+              "requestId": "warp-request:1",
+              "speedFraction": 0.9520331583280514,
+              "directionCosine": 1,
+              "warpStatus": 1,
+              "waitingFor": "NATIVE_WARP_STATUS",
+              "interdiction": {
+                "immunity": {
+                  "key": "ship/1538",
+                  "attributeId": 1538,
+                  "name": "warpBubbleImmune",
+                  "unitId": null,
+                  "baseValue": 0,
+                  "origin": "declared_dogma_default",
+                  "value": 0,
+                  "dependencies": [],
+                  "steps": []
+                },
+                "coveringFieldIds": [],
+                "coveringEmitterIds": [],
+                "coveringProbeIds": [],
+                "blocked": false,
+                "ruleVersion": "fixed-center-sphere-local-departure-experiment-v1"
+              }
+            }
+          ]
+        },
+        {
+          "team": "tackler",
+          "state": []
+        }
+      ]
+    },
+    {
+      "timeUs": 8000000,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 2631.1547464997834,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 442.0689947152871,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 312.5,
+          "spatialPresence": "local"
+        },
+        {
+          "id": "tackler",
+          "position": {
+            "x": 1000,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 282.60756214670624,
+          "spatialPresence": "local"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": [
+            {
+              "requestId": "warp-request:1",
+              "speedFraction": 0.9689183445814512,
+              "directionCosine": 1,
+              "warpStatus": 0,
+              "waitingFor": "NEXT_ENTRY_BOUNDARY",
+              "interdiction": {
+                "immunity": {
+                  "key": "ship/1538",
+                  "attributeId": 1538,
+                  "name": "warpBubbleImmune",
+                  "unitId": null,
+                  "baseValue": 0,
+                  "origin": "declared_dogma_default",
+                  "value": 0,
+                  "dependencies": [],
+                  "steps": []
+                },
+                "coveringFieldIds": [],
+                "coveringEmitterIds": [],
+                "coveringProbeIds": [],
+                "blocked": false,
+                "ruleVersion": "fixed-center-sphere-local-departure-experiment-v1"
+              }
+            }
+          ]
+        },
+        {
+          "team": "tackler",
+          "state": []
+        }
+      ]
+    },
+    {
+      "timeUs": 9000000,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 2675.391970934857,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 312.4999962133877,
+          "spatialPresence": "inTransit"
+        },
+        {
+          "id": "tackler",
+          "position": {
+            "x": 1000,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 284.1230681730181,
+          "spatialPresence": "local"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": []
+        },
+        {
+          "team": "tackler",
+          "state": []
+        }
+      ]
+    },
+    {
+      "timeUs": 10000000,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 2675.391970934857,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 312.49999641004945,
+          "spatialPresence": "inTransit"
+        },
+        {
+          "id": "tackler",
+          "position": {
+            "x": 1000,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 285.56360718565463,
+          "spatialPresence": "local"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": []
+        },
+        {
+          "team": "tackler",
+          "state": []
+        }
+      ]
+    },
+    {
+      "timeUs": 20000000,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 500000,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 312.49999789396907,
+          "spatialPresence": "local"
+        },
+        {
+          "id": "tackler",
+          "position": {
+            "x": 1000,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 296.5506967116073,
+          "spatialPresence": "local"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": []
+        },
+        {
+          "team": "tackler",
+          "state": []
+        }
+      ]
+    },
+    {
+      "timeUs": 40000000,
+      "ships": [
+        {
+          "id": "alpha",
+          "position": {
+            "x": 500000,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 312.4999992752015,
+          "spatialPresence": "local"
+        },
+        {
+          "id": "tackler",
+          "position": {
+            "x": 1000,
+            "y": 0,
+            "z": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "capacitor": 306.9638425922935,
+          "spatialPresence": "local"
+        }
+      ],
+      "preparation": [
+        {
+          "team": "alpha",
+          "state": []
+        },
+        {
+          "team": "tackler",
+          "state": []
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "timeUs": 0,
+      "kind": "WarpRequested",
+      "sourceId": "alpha",
+      "targetId": null,
+      "entityId": "warp-request:1",
+      "reason": null,
+      "causeId": "alpha/warp-audit/0"
+    },
+    {
+      "sequence": 2,
+      "timeUs": 0,
+      "kind": "CommandAccepted",
+      "sourceId": "alpha",
+      "targetId": null,
+      "entityId": null,
+      "reason": null,
+      "causeId": "alpha/warp-audit/0"
+    },
+    {
+      "sequence": 4,
+      "timeUs": 0,
+      "kind": "CommandAccepted",
+      "sourceId": "tackler",
+      "targetId": "alpha",
+      "entityId": null,
+      "reason": null,
+      "causeId": "tackler/warp-audit/1"
+    },
+    {
+      "sequence": 12,
+      "timeUs": 1000000,
+      "kind": "CommandAccepted",
+      "sourceId": "tackler",
+      "targetId": "alpha",
+      "entityId": "eft-3",
+      "reason": null,
+      "causeId": "tackler/warp-audit/2"
+    },
+    {
+      "sequence": 47,
+      "timeUs": 8000000,
+      "kind": "CommandAccepted",
+      "sourceId": "tackler",
+      "targetId": "alpha",
+      "entityId": "eft-3",
+      "reason": null,
+      "causeId": "tackler/warp-audit/3"
+    },
+    {
+      "sequence": 49,
+      "timeUs": 8100000,
+      "kind": "WarpEntryReady",
+      "sourceId": "alpha",
+      "targetId": null,
+      "entityId": "warp-request:1",
+      "reason": null,
+      "causeId": "alpha/warp-audit/0"
+    },
+    {
+      "sequence": 50,
+      "timeUs": 8100000,
+      "kind": "WarpPaid",
+      "sourceId": "alpha",
+      "targetId": null,
+      "entityId": "warp-request:1",
+      "reason": "funded-distance-warp-payment-experiment-v3",
+      "causeId": null,
+      "payment": {
+        "paid": true,
+        "afterGJ": 312.4999960271975,
+        "budget": {
+          "input": {
+            "massKilograms": 1067000,
+            "needGJPerKgAu": 1.12e-06,
+            "requestedDistanceAu": 3.324409670418291e-06,
+            "availableGJ": 312.5,
+            "ruleVersion": "sourced-linear-warp-capacitor-budget-v1"
+          },
+          "costGJPerAu": 1.19504,
+          "requiredGJ": 3.972802532536675e-06,
+          "projectedSpentGJ": 3.972802532536675e-06,
+          "projectedRemainingGJ": 312.4999960271975,
+          "projectedDistanceAu": 3.324409670418291e-06,
+          "distanceFraction": 1,
+          "budgetStatus": "full_distance_budget",
+          "ruleVersion": "sourced-linear-warp-capacitor-budget-v1",
+          "formula": "requiredGJ = massKilograms * needGJPerKgAu * requestedDistanceAu",
+          "scope": "frozen_linear_budget_only_no_payment_entry_minimum_partial_endpoint_or_runtime_resource_mutation",
+          "runtimePaymentSupported": false,
+          "projectedDistanceWithinTimingDomain": true
+        }
+      }
+    },
+    {
+      "sequence": 51,
+      "timeUs": 8100000,
+      "kind": "SpatialDeparture",
+      "sourceId": "alpha",
+      "targetId": null,
+      "entityId": "warp-request:1",
+      "reason": "authored-arena-transit-experiment-v8",
+      "causeId": null,
+      "trip": {
+        "status": "inTransit",
+        "departurePosition": {
+          "x": 2675.391970934857,
+          "y": 0,
+          "z": 0
+        },
+        "arrivalPosition": {
+          "x": 500000,
+          "y": 0,
+          "z": 0
+        },
+        "arrivalUs": 15687124,
+        "travel": {
+          "parameters": {
+            "distanceMeters": 497324.60802906513,
+            "maximumWarpAuPerSecond": 5,
+            "maximumSubwarpMetersPerSecond": 456.25,
+            "ruleVersion": "community-warp-time-v1"
+          },
+          "timing": {
+            "distanceAu": 3.324409670418291e-06,
+            "accelerationRate": 5,
+            "decelerationRate": 1.6666666666666667,
+            "dropoutMetersPerSecond": 100,
+            "peakMetersPerSecond": 621655.7600363314,
+            "accelerationDistanceMeters": 124331.15200726627,
+            "cruiseDistanceMeters": 0,
+            "decelerationDistanceMeters": 372993.45602179883,
+            "accelerationSeconds": 2.346140773125292,
+            "cruiseSeconds": 0,
+            "decelerationSeconds": 5.240982955243481,
+            "totalSeconds": 7.5871237283687725,
+            "durationUs": 7587124,
+            "omittedEntryDistanceMeters": 1,
+            "omittedExitDistanceMeters": 60,
+            "ruleVersion": "community-warp-time-v1",
+            "verification": "community_formula_with_historical_ccp_phase_rates_not_current_server_certification",
+            "scope": "in_warp_time_only_no_alignment_capacitor_disruption_bubbles_or_exact_position",
+            "rounding": "ceiling_to_microsecond_for_experiment_scheduler_not_server_tick",
+            "distancePolicy": "nominal_phase_distances_omit_entry_one_meter_and_exit_dropout_over_deceleration_rate_no_exact_trajectory",
+            "omittedDistanceFraction": 0.00012265630740000499,
+            "sourceCaveat": "published_1.36_AU_per_s_50_AU_table_cell_is_100s_but_formula_ceiling_is_101s_no_special_correction"
+          },
+          "arriveAtUs": 15687124,
+          "ruleVersion": "native-departure-warp-timing-v2"
+        }
+      }
+    },
+    {
+      "sequence": 53,
+      "timeUs": 15687124,
+      "kind": "SpatialArrival",
+      "sourceId": "alpha",
+      "targetId": null,
+      "entityId": "warp-request:1",
+      "reason": "authored-arena-transit-experiment-v8",
+      "causeId": null,
+      "trip": {
+        "status": "arrived",
+        "departurePosition": {
+          "x": 2675.391970934857,
+          "y": 0,
+          "z": 0
+        },
+        "arrivalPosition": {
+          "x": 500000,
+          "y": 0,
+          "z": 0
+        },
+        "arrivalUs": 15687124,
+        "travel": {
+          "parameters": {
+            "distanceMeters": 497324.60802906513,
+            "maximumWarpAuPerSecond": 5,
+            "maximumSubwarpMetersPerSecond": 456.25,
+            "ruleVersion": "community-warp-time-v1"
+          },
+          "timing": {
+            "distanceAu": 3.324409670418291e-06,
+            "accelerationRate": 5,
+            "decelerationRate": 1.6666666666666667,
+            "dropoutMetersPerSecond": 100,
+            "peakMetersPerSecond": 621655.7600363314,
+            "accelerationDistanceMeters": 124331.15200726627,
+            "cruiseDistanceMeters": 0,
+            "decelerationDistanceMeters": 372993.45602179883,
+            "accelerationSeconds": 2.346140773125292,
+            "cruiseSeconds": 0,
+            "decelerationSeconds": 5.240982955243481,
+            "totalSeconds": 7.5871237283687725,
+            "durationUs": 7587124,
+            "omittedEntryDistanceMeters": 1,
+            "omittedExitDistanceMeters": 60,
+            "ruleVersion": "community-warp-time-v1",
+            "verification": "community_formula_with_historical_ccp_phase_rates_not_current_server_certification",
+            "scope": "in_warp_time_only_no_alignment_capacitor_disruption_bubbles_or_exact_position",
+            "rounding": "ceiling_to_microsecond_for_experiment_scheduler_not_server_tick",
+            "distancePolicy": "nominal_phase_distances_omit_entry_one_meter_and_exit_dropout_over_deceleration_rate_no_exact_trajectory",
+            "omittedDistanceFraction": 0.00012265630740000499,
+            "sourceCaveat": "published_1.36_AU_per_s_50_AU_table_cell_is_100s_but_formula_ceiling_is_101s_no_special_correction"
+          },
+          "arriveAtUs": 15687124,
+          "ruleVersion": "native-departure-warp-timing-v2"
+        }
+      }
+    }
+  ]
+}

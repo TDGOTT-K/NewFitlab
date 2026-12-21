@@ -1,0 +1,7 @@
+{
+  "id": "interdiction-phobos-disruption",
+  "source": "issue #709: isolated real Phobos fit, one active T2 field generator with script 29003",
+  "eft": "[Phobos, parent3380 control]\nWarp Disruption Field Generator II,Focused Warp Disruption Script",
+  "skills": "all5",
+  "states": { "high:0": "active" }
+}

@@ -1,4 +1,4 @@
-/** Current compatibility runtime, not the planned HUD API in design.md/#535. Use lib: ["ES2022"]. */
+/** Admitted script surface; unavailable #535 mechanisms are not implied. Use lib: ["ES2022"]. */
 export {};
 
 declare global {
@@ -6,10 +6,15 @@ declare global {
   const ERR_NOT_OWNER: -1;
   const ERR_BUSY: -4;
   const ERR_NOT_FOUND: -5;
+  const ERR_NOT_ENOUGH_RESOURCES: -6;
   const ERR_INVALID_TARGET: -7;
+  const ERR_FULL: -8;
   const ERR_NOT_IN_RANGE: -9;
   const ERR_INVALID_ARGS: -10;
   const ERR_UNSUPPORTED: -100;
+  const ERR_TARGET_NOT_LOCKED: -102;
+  const ERR_MODULE_OFFLINE: -103;
+  const ERR_MODULE_BURNED_OUT: -104;
   const FIND_SHIPS: 1;
   const FIND_MY_SHIPS: 2;
   const FIND_HOSTILE_SHIPS: 3;
@@ -59,6 +64,10 @@ declare global {
     readonly kind: string;
     readonly sourceId: string | null;
     readonly targetId: string | null;
+    readonly code?: number;
+    readonly module?: string;
+    readonly memberId?: string;
+    readonly reason?: string;
   }
 
   interface System {
@@ -135,14 +144,17 @@ declare global {
     readonly attributes: Record<string, number | null> | null;
     readonly maneuver: Maneuver | null;
     readonly locks: readonly string[] | null;
-    readonly locking: readonly string[] | null;
-    readonly modules: readonly Module[] | null;
-    readonly heat: null;
+    readonly locking: readonly PendingLock[] | null;
+    readonly maxLockedTargets: number | null;
+    readonly lockSlotsUsed: number | null;
+    readonly modules: Record<string, Module> | null;
+    readonly heat: RackHeat | null;
     readonly weaponGroups: null;
     readonly drones: readonly string[];
+    readonly droneGroups: Record<string, DroneGroup> | null;
     readonly availability: Record<string, string>;
     memory: Record<string, unknown>;
-    lockTarget(target: Ship | string): 0 | -1 | -4 | -7 | -100;
+    lockTarget(target: Ship | string): 0 | -1 | -4 | -7 | -8 | -100;
     unlockTarget(target: Ship | string): 0 | -1 | -4 | -7 | -100;
     approach(target: Ship | string): 0 | -1 | -4 | -7 | -100;
     stop(): 0 | -1 | -4 | -100;
@@ -150,19 +162,77 @@ declare global {
     keepAtRange(target: Ship | string, range: number): 0 | -1 | -4 | -7 | -10 | -100;
     keepRange(target: Ship | string, range: number): 0 | -1 | -4 | -7 | -10 | -100;
     alignTo(target: Ship | string): 0 | -1 | -4 | -7 | -100;
+    warpTo(target: Ship | string, distance?: number): 0 | -1 | -4 | -7 | -10 | -100;
     warp(target?: Ship | string): -100;
+    activate(address: string, target?: Ship | string): 0 | -1 | -4 | -7 | -10 | -100 | -104;
+    deactivate(address: string): 0 | -1 | -4 | -10 | -100;
+    setAutoRepeat(address: string, enabled: boolean): 0 | -1 | -4 | -10 | -100;
+    setOverload(address: string, enabled: boolean): 0 | -1 | -4 | -10 | -100 | -104;
     dock(target: Station | string): 0 | -1 | -4 | -7 | -100;
     undock(): 0 | -1 | -4 | -100;
     resupply(quantity: number): 0 | -1 | -4 | -10 | -100;
   }
 
-  interface Module {
+  interface PendingLock {
+    readonly targetId: string;
+    readonly startUs: number;
+    readonly completeUs: number;
+  }
+
+  interface DroneMember {
+    readonly id: string;
+    readonly status: string;
+    readonly target: string | null;
+    readonly availability: Record<string, string>;
+  }
+
+  interface DroneGroup {
     readonly path: string;
+    readonly status: string;
+    readonly order: string | null;
+    readonly target: string | null;
+    readonly availability: Record<string, string>;
+    readonly members: readonly DroneMember[];
+    readonly occupiedActive: number;
+    readonly occupiedBandwidth: number;
+    readonly activeLimit: number;
+    readonly bandwidthLimit: number;
+    readonly controlRange: number;
+    readonly memberBandwidth: number;
+    launch(): 0 | -1 | -4 | -6 | -8 | -100;
+    engage(target: Ship | string): 0 | -1 | -4 | -7 | -9 | -100 | -102;
+    returnToBay(): 0 | -1 | -4 | -100;
+    returnAndOrbit(): 0 | -1 | -4 | -9 | -100;
+  }
+
+  interface RackHeat {
+    readonly high: number | null;
+    readonly mid: number | null;
+    readonly low: number | null;
+  }
+
+  interface Reload {
+    readonly startUs: number;
+    readonly endUs: number;
+    readonly chargeTypeId: number;
+  }
+
+  interface Module {
+    readonly slot: string;
     readonly typeId: number;
     readonly state: string;
     readonly active: boolean;
+    readonly desiredActive: boolean;
+    readonly autoRepeat: boolean;
+    readonly cycling: boolean;
+    readonly deactivating: boolean;
     readonly target: string | null;
-    readonly overload: boolean;
+    readonly overload: boolean | null;
+    readonly overloadApplied: boolean | null;
+    readonly burnedOut: boolean | null;
+    readonly hitpoints: number | null;
+    readonly capacity: number | null;
+    readonly canOverload: boolean;
     readonly charge: number | null;
     readonly charges: number | null;
     readonly cycleStartUs: number | null;
@@ -170,9 +240,6 @@ declare global {
     readonly heat: number | null;
     readonly damaged: number | null;
     readonly blocked: string | null;
-    setOverload(): -100;
-    reload(): -100;
-    activate(target?: Ship | string): 0 | -1 | -4 | -7 | -100;
-    deactivate(): 0 | -1 | -4 | -100;
+    readonly reload: Reload | null;
   }
 }

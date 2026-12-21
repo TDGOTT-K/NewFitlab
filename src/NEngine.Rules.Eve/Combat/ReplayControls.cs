@@ -44,9 +44,9 @@ internal static class ReplayControls
         var module = context.Api<Fitted.FittedApi>(EveModules.Id(EveModule.Fitted)).Resolve(entity);
         var source = definition.Ship(module.Ship);
         var target = module.HasTarget ? definition.Ship(module.Target) : source;
-        // A stopped cycle's future wakeup is still queued. Reuse it instead of accumulating duplicates.
-        if (next && (!active || !definition.ModuleOf(entity).HasTarget && readyUs == 0)
-            && readyUs <= context.TimeUs)
+        // A fresh run request clears unpaid backoff, never the paid deadline. Owners reject stale
+        // wakeups against the new paid/retry deadline, so an earlier queued retry cannot pay twice.
+        if (next && readyUs <= context.TimeUs)
             context.Schedule(ModuleCycle.Activation(context.Id, entity, Math.Max(context.TimeUs, readyUs), 1));
         if (code != Death) ProjectionFacts.Command(definition, context, item, source, target, entity);
         if (!next && active)

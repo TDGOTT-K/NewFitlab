@@ -45,10 +45,10 @@ public sealed partial class ScenarioScriptTests
     [InlineData("const ERR_BUSY: -4;", "const ERR_BUSY: -99;", "ERR_BUSY")]
     [InlineData("readonly x: number;", "readonly x: string;", "x")]
     [InlineData("readonly owner: string;", "readonly owner: number;", "owner")]
-    [InlineData("deactivate():", "missingMethod():", "modules")]
+    [InlineData("deactivate(address:", "missingMethod(address:", "deactivate")]
     [InlineData("const FIND_STRUCTURES: 4;", "", "FIND_STRUCTURES")]
     [InlineData("resupply(quantity:", "missingMethod(quantity:", "resupply")]
-    [InlineData("reload(): -100;", "readonly reload: null;", "modules")]
+    [InlineData("readonly reload: Reload | null;", "readonly reload: number;", "modules")]
     [InlineData("find(type?: ShipFindType): Ship[];", "find(a: number, b: number): Ship[];", "system")]
     public async Task Drift_gate_rejects_missing_members_wrong_types_methods_and_constant_values(
         string before, string after, string field)

@@ -42,11 +42,22 @@ public static class EffectCoverage
 
     public static EffectCoverageCategory Classify(StaticData data, in EffectDef effect, out string reason)
     {
+        // A bounded static receiver handler must not grant command-burst combat admission.
+        if (effect.EffectId == 6735)
+            return Verdict(EffectCoverageCategory.Runtime,
+                "partial information/Expedition self-reception only; emission and runtime receivers unsupported",
+                out reason);
         if (SpecialEffects.Handlers.ContainsKey(effect.EffectId))
             return Verdict(EffectCoverageCategory.Handler, effect.EffectId == 4928
                 ? "initial static armor resistances only; runtime adaptation is not implemented"
+                : effect.EffectId == 6734 ? SkirmishCommandBurst.CoverageReason
                 : effect.EffectId == 6753 ? TitanPhenomena.CoverageReason
+                : effect.EffectId == Panic.EffectId ? Panic.CoverageReason
+                : effect.EffectId == ShieldCommandBurst.EffectId ? ShieldCommandBurst.CoverageReason
+                : effect.EffectId == 6732 ? ArmorCommandBurst.CoverageReason
+                : effect.EffectId == MiningBurst.EffectId ? MiningBurst.CoverageReason
                 : effect.EffectId == EntosisLink.EffectId ? EntosisLink.CoverageReason
+                : effect.EffectId == InterdictionField.EffectId ? InterdictionField.CoverageReason
                 : effect.EffectId == 17
                     ? "fitted mining yield consumes drone 428 / 100 and eligible character 428 / 100; "
                         + "skill 6663 writes drone 428 instead of 77; independent 5030 reaches ore drones once; "
@@ -106,7 +117,6 @@ public static class EffectCoverage
         // #152: structure online lifecycle is distinct from static attribute transformations.
         901 => "structure online state, CPU/PG load, fuel and reinforcement require runtime structure logic",
         1022 or 1023 => "Starbase anchoring/unanchoring requires runtime spatial and structure lifecycle state",
-        3380 => "warp disruption sphere is a spatial runtime action",
         3793 => "probe launching is a runtime action",
         4921 or 6208 or 12126 => "micro jump movement is a runtime action",
         // SDE 3503375 Reaper descriptions/2428/2427 specify timed restrictions after firing.
@@ -115,26 +125,12 @@ public static class EffectCoverage
             + "post-firing 30 s immobility and 300 s dock/tether/cloak/jump restrictions are runtime "
             + "and are not implemented; static fitting does not apply self speed/warp changes",
         6439 or 6440 or 6441 or 6442 => "fighter movement abilities require an independent runtime entity",
-        6476 or 6477 or 6478 or 6479 or 6481 or 6482 or 6513 or 6714
+        6476 => "area web changes recipient velocity, not fitted source or own-hull attributes; "
+            + "source speed20 and duration2280 remain independent; recipient/runtime behavior is unimplemented",
+        6477 => "area neut drains recipient capacitor, not fitted source or own-hull attributes; "
+            + "source amount97 remains independent; recipient/runtime behavior is unimplemented",
+        6478 or 6479 or 6481 or 6482 or 6513 or 6714
             => "area electronic warfare is applied to combat targets at runtime",
-        // SDE 3503375 type 42522 describes PANIC bonuses on the source hull and fleet recipients.
-        // No modifierInfo or reference adapter establishes a separate local transformation.
-        // Module duration attributes are already modified by generic skill effect 6807.
-        6719 => "PANIC invulnerability and shield/motion bonuses apply to runtime recipients, including source hull; "
-            + "recipient application and activation gameplay are not implemented; "
-            + "module duration bonuses are calculated by generic skill modifiers",
-        // Pyfa Effect6732 emits already-calculated source values; legacy requires runtime receivers.
-        // Loaded-charge/skill/hull source bonuses are generic effects 6737/6776/5572, not this effect.
-        6732 => "armor command burst applies bonuses to recipients; receiver application is not implemented; "
-            + "module-local source values are calculated by charge, skill and hull modifiers",
-        6733 => "shield burst receiver application is unimplemented; "
-            + "source charge/skill/hull modifiers are generic (6737/6777/5573)",
-        6734 => "skirmish burst receiver application is unimplemented; "
-            + "source charge/skill/hull modifiers are generic (6737/6779/5574)",
-        6735 => "information burst receiver application is unimplemented; "
-            + "source charge/skill/hull modifiers are generic (6737/6778/5575)",
-        6736 => "mining burst receiver application is unimplemented; "
-            + "source charge/skill/hull modifiers are generic (6737/6780/3744)",
         7120 => "cyno jammer service changes system behavior at runtime",
         8093 or 8364 => "clone/compression service requires a runtime service job",
         _ => null,

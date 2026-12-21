@@ -59,6 +59,14 @@ jobs:
           & $python --version
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+      - name: Pin PR comparison revisions
+        if: github.event_name == 'pull_request'
+        id: comparison
+        shell: pwsh
+        run: |
+          python tools/ci_pr_refs.py "$env:GITHUB_EVENT_PATH" >> $env:GITHUB_OUTPUT
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       # checkout's clean -ffdx erases .tools/ and .cache/ every job, and actions/cache restores from this host stall at
       # 0 bytes until their timeout, so every job re-downloaded the SDK, SDE zip and NuGet packages (10-25 minutes, and
       # each network hiccup turned red). Keep them in the runner tool cache instead (runner context is step-only, hence
@@ -98,7 +106,7 @@ jobs:
         if: github.event_name == 'pull_request'
         shell: pwsh
         run: |
-          git worktree add --detach "$env:RUNNER_TEMP/base" "${{ github.event.pull_request.base.sha }}"
+          git worktree add --detach "$env:RUNNER_TEMP/base" "${{ steps.comparison.outputs.base }}"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $env:NENGINE_STATIC = "$pwd/.cache/static/current.bin"
           & "$env:RUNNER_TEMP/base/ne.ps1" check --json "$env:RUNNER_TEMP/check-base.json"
@@ -110,7 +118,8 @@ jobs:
         env:
           LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
         run: >-
-          python tools/check_budget.py "${{ github.event.pull_request.base.sha }}" --labels "$env:LABELS"
+          python tools/check_budget.py "${{ steps.comparison.outputs.base }}"
+          --head "${{ steps.comparison.outputs.head }}" --labels "$env:LABELS"
           --check "$env:RUNNER_TEMP/check-base.json" "$env:RUNNER_TEMP/check-head.json"
 
       - name: Collect failure diagnostics

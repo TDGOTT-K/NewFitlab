@@ -47,8 +47,10 @@ internal sealed partial class DefenseModule
         for (var i = first; i < end; i++)
             vector += DamageVector.From(hits[i].Amount, hits[i].Profile).Scale(ship.DamageTakenMultiplier);
         var before = api.Hitpoints(target, now);
-        var after = LayeredDamage.Apply(before, ship.Shield.Resonances, ship.Armor.Resonances,
-            ship.Hull.Resonances, vector);
+        var shieldResonances = api.Resonances(target, RepairLayer.Shield);
+        var armorResonances = api.Resonances(target, RepairLayer.Armor);
+        var hullResonances = api.Resonances(target, RepairLayer.Hull);
+        var after = LayeredDamage.Apply(before, shieldResonances, armorResonances, hullResonances, vector);
         var row = rows.Read(target);
         // Frozen ShieldChanged: move the analytic anchor only if the shield value changed.
         var shieldChanged = after.Shield != before.Shield;
@@ -65,8 +67,13 @@ internal sealed partial class DefenseModule
         if (after.Hull == 0)
         {
             if (!definition.DestructionLifecycle) throw new EveCapabilityGapException("ship-destruction");
-            context.Emit((int)EveEvent.ShipDestroyed, EntityId.None, target, EntityId.None, 0);
-            Destruction.Notify(context, target, definition);
+            var destroyed = context.Emit((int)EveEvent.ShipDestroyed, EntityId.None, target, EntityId.None, 0);
+            if (definition.ReplayProjection)
+            {
+                ProjectionFacts.Position(context, EntityId.None, target, EntityId.None,
+                    destroyed, space.Read(target).Position, 2);
+            }
+            Destruction.Notify(context, target, definition, fitted);
         }
     }
 
@@ -75,21 +82,25 @@ internal sealed partial class DefenseModule
     {
         // Attribute simultaneous batch loss to each packet by that layer's actual resisted contribution.
         // Attribution changes no simulation value and does not impose attacker-first damage resolution.
-        var shieldTotal = total.Multiply(ship.Shield.Resonances).Total;
-        var armorTotal = total.Multiply(ship.Armor.Resonances).Total;
-        var hullTotal = total.Multiply(ship.Hull.Resonances).Total;
+        var target = hits[first].Target;
+        var shield = api.Resonances(target, RepairLayer.Shield);
+        var armor = api.Resonances(target, RepairLayer.Armor);
+        var hull = api.Resonances(target, RepairLayer.Hull);
+        var shieldTotal = total.Multiply(shield).Total;
+        var armorTotal = total.Multiply(armor).Total;
+        var hullTotal = total.Multiply(hull).Total;
         for (var i = first; i < end; i++)
         {
             var hit = hits[i];
             var packet = DamageVector.From(hit.Amount, hit.Profile).Scale(ship.DamageTakenMultiplier);
             double Share(double loss, double contribution, double sum) => sum == 0 ? 0 : loss * (contribution / sum);
             context.Emit((int)ProjectionFact.AppliedShield, hit.Source, hit.Target, EntityId.None,
-                Share(before.Shield - after.Shield, packet.Multiply(ship.Shield.Resonances).Total, shieldTotal),
+                Share(before.Shield - after.Shield, packet.Multiply(shield).Total, shieldTotal),
                 hit.Cause);
             context.Emit((int)ProjectionFact.AppliedArmor, hit.Source, hit.Target, EntityId.None,
-                Share(before.Armor - after.Armor, packet.Multiply(ship.Armor.Resonances).Total, armorTotal), hit.Cause);
+                Share(before.Armor - after.Armor, packet.Multiply(armor).Total, armorTotal), hit.Cause);
             context.Emit((int)ProjectionFact.AppliedHull, hit.Source, hit.Target, EntityId.None,
-                Share(before.Hull - after.Hull, packet.Multiply(ship.Hull.Resonances).Total, hullTotal), hit.Cause);
+                Share(before.Hull - after.Hull, packet.Multiply(hull).Total, hullTotal), hit.Cause);
         }
     }
 

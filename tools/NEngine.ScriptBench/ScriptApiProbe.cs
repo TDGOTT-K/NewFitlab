@@ -41,7 +41,7 @@ internal static class ScriptApiProbe
         const visible=systems.flatMap(system=>system.find());
         const structures=systems.flatMap(system=>[
           ...system.find(FIND_STRUCTURES),...system.overview(FIND_STRUCTURES)]);
-        // Inspect injected objects, not raw observations: Module.reload is a method after wrapping.
+        // Inspect injected objects, including command methods, rather than raw observations.
         RawMemory.set(JSON.stringify({globals:{kind:'object',members:Object.fromEntries(names
           .map(key=>[key,describe(globalThis[key])]))},
           structures:structures.map(station=>describe(Game.getObjectById(station.id))),

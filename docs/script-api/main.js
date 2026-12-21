@@ -1,4 +1,4 @@
-// main.js -- 当前兼容 API；#535 接通 HUD API 后按 Ship.md 迁移。
+// main.js -- 已接通的槽位 API；其余 #535 能力仍按机制逐项接入。
 module.exports.loop = () => {
   Memory.ticks = (Memory.ticks ?? 0) + 1;
   for (const ship of Object.values(Game.ships)) {
@@ -9,6 +9,6 @@ module.exports.loop = () => {
     ship.lockTarget(target);
     ship.approach(target);
     // 首次调用可能尚未锁定；后续 tick 锁定完成后才接受激活。
-    for (const module of ship.modules ?? []) module.activate(target);
+    for (const slot of Object.keys(ship.modules ?? {})) ship.activate(slot, target);
   }
 };

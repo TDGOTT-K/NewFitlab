@@ -70,7 +70,17 @@ public sealed class StationCombatTests
     [InlineData(10_000_001)]
     public void World_jobs_kernel_timers_inventory_and_queued_commands_restore_into_same_and_fresh_sessions(long at)
     {
-        var session = new StationCombatSession(Scenario);
+        var fit = FitCompiler.Compile(Shared.Data, Eft.Parse(Shared.Data,
+            "[Rifter, snapshot]\nSmall Armor Repairer II\n\n\n200mm AutoCannon II, EMP S\n",
+            SkillProfile.AllFive).Fit!, [104, 2045, 2112, 2116, 2354]);
+        var repair = new CombatModuleInput("repair", ModuleKind.LocalRepair, true, null, 0, 4500000, 0, 0,
+            default, RepairAmount: 10, RepairAtEnd: true);
+        var admitted = CombatAdmission.Compile(Scenario with { Ships = [Scenario.Ships[0] with {
+            SessionFit = fit, StationFit = new(fit, 185, 10), Modules = [repair] }] }, replayProjection: true).Value!;
+        var session = new StationCombatSession(admitted);
+        session.World.AdvanceTo(0);
+        Assert.Equal(4500000, session.Kernel.Api<RepairApi>(EveModules.Id(EveModule.Repairs))
+            .Read(session.Definition.Module(0)).PendingDueUs);
         if (at != 0)
         {
             Send(session, 0, StationCommand.Dock);
@@ -95,6 +105,8 @@ public sealed class StationCombatTests
             Assert.Equal(events.Events, actual.Events);
             Assert.Equal(events.Lifecycle, actual.Lifecycle);
             Assert.Empty(replay.DrainEvents().Lifecycle);
+            var row = replay.Kernel.Api<RepairApi>(EveModules.Id(EveModule.Repairs)).Read(replay.Definition.Module(0));
+            Assert.False(row.Active); Assert.Equal(-1, row.PendingCause); Assert.Equal(-1, row.PendingDueUs);
         }
     }
 

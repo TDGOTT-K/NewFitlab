@@ -127,10 +127,21 @@ internal sealed partial class TurretModule(CombatDefinition definition) : ISimul
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
         for (var i = 0; i < definition.Modules.Length; i++)
-            if (definition.Ship(definition.Modules[i].Ship) == command.Data.Target
-                && definition.Modules[i].Kind is ModuleKind.Turret or ModuleKind.Missile
-                && !definition.Modules[i].IsDroneWeapon)
-                Stop(definition.Module(i), context);
+        {
+            ref readonly var module = ref definition.Modules[i];
+            if (module.Kind is not (ModuleKind.Turret or ModuleKind.Missile) || module.IsDroneWeapon) continue;
+            var entity = definition.Module(i);
+            if (command.Data.Subject != EntityId.None && command.Data.Subject != entity) continue;
+            var row = rows.Read(entity);
+            var sourceRemoved = definition.Ship(module.Ship) == command.Data.Target;
+            // Docking also removes incoming cycles. Destruction retains its established weapon semantics.
+            var targetDocked = definition.LiveControls && command.Data.Code == 1 && row.Target >= 0
+                && definition.Ship(row.Target) == command.Data.Target;
+            if (!sourceRemoved && !targetDocked) continue;
+            if (definition.LiveControls && command.Data.Code == 1)
+                ReplayControls.Deactivated(definition, context, entity, row.Active);
+            Stop(entity, context);
+        }
     }
     public void Settle(ModuleContext context) { }
 }

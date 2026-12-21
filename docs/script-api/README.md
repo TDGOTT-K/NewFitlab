@@ -1,9 +1,9 @@
 # 场景脚本 API
 
-这是**当前已注入的兼容 API**参考，不是 [#539 批准设计](design.md) 已全部实现的声明。
-`Game` / `Memory` / `RawMemory` / CPU 框架不变；模块数组、`module.activate()`、`keepRange`
-等旧入口将由 [#535](https://github.com/TDGOTT-K/NewFitlab/issues/535) 迁移到 HUD 槽位 API。
-本参考和 `nengine.d.ts` 如实覆盖今天可调用的形状；不要把兼容入口当作长期稳定接口。
+这是当前已注入的 API 参考，不是 [#539 批准设计](design.md) 已全部实现的声明。
+`Game` / `Memory` / `RawMemory` / CPU 框架不变；#638 已用槽位表和 ship 级运行/自动重复命令
+替代模块数组与模块对象命令，不保留旧别名；[\#535](https://github.com/TDGOTT-K/NewFitlab/issues/535)
+其他机制仍分项接入。`nengine.d.ts` 覆盖今天可调用的形状，不代表全部批准机制已可用。
 批准但尚未注入的接口与“已注入、返回 `ERR_UNSUPPORTED`”明确区分，见 [Ship](Ship.md)。
 
 ## 快速开始
@@ -13,7 +13,7 @@
 并把一艘目标船放在同一可见 grid。完整文件可下载为 [main.js](main.js)。
 
 ```js
-// main.js -- 当前兼容 API；#535 接通 HUD API 后按 Ship.md 迁移。
+// main.js -- 已接通的槽位 API；其余 #535 能力仍按机制逐项接入。
 module.exports.loop = () => {
   Memory.ticks = (Memory.ticks ?? 0) + 1;
   for (const ship of Object.values(Game.ships)) {
@@ -24,7 +24,7 @@ module.exports.loop = () => {
     ship.lockTarget(target);
     ship.approach(target);
     // 首次调用可能尚未锁定；后续 tick 锁定完成后才接受激活。
-    for (const module of ship.modules ?? []) module.activate(target);
+    for (const slot of Object.keys(ship.modules ?? {})) ship.activate(slot, target);
   }
 };
 ```

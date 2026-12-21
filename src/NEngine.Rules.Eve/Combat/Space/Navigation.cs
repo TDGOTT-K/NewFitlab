@@ -33,7 +33,7 @@ public sealed class NavigationApi(ITableView<NavigationRow> rows)
     public NavigationRow Read(EntityId ship) => rows.Read(ship);
 }
 
-public enum NavigationMode : byte { Stop, Approach, Orbit, KeepAtRange, Align }
+public enum NavigationMode : byte { Stop, Approach, Orbit, KeepAtRange, Align, Warp }
 
 internal enum NavigationCommand : byte { Approach = 2, Stop, Orbit, KeepAtRange, Align }
 
@@ -62,6 +62,7 @@ internal sealed partial class SpaceModule
         if (!allowed) return;
         Advance(ship, context.TimeUs);
         context.CancelTimer(navigation.Read(ship).Guidance);
+        CancelWarp(ship, context);
         var mode = command switch
         {
             NavigationCommand.Approach => NavigationMode.Approach,
@@ -89,36 +90,39 @@ internal sealed partial class SpaceModule
     private void SetNavigationThrust(EntityId ship, long now, DefenseApi defense)
     {
         var row = navigation.Read(ship);
+        if (warps.Read(ship).Stage == WarpStage.InTransit) return;
         var target = row.Target;
         if (row.Mode == NavigationMode.Stop || target == EntityId.None) return;
         var thrust = Vec3.Zero;
         if (defense.InSpace(ship) && defense.InSpace(target))
         {
             if (row.Mode is NavigationMode.KeepAtRange or NavigationMode.Orbit)
-                thrust = RelativeThrust(ship, target, row);
+                thrust = RelativeThrust(ship, Sample(target, now), row);
             else
             {
-                var offset = rows.Read(target).Position - rows.Read(ship).Position;
+                var offset = Sample(target, now).Position - rows.Read(ship).Position;
                 var distance = offset.Length();
                 if (distance > 0) thrust = offset * (1 / distance);
             }
         }
-        else navigation.Write(ship, new(NavigationMode.Stop, EntityId.None, 0));
+        // Warp preparation owns its unavailable-target failure and must retain that target until then.
+        else if (row.Mode != NavigationMode.Warp)
+            navigation.Write(ship, new(NavigationMode.Stop, EntityId.None, 0));
         SetMovementThrust(ship, thrust, now, steeringOnly: row.Mode == NavigationMode.Align);
     }
 
-    private Vec3 RelativeThrust(EntityId ship, EntityId target, NavigationRow row)
+    private Vec3 RelativeThrust(EntityId ship, SpaceRow target, NavigationRow row)
     {
         var speed = fitted.MaxSpeed(ship);
         var horizon = Math.Max(1, 2 * fitted.Inertia(ship) * fitted.Mass(ship) / 1_000_000);
-        var offset = rows.Read(ship).Position - rows.Read(target).Position;
+        var offset = rows.Read(ship).Position - target.Position;
         var radial = GuidanceUnit(offset, new(1, 0, 0));
-        var desired = rows.Read(target).Velocity - radial * ((offset.Length() - row.Range) / horizon);
+        var desired = target.Velocity - radial * ((offset.Length() - row.Range) / horizon);
         if (row.Mode == NavigationMode.Orbit)
         {
             var planar = new Vec3(offset.X, offset.Y, 0);
             var outward = GuidanceUnit(planar, new(0, 1, 0));
-            desired = rows.Read(target).Velocity + Vec3.Cross(new(0, 0, 1), outward) * speed
+            desired = target.Velocity + Vec3.Cross(new(0, 0, 1), outward) * speed
                 - outward * ((planar.Length() - row.Range) / horizon) - new Vec3(0, 0, offset.Z / horizon);
         }
         var length = desired.Length();
@@ -139,8 +143,8 @@ internal sealed partial class SpaceModule
     {
         var row = navigation.Read(item.Data.Entity);
         if (row.Mode is not (NavigationMode.Orbit or NavigationMode.KeepAtRange)) return;
-        // Advance all bodies before sampling any guidance: every ship sees the same kinematic instant.
-        AdvanceShips(context);
+        // Commit only this maneuver's owner; target sampling must not move another ship's anchor.
+        Advance(item.Data.Entity, context.TimeUs);
         SetNavigationThrust(item.Data.Entity, context.TimeUs,
             context.Api<DefenseApi>(EveModules.Id(EveModule.Defense)));
         if (navigation.Read(item.Data.Entity).Mode is NavigationMode.Orbit or NavigationMode.KeepAtRange)

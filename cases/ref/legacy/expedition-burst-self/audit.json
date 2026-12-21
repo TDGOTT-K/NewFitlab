@@ -1,0 +1,121 @@
+{
+  "decision": "#677 accepted6222252623, unchanged12.1(3), medium confidence",
+  "audit": "https://github.com/TDGOTT-K/NewFitlab/issues/677#issuecomment-6222252623",
+  "all6735Bearers": [
+    42527,
+    43554,
+    89608,
+    89615,
+    89616,
+    92455
+  ],
+  "implementedBearers": [
+    89608,
+    89615,
+    89616
+  ],
+  "charges": [
+    89612,
+    89613,
+    89614
+  ],
+  "sdeSha256": "ae0c9a8f2b695f3d425fa32db3f6087e6c8e7094e016d9c7f78b147a30a182d2",
+  "legacyCommit": "53ac75391ce1673a2fb591e676a351d10ef51c26",
+  "nativeDllSha256": {
+    "NEngine.Core.dll": "be60550f062542a0031eef2d684d7691bb34bceeb3e5a380ad3b4c5b68f5e67d",
+    "NEngine.Cli.dll": "044bfda2938699bc3335a83e08b338f66a9f09867cfd6b986c044aa50c0ae398"
+  },
+  "nativeSourceArchiveSha256": "53654bc77a7e9b378d5fb82644a2602c60526766322c6d36a3d6a9d1efb4a42b",
+  "dbuffRevision": 3542233,
+  "dbuffSha256": "9fc6a93769a824962ddf1a21ab1575d04d4bd7193ec3b703b2bb20e414ce92cf",
+  "definitions": {
+    "2464": {
+      "displayNameID": 1017848,
+      "locationGroupModifiers": [],
+      "developerDescription": "Expedition Burst: Probe Strength ",
+      "operationName": "PostPercent",
+      "locationModifiers": [],
+      "locationRequiredSkillModifiers": [
+        {
+          "dogmaAttributeID": 6118,
+          "skillID": 3412
+        }
+      ],
+      "itemModifiers": [],
+      "aggregateMode": "Maximum",
+      "showOutputValueInUI": "ShowNormal"
+    },
+    "2468": {
+      "displayNameID": 1017921,
+      "locationGroupModifiers": [
+        {
+          "dogmaAttributeID": 1909,
+          "groupID": 538
+        }
+      ],
+      "developerDescription": "Expedition Burst: Virus Coherence",
+      "operationName": "ModAdd",
+      "locationModifiers": [],
+      "locationRequiredSkillModifiers": [],
+      "itemModifiers": [],
+      "aggregateMode": "Maximum",
+      "showOutputValueInUI": "ShowNormal"
+    },
+    "2465": {
+      "displayNameID": 1017853,
+      "locationGroupModifiers": [
+        {
+          "dogmaAttributeID": 54,
+          "groupID": 538
+        },
+        {
+          "dogmaAttributeID": 54,
+          "groupID": 1122
+        }
+      ],
+      "developerDescription": "Expedition Burst: Directional Scanner, Hacking and Salvager Range",
+      "operationName": "PostPercent",
+      "locationModifiers": [],
+      "locationRequiredSkillModifiers": [],
+      "itemModifiers": [
+        {
+          "dogmaAttributeID": 5796
+        }
+      ],
+      "aggregateMode": "Maximum",
+      "showOutputValueInUI": "ShowNormal"
+    },
+    "2466": {
+      "displayNameID": 1017854,
+      "locationGroupModifiers": [],
+      "developerDescription": "Expedition Burst: Maximum Scan Deviation Modifier",
+      "operationName": "PostPercent",
+      "locationModifiers": [],
+      "locationRequiredSkillModifiers": [
+        {
+          "dogmaAttributeID": 6119,
+          "skillID": 3412
+        }
+      ],
+      "itemModifiers": [],
+      "aggregateMode": "Minimum",
+      "showOutputValueInUI": "ShowNormal"
+    },
+    "2481": {
+      "displayNameID": 1022798,
+      "locationGroupModifiers": [],
+      "developerDescription": "Expedition Burst: Salvager duration bonus",
+      "operationName": "PostPercent",
+      "locationModifiers": [],
+      "locationRequiredSkillModifiers": [
+        {
+          "dogmaAttributeID": 73,
+          "skillID": 25863
+        }
+      ],
+      "itemModifiers": [],
+      "aggregateMode": "Minimum",
+      "showOutputValueInUI": "ShowNormal"
+    }
+  }
+}

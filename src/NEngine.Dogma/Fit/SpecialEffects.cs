@@ -28,8 +28,15 @@ public static class SpecialEffects
         [6484] = EmergencyHullEnergizer,
         [12916] = BreacherPodDamageControl,
         [4928] = ReactiveArmorInitial,
+        [6734] = SkirmishCommandBurst.SelfReception,
         [6753] = TitanPhenomena.SelfReception,
+        [Panic.EffectId] = Panic.SelfReception,
+        [ShieldCommandBurst.EffectId] = ShieldCommandBurst.SelfReception,
+        [6732] = ArmorCommandBurst.SelfReception,
+        [6735] = InformationBurst.SelfReception,
+        [MiningBurst.EffectId] = MiningBurst.SelfReception,
         [EntosisLink.EffectId] = EntosisLink.Apply,
+        [InterdictionField.EffectId] = InterdictionField.Apply,
         [17] = MiningDroneYield,
         // Skills that boost what requires them. The skill's bonus attribute is already multiplied by skillLevel
         // through its own modifierInfo, so it is used as is.

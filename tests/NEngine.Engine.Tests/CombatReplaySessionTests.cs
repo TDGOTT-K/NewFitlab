@@ -78,7 +78,11 @@ public sealed class CombatReplaySessionTests
         var applied = session.Apply("stop", 1, "red",
             [new("a", "deactivate", "med:0"), new("b", "deactivate", "med:0")]);
         Assert.Equal(11, applied.EffectiveTick);
-        var stopped = session.Step("step2", 2).Frames.Single();
+        var stopping = session.Step("step2", 2).Frames.Single();
+        Assert.Equal(2, stopping.ActiveEffects.Count);
+        Assert.All(stopping.Entities.Where(e => e.Id is "a" or "b"), e =>
+            Assert.True(Assert.Single(e.Modules).Deactivating));
+        var stopped = session.Step("cycle-end", 3, 4).Frames.Last();
         Assert.Empty(stopped.ActiveEffects);
         Assert.All(stopped.Entities.Where(e => e.Id is "a" or "b"), e =>
         {
@@ -89,8 +93,13 @@ public sealed class CombatReplaySessionTests
         Assert.All(seek.Entities.Where(e => e.Id is "a" or "b"), e =>
             Assert.NotNull(Assert.Single(e.Modules).CycleStartUs));
         Assert.DoesNotContain("maxSpeed", stopped.Entities.Single(e => e.Id == "c").Cur.Keys);
-        Assert.Equal(2, stopped.Events.Count(e => e.Kind == "commandApplied"));
-        Assert.All(stopped.Entities, e => Assert.Null(e.Heat.High));
+        Assert.Equal(2, stopping.Events.Count(e => e.Kind == "commandApplied"));
+        Assert.All(stopped.Entities.Where(e => e.Id is "a" or "b"), e =>
+        {
+            Assert.Equal(0, e.Heat.High);
+            Assert.True(Assert.Single(e.Modules).CanOverload);
+        });
+        Assert.Null(stopped.Entities.Single(e => e.Id == "c").Heat.High);
         Assert.NotEmpty(session.Manifest.MissingFields);
     }
 

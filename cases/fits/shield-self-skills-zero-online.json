@@ -1,0 +1,15 @@
+{
+  "id": "shield-self-skills-zero-online",
+  "source": "issue #672 explicit native static self reception",
+  "eft": "[Vulture, Shield self reception]\nShield Command Burst I, Active Shielding Charge\nDamage Control II\nEM Shield Amplifier II\nEM Shield Amplifier II\nSmall Shield Booster II\nSmall Remote Shield Booster II\nSmall Remote Shield Booster II /offline\nSmall Armor Repairer II",
+  "skills": {
+    "default": 5,
+    "levels": {
+      "3351": 0
+    }
+  },
+  "states": {
+    "high:0": "online",
+    "med:2": "active"
+  }
+}

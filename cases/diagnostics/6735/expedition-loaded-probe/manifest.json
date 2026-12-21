@@ -1,0 +1,179 @@
+{
+  "status": "negative diagnostics, NOT passing receiver controls",
+  "followup": "https://github.com/TDGOTT-K/NewFitlab/issues/752",
+  "controls": [
+    {
+      "case": "expedition-self-89608-89612-active",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-ji3j3dp6\\expedition-self-89608-89612-active",
+      "inputSha256": "d4b16a88241759fa69c41d5d71c53c61d0e96e60ba46003cbde85f96450d39cc",
+      "fullReferenceSha256": "a646d8847c8dfda87e01e70a65c8663c10a0974bbc3a165daeb02b33e66de1ae",
+      "nativeAnalysisSha256": "208e2a1bacaa7af707ffd9efeb5a097ca392d6450880f798d034b42a19e38469"
+    },
+    {
+      "case": "expedition-self-89608-89612-online",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-ji3j3dp6\\expedition-self-89608-89612-online",
+      "inputSha256": "06528ed2863474fe1120677606aa517f1cf190a1d8fca67e0073be788428c953",
+      "fullReferenceSha256": "aad4cc6c7ef216cb8b4547e38200732f433a687706c1752a85cbe6ca5875f05c",
+      "nativeAnalysisSha256": "6f7feb592b02ed49eae0422730cc86995c906a65bb8855dc948e8b217f7ab107"
+    },
+    {
+      "case": "expedition-self-89608-89613-active",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-kunc0obo\\expedition-self-89608-89613-active",
+      "inputSha256": "64adbd4cd8d858978cd56e3b523c265cde02ff32a11c6660320c3b09ce8abc9e",
+      "fullReferenceSha256": "93a1b963235c5eafa356f2454132a1ec73352cc139a378969d26c2ce6aa21188",
+      "nativeAnalysisSha256": "2ff19f1c24e0773031384f0812f40971cf3f6b1edab2b5b8a32e17068048a236"
+    },
+    {
+      "case": "expedition-self-89608-89613-online",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-kunc0obo\\expedition-self-89608-89613-online",
+      "inputSha256": "9326693e192574eb68f9dfc46033203e08491b117650aa4e12d06e00c19428ca",
+      "fullReferenceSha256": "ec8ba295201012f99bda692aa764bd2fc82260e5e927fd0e5abb3575cedc0eae",
+      "nativeAnalysisSha256": "c717db806f08e06d83f758e8e126f96ca68d247b411579e1164e5edd1fcb187a"
+    },
+    {
+      "case": "expedition-self-89608-89614-active",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-kunc0obo\\expedition-self-89608-89614-active",
+      "inputSha256": "1cfab7053e51ba5a6a9f201ced1cff5294f0fd59d07ed41c751aaaef027cf876",
+      "fullReferenceSha256": "b958250721119ed0479c5159cabf80546e5befbb8d9893fe49a740d68186e8ab",
+      "nativeAnalysisSha256": "7e022ffa4451de7ed20c5837623be09e0ee65da4e61214ba853f7381a5747a29"
+    },
+    {
+      "case": "expedition-self-89608-89614-online",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-kunc0obo\\expedition-self-89608-89614-online",
+      "inputSha256": "941de65728f82e067fcdca0b114313416213a9d1818a4cb4540448a892b3cef9",
+      "fullReferenceSha256": "0aa4cdde9b4b0f98e275bd97b9ef48ab2dc807200053cddca258f547e6d3a60e",
+      "nativeAnalysisSha256": "ee9406af717a0f8628ac8282d0dfe7de74a9c5faffc580158580acb71bb676aa"
+    },
+    {
+      "case": "expedition-self-89615-89612-active",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-wtw4m6uo\\expedition-self-89615-89612-active",
+      "inputSha256": "756e8d5af31f6b754ad9ece37a03dbe5f627fee1d8d1eb96121a72476b68aaa7",
+      "fullReferenceSha256": "a0b47043c71b6861d87c7d49bab93ebafbe840d3f33df463fe49f47307622559",
+      "nativeAnalysisSha256": "4ba1b00a4dc6d1f7c00b5daeb33b08a368fde56d4922adb36d60ae4697ced9e2"
+    },
+    {
+      "case": "expedition-self-89615-89612-online",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-wtw4m6uo\\expedition-self-89615-89612-online",
+      "inputSha256": "c51c702ae7087cef976d5cb14ed3b766984dec23b5591de5ed6a3a1485f9b971",
+      "fullReferenceSha256": "0fa34ecf4f5ed24e4c8dacafe7305b80d5e0d906b59a86c621b84cd8dfb93719",
+      "nativeAnalysisSha256": "1471faffeca6f61d8819bcc85b867b01d2d66ab331b0dad2f56d44e5daeb4699"
+    },
+    {
+      "case": "expedition-self-89615-89613-active",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-wtw4m6uo\\expedition-self-89615-89613-active",
+      "inputSha256": "12b212af07ea678ef1b586e59c1a71a5198a7014ea613a8a36ed25749c1652bd",
+      "fullReferenceSha256": "32380e3c7eb0b41c043b7dc0258438cbaa674c2f1b28fb05783339966ec821bd",
+      "nativeAnalysisSha256": "1ac6b007be9ae8e8cb5b13dfdae1427a7b6560afe328955d204f54c3c9201ad2"
+    },
+    {
+      "case": "expedition-self-89615-89613-online",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-wtw4m6uo\\expedition-self-89615-89613-online",
+      "inputSha256": "90dd7fb4e776e747674e591c003102c2ac2e92ef61a79356f45a21dda494f66e",
+      "fullReferenceSha256": "a36e9b76ede9a0358d4c001dccf9b41eb56727b7a10f84426b3e13f977142004",
+      "nativeAnalysisSha256": "0856657086dacfad946a870d8ebf7c08aa9607f80163826bbd5dd9e01ed83b91"
+    },
+    {
+      "case": "expedition-self-89615-89614-active",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-wtw4m6uo\\expedition-self-89615-89614-active",
+      "inputSha256": "3c9c0823cc6fec1e401e84f3a6b6b8711eb63e4d7680839963c4ae8223bb3cd8",
+      "fullReferenceSha256": "f16ad3340f6e7344902870a27fcedc9ae2a4860e468e85f1911a789b3d90f947",
+      "nativeAnalysisSha256": "d9736c79cd30d270efa5782d755ead905cac1857851e5314d5a81805470d70d2"
+    },
+    {
+      "case": "expedition-self-89615-89614-online",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-wtw4m6uo\\expedition-self-89615-89614-online",
+      "inputSha256": "4b4c92ef0627fceb136fd0e39e6d0f377ae226a8aad4ab40675eccfbaf10cee1",
+      "fullReferenceSha256": "ff6f3e4491da1d6c5e32d3c117b7d595628a8ca74b95d0152e5c845a05c82c6c",
+      "nativeAnalysisSha256": "da3485d7ebabdb3467a9d48eab92d13129c7df9ad600da31ae984bb36da1a5fc"
+    },
+    {
+      "case": "expedition-self-89616-89612-active",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-wtw4m6uo\\expedition-self-89616-89612-active",
+      "inputSha256": "0c0032a65a2e02bb32a5d1e7c93a70327201d2e8d9baa3e0e4cea0165c5486a6",
+      "fullReferenceSha256": "612d9b1def4e20f468c23938e4ed7186116628d90b6a290a8577bc391121af64",
+      "nativeAnalysisSha256": "79f5b1ef0b89935db7a13b13be53b1693bd8337865b6aa5046d1758e7c2a0cbf"
+    },
+    {
+      "case": "expedition-self-89616-89612-online",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-wtw4m6uo\\expedition-self-89616-89612-online",
+      "inputSha256": "e956a5b936ae92fc288e95886ea56fe057d5571b8a7b9376daa888397bfdc1bc",
+      "fullReferenceSha256": "59f41cecd2f7181dc73c605aa701786f940f5d60e88013c71ae18f2f8aec2976",
+      "nativeAnalysisSha256": "226b970acb6ce89bafd73bf7daf9412cdf1c749d4c67df566d87b31d4944560c"
+    },
+    {
+      "case": "expedition-self-89616-89613-active",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-wtw4m6uo\\expedition-self-89616-89613-active",
+      "inputSha256": "51e6f653a39a84e37b36915e2fe79ef7f9d9df72be161be7a3ca4a73f025004f",
+      "fullReferenceSha256": "39727cdeea7b6da4d0db6ad677d61f535bc4af4f89c38e080d3276f84fb7f490",
+      "nativeAnalysisSha256": "5cab09fe3db14a6b19263cc28a2c6f9085f423ee2552237b2c7e93a1349db5bf"
+    },
+    {
+      "case": "expedition-self-89616-89613-online",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-wtw4m6uo\\expedition-self-89616-89613-online",
+      "inputSha256": "65fc8a2ce48ea7cd96e353433dea6cc42b7ebf7e12ca737ac93553b611348327",
+      "fullReferenceSha256": "024b735902207f7b8fde9c68278804fdbdf1969342b55245f816efe48f6ee9cc",
+      "nativeAnalysisSha256": "43463f99f32405ccb457ca942bab4e7f7f9d1290b86e069507cbaef7c995e03a"
+    },
+    {
+      "case": "expedition-self-89616-89614-active",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-wtw4m6uo\\expedition-self-89616-89614-active",
+      "inputSha256": "1abbd3771c80116187a3b20fe2fde4799f21d2a9293be80b153d0cf65686af4c",
+      "fullReferenceSha256": "6a3763a296cb19cfb88ee7a0748c6cc75ee3ff176b4a264141d8828e0404c032",
+      "nativeAnalysisSha256": "a15673066382675cc49e7424f5a0e8a64750d3576dfd440f376bc59e33626e35"
+    },
+    {
+      "case": "expedition-self-89616-89614-online",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-wtw4m6uo\\expedition-self-89616-89614-online",
+      "inputSha256": "e9dd45bf933bb90411966a9cc0111523ce7322dd671eeaf6d391fd5979bf28d7",
+      "fullReferenceSha256": "31e653b6d4ccb6a2ee1a8ba324291acd0aad01a456d70477de1d6ed3df3ab015",
+      "nativeAnalysisSha256": "ac0acce3ba8963a7a2a49a996fd685b3d7171a16e6a6a12306c19eb2a524eed7"
+    },
+    {
+      "case": "expedition-self-ferox-active",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-wtw4m6uo\\expedition-self-ferox-active",
+      "inputSha256": "55d4755d8000a47dbb12fd7f9621fe784ada2d70f9850dd78e715d92e5731987",
+      "fullReferenceSha256": "4fc1286857f4d3dc51f962614b356b4f215cb18252a8a833d5a85ec940357592",
+      "nativeAnalysisSha256": "72da33f9801070a7e19b6df6ef99aebf26cd93b78cc44ebbe312370c1cdde645"
+    },
+    {
+      "case": "expedition-self-ferox-online",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-wtw4m6uo\\expedition-self-ferox-online",
+      "inputSha256": "71c7205ceaa00f73ab3fbf81cb2c2b6c517e954dfc7768db1a62b2bc3bd154f2",
+      "fullReferenceSha256": "dfa2f9055cd0b5b01f9cdd0dd329e17c920893cb03a5975586f9031712f7a5c7",
+      "nativeAnalysisSha256": "1c995a63229a0e875744a32a00d900e558385ff20a309b3a3ebeac59e86ec52e"
+    },
+    {
+      "case": "expedition-self-offline",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-wtw4m6uo\\expedition-self-offline",
+      "inputSha256": "0ef63ccfb498731f0342a316b4d5a8ab1b9bfe83b4558275177cf06c4f447b62",
+      "fullReferenceSha256": "791d60b8d549d662788674fa478295ef2463453391bf62310af545e79a2a69f8",
+      "nativeAnalysisSha256": "5708b3699d79d252309c9f6e94cc98bd5f3f46f3b9e3e43f78759ed50aa1492b"
+    },
+    {
+      "case": "expedition-self-skill-iii-online",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-wtw4m6uo\\expedition-self-skill-iii-online",
+      "inputSha256": "2d10a16a8801c1d133d7d75a761c0d88e92327bf0f9df0898824cae23ccfdba4",
+      "fullReferenceSha256": "97f649c1ff7c2d96f03580aa11f158a6e89de629d310ed79148c13f492b6c7f6",
+      "nativeAnalysisSha256": "9859b0f0a3144027d877be7886aa998e8e0c7125f090f4bb906c3a1c1b02c3ce"
+    },
+    {
+      "case": "expedition-self-skill-zero-online",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-wtw4m6uo\\expedition-self-skill-zero-online",
+      "inputSha256": "8c4148ac7ed2f98df519decf45e2fe0c974b305d2785ed4c17279f4d954ea6ec",
+      "fullReferenceSha256": "55d4efa105b9e055f3aa3c1d51089a973bc1a878f5a258aa2810a9d0e96dba0c",
+      "nativeAnalysisSha256": "5392419e15735b23a9e9f41c46c7e31151b5acc6a12271210bc4ca822f4733fa"
+    },
+    {
+      "case": "expedition-self-unloaded",
+      "rawDirectory": "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-wtw4m6uo\\expedition-self-unloaded",
+      "inputSha256": "330fd517dc117e716a3263a53e12f5d3c5614b36a439ea7d92594116efa9b16d",
+      "fullReferenceSha256": "6d3780f483db10e5bb4948160380ee7b48b5307efc9548194b7a76e0dbc6e97b",
+      "nativeAnalysisSha256": "a9e9942be800eef8eb172fc449e4b5e1268ad7967f3b42f6d4640cf6bd37bb6d"
+    }
+  ],
+  "rawCaptures": [
+    "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-ji3j3dp6",
+    "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-kunc0obo",
+    "C:\\ci-diag\\newfitlab-726\\native\\s2-legacy-wtw4m6uo"
+  ]
+}

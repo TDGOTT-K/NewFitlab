@@ -63,11 +63,12 @@ internal sealed class WebModule(CombatDefinition definition) : ISimulationModule
         var row = rows.Read(entity);
         if (definition.ReplayProjection && item.Data.Code == 4)
         {
-            if (!row.Active || row.Activation == default)
+            if (!row.Active || row.Activation == default || row.ReadyAtUs <= context.TimeUs)
             {
+                context.CancelTimer(row.Activation);
                 var timer = context.ScheduleTimer(ModuleCycle.Activation(context.Id, entity,
                     Math.Max(context.TimeUs, row.ReadyAtUs), (int)WebEvent.Activate));
-                rows.Write(entity, row with { Active = true, Activation = timer });
+                rows.Write(entity, row with { Active = true, Activation = timer, RetryAtUs = -1 });
             }
             ProjectionFacts.Command(definition, context, item, definition.Ship(module.Ship),
                 definition.Ship(module.Target), entity);

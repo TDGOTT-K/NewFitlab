@@ -8,7 +8,7 @@ using NEngine.Rules.Eve.Combat.Station;
 namespace NEngine.Rules.Eve.Combat.Targeting;
 
 /// <summary>
-/// Completed scenario-given locks of one ship, fixed slots (-1 empty).
+/// Historical scalar-slice lock layout (-1 empty); live sessions use fitted-capacity LockSlot tables.
 /// C5 removes locks on hull destruction; C7 removes out-of-range locks after fitted sensor settlement.
 /// </summary>
 public readonly record struct LockRow(int T0, int T1, int T2, int T3)
@@ -42,14 +42,24 @@ public sealed class TargetingApi
 {
     private readonly CombatDefinition definition;
     private readonly ITableView<LockRow> rows;
+    internal ITableView<LockSlot>[]? Slots { get; set; }
+    public int AcquisitionSlots => Slots?.Length ?? 1;
     private DefenseApi defense = null!;
     private SpaceApi space = null!;
     private EcmApi? ecm;
     private FittedApi fitted = null!;
     internal StationApi? Station { get; set; }
     internal ITableView<AcquisitionTimer>? Acquisitions { get; set; }
-    public AcquisitionTimer Pending(EntityId ship) => Acquisitions is null
-        ? new(default, EntityId.None) : Acquisitions.Read(ship);
+    public AcquisitionTimer Pending(EntityId ship) => Pending(ship, 0);
+    public AcquisitionTimer Pending(EntityId ship, int slot)
+    {
+        if (Slots is not null)
+        {
+            var row = Slots[slot].Read(ship);
+            return row.Target >= 0 && !row.Locked ? row.Pending : new(default, EntityId.None);
+        }
+        return Acquisitions is null ? new(default, EntityId.None) : Acquisitions.Read(ship);
+    }
 
     internal TargetingApi(CombatDefinition definition, ITableView<LockRow> rows)
     {
@@ -65,11 +75,28 @@ public sealed class TargetingApi
         fitted = fittedApi;
     }
 
-    public bool Contains(EntityId ship, EntityId target) => rows.Read(ship).Contains(target.Index);
+    public bool Contains(EntityId ship, EntityId target)
+    {
+        if (Slots is null) return rows.Read(ship).Contains(target.Index);
+        for (var i = 0; i < Slots.Length; i++)
+            if (Slots[i].Read(ship) is { Locked: true } row && row.Target == target.Index) return true;
+        return false;
+    }
 
-    /// <summary>Single acquisition and fitted slot eligibility in the current targeting state.</summary>
+    /// <summary>Completed and pending targets reserve fitted slots; old capture slices retain their layout.</summary>
     public EveReason AcquisitionFailure(EntityId ship, EntityId target)
     {
+        if (Slots is not null)
+        {
+            var used = 0;
+            for (var i = 0; i < Slots.Length; i++)
+            {
+                var slot = Slots[i].Read(ship);
+                if (slot.Target == target.Index) return EveReason.None;
+                if (slot.Target >= 0) used++;
+            }
+            return used >= Maximum(ship) ? EveReason.LockLimit : EveReason.None;
+        }
         var row = rows.Read(ship);
         var pending = Pending(ship).Target;
         // Reserve one slot for the pending acquisition, so its completion cannot replace a completed lock.
@@ -79,6 +106,9 @@ public sealed class TargetingApi
         if (!row.Contains(target.Index) && pending != target && count >= limit) return EveReason.LockLimit;
         return pending == EntityId.None || pending == target ? EveReason.None : EveReason.LockBusy;
     }
+
+    public int Maximum(EntityId ship) => checked((int)(definition.Body(ship.Index).Fitted?.MaxLockTargets
+        ?? definition.BodyCount - 1));
 
     private static int LockCount(LockRow row) => (row.T0 >= 0 ? 1 : 0) + (row.T1 >= 0 ? 1 : 0)
         + (row.T2 >= 0 ? 1 : 0) + (row.T3 >= 0 ? 1 : 0);
@@ -95,7 +125,7 @@ public sealed class TargetingApi
         if (ecm is not null && !ecm.Allows(ship, target)) return EveReason.EcmSourceException;
         var range = fitted.LockRange(ship);
         if (space.Distance(ship, target) > range) return EveReason.OutOfRange;
-        return rows.Read(ship).Contains(target.Index) ? EveReason.None : EveReason.TargetNotLocked;
+        return Contains(ship, target) ? EveReason.None : EveReason.TargetNotLocked;
     }
 }
 
@@ -126,6 +156,10 @@ internal sealed partial class TargetingModule(CombatDefinition definition) : ISi
                 acquisitions.Write(definition.Ship(i), new(default, EntityId.None));
         }
         api = new TargetingApi(definition, rows.View);
+        var scalable = definition.LiveControls;
+        for (var i = 0; i < definition.BodyCount; i++)
+            scalable |= definition.Body(i).LockedTargets.Length > LockRow.Slots;
+        if (scalable) InitializeSlots(context);
         if (definition.LiveControls) api.Acquisitions = acquisitions!.View;
         context.Publish(api);
     }
@@ -148,6 +182,7 @@ internal sealed partial class TargetingModule(CombatDefinition definition) : ISi
 
     public void Handle(in ScheduledEvent item, ModuleContext context)
     {
+        if (slots is not null) { HandleSlots(item, context); return; }
         var ship = item.Data.Entity;
         var target = definition.Ship((int)item.Data.Token);
         if (definition.LiveControls && item.Data.Code == 3)
@@ -165,6 +200,8 @@ internal sealed partial class TargetingModule(CombatDefinition definition) : ISi
         {
             var failure = api.Failure(ship, target, context.TimeUs);
             allowed &= failure is EveReason.None or EveReason.TargetNotLocked;
+            // Preserve eligibility diagnostics before checking acquisition capacity or contention.
+            rejection = allowed ? EveReason.None : failure;
             if (allowed && item.Data.Code == 1)
             {
                 rejection = api.AcquisitionFailure(ship, target);
@@ -195,6 +232,7 @@ internal sealed partial class TargetingModule(CombatDefinition definition) : ISi
 
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
+        if (slots is not null) { ApplySlots(command, context); return; }
         if (command.Data.Code == 2)
         {
             var ship = command.Data.Source;
@@ -205,6 +243,8 @@ internal sealed partial class TargetingModule(CombatDefinition definition) : ISi
             return;
         }
         var destroyed = command.Data.Target;
+        var reason = command.Data.Token == (long)EveReason.TargetUnavailable
+            ? EveReason.TargetUnavailable : EveReason.TargetDestroyed;
         for (var i = 0; i < definition.Ships.Length; i++)
         {
             var ship = definition.Ship(i);
@@ -223,7 +263,7 @@ internal sealed partial class TargetingModule(CombatDefinition definition) : ISi
             {
                 rows.Write(ship, row.Without(destroyed.Index));
                 context.Emit((int)EveEvent.LockLost, ship, destroyed, EntityId.None, 0,
-                    reason: (int)EveReason.TargetDestroyed);
+                    reason: (int)reason);
             }
         }
     }

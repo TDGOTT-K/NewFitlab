@@ -1,3 +1,4 @@
+using System.Text.Json;
 using NEngine.Check;
 using NEngine.Host;
 using NEngine.Host.CombatReplay;
@@ -36,24 +37,36 @@ public sealed class NavigationEvidenceTests
     }
 
     [Theory]
-    [InlineData("combat-navigation-orbit", "orbit")]
-    [InlineData("combat-navigation-keep-outside", "keepAtRange")]
-    public async Task Public_commands_match_captured_stationary_target_motion(string id, string action)
+    [InlineData("combat-navigation-orbit")]
+    [InlineData("combat-navigation-keep-outside")]
+    public async Task Public_commands_match_captured_stationary_target_motion(string id)
     {
         var c = CombatCase.Read(Path.Combine(Root, "cases/combat", id + ".json"));
-        var input = Align("setup.place('b',[" + c.Input.Ships[1].Position.X + ",0,0],[0,0,0]);") with
-        { DurationSeconds = 60,
-            Commands = [new(1, "red", new("a", action, Target: "b", TimeUs: 1_000_000, Range: 1000))] };
+        Assert.All(c.Input.Ships, s => Assert.True(s.MotionThrust is null || s.MotionThrust == Vec3.Zero));
+        var ships = c.Input.Ships.Select(s => new ScenarioShip(s.Id, s.Team, s.Id,
+            CombatReplaySessionTests.Fit(s.MotionEft!))).ToArray();
+        var commands = c.Input.NavigationCommands!.Select(n => new ScenarioCommand((int)(n.TimeUs / 1_000_000),
+            ships.Single(s => s.Id == n.Ship).Team, new(n.Ship, n.Mode, Target: n.Target,
+                TimeUs: n.TimeUs, Range: n.Range))).ToArray();
+        var setup = string.Concat(c.Input.Ships.Select(s =>
+            $"setup.place({JsonSerializer.Serialize(s.Id)},{Vector(s.Position)},{Vector(s.Velocity)});"
+            + $"setup.setFractions({JsonSerializer.Serialize(s.Id)},{JsonSerializer.Serialize(ReplayCorpus.Fractions(s),
+                NEngine.Host.Fitting.FitEvalContract.Json)});"));
+        var input = new ScenarioInput(c.Input.Seed, (int)(c.ObserveAtUs[^1] / 1_000_000),
+            ships.Select(s => new ScenarioTeam(s.Team, s.Team, "#fff")).ToArray(), ships, commands, Setup: setup);
         var session = CombatReplaySession.Open(Shared.Data, input);
         try
         {
-            Advance(session, 60);
+            Advance(session, input.DurationSeconds);
+            Assert.Equal(commands, session.Frames(1, session.Tick).Records.SelectMany(r => r!.Commands)
+                .Select(r => new ScenarioCommand((int)(r.Command.TimeUs!.Value / 1_000_000), r.Owner, r.Command)));
             var reference = CaseFiles.ReadReference(Root, "legacy", id)!;
             foreach (var time in c.ObserveAtUs)
+            foreach (var ship in c.Input.Ships)
             {
                 var frame = session.Frames((int)(time / 1_000_000), (int)(time / 1_000_000)).Frames.Single();
-                var source = Ship(frame); var target = Ship(frame, "b");
-                var prefix = time + "/ships/alpha/motion/";
+                var source = Ship(frame, ship.Id); var target = Ship(frame, c.Input.Ships.Single(s => s != ship).Id);
+                var prefix = time + "/ships/" + ship.Id + "/motion/";
                 var names = new[] { "x", "y", "z", "vx", "vy", "vz", "speed", "range" };
                 var values = source.Pos.Concat(source.Vel).Concat([Speed(source), Math.Sqrt(source.Pos
                     .Zip(target.Pos, (a, b) => (a - b) * (a - b)).Sum())]).ToArray();
@@ -64,6 +77,7 @@ public sealed class NavigationEvidenceTests
             using var replay = new ReplayTestFile(); session.Export(replay.Path); replay.Verify();
         }
         finally { await session.CloseAsync(); }
+        static string Vector(Vec3 v) => JsonSerializer.Serialize(new[] { v.X, v.Y, v.Z });
     }
 
     [Fact]
@@ -79,6 +93,12 @@ public sealed class NavigationEvidenceTests
         Assert.True(simulation.Enqueue(seeds));
         simulation.AdvanceTo(5_000_000);
         Assert.Equal(2, simulation.Footprint().PendingEvents); // tick plus one guidance clock, not eight chains
+        var space = simulation.Api<SpaceApi>(EveModules.Id(EveModule.Space));
+        var atTick = space.Read(ship);
+        simulation.AdvanceTo(5_050_000);
+        var beforeRead = simulation.StateHash();
+        Assert.NotEqual(atTick, space.Read(ship));
+        Assert.Equal(beforeRead, simulation.StateHash()); // projection never commits a partial interval
         var snapshot = simulation.Capture();
         simulation.AdvanceTo(20_000_000);
         var expected = simulation.StateHash();
@@ -115,6 +135,55 @@ public sealed class NavigationEvidenceTests
     {
         var speed = Speed(Ship(frames[0]));
         foreach (var frame in frames) Assert.InRange(Math.Abs(Speed(Ship(frame)) - speed), 0, 1e-10);
+    }
+
+    [Theory, InlineData(false, "keepAtRange"), InlineData(true, "orbit"), InlineData(true, "keepAtRange")]
+    public async Task Unrelated_guidance_start_stop_and_replacement_do_not_change_combat(bool align, string mode)
+    {
+        var input = Align("setup.place('a',[0,0,0],[100,0,0]);"
+            + (align ? "setup.place('b',[0,10000,0],[0,0,0]);" : "setup.place('b',[28130,0,0],[0,0,0]);")
+            + "setup.place('c',[1000000,0,0],[0,0,0]);setup.place('d',[1001000,0,0],[0,0,0]);")
+            with { DurationSeconds = 6,
+                Commands = [new(1, "red", new("a", align ? "alignTo" : "lock", Target: "b",
+                    TimeUs: align ? 1 : 500000))] };
+        input = input with { Ships = [.. input.Ships, input.Ships[0] with { Id = "c", Name = "C" },
+            input.Ships[0] with { Id = "d", Name = "D" }] };
+        var baseline = CombatReplaySession.Open(Shared.Data, input);
+        var extra = CombatReplaySession.Open(Shared.Data, input with { Commands = [.. input.Commands!,
+            new(1, "red", new("c", mode, Target: "d", Range: 1000)),
+            new(2, "red", new("c", "stop", TimeUs: 1450000)),
+            new(3, "red", new("c", mode, Target: "d", Range: 1000)),
+            new(4, "red", new("c", "approach", Target: "d", TimeUs: 3450000)),
+            new(5, "red", new("c", mode, Target: "d", Range: 1000))] });
+        try
+        {
+            var expected = Advance(baseline, 6); var actual = Advance(extra, 6);
+            Assert.Equal(5, actual.SelectMany(f => f.Events)
+                .Count(e => e.Kind == "commandApplied" && e.SourceId == "c"));
+            for (var tick = 0; tick < expected.Count; tick++)
+            {
+                foreach (var id in new[] { "a", "b" })
+                {
+                    Assert.Equal(Ship(expected[tick], id).Pos, Ship(actual[tick], id).Pos);
+                    Assert.Equal(Ship(expected[tick], id).Vel, Ship(actual[tick], id).Vel);
+                    Assert.Equal(Ship(expected[tick], id).Heading, Ship(actual[tick], id).Heading);
+                    Assert.Equal(Ship(expected[tick], id).Locks, Ship(actual[tick], id).Locks);
+                }
+                Assert.Equal(expected[tick].Events.Where(e => e.SourceId == "a").Select(e => (e.TimeUs, e.Kind)),
+                    actual[tick].Events.Where(e => e.SourceId == "a").Select(e => (e.TimeUs, e.Kind)));
+            }
+            if (align) { ConstantSpeed(actual.Skip(1).ToArray()); Assert.True(Ship(actual[^1]).Pos[1] > 0); }
+            else
+            {
+                Assert.Equal(new double[] { 1000000, 0, 0 }, Ship(actual[0], "c").Pos);
+                Assert.All(Ship(actual[0], "c").Vel, v => Assert.Equal(0, v));
+                Assert.Equal(500000, Assert.Single(Ship(actual[0]).Locks).StartUs);
+                Assert.Equal("locked", Assert.Single(Ship(actual[3]).Locks).State);
+                Assert.Equal(3185927, actual.SelectMany(f => f.Events).Single(e => e.Kind == "lockCompleted").TimeUs);
+            }
+            using var replay = new ReplayTestFile(); extra.Export(replay.Path); replay.Verify();
+        }
+        finally { await baseline.CloseAsync(); await extra.CloseAsync(); }
     }
 
     [Fact]

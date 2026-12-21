@@ -13,4 +13,10 @@ public sealed record FittedDefinition(AttributeProgram Program, int SpeedSlot, i
     // Only scalar fixtures or unrelated fitting families may leave this capability unbound.
     // Assistance admission requires the slot even when its SDE default is not declared on the hull.
     internal int AssistanceImpedanceSlot { get; init; } = -1;
+    internal int WarpBaseSpeedSlot { get; init; } = -1;
+    internal int WarpMultiplierSlot { get; init; } = -1;
+    internal int WarpCostSlot { get; init; } = -1;
+    internal bool[]? InitialGuards { get; init; }
+    public ThermalDefinition? Thermal { get; internal init; }
+    internal LiveSourceSlots? Hull { get; init; }
 }

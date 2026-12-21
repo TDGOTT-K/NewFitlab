@@ -32,12 +32,14 @@ public sealed class CombatReplayCorpusTests
         using var sources = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root,
             "tools/capture/combat/scenarios.json")));
         var sourceById = sources.RootElement.EnumerateArray().ToDictionary(s => s.GetProperty("id").GetString()!);
+        ReplayCorpus.ValidateAccounting(Root);
         var covered = new HashSet<string>();
         var excluded = new HashSet<string>();
         var accounting = File.ReadAllText(Path.Combine(Root, "docs/ARCHITECTURE.md"));
         foreach (var fixture in Directory.GetFiles(Path.Combine(Root, "cases/combat"), "*.json")
             .Where(p => !p.EndsWith("combat-station-resupply.json", StringComparison.Ordinal))
-            .Select(CombatCase.Read).Where(c => c.SchemaVersion <= 16))
+            .Where(p => !ReplayCorpus.SeparateCases.ContainsKey(Path.GetFileNameWithoutExtension(p)))
+            .Select(CombatCase.Read))
         {
             if (ReplayCorpus.Exclusions.TryGetValue(fixture.Id, out var reason))
             {
@@ -106,8 +108,13 @@ public sealed class CombatReplayCorpusTests
                 Assert.Contains(input.Commands, c => c.Tick == original.m.StopAtUs / 1_000_000
                     && c.Command.TimeUs == original.m.StopAtUs
                     && c.Command.Ship == original.s.Id && c.Command.Action == "deactivate");
-                var frame = session.Frames((int)(original.m.StopAtUs!.Value / 1_000_000),
-                    (int)(original.m.StopAtUs.Value / 1_000_000)).Frames.Single();
+                var initialModule = session.InitialFrame.Entities.Single(e => e.Id == original.s.Id).Modules
+                    .Single(m => m.TargetId is not null);
+                var cycle = initialModule.CycleUs!.Value;
+                var stop = original.m.StopAtUs!.Value;
+                var paidEnd = stop % cycle == 0 ? stop : (stop / cycle + 1) * cycle;
+                var tick = (int)((paidEnd + 999999) / 1_000_000);
+                var frame = session.Frames(tick, tick).Frames.Single();
                 Assert.DoesNotContain(frame.ActiveEffects, e => e.SourceId == original.s.Id);
             }
             using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
@@ -116,9 +123,104 @@ public sealed class CombatReplayCorpusTests
         }
         Assert.Empty(covered.Intersect(excluded));
         Assert.Equal(ReplayCorpus.Exclusions.Keys.Order(), excluded.Order());
-        var originalIds = sourceById.Where(p => !p.Value.TryGetProperty("schemaVersion", out var version)
-            || version.GetInt32() <= 16).Select(p => p.Key);
-        Assert.Equal(originalIds.Except(excluded).Order(), covered.Order());
+        Assert.Equal(17, covered.Count); Assert.Equal(13, excluded.Count);
+        Assert.Equal(ReplayCorpus.Faithful.Order(), covered.Order());
+        foreach (var (id, reason) in ReplayCorpus.SeparateCases)
+        {
+            Assert.NotEmpty(reason);
+            Assert.Contains("| `" + id + "` | 独立：", accounting);
+        }
+        foreach (var (id, reason) in ReplayCorpus.SupportingAudits)
+        {
+            Assert.NotEmpty(reason);
+            Assert.Contains("| `" + id + "` | 辅助：", accounting);
+        }
+        foreach (var (id, reason) in ReplayCorpus.UnsupportedSources)
+        {
+            Assert.NotEmpty(reason);
+            Assert.Contains("| `" + id + "` | 未支持：", accounting);
+        }
+    }
+
+    public static TheoryData<string> GeneratedBurnouts => new(ReplayCorpus.GeneratedSourceCases.Keys);
+
+    [Theory, MemberData(nameof(GeneratedBurnouts))]
+    public void Each_generated_burnout_requires_its_own_unique_fixture_and_authored_source(string id)
+    {
+        var sources = ReplayCorpus.SourceIds(Root);
+        var fixtures = ReplayCorpus.FixtureIds(Root);
+        var authored = ReplayCorpus.GeneratedSourceCases[id];
+        ReplayCorpus.ValidateAccounting(sources, fixtures);
+        Assert.DoesNotContain(id, sources); Assert.Contains(authored, sources); Assert.Contains(id, fixtures);
+        Assert.Throws<InvalidDataException>(() => ReplayCorpus.ValidateAccounting(sources,
+            fixtures.Where(f => f != id)));
+        Assert.Throws<InvalidDataException>(() => ReplayCorpus.ValidateAccounting(sources, fixtures.Append(id)));
+        Assert.Throws<InvalidDataException>(() => ReplayCorpus.ValidateAccounting(
+            sources.Where(s => s != authored), fixtures));
+        Assert.Throws<InvalidDataException>(() => ReplayCorpus.ValidateAccounting(sources.Append(id), fixtures));
+    }
+
+    [Fact]
+    public void Thermal_authored_generated_and_unsupported_inputs_are_accounted_without_public_credit()
+    {
+        using var authored = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root,
+            "tools/capture/combat/source_heat_scenarios.json")));
+        var sources = ReplayCorpus.SourceIds(Root); var fixtures = ReplayCorpus.FixtureIds(Root);
+        const string injector = "combat-heat-source-injector";
+        var passive = new[] { "combat-heat-passive-absolute", "combat-heat-passive-clamp" };
+        var generated = ReplayCorpus.GeneratedSourceCases;
+        Assert.Equal(14, generated.Count);
+        Assert.Equal(generated.Values.Concat(passive).Append(injector).Order(),
+            authored.RootElement.EnumerateArray().Select(s => s.GetProperty("id").GetString()).Order());
+        var controls = generated.Keys.Concat(generated.Values).Concat(passive).ToArray();
+        Assert.Equal(30, controls.Length);
+        Assert.All(controls, id => Assert.Contains("Offline", ReplayCorpus.SeparateCases[id]));
+        Assert.DoesNotContain(injector, fixtures); Assert.DoesNotContain(injector, ReplayCorpus.Faithful);
+        Assert.DoesNotContain(injector, ReplayCorpus.SeparateCases.Keys);
+        Assert.Throws<InvalidDataException>(() => ReplayCorpus.ValidateAccounting(sources, fixtures.Append(injector)));
+        Assert.Throws<InvalidDataException>(() => ReplayCorpus.ValidateAccounting(
+            sources.Where(s => s != injector), fixtures));
+    }
+
+    [Theory]
+    [InlineData("source"), InlineData("fixture"), InlineData("both")]
+    [InlineData("duplicate-source"), InlineData("duplicate-fixture")]
+    [InlineData("missing-source"), InlineData("missing-fixture")]
+    [InlineData("fixture-identity"), InlineData("source-identity")]
+    public void Discovery_rejects_unclassified_nested_commands_sources_and_nonunique_or_missing_ids(string change)
+    {
+        var temp = Directory.CreateTempSubdirectory("combat-discovery-").FullName;
+        try
+        {
+            foreach (var directory in new[] { "cases/combat", "tools/capture/combat" })
+                foreach (var path in Directory.GetFiles(Path.Combine(Root, directory), "*.json",
+                    SearchOption.AllDirectories))
+                {
+                    var target = Path.Combine(temp, Path.GetRelativePath(Root, path));
+                    Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                    File.Copy(path, target);
+                }
+            ReplayCorpus.ValidateAccounting(temp);
+            var source = Path.Combine(temp, "tools/capture/combat/heat_scenarios.json");
+            var fixture = Path.Combine(temp, "cases/combat/commands/combat-heat-runtime-toggle.json");
+            var newSources = Path.Combine(temp, "tools/capture/combat/future/deep");
+            var newFixtures = Path.Combine(temp, "cases/combat/commands/future/deep");
+            Directory.CreateDirectory(newSources); Directory.CreateDirectory(newFixtures);
+            const string future = """{"id":"unknown-command","schemaVersion":999,"group":"future"}""";
+            if (change is "source" or "both")
+                File.WriteAllText(Path.Combine(newSources, "unrelated.json"), "[" + future + "]");
+            if (change is "fixture" or "both")
+                File.WriteAllText(Path.Combine(newFixtures, "unknown-command.json"), future);
+            if (change == "duplicate-source") File.Copy(source, Path.Combine(newSources, "copy.json"));
+            if (change == "duplicate-fixture")
+                File.Copy(fixture, Path.Combine(newFixtures, Path.GetFileName(fixture)));
+            if (change == "missing-source") File.Delete(source);
+            if (change == "missing-fixture") File.Delete(fixture);
+            if (change == "source-identity") File.WriteAllText(source, "[{\"schemaVersion\":999}]");
+            if (change == "fixture-identity") File.WriteAllText(fixture, "{\"schemaVersion\":999}");
+            Assert.Throws<InvalidDataException>(() => ReplayCorpus.ValidateAccounting(temp));
+        }
+        finally { Directory.Delete(temp, true); }
     }
 
     private static void AssertOpening(CombatCase fixture, CombatReplaySession session)
@@ -179,8 +281,14 @@ public sealed class CombatReplayCorpusTests
         { Commands = [new(1, "red", new("a", "deactivate", "med:0", TimeUs: time))] };
         var session = CombatReplaySession.Open(Shared.Data, input);
         var frame = session.Step("timed", 0).Frames.Single();
-        Assert.Equal(accepted, frame.Events.Any(e => e.Kind == "deactivated" && e.SourceId == "a"));
-        if (accepted) Assert.Contains(frame.Events, e => e.Kind == "deactivated" && e.TimeUs == time);
+        Assert.Equal(accepted, frame.Events.Any(e => e.Kind == "commandApplied" && e.SourceId == "a"));
+        if (accepted)
+        {
+            Assert.True(frame.Entities.Single(e => e.Id == "a").Modules[0].Deactivating);
+            session.Step("complete-cycle", 1, 4);
+            Assert.Contains(session.Frames(5, 5).Frames.Single().Events,
+                e => e.Kind == "deactivated" && e.TimeUs == 5000000);
+        }
         else Assert.Contains(frame.Events, e => e.Kind == "commandRejected"
             && Equals(e.Details["reason"], "INVALID_TIME"));
         using var file = new ReplayTestFile(); session.Export(file.Path); file.Verify();
