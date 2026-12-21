@@ -19,12 +19,19 @@ public sealed class FittingSession
     public StaticData Data { get; }
 
     /// <summary>
-    /// Load the existing binary library using the Data boundary's default path and environment override.
+    /// Load and verify the requested build using the Data boundary's default path and environment override.
     /// Importing the pinned SDE remains the responsibility of <c>ne data</c>.
     /// </summary>
+    /// <param name="build">The SDE build required by the caller's ruleset.</param>
     /// <param name="repositoryRoot">Root containing <c>.cache/static/current.bin</c>.</param>
-    public static FittingSession LoadStatic(string repositoryRoot)
-        => new(StaticData.LoadDefault(repositoryRoot));
+    /// <exception cref="InvalidDataException">The selected library belongs to a different build.</exception>
+    public static FittingSession LoadStatic(int build, string repositoryRoot)
+    {
+        var data = StaticData.LoadDefault(repositoryRoot);
+        if (data.Build != build)
+            throw new InvalidDataException($"Requested SDE build {build}, but loaded build {data.Build}.");
+        return new(data);
+    }
 
     /// <summary>Compile and evaluate a typed fit, returning Dogma's attributes, stats and issues.</summary>
     /// <param name="input">The complete fit, including module states, charges and skill levels.</param>

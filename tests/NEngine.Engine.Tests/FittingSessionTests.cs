@@ -13,8 +13,11 @@ public sealed class FittingSessionTests
     {
         var root = new DirectoryInfo(AppContext.BaseDirectory);
         while (!File.Exists(Path.Combine(root.FullName, "NEngine.slnx"))) root = root.Parent!;
-        var session = FittingSession.LoadStatic(root.FullName);
+        const int build = 3503375;
+        Assert.Throws<InvalidDataException>(() => FittingSession.LoadStatic(build + 1, root.FullName));
+        var session = FittingSession.LoadStatic(build, root.FullName);
         var data = session.Data;
+        Assert.Equal(build, data.Build);
         var fit = Eft.Parse(data, "[Rifter, Host]\n200mm AutoCannon II,Hail S\n1MN Afterburner II",
             new SkillProfile(new Dictionary<int, int>(), level)).Fit!;
         fit = fit with { Modules = fit.Modules.Select(m => m with { State = state }).ToArray() };
