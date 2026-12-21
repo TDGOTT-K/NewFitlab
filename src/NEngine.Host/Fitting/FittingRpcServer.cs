@@ -15,6 +15,7 @@ public sealed class FittingRpcServer
 {
     private readonly FitEvaluator evaluator;
     private readonly CapacitorUsage capacitorUsage;
+    private readonly CapacitorAverage capacitorAverage;
     private readonly CapacitorDiscrete capacitorDiscrete;
     private readonly FittingCatalog catalog;
     private readonly CharacterSkills skills;
@@ -30,6 +31,7 @@ public sealed class FittingRpcServer
     {
         evaluator = new(session); catalog = new(session.Data); skills = new(session.Data);
         capacitorUsage = new(session);
+        capacitorAverage = new(session);
         capacitorDiscrete = new(session);
         skillPoints = new(session.Data);
         market = new(session.Data);
@@ -133,6 +135,8 @@ public sealed class FittingRpcServer
         "fit.evaluate" => evaluator.Evaluate(Read<FitEvalRequest>(parameters)),
         "fit.capacitorUsage" => capacitorUsage.Project(
             CharacterSkillContract.Read<CapacitorUsageRequest>(parameters)),
+        "fit.capacitorAverage" => capacitorAverage.Project(
+            CharacterSkillContract.Read<CapacitorAverageRequest>(parameters)),
         "fit.capacitorDiscrete" => capacitorDiscrete.Project(
             CharacterSkillContract.Read<CapacitorDiscreteRequest>(parameters)),
         "catalog.search" => catalog.Search(Read<CatalogSearchRequest>(parameters, optional: true)),
