@@ -33,6 +33,26 @@ public sealed class CombatCaseTests
     }
 
     [Fact]
+    public void Event_statistics_are_limited_to_the_schema_v1_event_set()
+    {
+        var scenario = CombatCase.Read(Path.Combine(Root, "cases/combat/combat-exchange.json"));
+        var stats = CombatCaseRunner.Run(scenario);
+        var eventNames = new[]
+        {
+            "Activated", "ActivationFailed", "AmmunitionConsumed", "WeaponSampled", "TurretResolved",
+            "ReloadStarted", "ReloadCompleted", "RepairScheduled", "RepairApplied", "RepairCancelled",
+            "DamageRequested", "DamageAdjusted", "LayeredDamageResolved",
+        };
+        foreach (var time in scenario.ObserveAtUs)
+        {
+            var prefix = time.ToString(System.Globalization.CultureInfo.InvariantCulture) + "/events/";
+            Assert.Equal(eventNames.Order(StringComparer.Ordinal), stats.Keys
+                .Where(key => key.StartsWith(prefix, StringComparison.Ordinal)).Select(key => key[prefix.Length..])
+                .Order(StringComparer.Ordinal));
+        }
+    }
+
+    [Fact]
     public void Stopping_cycles_changes_actual_results_and_cannot_pass()
     {
         var scenario = CombatCase.Read(Path.Combine(Root, "cases/combat/combat-exchange.json"));

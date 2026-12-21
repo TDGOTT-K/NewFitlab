@@ -11,6 +11,14 @@ namespace NEngine.Host;
 /// <summary>Cold projection of existing combat APIs. Does not introduce combat mechanics.</summary>
 public static class CombatCaseRunner
 {
+    private static readonly EveEvent[] SchemaV1Events =
+    [
+        EveEvent.Activated, EveEvent.ActivationFailed, EveEvent.AmmunitionConsumed, EveEvent.WeaponSampled,
+        EveEvent.TurretResolved, EveEvent.ReloadStarted, EveEvent.ReloadCompleted, EveEvent.RepairScheduled,
+        EveEvent.RepairApplied, EveEvent.RepairCancelled, EveEvent.DamageRequested, EveEvent.DamageAdjusted,
+        EveEvent.LayeredDamageResolved,
+    ];
+
     public static IReadOnlyDictionary<string, double> Run(CombatCase scenario)
     {
         var admitted = CombatAdmission.Compile(scenario.Input.Scenario());
@@ -33,8 +41,8 @@ public static class CombatCaseRunner
                 eventCounts[kind] = eventCounts.GetValueOrDefault(kind) + 1;
             }
             var prefix = time.ToString(System.Globalization.CultureInfo.InvariantCulture) + "/";
-            foreach (var kind in Enum.GetValues<EveEvent>())
-                if (kind != EveEvent.None) result[prefix + "events/" + kind] = eventCounts.GetValueOrDefault(kind);
+            foreach (var kind in SchemaV1Events)
+                result[prefix + "events/" + kind] = eventCounts.GetValueOrDefault(kind);
             for (var i = 0; i < definition.Ships.Length; i++)
             {
                 var ship = definition.Ship(i);
