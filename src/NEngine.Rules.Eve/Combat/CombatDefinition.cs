@@ -26,6 +26,18 @@ public sealed class CombatDefinition
     public ReadOnlySpan<ShipDefinition> Ships => ships;
     public ReadOnlySpan<FittedModule> Modules => modules;
     public int EntityCount => Ships.Length + Modules.Length;
+    public int MissileCapacity
+    {
+        get
+        {
+            var count = 0;
+            for (var i = 0; i < modules.Length; i++)
+                if (modules[i].Kind == ModuleKind.Missile)
+                    count = checked(count + (int)Math.Ceiling(modules[i].ExplosionDelayMs * 1000
+                        / modules[i].CycleUs) + 2);
+            return count;
+        }
+    }
     public EntityId Ship(int ordinal) => new(ordinal, 0);
     public EntityId Module(int ordinal) => new(Ships.Length + ordinal, 0);
     public bool IsShip(EntityId entity) => entity.Index < Ships.Length;
@@ -33,7 +45,8 @@ public sealed class CombatDefinition
 
     /// <summary>External identity for outputs and projections (cold path).</summary>
     public string Name(EntityId entity) => entity == EntityId.None ? ""
-        : IsShip(entity) ? Ships[entity.Index].Id : ModuleOf(entity).Id;
+        : IsShip(entity) ? Ships[entity.Index].Id : entity.Index < EntityCount ? ModuleOf(entity).Id
+        : "missile-" + entity.Index + "-" + entity.Generation;
 }
 
 /// <summary>Initial and static per-ship values, already compiled from the fitting by the static pipeline.</summary>
@@ -85,7 +98,7 @@ public readonly record struct RechargeDefinition(double Capacity, double Recharg
 
 public readonly record struct LayerDefinition(double Capacity, double Hitpoints, DamageVector Resonances);
 
-public enum ModuleKind : byte { Turret, LocalRepair }
+public enum ModuleKind : byte { Turret, LocalRepair, Missile }
 
 /// <summary>
 /// One fitted module. Kind-specific fields are only read by the owning module. Values are the frozen
@@ -96,7 +109,9 @@ public readonly record struct FittedModule(
     double Damage, long CycleUs, double Range, double CapacitorCost,
     DamageVector Profile, double Tracking, double SignatureResolution, double Falloff,
     int Ammo, int AmmoPerActivation, int ReloadCapacity, long ReloadDurationUs, bool AutomaticReload,
-    int ReloadReserve, RepairLayer RepairLayer, double RepairAmount, bool RepairAtEnd, CompiledSampleKey? HitSample)
+    int ReloadReserve, RepairLayer RepairLayer, double RepairAmount, bool RepairAtEnd, CompiledSampleKey? HitSample,
+    double Mass, double Agility, double MaxVelocity, double ExplosionDelayMs, double ExplosionRadius,
+    double ExplosionVelocity, double DamageReductionFactor)
 {
     public bool HasTarget => Target >= 0;
 }

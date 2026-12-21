@@ -93,7 +93,7 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
 
     public void Initialize(ModuleContext context)
     {
-        hits = context.CreateBoundaryBuffer<Hit>(Math.Max(1, definition.Modules.Length));
+        hits = context.CreateBoundaryBuffer<Hit>(Math.Max(1, definition.Modules.Length + definition.MissileCapacity));
         rows = context.CreateTable(new DefenseCodec());
         for (var i = 0; i < definition.Ships.Length; i++)
         {

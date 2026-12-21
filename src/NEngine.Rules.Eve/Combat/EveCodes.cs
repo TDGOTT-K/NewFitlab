@@ -32,6 +32,9 @@ public enum EveEvent
     DamageRequested,
     DamageAdjusted,
     LayeredDamageResolved,
+    MissileLaunched,
+    MissileImpacted,
+    MissileExpired,
 }
 
 /// <summary>Reason codes carried by events; text is the frozen literal (<see cref="EveReasonText"/>).</summary>
@@ -54,6 +57,7 @@ public enum EveReason
     ModeDamageTaken,
     RepairAtStart,
     RepairAtEnd,
+    Expired,
 }
 
 /// <summary>Cold-path text for outputs and differential projections. Never compare these strings in rules.</summary>
@@ -78,6 +82,7 @@ public static class EveReasonText
         EveReason.ModeDamageTaken => "MODE_DAMAGE_TAKEN",
         EveReason.RepairAtStart => "start",
         EveReason.RepairAtEnd => "end",
+        EveReason.Expired => "EXPIRED",
         _ => throw new System.ArgumentOutOfRangeException(nameof(reason)),
     };
 }

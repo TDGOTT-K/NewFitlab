@@ -7,6 +7,7 @@ using NEngine.Rules.Eve.Combat.Repairs;
 using NEngine.Rules.Eve.Combat.Space;
 using NEngine.Rules.Eve.Combat.Targeting;
 using NEngine.Rules.Eve.Combat.Turrets;
+using NEngine.Rules.Eve.Combat.Missiles;
 
 namespace NEngine.Rules.Eve.Combat.Admission;
 
@@ -40,16 +41,19 @@ public static partial class CombatAdmission
             shipDefinitions[i] = definition!;
         }
         var combat = new CombatDefinition(input.Seed, shipDefinitions, modules.ToArray());
-        var factories = new IModuleFactory[]
+        IModuleFactory[] factories =
         {
             new CapacitorFactory(combat), new DefenseFactory(combat), new SpaceFactory(combat),
             new TargetingFactory(combat), new TurretFactory(combat), new RepairFactory(combat),
         };
         // Each module has at most two pending queue events (activation plus reload or completion), plus one
         // damage batch per boundary; every boundary handles at most a few events per module.
-        var events = 2 * combat.Modules.Length + 8;
-        var kernel = SimulationAdmission.Compile(new(combat.EntityCount, combat.EntityCount, EvePhases.Count, events,
-            BoundaryBudget: 64 * (combat.EntityCount + 4), factories, [], EvePhases.Policies(),
+        var capacity = combat.MissileCapacity;
+        if (capacity > 0) factories = [.. factories, new MissileFactory(combat)];
+        var events = checked(2 * combat.Modules.Length + capacity + 8);
+        var kernel = SimulationAdmission.Compile(new(combat.EntityCount + capacity, combat.EntityCount,
+            EvePhases.Count, events, BoundaryBudget: 64 * (combat.EntityCount + capacity + 4),
+            factories, [], EvePhases.Policies(),
             MaxBufferedEvents: 1 << 20));
         return kernel.Accepted
             ? new(new CombatSession(combat, kernel.Value!), CombatAdmissionError.None, "")
