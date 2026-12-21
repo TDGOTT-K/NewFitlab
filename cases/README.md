@@ -78,6 +78,33 @@ multiplier 为实际伤害与标称伤害之比；所有值仍经 `JudgeStats` /
 `--case ID` 可重复指定，只采集指定场景；新增 C2 时不重写既有 C1 输入、参考或原始证据。
 重采所有场景可用 `python tools/capture/combat/capture.py --validate`。
 
+C3 uses `schemaVersion: 3`, with the #147 user/operator decisions cited in each case's `sources`.
+It preserves existing observations and adds missile event counts and launcher `missile/` observations:
+position x/y/z, speed, deterministic lifetime sample and selected lifetimeUs, sampled impact signature/speed,
+application factor/damage, impacts/expiries/flying totals, and Pyfa rangeLower/rangeHigher/rangeHigherChance.
+`missile` module parameters are final fitted maxVelocity, flightSeconds (281/1000), mass, agility,
+explosionRadius, explosionVelocity, direct modern reductionFactor and launchRadius (static range only).
+Launchers share existing cycle, ammunition, reload, lock and capacitor admission; live missiles use Kernel
+entities with one queued one-second flight tick each. Ship motion runs before flight, contact uses target
+signature radius, and final-interval contact resolves before expiry. Runtime lifetime has no radius bonus.
+Optional `motionThrust` supplies the existing admitted motion control, only with `motionEft` in version 3.
+
+The user explicitly replaced frozen legacy flight references for C3 with cited independent formula cases.
+Run `.tools/pyfa-venv/Scripts/python.exe tools/capture/combat/missile_cases.py` after Pyfa setup;
+`--sde PATH` / `--pyfa PATH` select the pinned sources and `--validate` reproduces without writing answers.
+Inputs, formula references and worksheets are generated into `cases/combat/`, `cases/ref/formula/` and
+`cases/ref/formula/missile-raw/`; the generator never calls NEngine or uses legacy synthetic flight.
+Fitted torpedo and light missile cases retain actual unchanged Pyfa `Module.missileMaxRangeData` API tuples
+and final charge parameters for the same EFT/All 5 fits. Static range uses Pyfa's seven-significant-digit
+`floatUnerr` before floor/ceil and its launching-radius bonus; these are separate from runtime lifetime.
+Small/large x fast/slow scenarios use real fitted charge parameters, with a constant-speed fitted Rifter
+target for fast cases and explicit test signatures. One light missile case expires outside contact range.
+Additional labelled synthetic fixtures cover multi-tick acceleration, exact-expiry contact, one-meter-beyond
+expiry, and both deterministic fractional-lifetime branches. Formula worksheets use hull-only defense to
+avoid timing-dependent passive recharge; existing layer settlement is reused. All cases have separate C3
+groups, provenance validation, fixed-tolerance comparison and pinned snapshot/replay hashes in tests.
+Version 1/2 scenarios, event observations and genuine legacy captures are preserved byte for byte.
+
 ## 物品路径
 
 三方（Pyfa、旧引擎、新引擎）用同一套路径标识物品：

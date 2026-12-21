@@ -26,10 +26,11 @@ public sealed class CombatCaseTests
     public void Every_combat_case_is_executed_and_grouped()
     {
         var results = CombatCases.Run(Root, null, Judge).ToArray();
-        Assert.Equal(6, results.Length);
-        Assert.Equal(6, results.Select(c => c.Group).Distinct().Count());
+        Assert.Equal(16, results.Length);
+        Assert.Equal(16, results.Select(c => c.Group).Distinct().Count());
         Assert.All(results, c => Assert.Equal("pass", c.Verdict));
-        Assert.Equal(420, results.Where(c => !c.Group.StartsWith("C2", StringComparison.Ordinal))
+        Assert.Equal(420, results.Where(c => !c.Group.StartsWith("C2", StringComparison.Ordinal)
+            && !c.Group.StartsWith("C3", StringComparison.Ordinal))
             .Sum(c => c.Outcome!.Agreement["legacy"].Total));
         Assert.Single(CombatCases.Run(Root, "combat-exchange", Judge));
     }
@@ -83,7 +84,7 @@ public sealed class CombatCaseTests
         var output = CombatCaseRunner.Run(scenario);
         Assert.Equal(scenario.ObserveAtUs.Length * kinds.Count, output.Keys.Count(k => k.Contains("/events/")));
         Assert.All(after, p => Assert.Contains(p.Key, output.Keys));
-        Assert.Throws<InvalidDataException>(() => CombatCaseRunner.Run(scenario with { SchemaVersion = 3 }));
+        Assert.Throws<InvalidDataException>(() => CombatCaseRunner.Run(scenario with { SchemaVersion = 4 }));
     }
 
     [Fact]
