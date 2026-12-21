@@ -61,6 +61,11 @@ public static partial class CombatAdmission
             var damageProfile = new DamageVector(droneAttributes.GetValueOrDefault(114),
                 droneAttributes.GetValueOrDefault(116), droneAttributes.GetValueOrDefault(117),
                 droneAttributes.GetValueOrDefault(118));
+            if (!Positive(droneAttributes[37]) || !Positive(droneAttributes[508])
+                || !Positive(droneAttributes[4]) || !Positive(droneAttributes[70])
+                || !Positive(droneAttributes[4] * droneAttributes[70] / 1_000_000)
+                || !Positive(droneAttributes[665]) || !Positive(droneAttributes[416]))
+                return CombatAdmissionError.Value;
             var profileTotal = damageProfile.Em + damageProfile.Explosive + damageProfile.Kinetic
                 + damageProfile.Thermal;
             damageProfile = new(damageProfile.Em / profileTotal, damageProfile.Explosive / profileTotal,

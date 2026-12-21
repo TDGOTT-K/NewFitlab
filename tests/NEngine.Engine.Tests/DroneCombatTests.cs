@@ -130,4 +130,18 @@ public sealed class DroneCombatTests
         Assert.Equal("7A1201C8F75EEF2543B1962306DB69D0A191B1BD9FE541AF534D4940AE58E051",
             sim.StateHash());
     }
+
+    [Fact]
+    public void Admission_rejects_drone_groups_outside_two_speed_domain()
+    {
+        var scenario = Case;
+        var carrier = scenario.Input.Ships.Single(s => s.DroneEft is not null) with
+        { DroneEft = "[Tristan, unsupported drone]\nBouncer II x1\n" };
+        var result = CombatAdmission.Compile((scenario.Input with
+        {
+            Ships = scenario.Input.Ships.Select(s => s.DroneEft is not null ? carrier : s).ToArray(),
+        }).Scenario(Shared.Data));
+        Assert.False(result.Accepted);
+        Assert.Equal(CombatAdmissionError.Value, result.Error);
+    }
 }
