@@ -80,6 +80,14 @@ internal sealed class SpaceModule(CombatDefinition definition) : ISimulationModu
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
         var data = command.Data;
+        if ((SpaceCommand)data.Code is SpaceCommand.Position or SpaceCommand.Velocity)
+        {
+            var row = rows.Read(data.Target);
+            var vector = new Vec3(data.A, data.B, data.C);
+            rows.Write(data.Target, (SpaceCommand)data.Code == SpaceCommand.Position
+                ? row with { Position = vector } : row with { Velocity = vector });
+            return;
+        }
         Advance(data.Target, context.TimeUs);
         switch ((SpaceCommand)data.Code)
         {

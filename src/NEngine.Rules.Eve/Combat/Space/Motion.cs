@@ -61,7 +61,7 @@ public sealed class MotionApi(IAttributeView attributes)
     public double Attribute(EntityId ship, int slot) => attributes.Get(ship, slot);
 }
 
-internal enum SpaceCommand { Thrust = 1, BaseAttribute }
+internal enum SpaceCommand { Thrust = 1, BaseAttribute, Position, Velocity }
 
 /// <summary>Commands from trusted rules consuming admitted ships, slots and finite control values.
 /// Attribute updates sample a base slot, leaving all fitting bonuses to the compiled program.
@@ -75,6 +75,20 @@ public sealed class SpaceCommands
     {
         _ = producer.Api<MotionApi>(EveModules.Id(EveModule.Space));
         return new(producer);
+    }
+
+    internal static SpaceCommands BindKinematics(ModuleContext producer)
+    {
+        _ = producer.Api<SpaceApi>(EveModules.Id(EveModule.Space));
+        return new(producer);
+    }
+
+    internal void SetKinematics(EntityId entity, in SpaceRow row)
+    {
+        producer.Send(EveModules.Id(EveModule.Space), new(entity, entity, EntityId.None,
+            (int)SpaceCommand.Position, 0, 0, row.Position.X, row.Position.Y, row.Position.Z));
+        producer.Send(EveModules.Id(EveModule.Space), new(entity, entity, EntityId.None,
+            (int)SpaceCommand.Velocity, 0, 0, row.Velocity.X, row.Velocity.Y, row.Velocity.Z));
     }
 
     public void SetThrust(EntityId ship, Vec3 thrust) =>

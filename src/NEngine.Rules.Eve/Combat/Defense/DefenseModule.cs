@@ -1,5 +1,6 @@
 using System;
 using NEngine.Kernel.Runtime;
+using NEngine.Rules.Eve.Combat.Drones;
 
 namespace NEngine.Rules.Eve.Combat.Defense;
 
@@ -23,6 +24,7 @@ public sealed class DefenseApi
     private readonly CombatDefinition definition;
     private readonly ITableView<DefenseRow> rows;
     private readonly DamageBatchCounters work;
+    internal DroneApi? Drones { get; set; }
 
     internal DefenseApi(CombatDefinition definition, ITableView<DefenseRow> rows, DamageBatchCounters work)
     {
@@ -34,7 +36,8 @@ public sealed class DefenseApi
     public DamageBatchWork Work => work.Read();
 
     /// <summary>Frozen <c>DroneSystem.InSpace</c> for this slice: a ship is in space until its hull is gone.</summary>
-    public bool InSpace(EntityId ship) => rows.Read(ship).Hull != 0;
+    public bool InSpace(EntityId ship) => rows.Read(ship).Hull != 0
+        && (!definition.HasDrones || definition.Drones[ship.Index] is null || Drones!.InSpace(ship));
 
     public LayerHitpoints Hitpoints(EntityId ship, long nowUs)
     {
@@ -106,7 +109,10 @@ internal sealed partial class DefenseModule(CombatDefinition definition) : ISimu
         context.Publish(api);
     }
 
-    public void Bind(ModuleContext context) { }
+    public void Bind(ModuleContext context)
+    {
+        if (definition.HasDrones) api.Drones = context.Api<DroneApi>(EveModules.Id(EveModule.Drones));
+    }
 
     public void Apply(in DeferredCommand command, ModuleContext context)
     {
