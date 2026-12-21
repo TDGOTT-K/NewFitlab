@@ -28,6 +28,8 @@ public sealed class CapitalTravelComparerTests
         var comparer = new Comparer(Shared.Data, new(1e-9, []), []);
         var judged = comparer.Judge(fit, actual, refs);
         Assert.Empty(judged.Disputes); Assert.Empty(judged.Mismatches); Assert.Equal(gap ? 1 : 0, judged.Gaps);
+        ((List<Edge>)fit.Edges).RemoveAll(e => e.EffectId is 6567 or 6581);
+        Assert.Equal(gap ? 1 : 0, comparer.Judge(fit, actual, refs).Gaps);
         actual.Items["ship"][attribute] += 1;
         Assert.Single(comparer.Judge(fit, actual, refs).Mismatches);
     }
