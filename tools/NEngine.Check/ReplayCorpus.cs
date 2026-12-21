@@ -18,12 +18,15 @@ internal static class ReplayCorpus
             throw new InvalidDataException("Replay output already contains replays; choose a fresh destination.");
         using var sources = JsonDocument.Parse(File.ReadAllText(Path.Combine(root,
             "tools/capture/combat/scenarios.json")));
+        ValidateAccounting(sources.RootElement.EnumerateArray().Select(s => s.GetProperty("id").GetString()!),
+            FixtureIds(root));
         var byId = sources.RootElement.EnumerateArray().ToDictionary(s => s.GetProperty("id").GetString()!);
         var covered = new HashSet<string>();
         var excluded = new HashSet<string>();
         foreach (var fixture in Directory.GetFiles(Path.Combine(root, "cases/combat"), "*.json")
             .Where(p => !p.EndsWith("combat-station-resupply.json", StringComparison.Ordinal))
-            .Select(CombatCase.Read).Where(c => c.SchemaVersion <= 16).OrderBy(c => c.Id))
+            .Where(p => !SeparateCases.ContainsKey(Path.GetFileNameWithoutExtension(p)))
+            .Select(CombatCase.Read).OrderBy(c => c.Id))
         {
             if (Exclusions.TryGetValue(fixture.Id, out var reason))
             {
@@ -45,10 +48,68 @@ internal static class ReplayCorpus
             covered.Add(fixture.Id);
             Console.WriteLine("faithful " + fixture.Id + ": open -> step -> verify");
         }
-        if (!excluded.SetEquals(Exclusions.Keys) || covered.Overlaps(excluded))
+        if (!excluded.SetEquals(Exclusions.Keys) || !covered.SetEquals(Faithful) || covered.Overlaps(excluded))
             throw new InvalidDataException("Corpus accounting differs from the finite exclusion list");
         Console.WriteLine($"R1 corpus: {covered.Count} faithful, {excluded.Count} excluded; smoke counts=0");
         return 0;
+    }
+
+    // Approved original C1-C8 scope: schema numbers never grant or remove corpus credit.
+    internal static IReadOnlyList<string> Faithful { get; } =
+    [
+        "combat-firing-range", "combat-exchange", "combat-repair-contest",
+        "combat-turret-near", "combat-turret-far", "combat-turret-transversal",
+        "combat-drone-lifecycle", "combat-destruction-retarget", "combat-neutralizer", "combat-nos",
+        "combat-injection", "combat-ecm", "combat-sensor-damp", "combat-tracking-disruption",
+        "combat-warp-disruption", "combat-stasis-web", "combat-target-painter",
+    ];
+
+    // Individually accounted beyond R1; none increases its 17 faithful / 13 excluded totals.
+    internal static IReadOnlyDictionary<string, string> SeparateCases { get; } =
+        new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["combat-ammo-reload"] = "C9, not original C1-C8; ReloadCombatTests covers finite ammunition reload.",
+            ["combat-station-resupply"] = "C9 #340 owner-rule fixture, not a captured C1-C8 source.",
+            ["combat-navigation-orbit"] =
+                "Separate public replay: NavigationEvidenceTests."
+                + "Public_commands_match_captured_stationary_target_motion.",
+            ["combat-navigation-keep-outside"] =
+                "Separate public replay: NavigationEvidenceTests."
+                + "Public_commands_match_captured_stationary_target_motion.",
+            ["combat-navigation-orbit-moving"] =
+                "Offline only: initial coasting thrust for both ships is not expressible by public setup.place.",
+            ["combat-navigation-keep-inside-moving"] =
+                "Offline only: initial coasting thrust for both ships is not expressible by public setup.place.",
+        };
+
+    internal static string[] FixtureIds(string root) => Directory.GetFiles(Path.Combine(root, "cases/combat"), "*.json")
+        .Select(path =>
+        {
+            using var document = JsonDocument.Parse(File.ReadAllText(path));
+            var id = document.RootElement.GetProperty("id").GetString()!;
+            if (id != Path.GetFileNameWithoutExtension(path))
+                throw new InvalidDataException("Combat fixture identity differs from filename: " + path);
+            return id;
+        }).ToArray();
+
+    internal static void ValidateAccounting(IEnumerable<string> sourceIds, IEnumerable<string> fixtureIds)
+    {
+        var classified = Faithful.Concat(Exclusions.Keys).Concat(SeparateCases.Keys).ToArray();
+        Exact("classifications", classified, classified);
+        Exact("capture sources", sourceIds, classified.Where(id => id != "combat-station-resupply"));
+        Exact("fixtures", fixtureIds, classified);
+
+        static void Exact(string kind, IEnumerable<string> actual, IEnumerable<string> expected)
+        {
+            var ids = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var id in actual)
+                if (!ids.Add(id)) throw new InvalidDataException("Duplicate " + kind + " ID: " + id);
+            var missing = expected.Except(ids).Order().ToArray();
+            var unclassified = ids.Except(expected).Order().ToArray();
+            if (missing.Length != 0 || unclassified.Length != 0)
+                throw new InvalidDataException($"Corpus {kind}: unclassified [{string.Join(", ", unclassified)}]; "
+                    + $"missing [{string.Join(", ", missing)}]");
+        }
     }
 
     internal static IReadOnlyDictionary<string, string> Exclusions { get; } =
