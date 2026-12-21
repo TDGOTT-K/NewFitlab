@@ -85,7 +85,7 @@ internal sealed class SpaceModule(CombatDefinition definition) : ISimulationModu
         for (var i = 0; i < definition.Ships.Length; i++)
             if (definition.Ships[i].Motion is not null && context.IsAlive(definition.Ship(i))
                 && (station is null || station.InSpace(definition.Ship(i))))
-                Advance(definition.Ship(i), context.TimeUs);
+                Advance(definition.Ship(i), context);
         ScheduleTick(context, checked(context.TimeUs + TickUs));
     }
 
@@ -94,7 +94,7 @@ internal sealed class SpaceModule(CombatDefinition definition) : ISimulationModu
         var data = command.Data;
         if ((SpaceCommand)data.Code == SpaceCommand.Dock)
         {
-            Advance(data.Target, context.TimeUs);
+            Advance(data.Target, context);
             rows.Write(data.Target, rows.Read(data.Target) with { Velocity = Vec3.Zero });
             controls.Write(data.Target, new(Vec3.Zero, context.TimeUs));
             return;
@@ -107,12 +107,11 @@ internal sealed class SpaceModule(CombatDefinition definition) : ISimulationModu
                 ? row with { Position = vector } : row with { Velocity = vector });
             return;
         }
-        Advance(data.Target, context.TimeUs);
+        Advance(data.Target, context);
         switch ((SpaceCommand)data.Code)
         {
             case SpaceCommand.Thrust:
                 controls.Write(data.Target, new(new(data.A, data.B, data.C), context.TimeUs));
-                if (data.A != 0 || data.B != 0 || data.C != 0) stationCommands?.EndProtection(data.Target);
                 break;
             case SpaceCommand.BaseAttribute:
                 attributes.SetBase(data.Target, checked((int)data.Token), data.Value);
@@ -123,15 +122,21 @@ internal sealed class SpaceModule(CombatDefinition definition) : ISimulationModu
 
     public void Settle(ModuleContext context) { }
 
-    private void Advance(EntityId ship, long nowUs)
+    private void Advance(EntityId ship, ModuleContext context)
     {
+        var nowUs = context.TimeUs;
         var control = controls.Read(ship);
         if (control.AnchorUs == nowUs) return;
         var row = rows.Read(ship);
         if (row.Velocity != Vec3.Zero || control.Thrust != Vec3.Zero)
-            rows.Write(ship, Motion.Advance(row, control.Thrust, fitted.MaxSpeed(ship),
+        {
+            var advanced = Motion.Advance(row, control.Thrust, fitted.MaxSpeed(ship),
                 fitted.Inertia(ship), fitted.Mass(ship),
-                (nowUs - control.AnchorUs) / 1_000_000.0));
+                (nowUs - control.AnchorUs) / 1_000_000.0);
+            rows.Write(ship, advanced);
+            if (advanced.Position != row.Position || advanced.Velocity != row.Velocity)
+                stationCommands?.EndProtection(ship);
+        }
         controls.Write(ship, control with { AnchorUs = nowUs });
     }
 

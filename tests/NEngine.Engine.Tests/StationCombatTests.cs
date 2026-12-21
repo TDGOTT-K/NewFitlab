@@ -145,11 +145,12 @@ public sealed class StationCombatTests
             Assert.True(session.State.Invulnerable(ship, session.World.TimeUs));
         }
         Send(session, session.World.TimeUs, action, target: action == StationCommand.Lock ? 1 : -1);
-        Assert.False(session.State.Invulnerable(ship, session.World.TimeUs));
+        Assert.Equal(action == StationCommand.Move, session.State.Invulnerable(ship, session.World.TimeUs));
         if (action == StationCommand.Activate)
             Assert.Equal(1, session.Kernel.Api<RepairApi>(EveModules.Id(EveModule.Repairs))
                 .Read(session.Definition.Module(0)).Activations);
         session.World.AdvanceTo(session.World.TimeUs + 10_000_000);
+        Assert.False(session.State.Invulnerable(ship, session.World.TimeUs));
         if (action == StationCommand.Move)
             Assert.True(session.Kernel.Api<SpaceApi>(EveModules.Id(EveModule.Space)).Read(ship).Position.X > 0);
         if (action == StationCommand.Lock)
@@ -219,6 +220,57 @@ public sealed class StationCombatTests
         Assert.Equal(1, session.Kernel.Api<TurretApi>(EveModules.Id(EveModule.Turrets))
             .Read(session.Definition.Module(0)).Activations);
         Assert.True(defense.Hitpoints(ship, session.World.TimeUs).Shield < before.Shield);
+    }
+
+    [Fact]
+    public void Queued_thrust_keeps_stationary_ship_protected_until_motion_advance_including_replay()
+    {
+        var input = Scenario.Ships[0];
+        var gun = new CombatModuleInput("gun", ModuleKind.Turret, false, "rifter", 1, 1, 1, 0,
+            new(1, 0, 0, 0), FitPath: "high:0");
+        var session = new StationCombatSession(Scenario with { Ships = [input,
+            input with { Id = "attacker", Position = new(1000, 0, 0), Modules = [gun] }] });
+        var ship = session.Definition.Ship(0);
+        var attacker = session.Definition.Ship(1);
+        var space = session.Kernel.Api<SpaceApi>(EveModules.Id(EveModule.Space));
+        var defense = session.Kernel.Api<DefenseApi>(EveModules.Id(EveModule.Defense));
+        Send(session, 0, StationCommand.Dock);
+        Send(session, 10_000_000, StationCommand.Undock);
+        Assert.Equal(CommandResult.Queued, session.Submit(0, StationCommand.Move, throttle: 0));
+        session.World.AdvanceTo(10_250_000);
+        Assert.True(session.State.Invulnerable(ship, session.World.TimeUs));
+        var stationary = space.Read(ship);
+        Send(session, 10_250_000, StationCommand.Move);
+        Assert.Equal(stationary, space.Read(ship));
+        Assert.True(session.State.Invulnerable(ship, session.World.TimeUs));
+        Assert.Equal(CommandResult.Queued, session.Submit(1, StationCommand.Lock, target: 0));
+        Assert.Equal(CommandResult.Queued, session.Submit(1, StationCommand.Activate, target: 0));
+        session.World.AdvanceTo(10_250_002);
+        Assert.Equal(session.Definition.Ships[0].Shield.Capacity,
+            defense.Hitpoints(ship, session.World.TimeUs).Shield);
+        Assert.Contains(session.Kernel.DrainEvents(), e => e.Code == (int)EveEvent.CommandRejected
+            && e.Reason == (int)EveReason.Immune);
+        var pending = session.World.Capture();
+        var fresh = new StationCombatSession(new CombatSession(session.Definition, session.Kernel.Definition));
+        foreach (var replay in new[] { session, fresh })
+        {
+            replay.World.Restore(pending);
+            var kinematics = replay.Kernel.Api<SpaceApi>(EveModules.Id(EveModule.Space));
+            var targeting = replay.Kernel.Api<TargetingApi>(EveModules.Id(EveModule.Targeting));
+            replay.World.AdvanceTo(10_999_999);
+            Assert.Equal(stationary, kinematics.Read(ship));
+            Assert.True(replay.State.Invulnerable(ship, replay.World.TimeUs));
+            Assert.Equal(EveReason.Immune, targeting.Failure(attacker, ship, replay.World.TimeUs));
+            replay.World.AdvanceTo(11_000_000);
+            Assert.True(kinematics.Read(ship).Position.X > stationary.Position.X);
+            Assert.True(kinematics.Read(ship).Velocity.X > 0);
+            Assert.False(replay.State.Invulnerable(ship, replay.World.TimeUs));
+            Assert.Equal(EveReason.TargetNotLocked, targeting.Failure(attacker, ship, replay.World.TimeUs));
+            Assert.Equal(CommandResult.Queued, replay.Submit(1, StationCommand.Lock, target: 0));
+            replay.World.AdvanceTo(20_000_000);
+            Assert.True(targeting.Contains(attacker, ship));
+        }
+        Assert.Equal(session.World.StateHash(), fresh.World.StateHash());
     }
 
     [Fact]
