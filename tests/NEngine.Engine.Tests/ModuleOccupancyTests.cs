@@ -87,6 +87,7 @@ public sealed class ModuleOccupancyTests
             Assert.Single(actual.Issues, i => i.Code == code).Message);
         Assert.Contains(actual.Issues, i => i.Code == "SLOT_OVERFLOW" && i.Path == "high:7");
         Assert.Contains(actual.Issues, i => i.Code == "LAUNCHER_OVERFLOW" && i.Path == "high:6");
+        Assert.Equal(7, actual.Evaluate().Stats["slots.high"]);
         Same(Compile(fit with { Modules = [.. weapons, valid] }), actual);
         if (code != "MODULE_SLOT_OCCUPIED")
             Same(Compile(fit with { Modules = [.. weapons, valid] }),

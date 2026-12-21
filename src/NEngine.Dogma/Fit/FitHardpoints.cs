@@ -9,14 +9,15 @@ internal sealed class FitHardpoints
 {
     internal const int SubsystemHardpointEffect = 3773;
     private readonly int hull;
-    private readonly double turretCapacity, launcherCapacity;
+    internal double TurretCapacity { get; }
+    internal double LauncherCapacity { get; }
     private int turrets, launchers;
 
     private FitHardpoints(int hull, double turretCapacity, double launcherCapacity)
     {
         this.hull = hull;
-        this.turretCapacity = turretCapacity;
-        this.launcherCapacity = launcherCapacity;
+        TurretCapacity = turretCapacity;
+        LauncherCapacity = launcherCapacity;
     }
 
     /// <summary>SDE 3503375 has no modifierInfo dependencies on 101/102 or subsystem bonuses 1368/1369.
@@ -55,9 +56,9 @@ internal sealed class FitHardpoints
         var admitted = true;
         var markers = FitWeaponOutput.Hardpoints(data, data.Type(module.TypeId));
         if (markers.Turret)
-            admitted &= Within(++turrets, turretCapacity, "TURRET_OVERFLOW", "turret");
+            admitted &= Within(++turrets, TurretCapacity, "TURRET_OVERFLOW", "turret");
         if (markers.Launcher)
-            admitted &= Within(++launchers, launcherCapacity, "LAUNCHER_OVERFLOW", "launcher");
+            admitted &= Within(++launchers, LauncherCapacity, "LAUNCHER_OVERFLOW", "launcher");
         return admitted;
 
         bool Within(int fitted, double capacity, string code, string kind)

@@ -1,4 +1,6 @@
+using System.Text.Json.Nodes;
 using NEngine.Dogma.Fit;
+using NEngine.Host.Fitting;
 using Xunit;
 
 namespace NEngine.Engine.Tests;
@@ -42,7 +44,7 @@ public sealed class HardpointAdmissionTests
     [Theory]
     [InlineData("Loki", "Loki Offensive - Projectile Scoping Array", "200mm AutoCannon II,EMP S", 5, 102)]
     [InlineData("Tengu", "Tengu Offensive - Accelerated Ejection Bay", "Light Missile Launcher I", 6, 101)]
-    public void OnlyAcceptedSubsystemsSupplyCapacityEvenOfflineAndAfterWeapons(string hull, string subsystem,
+    public async Task OnlyAcceptedSubsystemsSupplyCapacityEvenOfflineAndAfterWeapons(string hull, string subsystem,
         string weapon, int capacity, int attribute)
     {
         var fit = Eft.Parse(Shared.Data, $"[{hull}, test]\n{weapon}\n{subsystem}/offline",
@@ -57,6 +59,16 @@ public sealed class HardpointAdmissionTests
         Assert.Equal(new[] { "sub:5", $"high:{capacity}" },
             compiled.Issues.Where(i => i.Severity == IssueSeverity.Error).Select(i => i.Path));
         SameProgramAndValues(baseline, compiled);
+        var request = new FitEvalRequest(FitEvalContract.Version, fit.HullTypeId,
+            weapons.Append(fit.Modules[1]).Select(m => new FitModuleRequest(m.Rack, m.Index, m.TypeId,
+                m.State, m.ChargeTypeId)).ToArray(), [], [], [], fit.Skills, IncludeStatInfo: true);
+        await using var host = new ScenarioStdioClient();
+        await using var mcp = new McpStdioClient();
+        await mcp.Query("initialize", new { protocolVersion = "2025-06-18" });
+        var result = (await host.Query("fit.evaluate", request))["result"]!;
+        Assert.True(JsonNode.DeepEquals(result, (await mcp.Tool("fit.evaluate", request))["structuredContent"]));
+        var key = attribute == 102 ? "hardpoints.turret" : "hardpoints.launcher";
+        Assert.Equal(capacity, (double)result["stats"]![key]!);
     }
 
     private static void SameProgramAndValues(CompiledFit baseline, CompiledFit actual)

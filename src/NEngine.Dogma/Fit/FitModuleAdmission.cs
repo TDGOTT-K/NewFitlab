@@ -9,7 +9,7 @@ internal static class FitModuleAdmission
 {
     internal readonly record struct Decision(FitModule? Module, List<FitIssue> Issues);
 
-    public static Decision[] Resolve(StaticData data, FitInput fit, List<FitIssue> issues)
+    public static Decision[] Resolve(StaticData data, FitInput fit, List<FitIssue> issues, out FitLayout layout)
     {
         var eligible = new bool[fit.Modules.Count];
         var positions = new bool[fit.Modules.Count];
@@ -50,6 +50,7 @@ internal static class FitModuleAdmission
         // Keep existing rack-first overflow diagnostics, followed by other errors in input order.
         var slots = FitSlots.Resolve(data, fit, positions, subsystems, issues);
         var hardpoints = FitHardpoints.Resolve(data, fit, subsystems);
+        layout = new(slots, hardpoints.TurretCapacity, hardpoints.LauncherCapacity);
         var limits = FitModuleLimits.Resolve(data, fit, eligible);
         var admitted = new Decision[fit.Modules.Count];
         for (var i = 0; i < fit.Modules.Count; i++)
@@ -57,7 +58,7 @@ internal static class FitModuleAdmission
             var module = fit.Modules[i];
             var errors = diagnostics[i];
             admitted[i] = new(null, errors);
-            if (!eligible[i] || module.Index >= slots[(int)module.Rack]) continue;
+            if (!eligible[i] || module.Index >= layout[module.Rack]) continue;
             if (module.Rack == Rack.Sub)
             {
                 if (!subsystems[i]) continue;

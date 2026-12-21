@@ -2,6 +2,15 @@ using NEngine.Data;
 
 namespace NEngine.Dogma.Fit;
 
+/// <summary>Physical totals used by admission, including accepted subsystem bonuses and SDE defaults.
+/// The resolved slot array is complete before admission begins and is never modified afterwards.</summary>
+internal readonly struct FitLayout(int[] slots, double turret, double launcher)
+{
+    internal int this[Rack rack] => slots[(int)rack];
+    internal double Turret { get; } = turret;
+    internal double Launcher { get; } = launcher;
+}
+
 /// <summary>Native declarations, shared with physical admission; absent values are not SDE defaults.</summary>
 public static class FitHullLayout
 {

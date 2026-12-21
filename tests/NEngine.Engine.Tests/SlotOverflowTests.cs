@@ -62,6 +62,7 @@ public sealed class SlotOverflowTests
         var baseline = FitCompiler.Compile(Shared.Data, fit with { Modules = modules }).Evaluate();
         Assert.DoesNotContain(baseline.Issues, i => i.Code == "SLOT_OVERFLOW");
         Assert.Equal(7, baseline.Attribute("ship", 13));
+        Assert.Equal(7, baseline.Stats["slots.med"]);
         modules.Add(modules[1] with { Index = 5 }); // Hull maxSubSystems is 5 in the pinned SDE.
         modules.Add(modules[0] with { Index = 7 });
         var result = FitCompiler.Compile(Shared.Data, fit with { Modules = modules }).Evaluate();

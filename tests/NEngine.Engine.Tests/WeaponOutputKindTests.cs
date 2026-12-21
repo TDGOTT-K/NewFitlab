@@ -45,7 +45,7 @@ public sealed class WeaponOutputKindTests
                 result.Stats["dps.total"] > 0);
             var regrouped = new CompiledFit(compiled.Data,
                 compiled.Items.Select(i => i with { GroupId = -1 }).ToArray(), compiled.Edges,
-                (Dictionary<ItemAttribute, int>)compiled.Slots, compiled.Program, compiled.Issues);
+                (Dictionary<ItemAttribute, int>)compiled.Slots, compiled.Program, compiled.Issues, compiled.Layout);
             Assert.Equal(result.Stats, regrouped.Evaluate().Stats);
         }
     }

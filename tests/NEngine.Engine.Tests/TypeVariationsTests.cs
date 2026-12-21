@@ -107,7 +107,7 @@ public sealed class TypeVariationsTests
             (await mcp.Tool("fit.evaluate", requestFit))["structuredContent"]! })
         {
             result["engineVersion"] = "__ENGINE_VERSION__";
-            Assert.True(JsonNode.DeepEquals(Fixture("fit-eval-v1/rifter.response.json"), result));
+            Assert.True(JsonNode.DeepEquals(FittingRpcTests.RifterResponse(), result));
         }
     }
 

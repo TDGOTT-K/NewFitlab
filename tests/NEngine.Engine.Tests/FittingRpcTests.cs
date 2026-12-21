@@ -18,6 +18,16 @@ public sealed class FittingRpcTests
     private static string Call(string method, object parameters, object? id = null)
         => JsonSerializer.Serialize(new { jsonrpc = "2.0", id, method, @params = parameters }, FitEvalContract.Json);
 
+    internal static JsonNode RifterResponse()
+    {
+        var expected = Fixture("rifter.response.json");
+        var stats = expected["stats"]!.AsObject();
+        stats.Add("slots.high", 3); stats.Add("slots.med", 3); stats.Add("slots.low", 4);
+        stats.Add("slots.rig", 3); stats.Add("slots.sub", 0);
+        stats.Add("hardpoints.turret", 3); stats.Add("hardpoints.launcher", 2);
+        return expected;
+    }
+
     [Fact]
     public void GoldenJsonLocksTheUiContract()
     {
@@ -27,7 +37,7 @@ public sealed class FittingRpcTests
         Assert.Equal(2, response["id"]!.GetValue<int>());
         Assert.False(string.IsNullOrWhiteSpace(response["result"]!["engineVersion"]!.GetValue<string>()));
         response["result"]!["engineVersion"] = "__ENGINE_VERSION__";
-        Assert.True(JsonNode.DeepEquals(Fixture("rifter.response.json"), response["result"]));
+        Assert.True(JsonNode.DeepEquals(RifterResponse(), response["result"]));
         var search = server.ProcessLine(Call("catalog.search", new { query = "rIfTeR", categoryId = 6 }, "search"));
         Assert.True(JsonNode.DeepEquals(Fixture("search.response.json"), JsonNode.Parse(search!)));
         foreach (var sample in Fixture("errors.json").AsArray())

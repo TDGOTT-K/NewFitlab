@@ -33,6 +33,14 @@ internal sealed class FitStatMetadata(StaticData data)
             ["pg.total"] = Direct("MW", 11),
             ["calibration.used"] = Info("count", null, ["derived", "dimensionless"], 1153),
             ["calibration.total"] = Info("count", null, ["direct", "dimensionless"], 1132),
+            // Admission resolves physical totals from the hull and accepted passive subsystem effects.
+            ["slots.high"] = Info("count", null, ["derived", "dimensionless"], 14, 1374),
+            ["slots.med"] = Info("count", null, ["derived", "dimensionless"], 13, 1375),
+            ["slots.low"] = Info("count", null, ["derived", "dimensionless"], 12, 1376),
+            ["slots.rig"] = Info("count", null, ["direct", "dimensionless"], 1137),
+            ["slots.sub"] = Info("count", null, ["direct", "dimensionless"], 1367),
+            ["hardpoints.turret"] = Info("count", null, ["derived", "dimensionless"], 102, 1368),
+            ["hardpoints.launcher"] = Info("count", null, ["derived", "dimensionless"], 101, 1369),
             ["cap.capacity"] = Direct("GJ", 482),
             // 55 and 479 are milliseconds even though SDE unit 101's display label says "s".
             ["cap.recharge_s"] = Info("s", 123, ["scaled"], 55),

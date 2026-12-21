@@ -66,7 +66,7 @@ public sealed class AttributeExplanationTests
     public void SyntheticFaultMissingFinalMismatchAndNoProgramNeverInventSuccessfulValues()
     {
         var request = Request("cargo-rig", "ship:38"); var fit = Compile(request);
-        var noProgram = new CompiledFit(fit.Data, fit.Items, fit.Edges, [], null, fit.Issues);
+        var noProgram = new CompiledFit(fit.Data, fit.Items, fit.Edges, [], null, fit.Issues, fit.Layout);
         Assert.Equal("noCompiledProgram", Project(noProgram, noProgram.Evaluate()).UnavailableReason);
         var builder = new AttributeProgramBuilder();
         for (var i = 0; i < fit.Program!.SlotCount; i++)
@@ -75,7 +75,7 @@ public sealed class AttributeExplanationTests
         var edge = new Edge(key, ModifierOperation.PostDivide, default, [new(FormulaOp.Constant, 0)], 0, 59, 0);
         builder.AddConstantModifier(fit.Slots[key], edge.Id, edge.Operation, false, 0, 0);
         var faulted = new CompiledFit(fit.Data, fit.Items, [edge], fit.Slots.ToDictionary(),
-            builder.Build().Program, []);
+            builder.Build().Program, [], fit.Layout);
         var actual = Project(faulted, faulted.Evaluate()); Assert.Equal("unavailable", actual.Status);
         Assert.Equal("replayFault:DivideByZero", actual.UnavailableReason); Assert.Null(actual.FinalValue);
         Assert.Null(actual.ReplayFinal); Assert.Null(actual.ReplayMatchesFinalBits); Assert.NotEmpty(actual.Events);

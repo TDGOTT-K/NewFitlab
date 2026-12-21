@@ -64,7 +64,7 @@ public sealed class AttributeDefinitionTests
                 (await mcp.Tool("catalog.type", golden["request"]!))["structuredContent"]));
         }
         var fit = FileAt("tests/fixtures/fit-eval-v1/rifter.request.json");
-        var before = FileAt("tests/fixtures/fit-eval-v1/rifter.response.json");
+        var before = FittingRpcTests.RifterResponse();
         var after = (await host.Query("fit.evaluate", fit))["result"]!;
         Assert.True(JsonNode.DeepEquals(after, (await mcp.Tool("fit.evaluate", fit))["structuredContent"]));
         after["engineVersion"] = "__ENGINE_VERSION__";

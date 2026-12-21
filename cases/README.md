@@ -440,6 +440,8 @@ Pyfa 原样源码归档及解压树均经校验，legacy CLI 从冻结提交重�
 | `cpu.used` / `cpu.total` | 已用 / 总 CPU |
 | `pg.used` / `pg.total` | 已用 / 总能量栅格 |
 | `calibration.used` / `calibration.total` | 已用 / 总校准值 |
+| `slots.high` / `slots.med` / `slots.low` / `slots.rig` / `slots.sub` | 配装准入实际使用的高、中、低、改装件和子系统槽位总数，包含已准入子系统对高、中、低槽的加成。 |
+| `hardpoints.turret` / `hardpoints.launcher` | 配装准入实际使用的炮台和发射器挂点总数。与槽位一样，离线子系统仍提供加成，被拒或重复占位的子系统不提供加成，已安装的模块不扣减这些总数。 |
 | `hp.shield` / `hp.armor` / `hp.hull` | 各层 HP |
 | `resist.<layer>.<em\|thermal\|kinetic\|explosive>` | 抗性，0～1 |
 | `ehp.omni` | 四种伤害各 25% 时三层 EHP 之和 |

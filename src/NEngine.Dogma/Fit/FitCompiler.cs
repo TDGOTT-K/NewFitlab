@@ -11,11 +11,14 @@ namespace NEngine.Dogma.Fit;
 public sealed class CompiledFit
 {
     internal CompiledFit(StaticData data, IReadOnlyList<FitItem> items, IReadOnlyList<Edge> edges,
-        Dictionary<ItemAttribute, int> slots, AttributeProgram? program, IReadOnlyList<FitIssue> issues)
+        Dictionary<ItemAttribute, int> slots, AttributeProgram? program, IReadOnlyList<FitIssue> issues,
+        FitLayout layout)
     {
         Data = data; Items = items; Edges = edges; Slots = slots; Program = program; Issues = issues;
+        Layout = layout;
     }
 
+    internal FitLayout Layout { get; }
     public StaticData Data { get; }
     public IReadOnlyList<FitItem> Items { get; }
     public IReadOnlyList<Edge> Edges { get; }
@@ -47,7 +50,7 @@ public static class FitCompiler
         bool runtimeStates = false)
     {
         var issues = new List<FitIssue>();
-        var items = FitItems.Build(data, fit, issues);
+        var items = FitItems.Build(data, fit, issues, out var layout);
         var edges = new List<Edge>();
         FitSkills.Check(data, items, fit.Skills, issues);
         var targets = new List<int>();
@@ -102,7 +105,7 @@ public static class FitCompiler
         }
         var slots = AllocateSlots(data, items, edges, hullAttributes);
         var program = Build(data, items, edges, slots, issues, runtimeStates);
-        return new CompiledFit(data, items, edges, slots, program, issues) { RuntimeStates = runtimeStates };
+        return new CompiledFit(data, items, edges, slots, program, issues, layout) { RuntimeStates = runtimeStates };
     }
 
     /// <summary>Slots for every declared attribute of output items, every edge endpoint, and attribute bounds.

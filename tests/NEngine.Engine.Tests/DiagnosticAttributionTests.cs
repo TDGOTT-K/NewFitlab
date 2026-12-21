@@ -71,7 +71,7 @@ public sealed class DiagnosticAttributionTests(ITestOutputHelper output)
         foreach (var order in new[] { edges, edges.Reverse().ToArray() })
         {
             var tied = new CompiledFit(Shared.Data, fit.Items, order, new() { [target] = 0 },
-                builder.Build().Program, []);
+                builder.Build().Program, [], fit.Layout);
             Assert.Contains("effect 59 (", DiagnosticAttribution.Attribute(tied,
                 FindingAt(tied, 38)).Mismatches[0].Cluster);
             Assert.Same(edges[3], DiagnosticAttribution.Largest(tied, order, [0],

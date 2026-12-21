@@ -36,9 +36,9 @@ internal static class FitItems
 
     /// <summary>Character, hull, modules each followed by its charge, drones, implants, boosters, then every
     /// published skill, then the default tactical mode. The order is fixed so programs are reproducible.</summary>
-    public static List<FitItem> Build(StaticData data, FitInput fit, List<FitIssue> issues)
+    public static List<FitItem> Build(StaticData data, FitInput fit, List<FitIssue> issues, out FitLayout layout)
     {
-        var modules = FitModuleAdmission.Resolve(data, fit, issues);
+        var modules = FitModuleAdmission.Resolve(data, fit, issues, out layout);
         var items = new List<FitItem>();
         Add(items, data, ItemKind.Character, CharacterType, "char", ModuleState.Online, -1, 0);
         Add(items, data, ItemKind.Hull, fit.HullTypeId, "ship", ModuleState.Online, -1, 0);

@@ -97,7 +97,7 @@ public sealed class ExplainTraceTests
         Assert.Contains("final=-", Explain(fit, result, "ship:999999"));
         Assert.Contains("target has no compiled slot", Explain(fit, result, "ship:999999"));
         Assert.Contains("explain low:99:38: unavailable (item not admitted)", Explain(fit, result, "low:99:38"));
-        var noProgram = new CompiledFit(fit.Data, fit.Items, fit.Edges, [], null, fit.Issues);
+        var noProgram = new CompiledFit(fit.Data, fit.Items, fit.Edges, [], null, fit.Issues, fit.Layout);
         Assert.Contains("no compiled program", Explain(noProgram, noProgram.Evaluate(), "ship:38"));
         var builder = new AttributeProgramBuilder();
         for (var i = 0; i < fit.Program!.SlotCount; i++)
@@ -109,7 +109,7 @@ public sealed class ExplainTraceTests
         var edge = new Edge(target, ModifierOperation.PostDivide, default, [new(FormulaOp.Constant, 0)], 0, 59, 0);
         builder.AddConstantModifier(fit.Slots[target], edge.Id, edge.Operation, false, 0, 0);
         var faulted = new CompiledFit(fit.Data, fit.Items, [edge], fit.Slots.ToDictionary(),
-            builder.Build().Program, []);
+            builder.Build().Program, [], fit.Layout);
         text = Explain(faulted, faulted.Evaluate(), "ship:38");
         Assert.Contains("final=-", text); Assert.Contains("replay fault=DivideByZero", text);
         Assert.DoesNotContain("matches final bits=True", text); Assert.DoesNotContain(" Apply ", text);

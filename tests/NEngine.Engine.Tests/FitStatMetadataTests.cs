@@ -35,6 +35,13 @@ public sealed class FitStatMetadataTests
         var metadata = typed.StatInfo!;
         Assert.Equal(typed.Stats.Keys.Order(), metadata.Keys.Order());
         var expected = Fixture("stat-info.json");
+        expected["slots.high"] = JsonNode.Parse("""["count",null,[14,1374],["derived","dimensionless"]]""");
+        expected["slots.med"] = JsonNode.Parse("""["count",null,[13,1375],["derived","dimensionless"]]""");
+        expected["slots.low"] = JsonNode.Parse("""["count",null,[12,1376],["derived","dimensionless"]]""");
+        expected["slots.rig"] = JsonNode.Parse("""["count",null,[1137],["direct","dimensionless"]]""");
+        expected["slots.sub"] = JsonNode.Parse("""["count",null,[1367],["direct","dimensionless"]]""");
+        expected["hardpoints.turret"] = JsonNode.Parse("""["count",null,[102,1368],["derived","dimensionless"]]""");
+        expected["hardpoints.launcher"] = JsonNode.Parse("""["count",null,[101,1369],["derived","dimensionless"]]""");
         foreach (var (key, info) in metadata)
         {
             var row = expected[key]!;

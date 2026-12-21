@@ -365,7 +365,7 @@ public sealed class FitTests(ITestOutputHelper output)
         Assert.Equal(warnings, FitCompiler.Compile(Shared.Data, fit).Evaluate().Issues
             .Where(i => i.Code == "SKILL_REQUIREMENT"));
         var prior = new CompiledFit(compiled.Data, compiled.Items, compiled.Edges,
-            (Dictionary<ItemAttribute, int>)compiled.Slots, compiled.Program, []).Evaluate();
+            (Dictionary<ItemAttribute, int>)compiled.Slots, compiled.Program, [], compiled.Layout).Evaluate();
         Assert.Equal(prior.Items.Keys, result.Items.Keys);
         foreach (var (path, attributes) in prior.Items)
             Assert.Equal(attributes.Select(a => (a.Key, BitConverter.DoubleToInt64Bits(a.Value))),
