@@ -78,6 +78,24 @@
     "setup": "setup.setModuleState('a','high:0','active');"
   },
   {
+    "eft": "[Vulture, shield burst]\n\n\nShield Command Burst I, Shield Extension Charge\n",
+    "path": "high:0",
+    "effect": 6733,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Vulture, shield burst]\n\n\nShield Command Burst II, Shield Harmonizing Charge\n",
+    "path": "high:0",
+    "effect": 6733,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
+    "eft": "[Vulture, shield burst]\n\n\n‘Vigilant’ Shield Command Burst, Active Shielding Charge\n",
+    "path": "high:0",
+    "effect": 6733,
+    "setup": "setup.setModuleState('a','high:0','active');"
+  },
+  {
     "eft": "[Ragnarok, phenomena]\n\n\nMinmatar Phenomena Generator\n",
     "path": "high:0",
     "effect": 6753,
