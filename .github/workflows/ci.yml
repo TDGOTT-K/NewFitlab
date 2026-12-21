@@ -12,19 +12,7 @@ concurrency:
 
 jobs:
   ci:
-    # Self-hosted on the operator's Windows machine (user decision 2026-10-10: hosted Actions minutes exhausted).
-    # Trust boundary: private repository, only host-trusted writers (currently the owner), fork workflows disabled
-    # in repository Actions settings. Keep that platform policy: PR workflows can edit their own routing.
-    # Any visibility/access/fork-policy expansion requires isolated runners before admitting untrusted writers.
-    runs-on: >-
-      ${{ github.repository_id == '1408027928' && github.event.repository.private &&
-          github.actor_id == '256029873' && github.triggering_actor == 'TDGOTT-K' &&
-          (github.event_name == 'push' ||
-           (github.event.pull_request.head.repo.id == github.event.repository.id &&
-            !github.event.pull_request.head.repo.fork &&
-            github.event.pull_request.user.id == 256029873 &&
-            github.event.pull_request.author_association == 'OWNER')) &&
-          fromJSON('["self-hosted", "Windows", "newfitlab"]') || fromJSON('["windows-latest"]') }}
+    runs-on: windows-latest
     timeout-minutes: 40
     permissions:
       contents: read
@@ -36,36 +24,15 @@ jobs:
       # Static import explicitly selects the private run compiler that final cleanup can shut down.
       UseSharedCompilation: 'false'
     steps:
-      - name: Reject untrusted execution
-        if: runner.environment != 'self-hosted'
-        shell: pwsh
-        run: throw 'Untrusted PRs require isolated CI; repository code will not run on the operator host.'
-
-      - name: Admit shared FitLab storage
-        id: storage
-        shell: pwsh
-        run: C:/Main/IT/Python/3.9/python.exe D:/AI/disk-relief/fitlab_job_storage.py open
-
       - uses: actions/checkout@v4
         id: checkout
         with:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Recover base worktree from previous jobs
-        shell: pwsh
-        run: ./tools/ci-clean-base.ps1
-
-      # setup-python cannot install on this host (Store pwsh is unreadable to the runner); use the host's Python 3.10.
-      - name: Python
-        shell: pwsh
-        run: |
-          if (!$env:NEWFITLAB_PYTHON) { throw 'Runner must supply NEWFITLAB_PYTHON in its job environment.' }
-          $python = Join-Path $env:NEWFITLAB_PYTHON 'python.exe'
-          if (!(Test-Path -LiteralPath $python -PathType Leaf)) { throw "Python executable missing: $python" }
-          Add-Content $env:GITHUB_PATH $env:NEWFITLAB_PYTHON
-          & $python --version
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
 
       - name: Pin PR comparison revisions
         if: github.event_name == 'pull_request'
@@ -78,13 +45,12 @@ jobs:
       - name: Future-job output paths
         id: output_paths
         shell: pwsh
-        run: ./tools/ci-output-paths.ps1 -Initialize
+        run: |
+          . ./tools/ci-output-paths.ps1
+          [IO.Directory]::CreateDirectory((Get-CiScratchRoot)) | Out-Null
+          ./tools/ci-output-paths.ps1 -Initialize
 
-      # checkout's clean -ffdx erases .tools/ and .cache/ every job, and actions/cache restores from this host stall at
-      # 0 bytes until their timeout, so every job re-downloaded the SDK, SDE zip and NuGet packages (10-25 minutes, and
-      # each network hiccup turned red). Keep them in the runner tool cache instead (runner context is step-only, hence
-      # GITHUB_ENV). Integrity is unchanged: SDK SHA-512, SDE sha256 and the locked NuGet restore are still verified.
-      - name: Persistent tool cache
+      - name: Isolate tool paths
         shell: pwsh
         run: |
           $root = Join-Path $env:RUNNER_TOOL_CACHE 'newfitlab'
@@ -103,9 +69,6 @@ jobs:
         shell: pwsh
         run: ./ne.ps1 data
 
-      - name: Check active storage before build
-        shell: pwsh
-        run: C:/Main/IT/Python/3.9/python.exe D:/AI/disk-relief/fitlab_job_storage.py check
       - name: Build and test (no oracle)
         shell: pwsh
         run: |
@@ -116,9 +79,6 @@ jobs:
             Tee-Object $ciLog
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Check active storage before case checks
-        shell: pwsh
-        run: C:/Main/IT/Python/3.9/python.exe D:/AI/disk-relief/fitlab_job_storage.py check
       - name: ne check
         shell: pwsh
         run: ./ne.ps1 check --json "$env:NENGINE_DIAGNOSTICS_DIR/check-head.json"
@@ -186,8 +146,3 @@ jobs:
         if: success() && steps.output_paths.outcome == 'success'
         shell: pwsh
         run: ./tools/ci-clean-run.ps1 -JobStatus '${{ job.status }}'
-
-      - name: Close shared FitLab storage
-        if: always() && steps.storage.outcome == 'success'
-        shell: pwsh
-        run: C:/Main/IT/Python/3.9/python.exe D:/AI/disk-relief/fitlab_job_storage.py close --status '${{ job.status }}'
