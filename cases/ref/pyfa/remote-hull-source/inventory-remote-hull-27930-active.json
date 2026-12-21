@@ -1,0 +1,28 @@
+{
+  "generator": {
+    "tool": "pyfa",
+    "version": "v2.68.0",
+    "data": "3503375",
+    "sourceArchiveSha256": "72dc648184c57a9b89338ab4139c9c083645a0c81e78e39a12ab85a27d324944"
+  },
+  "input": {
+    "id": "inventory-remote-hull-27930-active",
+    "source": "issue #187 remote hull source; no recipient",
+    "eft": "[Augoror, Remote hull source]\nMedium Remote Hull Repairer I",
+    "skills": "all5",
+    "states": {
+      "high:0": "active"
+    }
+  },
+  "dispatch": [
+    {
+      "effectId": 6185,
+      "handler": "Effect6185.handler",
+      "context": [
+        "module"
+      ],
+      "typeId": 27930,
+      "state": 1
+    }
+  ]
+}
