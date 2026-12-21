@@ -22,6 +22,7 @@ internal sealed partial class ReplayProjection
     private readonly SpaceApi space;
     private readonly FittedApi fitted;
     private readonly TargetingApi targeting;
+    internal Action<double, long, int>? MeasureModules { get; set; }
     private readonly Dictionary<string, EntityInfo> infos = new(StringComparer.Ordinal);
     private readonly List<MissingField> missing = [];
     internal ReplayManifest Manifest { get; }

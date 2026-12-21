@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using NEngine.Dogma.Fit;
 using NEngine.Kernel.Runtime;
 using NEngine.Rules.Eve.Combat;
@@ -25,6 +26,9 @@ internal sealed partial class ReplayProjection
     {
         var id = runtime.Definition.Ships[ship].Id;
         var result = new List<ReplayModule>();
+        var measure = MeasureModules;
+        var startedAt = measure is null ? 0 : Stopwatch.GetTimestamp();
+        var allocatedBefore = measure is null ? 0 : GC.GetAllocatedBytesForCurrentThread();
         foreach (var item in setup.Fits[id].Items)
         {
             if (item.Kind != ItemKind.Module) continue;
@@ -92,7 +96,11 @@ internal sealed partial class ReplayProjection
                 thermal is { } burn ? burn.BurnedAtUs >= 0 : null,
                 thermal?.Hitpoints, member?.Capacity, canOverload));
         }
-        return result.AsReadOnly();
+        var projected = result.AsReadOnly();
+        if (measure is not null)
+            measure(Stopwatch.GetElapsedTime(startedAt).TotalMilliseconds,
+                GC.GetAllocatedBytesForCurrentThread() - allocatedBefore, result.Count);
+        return projected;
     }
 
     private static EveModule ControlOwner(ModuleKind kind) => kind switch
