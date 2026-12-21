@@ -45,7 +45,10 @@ jobs:
       - name: Future-job output paths
         id: output_paths
         shell: pwsh
-        run: ./tools/ci-output-paths.ps1 -Initialize
+        run: |
+          . ./tools/ci-output-paths.ps1
+          [IO.Directory]::CreateDirectory((Get-CiScratchRoot)) | Out-Null
+          ./tools/ci-output-paths.ps1 -Initialize
 
       - name: Isolate tool paths
         shell: pwsh
