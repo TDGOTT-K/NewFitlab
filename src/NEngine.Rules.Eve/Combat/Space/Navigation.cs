@@ -98,7 +98,7 @@ internal sealed partial class SpaceModule
                 thrust = RelativeThrust(ship, target, row);
             else
             {
-                var offset = rows.Read(target).Position - rows.Read(ship).Position;
+                var offset = Sample(target).Position - Sample(ship).Position;
                 var distance = offset.Length();
                 if (distance > 0) thrust = offset * (1 / distance);
             }
@@ -111,14 +111,16 @@ internal sealed partial class SpaceModule
     {
         var speed = fitted.MaxSpeed(ship);
         var horizon = Math.Max(1, 2 * fitted.Inertia(ship) * fitted.Mass(ship) / 1_000_000);
-        var offset = rows.Read(ship).Position - rows.Read(target).Position;
+        var source = Sample(ship);
+        var destination = Sample(target);
+        var offset = source.Position - destination.Position;
         var radial = GuidanceUnit(offset, new(1, 0, 0));
-        var desired = rows.Read(target).Velocity - radial * ((offset.Length() - row.Range) / horizon);
+        var desired = destination.Velocity - radial * ((offset.Length() - row.Range) / horizon);
         if (row.Mode == NavigationMode.Orbit)
         {
             var planar = new Vec3(offset.X, offset.Y, 0);
             var outward = GuidanceUnit(planar, new(0, 1, 0));
-            desired = rows.Read(target).Velocity + Vec3.Cross(new(0, 0, 1), outward) * speed
+            desired = destination.Velocity + Vec3.Cross(new(0, 0, 1), outward) * speed
                 - outward * ((planar.Length() - row.Range) / horizon) - new Vec3(0, 0, offset.Z / horizon);
         }
         var length = desired.Length();
@@ -139,8 +141,8 @@ internal sealed partial class SpaceModule
     {
         var row = navigation.Read(item.Data.Entity);
         if (row.Mode is not (NavigationMode.Orbit or NavigationMode.KeepAtRange)) return;
-        // Advance all bodies before sampling any guidance: every ship sees the same kinematic instant.
-        AdvanceShips(context);
+        // Commit only the maneuver owner. Target sampling never changes its integration boundaries.
+        Advance(item.Data.Entity, context.TimeUs);
         SetNavigationThrust(item.Data.Entity, context.TimeUs,
             context.Api<DefenseApi>(EveModules.Id(EveModule.Defense)));
         if (navigation.Read(item.Data.Entity).Mode is NavigationMode.Orbit or NavigationMode.KeepAtRange)

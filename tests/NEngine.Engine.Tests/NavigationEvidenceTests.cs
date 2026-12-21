@@ -77,9 +77,12 @@ public sealed class NavigationEvidenceTests
             EvePhases.Id(EvePhase.PreDecisionReload), i, EveModules.Id(EveModule.Space), 4, ship, 1, 1000));
         var seeds = FutureInputAdmission.Compile(admitted.Simulation, 0, replacements.ToArray()).Value!;
         Assert.True(simulation.Enqueue(seeds));
-        simulation.AdvanceTo(5_000_000);
+        simulation.AdvanceTo(5_050_000);
         Assert.Equal(2, simulation.Footprint().PendingEvents); // tick plus one guidance clock, not eight chains
         var snapshot = simulation.Capture();
+        var unchanged = simulation.StateHash();
+        _ = simulation.Api<SpaceApi>(EveModules.Id(EveModule.Space)).Distance(ship, admitted.Definition.Ship(1));
+        Assert.Equal(unchanged, simulation.StateHash());
         simulation.AdvanceTo(20_000_000);
         var expected = simulation.StateHash();
         simulation.Restore(snapshot);
@@ -91,6 +94,60 @@ public sealed class NavigationEvidenceTests
         using var allocation = new AllocationMeasurement();
         simulation.AdvanceTo(100_000_000);
         Assert.Equal(0, allocation.AllocatedBytes);
+    }
+
+    [Theory]
+    [InlineData(false, 0), InlineData(false, 1), InlineData(false, 2)]
+    [InlineData(true, 0), InlineData(true, 1), InlineData(true, 2)]
+    public async Task Unrelated_guidance_cannot_change_timed_locks_or_align(bool align, int replacement)
+    {
+        var input = Align("setup.place('a',[0,0,0],[100,0,0]);setup.place('b',["
+            + (align ? "0,10000" : "28130,0") + ",0],[0,0,0]);"
+            + "setup.place('c',[1000000,0,0],[0,0,0]);setup.place('d',[1001000,0,0],[0,0,0]);") with
+        {
+            DurationSeconds = 4,
+            Ships = [.. Align("").Ships,
+                new("c", "red", "C", CombatReplaySessionTests.Fit("[Rifter, distant]\n")),
+                new("d", "red", "D", CombatReplaySessionTests.Fit("[Rifter, distant target]\n"))],
+            Commands = [new(1, "red", new("a", align ? "alignTo" : "lock", Target: "b",
+                TimeUs: align ? 1 : 500_000))],
+        };
+        var commands = input.Commands!.Append(new(1, "red",
+            new("c", align ? "orbit" : "keepAtRange", Target: "d", Range: 1000))).ToList();
+        if (replacement != 0) commands.Add(new(2, "red", replacement == 1
+            ? new("c", "stop", TimeUs: 1_250_000)
+            : new("c", align ? "keepAtRange" : "orbit", Target: "d", Range: 500, TimeUs: 1_250_000)));
+        if (replacement == 2) commands.Add(new(3, "red", new("c", "stop", TimeUs: 2_350_000)));
+        var baseline = CombatReplaySession.Open(Shared.Data, input);
+        var unrelated = CombatReplaySession.Open(Shared.Data, input with { Commands = commands });
+        try
+        {
+            var expected = Advance(baseline, 4); var actual = Advance(unrelated, 4);
+            Assert.Equal(1 + replacement, actual.SelectMany(f => f.Events)
+                .Count(e => e.Kind == "commandApplied" && e.SourceId == "c"));
+            if (align) { ConstantSpeed(actual); Assert.True(Ship(actual[^1]).Pos[1] > 200); }
+            for (var tick = 0; tick < 4; tick++)
+                foreach (var id in new[] { "a", "b" })
+                {
+                    var a = Ship(expected[tick], id); var b = Ship(actual[tick], id);
+                    Assert.Equal(ReplayJson.Bytes(new { a.Pos, a.Vel, a.Heading, a.Locks }),
+                        ReplayJson.Bytes(new { b.Pos, b.Vel, b.Heading, b.Locks }));
+                }
+            if (!align)
+                foreach (var frames in new[] { expected, actual })
+                {
+                    var events = frames.SelectMany(f => f.Events).ToArray();
+                    Assert.Equal(500_000, Assert.Single(events, e => e.Kind == "lockStarted").TimeUs);
+                    Assert.Equal(3_185_927, Assert.Single(events, e => e.Kind == "lockCompleted").TimeUs);
+                    Assert.Equal("locked", Assert.Single(Ship(frames[^1]).Locks).State);
+                }
+            if (!align && replacement != 2)
+                Assert.All(actual, f => { Assert.Equal(new double[] { 1000000, 0, 0 }, Ship(f, "c").Pos);
+                    Assert.All(Ship(f, "c").Vel, v => Assert.Equal(0, v)); });
+            foreach (var session in new[] { baseline, unrelated })
+            { using var replay = new ReplayTestFile(); session.Export(replay.Path); replay.Verify(); }
+        }
+        finally { await baseline.CloseAsync(); await unrelated.CloseAsync(); }
     }
 
     // Owner-rule regressions, not independent trajectory references (native legacy align-to is absent).
